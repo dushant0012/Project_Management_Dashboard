@@ -1,0 +1,176 @@
+/* Shipping-only counterparts of the Dispatch Board's workspace styles. */
+.shipping-workspace {
+  --shipping-accent: rgb(var(--primary));
+  --shipping-surface: rgb(var(--surface));
+  --shipping-line: rgb(var(--border));
+  --shipping-ink: rgb(var(--text-primary));
+  --shipping-muted: rgb(var(--text-secondary));
+  --shipping-hue: var(--shipping-accent);
+  line-height: 1.45;
+}
+.shipping-workspace .shipping-workspace-content { gap: 18px; }
+.shipping-workspace .shipping-filters > div + div {
+  padding: 10px 12px; border: 1px solid var(--shipping-line); border-radius: 12px;
+  background: var(--shipping-surface); box-shadow: 0 1px 2px rgb(var(--text-primary) / .04);
+}
+.shipping-workspace .shipping-queue-needs_shipping { --shipping-hue: rgb(var(--warning)); }
+.shipping-workspace .shipping-queue-label_created { --shipping-hue: #8b5cf6; }
+.shipping-workspace .shipping-queue-in_transit { --shipping-hue: #0ea5e9; }
+.shipping-workspace .shipping-queue-needs_attention { --shipping-hue: rgb(var(--danger)); }
+.shipping-workspace .shipping-queue-delivered { --shipping-hue: rgb(var(--success)); }
+.shipping-workspace .shipping-queue-connection { --shipping-hue: #64748b; }
+.shipping-workspace .shipping-view-tabs {
+  display: flex; gap: 8px; min-width: 0; overflow-x: auto;
+  padding: 2px 0 14px; border-bottom: 1px solid var(--shipping-line);
+}
+.shipping-workspace .shipping-tab {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: 7px;
+  min-height: 36px; padding: 6px 14px; border: 1px solid var(--shipping-line); border-radius: 999px;
+  background: var(--shipping-surface); color: var(--shipping-muted); font-size: 12px; font-weight: 600;
+  white-space: nowrap; transition: color 160ms, border-color 160ms, background-color 160ms;
+}
+.shipping-workspace .shipping-tab:hover, .shipping-workspace .shipping-tab.active {
+  border-color: color-mix(in srgb, var(--shipping-hue) 40%, var(--shipping-line));
+  background: color-mix(in srgb, var(--shipping-hue) 10%, var(--shipping-surface));
+  color: color-mix(in srgb, var(--shipping-hue) 70%, var(--shipping-ink));
+}
+.shipping-workspace .shipping-tab-count {
+  min-width: 23px; padding: 1px 6px; border-radius: 999px; background: rgb(var(--surface-secondary));
+  color: var(--shipping-muted); font-size: 10px; font-variant-numeric: tabular-nums;
+}
+.shipping-workspace .shipping-tab.active .shipping-tab-count {
+  background: color-mix(in srgb, var(--shipping-hue) 14%, var(--shipping-surface)); color: inherit;
+}
+.shipping-workspace .shipping-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.shipping-workspace .shipping-kpi {
+  position: relative; display: flex; min-width: 0; flex-direction: column; gap: 4px; overflow: hidden;
+  padding: 9px 14px; border: 1px solid var(--shipping-line); border-radius: 12px;
+  background: var(--shipping-surface); color: var(--shipping-ink); text-align: left;
+  box-shadow: 0 1px 2px rgb(var(--text-primary) / .04); transition: border-color 160ms, background-color 160ms;
+}
+.shipping-workspace .shipping-kpi::before { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--shipping-hue); content: ""; }
+.shipping-workspace .shipping-kpi:hover, .shipping-workspace .shipping-kpi.active {
+  border-color: color-mix(in srgb, var(--shipping-hue) 60%, var(--shipping-line));
+  background: color-mix(in srgb, var(--shipping-hue) 6%, var(--shipping-surface));
+}
+.shipping-workspace .shipping-kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--shipping-muted); font-size: 11px; font-weight: 600; }
+.shipping-workspace .shipping-kpi-head > span { overflow-wrap: anywhere; }
+.shipping-workspace .shipping-kpi-head i {
+  display: grid; width: 22px; height: 22px; flex-shrink: 0; place-items: center; border-radius: 8px;
+  background: color-mix(in srgb, var(--shipping-hue) 13%, transparent); color: var(--shipping-hue);
+}
+.shipping-workspace .shipping-kpi strong { font-size: 22px; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.shipping-workspace .shipping-kpi-description { color: var(--shipping-muted); font-size: 10px; }
+.shipping-workspace .shipping-kpis:empty { display: none; }
+.shipping-workspace .shipping-panel {
+  min-width: 0; overflow: hidden;
+  box-shadow: 0 1px 2px rgb(var(--text-primary) / .04), 0 8px 24px -12px rgb(var(--text-primary) / .1);
+}
+.shipping-workspace .shipping-table-scroll { min-width: 0; height: max(520px, calc(100dvh - 340px)); overflow: auto; overscroll-behavior: none; overflow-anchor: none; scroll-behavior: auto; scrollbar-gutter: stable; background: var(--shipping-surface); }
+.shipping-workspace .shipping-table { font-size: 12px; font-variant-numeric: tabular-nums; }
+.shipping-workspace .shipping-table th { padding-top: 11px; padding-bottom: 11px; border-bottom-width: 1px; }
+.shipping-workspace .shipping-table td:not([colspan]) { height: 76px; font-size: 12px; }
+.shipping-workspace .shipping-table tbody tr { --shipping-row: var(--shipping-surface); background: var(--shipping-row); }
+.shipping-workspace .shipping-table tbody tr:nth-child(even) { --shipping-row: color-mix(in srgb, rgb(var(--surface-secondary)) 55%, var(--shipping-surface)); }
+.shipping-workspace .shipping-table tbody tr:hover { --shipping-row: color-mix(in srgb, var(--shipping-accent) 6%, var(--shipping-surface)); }
+/* Paint every cell opaquely; avoid independently transformed sticky table layers. */
+.shipping-workspace .shipping-table td { background: var(--shipping-row); }
+.shipping-workspace .shipping-table th { background: var(--shipping-surface); }
+.shipping-workspace .shipping-table th, .shipping-workspace .shipping-table td.sticky { transform: none; }
+.shipping-workspace .shipping-table tbody tr { transition: none; }
+.shipping-workspace .shipping-header-pill {
+  gap: 4px;
+  padding-inline: 6px;
+  border-color: color-mix(in srgb, var(--shipping-accent) 28%, var(--shipping-line));
+  background: color-mix(in srgb, var(--shipping-accent) 12%, var(--shipping-surface));
+  color: color-mix(in srgb, var(--shipping-accent) 55%, var(--shipping-ink));
+}
+.shipping-workspace .shipping-header-pill .shipping-header-label {
+  display: -webkit-box; min-width: 0; overflow: hidden; white-space: normal; overflow-wrap: anywhere;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-overflow: clip;
+}
+.shipping-workspace .shipping-selection-count {
+  display: inline-flex; min-height: 36px; flex-shrink: 0; align-items: center; padding: 0 10px;
+  border: 1px solid color-mix(in srgb, var(--shipping-accent) 20%, var(--shipping-line)); border-radius: 8px;
+  background: color-mix(in srgb, var(--shipping-accent) 7%, var(--shipping-surface));
+  color: color-mix(in srgb, var(--shipping-accent) 62%, var(--shipping-ink)); font-size: 11px; font-weight: 600;
+}
+.shipping-workspace .shipping-order-number {
+  display: inline-flex; padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--shipping-accent) 20%, transparent);
+  border-radius: 999px; background: color-mix(in srgb, var(--shipping-accent) 7%, var(--shipping-surface));
+  color: color-mix(in srgb, var(--shipping-accent) 62%, var(--shipping-ink)); font-weight: 500;
+}
+.shipping-workspace .shipping-state-pill {
+  --shipping-pill: rgb(var(--text-secondary)); min-height: 24px; padding: 4px 10px;
+  border-color: color-mix(in srgb, var(--shipping-pill) 20%, transparent);
+  background: color-mix(in srgb, var(--shipping-pill) 7%, var(--shipping-surface));
+  color: color-mix(in srgb, var(--shipping-pill) 62%, var(--shipping-ink)); font-size: 11px; font-weight: 500;
+}
+.shipping-workspace .shipping-tone-amber { --shipping-pill: rgb(var(--warning)); }
+.shipping-workspace .shipping-tone-blue { --shipping-pill: #0ea5e9; }
+.shipping-workspace .shipping-tone-emerald { --shipping-pill: rgb(var(--success)); }
+.shipping-workspace .shipping-tone-indigo { --shipping-pill: var(--shipping-accent); }
+.shipping-workspace .shipping-tone-rose { --shipping-pill: rgb(var(--danger)); }
+.shipping-workspace .shipping-tone-violet { --shipping-pill: #8b5cf6; }
+.shipping-workspace .shipping-tab:focus-visible, .shipping-workspace .shipping-kpi:focus-visible { outline: 2px solid var(--shipping-accent); outline-offset: -2px; }
+@media (max-width: 640px) {
+  .shipping-workspace .shipping-workspace-content { gap: 14px; }
+  .shipping-workspace .shipping-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .shipping-workspace .shipping-kpi { padding: 8px 10px; }
+  .shipping-workspace .shipping-kpi strong { font-size: 22px; }
+  .shipping-workspace .shipping-filters > div + div > div { width: 100%; }
+  .shipping-workspace .shipping-table-scroll { height: 72dvh; min-height: 420px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shipping-workspace .shipping-tab, .shipping-workspace .shipping-kpi { transition: none; }
+}
+
+/* Fixed logo and text tracks keep carriers aligned even when service notes wrap. */
+.shipping-workspace .shipping-carrier { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: start; gap: 10px; width: 100%; min-width: 0; max-width: 240px; text-align: left; }
+.shipping-workspace .shipping-carrier-logo { display: grid; width: 36px; height: 26px; place-items: center; color: rgb(var(--text-secondary)); }
+.shipping-workspace .shipping-carrier-logo img { display: block; width: 36px; height: 24px; max-width: 100%; max-height: 24px; object-fit: contain; }
+.shipping-workspace .shipping-carrier-details { min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.shipping-workspace .shipping-table td:has(> .shipping-carrier) { vertical-align: top; }
+
+/* The same soft value pills and longer text capsules used by Dispatch Board. */
+.shipping-workspace .shipping-table .shipping-cell-pill,
+.shipping-workspace .shipping-table .shipping-cell-note {
+  --shipping-cell: rgb(var(--text-secondary));
+  max-width: 100%;
+  border: 1px solid color-mix(in srgb, var(--shipping-cell) 20%, var(--shipping-line));
+  background: color-mix(in srgb, var(--shipping-cell) 7%, var(--shipping-surface));
+  color: color-mix(in srgb, var(--shipping-cell) 62%, var(--shipping-ink));
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.shipping-workspace .shipping-table .shipping-cell-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 25px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.shipping-workspace .shipping-table .shipping-cell-note {
+  padding: 7px 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+.shipping-workspace .shipping-table .shipping-cell-sky { --shipping-cell: #0ea5e9; }
+.shipping-workspace .shipping-table .shipping-cell-violet { --shipping-cell: #8b5cf6; }
+.shipping-workspace .shipping-table .shipping-cell-teal { --shipping-cell: #14b8a6; }
+.shipping-workspace .shipping-table .shipping-cell-ok { --shipping-cell: rgb(var(--success)); }
+.shipping-workspace .shipping-table .shipping-cell-warning { --shipping-cell: rgb(var(--warning)); }
+.shipping-workspace .shipping-table .shipping-cell-danger { --shipping-cell: rgb(var(--danger)); }
+.shipping-workspace .shipping-table .shipping-cell-neutral { background: rgb(var(--surface-secondary)); color: var(--shipping-ink); border-color: var(--shipping-line); }
+.shipping-workspace .shipping-table a.shipping-cell-pill:hover { border-color: color-mix(in srgb, var(--shipping-cell) 50%, var(--shipping-line)); }
+.shipping-workspace .shipping-table .shipping-carrier-details > .shipping-cell-pill { justify-content: flex-start; }
+.shipping-workspace .shipping-latest-update { min-width: 0; padding: 2px 0 2px 10px; border-left: 2px solid color-mix(in srgb, var(--shipping-accent) 25%, var(--shipping-line)); text-align: left; }
+.shipping-workspace .shipping-latest-update > span:first-child { width: 100%; }
+.shipping-workspace .shipping-latest-message { display: -webkit-box; width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--shipping-ink); font-size: 12px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; cursor: help; }
+.shipping-workspace .shipping-latest-message:focus-visible { outline: 2px solid var(--shipping-accent); outline-offset: 2px; }
+.shipping-workspace .shipping-latest-time { display: block; margin-top: 5px; overflow: hidden; color: var(--shipping-muted); font-size: 10px; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }

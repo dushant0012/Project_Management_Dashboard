@@ -1,0 +1,301 @@
+name: Deploy Product Management
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          # Vite on this app is slow on a small VPS. The default 10m cuts the
+          # session while the build is still running and the log looks frozen.
+          command_timeout: 30m
+          script: |
+            set -e
+
+            # ── Frontend publish ────────────────────────────────────────────
+            # `vite build` empties its output directory. Pointed at the live
+            # directory that deletes every hashed chunk the previous build
+            # produced, so any browser still holding the old index.html asks for
+            # files that no longer exist and dies with "Failed to fetch
+            # dynamically imported module". It also leaves the live directory
+            # half-built for the duration of the build.
+            #
+            # So: build into a staging directory, ADD the new hashed assets
+            # beside the old ones, and swap index.html last and atomically.
+            # Old chunks are pruned on a delay, not on deploy.
+            publish_frontend() {
+              local live="dist"
+              local stage="dist-build"
+
+              rm -rf "$stage"
+
+              # Do not call `npm run build` here. That script is
+              # `tsc -b && vite build`, and `tsc -b` typechecks every file
+              # before it prints a single line. Over SSH that sits on the
+              # command echo until the VPS runs out of memory, so the deploy
+              # never reaches Vite. Vite emits the bundle by itself.
+              echo "Running vite build into ${stage}..."
+              CI=true ./node_modules/.bin/vite build --outDir "$stage" --emptyOutDir < /dev/null
+              echo "Vite build finished"
+
+              # A build that produced no index.html must never reach the live
+              # directory; better to fail the deploy and roll back.
+              if [ ! -f "$stage/index.html" ]; then
+                echo "Frontend build produced no index.html - aborting publish"
+                return 1
+              fi
+
+              mkdir -p "$live/assets"
+
+              # Additive on purpose. Hashed names cannot collide unless the
+              # contents are identical, so nothing here overwrites a chunk an
+              # open session is still using.
+              if [ -d "$stage/assets" ]; then
+                cp -a "$stage/assets/." "$live/assets/"
+              fi
+
+              # Root-level files (icons, manifest, ...) except the entry point.
+              find "$stage" -maxdepth 1 -type f ! -name index.html -exec cp -a {} "$live/" \;
+
+              # index.html LAST: until this line the live directory still serves
+              # the previous build, complete and consistent. `mv` on the same
+              # filesystem is atomic, so no request can ever read a partial file.
+              cp -a "$stage/index.html" "$live/index.html.new"
+              mv -f "$live/index.html.new" "$live/index.html"
+
+              rm -rf "$stage"
+
+              # Retention. 14 days is well past any realistic session, and this
+              # is the only thing that removes an old chunk - never the deploy
+              # itself.
+              find "$live/assets" -type f -mtime +14 -delete 2>/dev/null || true
+
+              echo "Frontend published (old assets retained for 14 days)"
+            }
+
+            # Keep-alive connections and background sync threads survive SIGTERM,
+            # and some of them are outside the service cgroup. `systemctl restart`
+            # then starts a process that cannot bind :8000, so /api/health stays
+            # connection-refused for the whole health window.
+            #
+            # Stop the unit, kill whatever is still listening, and only then start.
+            restart_backend() {
+              mkdir -p /etc/systemd/system/product-management.service.d
+              printf '%s\n' \
+                '[Service]' \
+                'TimeoutStopSec=15' \
+                'KillMode=control-group' \
+                > /etc/systemd/system/product-management.service.d/stop-timeout.conf
+              systemctl daemon-reload
+
+              echo "Stopping product-management..."
+              systemctl stop product-management.service || true
+
+              local pids
+              pids="$(ss -lptn 'sport = :8000' 2>/dev/null | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true)"
+              if [ -n "$pids" ]; then
+                echo "Killing processes still listening on port 8000: $pids"
+                kill -TERM $pids 2>/dev/null || true
+                sleep 2
+                kill -KILL $pids 2>/dev/null || true
+              fi
+
+              # A process stuck in startup never listens, so the port kill above
+              # misses it, and it can hold the database while the new process
+              # never reaches the bind. Reap leftover interpreters whose cwd is
+              # this backend. The deploy shell itself is in frontend/.
+              local pid cwd comm
+              for pid in /proc/[0-9]*; do
+                pid="${pid#/proc/}"
+                cwd="$(readlink "/proc/$pid/cwd" 2>/dev/null || true)"
+                case "$cwd" in
+                  /root/Product_Management/backend|/root/Product_Management/backend/*) ;;
+                  *) continue ;;
+                esac
+                comm="$(cat "/proc/$pid/comm" 2>/dev/null || true)"
+                case "$comm" in
+                  python*|uvicorn*)
+                    echo "Killing leftover backend process $pid ($comm)"
+                    kill -KILL "$pid" 2>/dev/null || true
+                    ;;
+                esac
+              done
+
+              local i
+              for i in 1 2 3 4 5 6 7 8 9 10; do
+                if ! ss -lptn 'sport = :8000' 2>/dev/null | grep -q ':8000'; then
+                  echo "Port 8000 is free"
+                  break
+                fi
+                if [ "$i" -eq 10 ]; then
+                  echo "Port 8000 is still in use:"
+                  ss -lptn 'sport = :8000' || true
+                  return 1
+                fi
+                sleep 1
+              done
+
+              systemctl reset-failed product-management.service || true
+              systemctl start product-management.service
+            }
+
+            # Uvicorn binds :8000 only after the app's startup function finishes.
+            # Until then curl gets connection refused even though systemd already
+            # reports the service active. A cold start on this VPS can take
+            # longer than a minute.
+            wait_for_backend() {
+              local attempt latest state
+              for attempt in $(seq 1 60); do
+                if curl --fail --silent --max-time 3 http://127.0.0.1:8000/api/health > /dev/null; then
+                  echo "Backend HTTP check passed!"
+                  return 0
+                fi
+
+                state="$(systemctl is-active product-management.service 2>/dev/null || true)"
+                if [ "$state" != "active" ] && [ "$state" != "activating" ]; then
+                  echo "product-management is $state before it opened port 8000."
+                  systemctl status product-management.service --no-pager || true
+                  journalctl -u product-management.service -n 80 --no-pager || true
+                  return 1
+                fi
+
+                latest="$(journalctl -u product-management.service -n 1 --no-pager -o cat 2>/dev/null || true)"
+                echo "Backend still starting (${attempt}/60). ${latest}"
+                sleep 5
+              done
+
+              echo "Backend never accepted connections on port 8000."
+              systemctl status product-management.service --no-pager || true
+              journalctl -u product-management.service -n 80 --no-pager || true
+              ss -lptn 'sport = :8000' || true
+              return 1
+            }
+
+            cd /root/Product_Management
+
+            echo "========================================"
+            echo "Starting production deployment"
+            echo "========================================"
+
+            echo "Current production commit:"
+            PREVIOUS_COMMIT="$(git rev-parse HEAD)"
+            echo "$PREVIOUS_COMMIT"
+
+            echo "Fetching latest code..."
+            git fetch origin
+
+            echo "Switching to main..."
+            git checkout main
+            git reset --hard origin/main
+
+            NEW_COMMIT="$(git rev-parse HEAD)"
+
+            echo "New production commit:"
+            echo "$NEW_COMMIT"
+
+            # Keep the existing backend/uploads paths used by all upload routes,
+            # while storing their bytes beside the persistent databases.
+            mkdir -p data/uploads
+            if [ ! -L backend/uploads ]; then
+              if [ -d backend/uploads ]; then
+                cp -an backend/uploads/. data/uploads/
+                mv backend/uploads "backend/uploads.before-persistent-$(date +%Y%m%d%H%M%S)"
+              fi
+              ln -s ../data/uploads backend/uploads
+            fi
+
+            echo "Installing backend dependencies..."
+            cd backend
+            source venv/bin/activate
+            pip install -r requirements.txt
+
+            echo "Building frontend..."
+            cd ../frontend
+            npm install
+            publish_frontend
+
+            # Live nginx gzip_types is the default (text/html only). The JS
+            # bundle and API JSON were therefore sent uncompressed: a 1 MB
+            # script took several seconds on the same link where localhost
+            # returns immediately. This file is included from the http block,
+            # so it covers static files and proxied /api responses. gzip_proxied
+            # leaves a response that the app already compressed alone.
+            enable_nginx_gzip() {
+              cat > /etc/nginx/conf.d/tdo-gzip.conf << 'EOF'
+            gzip on;
+            gzip_vary on;
+            gzip_proxied any;
+            gzip_comp_level 1;
+            gzip_min_length 1024;
+            gzip_types text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml application/wasm;
+            EOF
+              if nginx -t; then
+                systemctl reload nginx
+                echo "nginx gzip enabled for JS, CSS, and JSON"
+              else
+                echo "nginx rejected tdo-gzip.conf; restoring the previous config"
+                rm -f /etc/nginx/conf.d/tdo-gzip.conf
+                nginx -t
+              fi
+            }
+
+            echo "Enabling compressed responses..."
+            enable_nginx_gzip
+
+            echo "Restarting Product Management backend..."
+            restart_backend
+
+            echo "Checking backend HTTP..."
+
+            if ! wait_for_backend; then
+              echo "========================================"
+              echo "DEPLOYMENT FAILED"
+              echo "Rolling back to previous commit:"
+              echo "$PREVIOUS_COMMIT"
+              echo "========================================"
+
+              cd /root/Product_Management
+
+              git reset --hard "$PREVIOUS_COMMIT"
+
+              echo "Restoring backend dependencies..."
+              cd backend
+              source venv/bin/activate
+              pip install -r requirements.txt
+
+              echo "Rebuilding frontend..."
+              cd ../frontend
+              npm install
+              publish_frontend
+
+              echo "Restarting backend after rollback..."
+              restart_backend
+
+              echo "Checking rollback..."
+
+              if ! wait_for_backend; then
+                echo "CRITICAL: Rollback health check failed."
+                exit 1
+              fi
+              echo "Rollback health check passed!"
+
+              echo "Rollback completed."
+              exit 1
+            fi
+
+            echo "========================================"
+            echo "Production deployment successful!"
+            echo "Commit: $NEW_COMMIT"
+            echo "========================================"

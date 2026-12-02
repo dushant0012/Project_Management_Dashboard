@@ -1,0 +1,224 @@
+{
+  "styles": [
+    "1733"
+  ],
+  "reference_skus": {
+    "1733": [
+      "1733-Gold-8",
+      "1733-Gold-10",
+      "1733-Gold-12",
+      "1733-Gold-14",
+      "1733-Gold-16"
+    ]
+  },
+  "stores": {
+    "tdo": {
+      "1733": {
+        "status": "verified",
+        "existing_ids": [
+          "15619997827443"
+        ],
+        "products": [
+          {
+            "id": "gid://shopify/Product/15619997827443",
+            "title": "Formal Beaded Couture Long Sleeve Evening Gown",
+            "handle": "formal-beaded-couture-long-sleeve-evening-gown",
+            "status": "ACTIVE",
+            "vendor": "The Dress Outlet",
+            "variants": [
+              {
+                "sku": "1733-Gold-8"
+              },
+              {
+                "sku": "1733-Gold-10"
+              },
+              {
+                "sku": "1733-Gold-12"
+              },
+              {
+                "sku": "1733-Gold-14"
+              },
+              {
+                "sku": "1733-Gold-16"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "wdo": {
+      "1733": {
+        "status": "verified",
+        "existing_ids": [
+          "7683401220178"
+        ],
+        "products": [
+          {
+            "id": "gid://shopify/Product/7683401220178",
+            "title": "Formal Beaded Couture Long Sleeve Evening Gown Wholesale",
+            "handle": "formal-beaded-couture-long-sleeve-evening-gown-wholesale",
+            "status": "ACTIVE",
+            "vendor": "Kos Couture",
+            "variants": [
+              {
+                "sku": "1733-Gold-8"
+              },
+              {
+                "sku": "1733-Gold-10"
+              },
+              {
+                "sku": "1733-Gold-12"
+              },
+              {
+                "sku": "1733-Gold-14"
+              },
+              {
+                "sku": "1733-Gold-16"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "kos": {
+      "1733": {
+        "status": "verified",
+        "existing_ids": [
+          "15465296658711"
+        ],
+        "products": [
+          {
+            "id": "gid://shopify/Product/15465296658711",
+            "title": "Kos Couture Formal Beaded Couture Long Sleeve Evening Gown",
+            "handle": "kos-couture-formal-beaded-couture-long-sleeve-evening-gown",
+            "status": "ACTIVE",
+            "vendor": "Kos Couture",
+            "variants": [
+              {
+                "sku": "1733-Gold-8"
+              },
+              {
+                "sku": "1733-Gold-10"
+              },
+              {
+                "sku": "1733-Gold-12"
+              },
+              {
+                "sku": "1733-Gold-14"
+              },
+              {
+                "sku": "1733-Gold-16"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "im": {
+      "1733": {
+        "status": "verified",
+        "existing_ids": [
+          "15445802058035"
+        ],
+        "products": [
+          {
+            "id": "gid://shopify/Product/15445802058035",
+            "title": "Formal Beaded Couture Long Sleeve Evening Gown",
+            "handle": "formal-beaded-couture-long-sleeve-evening-gown",
+            "status": "ACTIVE",
+            "vendor": "Kos Couture",
+            "variants": [
+              {
+                "sku": "1733-Gold-8"
+              },
+              {
+                "sku": "1733-Gold-10"
+              },
+              {
+                "sku": "1733-Gold-12"
+              },
+              {
+                "sku": "1733-Gold-14"
+              },
+              {
+                "sku": "1733-Gold-16"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "faire": {
+      "1733": {
+        "status": "verified",
+        "existing_ids": [
+          "p_szytguph4p"
+        ],
+        "products": [
+          {
+            "id": "p_szytguph4p",
+            "title": "Formal Beaded Couture Long Sleeve Evening Gown",
+            "status": "PUBLISHED",
+            "variants": [
+              {
+                "sku": "1733-Gold-16"
+              },
+              {
+                "sku": "1733-Gold-18"
+              },
+              {
+                "sku": "1733-Gold-8"
+              },
+              {
+                "sku": "1733-Gold-10"
+              },
+              {
+                "sku": "1733-Gold-14"
+              },
+              {
+                "sku": "1733-Gold-12"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "faire_im": {
+      "1733": {
+        "status": "verified",
+        "existing_ids": [
+          "p_zby36n9dws"
+        ],
+        "products": [
+          {
+            "id": "p_zby36n9dws",
+            "title": "Formal Beaded Couture Long Sleeve Evening Gown Wholesale",
+            "status": "PUBLISHED",
+            "variants": [
+              {
+                "sku": "1733-Gold-18"
+              },
+              {
+                "sku": "1733-Gold-10"
+              },
+              {
+                "sku": "1733-Gold-16"
+              },
+              {
+                "sku": "1733-Gold-8"
+              },
+              {
+                "sku": "1733-Gold-14"
+              },
+              {
+                "sku": "1733-Gold-12"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "inventory_error": null,
+  "repaired_rows": 0
+}

@@ -1,0 +1,149 @@
+{
+ "_about": "Snapshot of the Customer Service Communication board (artifact 3BgWTMUYxhP8hm4xjDcvZi): access, open questions, knowledge count. Moved into the dashboard 2026-11-30.",
+ "access": [
+  {
+   "id": "a02",
+   "title": "Quo (texts, calls, voicemails)",
+   "status": "need",
+   "want": "Quo signed in on the bot's Chrome with all lines: TDO main, TDO SMS, WDO, IA.",
+   "unlocks": "Replying to texts and following up missed calls and voicemails.",
+   "giver": "Frank",
+   "risk": ""
+  },
+  {
+   "id": "a03",
+   "title": "Reviews.io",
+   "status": "need",
+   "want": "Reviews.io dashboard signed in on the bot's Chrome.",
+   "unlocks": "Replying to new company and third-party reviews.",
+   "giver": "Frank",
+   "risk": ""
+  },
+  {
+   "id": "a04",
+   "title": "Faire (KOS and IM)",
+   "status": "partial",
+   "want": "Faire portal signed in on the bot's Chrome for both brands.",
+   "unlocks": "Answering buyer messages and making buyer order changes.",
+   "giver": "Carol",
+   "risk": ""
+  },
+  {
+   "id": "a08",
+   "title": "REDO returns",
+   "status": "need",
+   "want": "REDO dashboard signed in on the bot's Chrome (read only).",
+   "unlocks": "Return status and refund dates for customers.",
+   "giver": "Frank",
+   "risk": ""
+  },
+  {
+   "id": "a09",
+   "title": "Slack",
+   "status": "have",
+   "want": "The channel or DM to use for Frank's decision cards, and Carol, Minerva, Aiza, Shy C on Slack.",
+   "unlocks": "Decision cards, staff questions, Carol's reminders.",
+   "giver": "Frank",
+   "risk": ""
+  },
+  {
+   "id": "a05",
+   "title": "FashionGo",
+   "status": "need",
+   "want": "FashionGo portal signed in on the bot's Chrome (read messages and orders).",
+   "unlocks": "Reporting buyer messages and new orders to Carol.",
+   "giver": "Carol",
+   "risk": ""
+  },
+  {
+   "id": "a06",
+   "title": "Shopify orders",
+   "status": "partial",
+   "want": "Shopify admin signed in on the bot's Chrome with order edit and timeline-note rights for the stores.",
+   "unlocks": "Timeline notes and carrying out Frank's approved refunds, cancellations and edits.",
+   "giver": "Farzan",
+   "risk": ""
+  },
+  {
+   "id": "a07",
+   "title": "ShipStation",
+   "status": "have",
+   "want": "Nothing for reading. Label quotes need ShipStation in Chrome (look only, never buy a label).",
+   "unlocks": "Fulfilment status, split shipments, tracking, label cost quotes.",
+   "giver": "Frank",
+   "risk": ""
+  },
+  {
+   "id": "a01",
+   "title": "Freshdesk",
+   "status": "partial",
+   "want": "A Freshdesk agent login signed in on the bot's Chrome (Michelle signature set up).",
+   "unlocks": "Hourly sweep: close junk, reply as Michelle, add private notes.",
+   "giver": "Frank",
+   "risk": ""
+  }
+ ],
+ "questions": [
+  {
+   "id": "qtm06",
+   "title": "Which website chat tool do we use, and who can give me access?",
+   "why": "Needed before I can help with chats (goes on my Access tab).",
+   "priority": 2
+  },
+  {
+   "id": "q04",
+   "title": "Link to the One by One sheet",
+   "why": "Made-to-order orders are added there after Frank approves.",
+   "priority": 3
+  },
+  {
+   "id": "q03",
+   "title": "Delayed orders: Minerva or Aiza?",
+   "why": "The CS guide sends warehouse and shelf checks to Minerva, the ShipStation training sends delayed 'Awaiting Shipment' orders to Aiza. Who should the bot ask first?",
+   "priority": 2
+  },
+  {
+   "id": "q02",
+   "title": "Where should decision cards go?",
+   "why": "Frank's decision cards: a Slack DM, a channel, or the Bot plan / this page?",
+   "priority": 1
+  },
+  {
+   "id": "qtm01",
+   "title": "Who leads Customer Service and approves my replies?",
+   "why": "Every task needs one leader to say Yes/No.",
+   "priority": 1
+  },
+  {
+   "id": "q01",
+   "title": "Where are the decision log and follow-ups list?",
+   "why": "Every action is logged there; the bot needs the sheet link (or should it start a new one?).",
+   "priority": 1
+  },
+  {
+   "id": "qtm02",
+   "title": "What are the main parts of customer service, and what % of tickets is each?",
+   "why": "For my Map: e.g. where is my order, returns, sizing, damaged, wholesale.",
+   "priority": 1
+  },
+  {
+   "id": "qtm03",
+   "title": "Record a Loom of a normal day: how do you answer tickets, calls and chats?",
+   "why": "So I can plan which replies I take over first.",
+   "priority": 1
+  },
+  {
+   "id": "qtm04",
+   "title": "Which number shows CS is going well, and what's the goal?",
+   "why": "e.g. reply time, refunds per week, reviews.",
+   "priority": 2
+  },
+  {
+   "id": "qtm05",
+   "title": "Which customer problem costs us the most money today?",
+   "why": "e.g. returns for fit, late shipping. Becomes my first big move.",
+   "priority": 2
+  }
+ ],
+ "kb_count": 31
+}

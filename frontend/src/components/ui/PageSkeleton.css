@@ -1,0 +1,85 @@
+.tdo-page-skeleton {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  overflow: hidden;
+  background: rgb(var(--bg));
+}
+/* Static on purpose: the diagonal shimmer sweep that ran across every
+   skeleton read as a flicker, so skeletons now only fade in and out. */
+.tdo-skeleton-surface { position: relative; isolation: isolate; overflow: hidden; }
+.tdo-skeleton-layout { position: relative; z-index: 1; height: 100%; }
+.tdo-skeleton-block { display: block; max-width: 100%; border: 1px solid rgb(var(--border) / .5); border-radius: 6px; background: rgb(var(--bg3) / .7); }
+.tdo-skeleton-search { display: flex; align-items: center; gap: 8px; width: min(280px, 100%); height: 34px; padding: 0 10px; border: 1px solid rgb(var(--border)); border-radius: 6px; color: rgb(var(--text3)); background: rgb(var(--bg2) / .6); }
+.tdo-skeleton-search .tdo-skeleton-block { width: 60%; height: 8px; }
+.tdo-skeleton-table-wrap { overflow: hidden; }
+.tdo-skeleton-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.tdo-skeleton-table th { height: 44px; padding: 6px 12px; text-align: left; border-bottom: 1px solid rgb(var(--border)); background: rgb(var(--bg2) / .85); }
+.tdo-skeleton-table td { padding: 0 12px; border-bottom: 1px solid rgb(var(--border) / .45); }
+.tdo-skeleton-table tbody tr:nth-child(even) { background: rgb(var(--bg3) / .14); }
+.tdo-skeleton-heading { display: inline-block; max-width: 100%; padding: 4px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; border-radius: 6px; border: 1px solid rgb(99 102 241 / .15); background: rgb(99 102 241 / .07); color: rgb(var(--text2)); font-size: 11px; line-height: 18px; font-weight: 600; }
+.tdo-skeleton-heading .tdo-skeleton-block { width: 70px; height: 9px; margin: 4px 0; }
+.tdo-skeleton-checkbox { display: block; width: 14px; height: 14px; border: 1px solid rgb(var(--border2)); border-radius: 3px; background: rgb(var(--bg2) / .55); }
+.tdo-skeleton-sku { height: 18px; font-family: monospace; }
+.tdo-skeleton-option { height: 23px; }
+.tdo-skeleton-button { display: inline-block; border-radius: 6px; background: rgb(99 102 241 / .16); border-color: rgb(99 102 241 / .2); }
+.tdo-skeleton-tone-0 { background: rgb(99 102 241 / .07); border-color: rgb(99 102 241 / .1); }
+.tdo-skeleton-tone-1 { background: rgb(16 185 129 / .07); border-color: rgb(16 185 129 / .1); }
+.tdo-skeleton-tone-2 { background: rgb(245 158 11 / .07); border-color: rgb(245 158 11 / .1); }
+.tdo-skeleton-tone-3 { background: rgb(14 165 233 / .07); border-color: rgb(14 165 233 / .1); }
+.tdo-skeleton-link { display: flex; align-items: center; gap: 6px; height: 23px; padding: 0 7px; color: rgb(var(--text3) / .5); }
+.tdo-skeleton-link > span { height: 5px; width: 65%; border-radius: 3px; background: rgb(var(--border2) / .55); }
+.tdo-skeleton-text { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.tdo-skeleton-text .tdo-skeleton-block { height: 7px; }
+.tdo-skeleton-dash { display: block; width: 9px; height: 2px; background: rgb(var(--border2) / .65); }
+.tdo-sk-card-grid { display: grid; grid-template-columns: repeat(var(--sk-grid-columns, 3), minmax(0, 1fr)); gap: 12px; }
+.tdo-sk-chart { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid rgb(var(--border)); border-radius: 6px; }
+.tdo-sk-chart-plot { display: flex; flex: 1; min-height: 0; align-items: flex-end; gap: 14px; border-left: 1px solid rgb(var(--border) / .5); border-bottom: 1px solid rgb(var(--border) / .5); padding: 0 12px; }
+.tdo-sk-split { display: grid; grid-template-columns: var(--sk-sidebar-width, 280px) minmax(0, 1fr); min-width: 0; }
+.tdo-skeleton-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 16px; border: 1px solid rgb(var(--border)); border-radius: 6px; background: rgb(var(--bg2) / .32); }
+.tdo-loading-boundary { position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; flex: 1; }
+.tdo-loading-boundary[data-loading-phase="waiting"], .tdo-loading-boundary[data-loading-phase="loading"], .tdo-loading-boundary[data-loading-phase="leaving"] { min-height: 340px; }
+.tdo-loading-content { display: flex; flex-direction: column; min-height: 0; height: 100%; width: 100%; flex: 1; }
+/* Content stays hidden while a load is in progress. The skeleton overlay is
+   what the user should see; it reveals itself after a short beat so a fast
+   load does not flash. */
+.tdo-loading-boundary[data-loading-phase="waiting"] > .tdo-loading-content,
+.tdo-loading-boundary[data-loading-phase="loading"] > .tdo-loading-content { opacity: 0; pointer-events: none; }
+.tdo-loading-overlay { position: absolute; inset: 0; z-index: 5; min-height: 0; overflow: hidden; background: rgb(var(--background)); }
+.tdo-loading-overlay > .tdo-page-skeleton { min-height: 100%; height: 100%; }
+.tdo-loading-boundary[data-loading-phase="waiting"] > .tdo-loading-overlay { opacity: 0; pointer-events: none; animation: tdo-overlay-in 1ms linear 150ms forwards; }
+.tdo-loading-boundary[data-loading-phase="leaving"] > .tdo-loading-overlay { pointer-events: none; }
+.tdo-page-cell-skeleton { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; pointer-events: none; }
+@media (max-width: 639px) {
+  .tdo-sk-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tdo-sk-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tdo-skeleton-row { animation: tdo-skeleton-row-in 220ms ease-out both; animation-delay: calc(var(--skeleton-row, 0) * 35ms); }
+  .tdo-loading-boundary[data-loading-phase="leaving"] > .tdo-loading-overlay { animation: tdo-skeleton-out 220ms ease-out both; }
+  .tdo-loading-boundary[data-loading-phase="leaving"] > .tdo-loading-content { animation: tdo-data-in 220ms ease-out both; }
+  .tdo-page-data-reveal { animation: tdo-data-in 200ms ease-out both; }
+  [data-loading-phase="leaving"] .tdo-page-cell-skeleton { animation: tdo-skeleton-out 200ms ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tdo-skeleton-row, .tdo-loading-content, .tdo-loading-overlay, .tdo-page-data-reveal, .tdo-page-cell-skeleton { animation: none !important; }
+  .tdo-loading-boundary[data-loading-phase="waiting"] > .tdo-loading-overlay { opacity: 1; }
+  .tdo-loading-boundary[data-loading-phase="leaving"] > .tdo-loading-overlay { opacity: 0; }
+  [data-loading-phase="leaving"] .tdo-page-cell-skeleton { opacity: 0; }
+}
+@keyframes tdo-skeleton-row-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tdo-skeleton-out { to { opacity: 0; } }
+@keyframes tdo-overlay-in { to { opacity: 1; } }
+@keyframes tdo-data-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Local bodies size to their own placeholder instead of the route viewport. */
+.tdo-loading-boundary.tdo-loading-boundary--compact { display: grid; height: auto; min-height: 0; flex: none; }
+.tdo-loading-boundary--compact > .tdo-loading-content,
+.tdo-loading-boundary--compact > .tdo-loading-overlay { grid-area: 1 / 1; height: auto; min-height: 0; }
+.tdo-loading-boundary--compact > .tdo-loading-overlay { position: relative; inset: auto; }
+.tdo-loading-boundary--compact .tdo-page-skeleton { height: auto; min-height: 0; }
+
+/* A loading row sits below the real table header. */
+.tdo-table-loading-skeleton .tdo-skeleton-table thead { display: none; }

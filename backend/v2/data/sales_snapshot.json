@@ -1,0 +1,55 @@
+{
+  "_about": "Real numbers read from Shopify (ShopifyQL) through the dashboard connector on 2026-11-30. cur = the last 30 days up to yesterday, prev = the 30 days before, ly = the same 30 days a year ago. Rows are lists in the column order of QUERIES in backend/v2/sources/sales.py.",
+  "read_at": "2026-11-30",
+  "stores": {
+    "TDO": {
+      "wk": [["2026-06-01",76981.48,-24349.52,325],["2026-06-08",62985.7,-19266.47,265],["2026-06-15",63634.78,-32390.09,269],["2026-06-22",56226.16,-38346.77,239],["2026-06-29",69429.25,-29615.72,253],["2026-07-06",61106.72,-22673.86,241],["2026-07-13",56642.84,-20106.69,233],["2026-07-20",56760.58,-22673.01,239],["2026-07-27",54272.81,-17645.48,265],["2026-08-03",61716.6,-13748.65,271],["2026-08-10",70709.17,-24631.79,315],["2026-08-17",79141.62,-17373.58,333],["2026-08-24",71923.84,-35257.07,336],["2026-08-31",83037.71,-25856.95,423],["2026-09-07",92598.62,-27746.49,509],["2026-09-14",107627.66,-35377.56,482],["2026-09-21",97352.44,-22298.42,448],["2026-09-28",84711.62,-30756.33,376],["2026-10-05",83429.48,-49256.26,340],["2026-10-12",69326.03,-29361.96,323],["2026-10-19",65917.33,-30224.53,318],["2026-10-26",64854.62,-27871.43,272],["2026-11-02",59786.81,-17522.3,263],["2026-11-09",66939.54,-24797.51,295],["2026-11-16",55468.47,-26335.94,244],["2026-11-23",65396.81,-23882.67,275]],
+      "cur": [[265350.27,-95186.93,158663.72,-11499.62,1158,215.9]],
+      "prev": [[308843.15,-138822.37,154833.94,-15186.84,1351,216.112]],
+      "ly": [[229469.06,-67856.15,141643.42,-19969.49,933,215.474]],
+      "ch_c": [["Online Store",227342.41,936],["Shop",13558.35,39],["Sellbrite",9944.23,68],["Facebook & Instagram",4744.97,21],["Draft Orders",3678.42,24],["TikTok",3626.96,26],["Redo",2354.93,43],["Google AI Mode and Gemini",100,1]],
+      "ch_p": [["Online Store",275490.64,1131],["Sellbrite",10138.62,76],["Shop",8554.98,33],["Draft Orders",7243.01,37],["Facebook & Instagram",3589.95,19],["Redo",2116.99,40],["TikTok",1480.96,13],["Meta AI and Muse",228,2]],
+      "ref_c": [[null,169433.1,729],["search",87191.49,380],["social",8725.68,49]],
+      "ref_p": [[null,209763.05,921],["search",88848.21,380],["social",10231.89,50]],
+      "utm_c": [[null,182912.45,804],["google",52928.08,216],["Meta",10688.9,49],["bing",4588.93,20],["chatgpt.com",3879.21,19],["pinterest",1933.5,10],["Browse Abandonment Series",1543.99,5],["Welcome Series - Joined Newsletter List",1180,5],["Abandoned Checkout Flow",1152,3],["Retail Easy (Update 2024)",803.99,4],["shop_app",610.09,2],["Non-Subscribers (highly active) MB",467.98,4]],
+      "utm_p": [[null,232518.57,1002],["google",42256.94,194],["chatgpt.com",10729.43,52],["meta",6531.92,36],["facebook",4163.99,11],["bing",3744.95,16],["Newsletter Welcome (Revamped)",1902.31,5],["pinterest",1701.94,12],["Abandoned Checkout Flow",1017.87,4],["Welcome Series - Joined Newsletter List",847.98,3],["Browse Abandonment (N)",826.54,2],["Meta",746.99,4],["Post-Purchase Flow",585,2],["shopify_email",359.98,2]],
+      "pt_c": [["Formal Dresses",98583.67,303],["Prom Dresses",74503.88,315],["Cocktail Dresses",24949.52,126],["Mother of the Bride Dresses",21566.35,81],["Wedding Dresses",8927.94,18],["Plus Size Dresses",4064.66,10],["Mother of the Bride Dress",4013.31,16],["Quinceniera Dresses",3906.98,1]],
+      "pt_p": [["Formal Dresses",98730.89,292],["Prom Dresses",87924.08,337],["Cocktail Dresses",31439.41,91],["Mother of the Bride Dresses",30336.76,61],["Wedding Dresses",14181.9,34],["Plus Size Dresses",6874.96,28],["Mother of the Bride Dress",6720.41,13],["Dresses",4020.06,35],["Prom Long Dress",3763.87,6],["Homecoming Dresses",3315,8]],
+      "rg_c": [["Texas",33134.77,136],["California",31046.83,117],["Florida",27370.31,108],[null,20016.21,118],["New York",18103.8,71],["Georgia",12018.93,43],["New Jersey",7698.92,45],["Illinois",6890.44,35]],
+      "rg_p": [["Texas",35038.2,153],["Florida",30708.23,106],["California",27479.54,139],["New York",19471.79,83],[null,17021.96,107],["Virginia",9662.91,43],["Georgia",9541.91,52],["Pennsylvania",9329.13,30],["Massachusetts",8818.91,28],["New Jersey",8663.95,38]],
+      "dc_c": [[null,214465.4,-7351.57,956],["Nov10",24646.08,-2476.23,71],["Welcome10",18904.72,-1890.28,93],["10off2025",2097.16,-209.71,6],["SAVE10",1869.97,-186.97,10],["CART10",1461.99,-146.19,5]],
+      "dc_p": [[null,256998.54,-12568.28,1126],["OCT10",24076.57,-2411.9,96],["Welcome10",19896.49,-1989.43,88],["DATA10",2272.76,-227.26,6],["JUNE10",1803.46,-180.35,2],["DRESS10",1543.96,-154.36,10]],
+      "pr_c": [["Fitted Off Shoulder Sequin Prom Formal Dress",7338.83,43],["Elegant Short Sleeve Midi Lace Formal Cocktail Dress",5021.51,44],["Long Off Shoulder Sleeve Formal Couture Evening Dress",3065.09,11],["Long Lace Short Sleeve Formal Black Evening Dress",2582.79,11],["Off-the-Shoulder Floor-Length Tulle Quinceañera Ball Gown MGNY Madeline Gardner New York 89566",2549,0],["Sequin Beaded Off Shoulder Formal Evening Gown",2302.29,10],["Off-Shoulder Beaded Long Formal Evening Dress",2274.22,10],["Off the Shoulder High Slit Sequin Evening Formal Gown",2094,1],["Mikado Long Off Shoulder Formal Criss Cross Bodice Evening Dress",1803.6,7],["MNM Couture G1524 Beaded Long Slit Overskirt Formal Evening Dress",1760,1],["Terani 251GL4184 Long 3D Floral Applique Detachable Cape Mermaid Strapless Formal Dress",1637.5,1],["Cameron Blake CB909 Long Mermaid Formal Pleated Evening Gown",1625.27,3]],
+      "pr_p": [["Long Lace Short Sleeve Formal Black Evening Dress",6953.45,61],["Elegant Short Sleeve Midi Lace Formal Cocktail Dress",5711.44,48],["Fitted Off Shoulder Sequin Prom Formal Dress",4344.95,32],["Long Off Shoulder Sleeve Formal Couture Evening Dress",3843.91,13],["Fitted Corset Off the Shoulder Formal Prom Dress",2643.68,22],["Sequin Beaded Off Shoulder Formal Evening Gown",2064.55,9],["LaDivine CD803 Fitted Sequin Long Prom Evening Dress",2039.45,8],["Mikado Long Off Shoulder Formal Criss Cross Bodice Evening Dress",2003.43,9],["High Low Long Sleeve Tea Length Cocktail Dress Tadashi Shoji BOS25450MD",1912,2],["Terani Couture 232GL1437 Long Sleeve Mermaid Beaded Formal Dress",1662.5,0],["Long Formal Beaded Cape Mother of the Bride Dress Jovani 36358",1650,1],["Long Prom Ruffle Formal Evening Dress Tadashi Shoji CJB25701L",1636,2]],
+      "ss_c": [["direct",127644,0.003917],["search",127319,0.003047],["social",18637,0.001663],["unknown",5088,0.003538],[null,3293,0.006073],["email",360,0.005556],["paid",4,0.0]],
+      "ss_p": [["direct",171711,0.003914],["search",147215,0.002676],["social",35329,0.000991],["unknown",4766,0.003777],[null,2399,0.013756],["email",471,0.004246],["paid",56,0.0]],
+      "fn_c": [[282345,12434,8551,959]],
+      "fn_p": [[361947,11814,6642,1154]],
+      "dv_c": [["mobile",206984,0.003474],["desktop",70039,0.00337],[null,2681,0.0],["tablet",2618,0.001528]],
+      "dv_p": [["mobile",256004,0.003191],["desktop",95771,0.003404],[null,6236,0.0],["tablet",3668,0.002454]]
+    },
+    "WDO": {
+      "cur": [[24228.37,-3243.96,18283.86,-2700.55,42,462.968]],
+      "prev": [[27396.95,-5412.96,21256.05,-727.94,41,521.664]],
+      "ly": [[8667.95,-7241.98,-1728.31,-3154.28,17,320.518]],
+      "ch_c": [["Online Store",16528.31,26],["Draft Orders",7700.06,16]],
+      "ch_p": [["Online Store",16909.95,28],["Draft Orders",10487,13]],
+      "fn_c": [[3547,null,null,42]],
+      "fn_p": [[2977,null,null,51]]
+    },
+    "KOS": {
+      "cur": [[57711.33,-10030.63,43226.98,-4453.72,71,683.576]],
+      "prev": [[71641.54,-11841.56,57576.92,-2223.06,99,622.458]],
+      "ly": [[0,0,0,0,0,null]],
+      "ch_c": [["Online Store",30737.09,39],["Draft Orders",23352.24,30],["get victor",3622,2]],
+      "ch_p": [["Draft Orders",45273.62,59],["Online Store",20195.92,32],["Point of Sale",6172,8]],
+      "fn_c": [[7708,null,null,70]],
+      "fn_p": [[8594,null,null,100]]
+    }
+  },
+  "not_connected": [
+    {"store": "IA", "why": "The IA Shopify connection has no report access (it needs the read_reports permission), so sales by day can't be read."},
+    {"store": "Faire", "why": "Faire sales aren't in the dashboard yet."},
+    {"store": "FashionGo", "why": "FashionGo sales aren't in the dashboard yet."}
+  ]
+}

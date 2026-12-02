@@ -1,0 +1,46 @@
+.sop-compact-tables table > tbody > tr:not(:has(> td[colspan])) {
+  height: 36px;
+}
+
+.sop-compact-tables table > tbody > tr:not(:has(> td[colspan])) > td {
+  padding-block: 4px;
+  vertical-align: middle;
+}
+
+.sop-compact-tables table > tbody > tr[data-table-loading-row] { height: 0; }
+.sop-compact-tables table > tbody > tr[data-table-loading-row][aria-hidden="true"] { display: none; }
+
+.sop-compact-tables table > thead > tr > th,
+.sop-compact-tables table > tbody > tr:not(:has(> td[colspan])) > td { padding-inline: 10px; }
+
+.sop-compact-tables table > thead > tr > th { text-align: center; }
+.sop-compact-tables th [data-column-header-content] { padding-inline-end: 0; justify-content: center; }
+.sop-compact-tables table td[data-sop-align="start"] { text-align: center; }
+.sop-compact-tables table > tbody > tr > td[data-sop-indent] { padding-inline-start: 32px; }
+.sop-compact-tables .tc-table:not(.sop-x) td:not([colspan]) > :is(div, label, a, button):is(.flex, .inline-flex):not(.sop-x) { justify-content: center !important; margin-inline: auto; }
+
+/* The tracker headers and row values share the same column inset. */
+.sop-compact-tables .tc-table > .sop-tracker-table > tbody > tr > td:not([colspan]) {
+  text-align: center !important;
+}
+
+.sop-compact-tables .tc-table > .sop-tracker-table > thead > tr > th {
+  text-align: center !important;
+  padding-inline: 10px !important;
+}
+
+.sop-compact-tables .tc-table > .sop-tracker-table th > [data-column-header-content] {
+  justify-content: center !important;
+}
+
+.sop-task-cell, .sop-person-cell {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+.sop-task-cell { grid-template-columns: minmax(0, 1fr) 96px; }
+.sop-person-cell { grid-template-columns: 24px minmax(0, 1fr); }
+.sop-task-cell > :first-child, .sop-person-cell > :last-child { min-width: 0; text-align: left; }
+.sop-task-cell > :nth-child(2) { justify-self: start; }

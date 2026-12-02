@@ -1,0 +1,220 @@
+# ──────────────────────────────────────────────
+#  The Dress Outlet — .gitignore
+# ──────────────────────────────────────────────
+
+# ── Python / Backend ────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.so
+*app.db
+# Virtual environment
+venv/
+backend/.cache/
+.venv/
+env/
+
+# Environment variables (SECRETS!)
+backend/.env
+.env
+backend/token.json
+backend/sheets_token.json
+backend/credentials.json
+backend/service_account.json
+backend/drive-service-account.json
+backend/merchant/token*.json
+canva_token.json
+backend/canva_token.json
+*canva_token*.json
+
+backend/data.db
+backend/tdo_ops.db
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*-journal
+/backend/.test-reach-*.sqlite3*
+hubstaff_data/
+/docs/*
+!/docs/task-management-mcp.md
+!/docs/order-management.md
+!/docs/workfolio-reliability.md
+
+
+/app.db
+backend/app.db
+
+backend/shopify4.py
+# ── Node / Frontend ─────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Misc
+*.bak
+*.tmp
+
+backend/server.err
+
+/backend/agent.md
+/backend/context_memory.md
+/backend/token.json
+/backend/gsc_token.json
+/context_memory.md
+# Ignore large data files
+backend/errorsheet/*.json
+backend/errorsheet/*.xlsx
+backend/errorsheet/*.csv
+/.agents
+backend/errorsheet/*.csv.*
+backend/canva_token.json
+
+#tests
+frontend/tests/*
+!frontend/tests/popupHeader.test.cjs
+!frontend/tests/popupApprovalRoutes.test.cjs
+!frontend/tests/popupHeaderLayout.cjs
+!frontend/tests/tablePills.test.mjs
+!frontend/tests/listingIssues.test.mjs
+!frontend/tests/apiRequest.test.mjs
+!frontend/tests/productAnalyticsChartModel.test.mjs
+!frontend/tests/productPopupInteractions.test.mjs
+!frontend/tests/recordDisplayTitle.test.mjs
+!frontend/tests/orderSourceIdentity.test.mjs
+!frontend/tests/orderSourcePanels.test.mjs
+!frontend/tests/workfolioApi.test.mjs
+!frontend/tests/customerDirectory.test.mjs
+!frontend/tests/customerDirectoryOwner.test.mjs
+!frontend/tests/customerIdentityGrouping.test.mjs
+!frontend/tests/recipientProfiles.test.mjs
+!frontend/tests/reachOutRequests.test.mjs
+!frontend/tests/reachOutBody.test.mjs
+!frontend/tests/customerReachOutRefresh.test.mjs
+!frontend/tests/customerImageOverlays.test.mjs
+!frontend/tests/stylehubReplace.test.mjs
+!frontend/tests/dialogSize.test.mjs
+!frontend/tests/returnDates.test.mjs
+!frontend/tests/sopComplianceStatus.test.mjs
+!frontend/tests/sopMainLibrary.test.mjs
+!frontend/tests/metaDateCache.test.mjs
+!frontend/tests/productBulkPushSelection.test.mjs
+!frontend/tests/productInventory.test.mjs
+!frontend/tests/inventoryUpdateTemplate.test.mjs
+!frontend/tests/customPageNavigation.test.mjs
+!frontend/tests/listingCustomTemplate.test.mjs
+!frontend/tests/infoCardPacking.test.mjs
+!frontend/tests/oosSummary.test.mjs
+!frontend/tests/shippingTemplateView.test.mjs
+!frontend/tests/dispatchBoardProducts.test.mjs
+!frontend/tests/inventoryWorkspace.test.mjs
+!frontend/tests/inventoryDates.test.mjs
+!frontend/tests/inventoryColumnLayout.test.mjs
+/output/inventory-ui-check/
+!frontend/tests/returnsSummary.test.mjs
+!frontend/tests/vendorWorkflowStatus.test.mjs
+!frontend/tests/vendorVisibility.browser.py
+!frontend/tests/actionQueueLayout.browser.py
+!frontend/tests/auditTaskAppearance.browser.py
+!frontend/tests/nov19Layout.browser.py
+!frontend/tests/connectionSheets.test.mjs
+!frontend/tests/customPageSheetSources.test.mjs
+!frontend/tests/orderManagement.test.mjs
+!frontend/tests/order-management.preview.html
+!frontend/tests/order-management.preview.tsx
+
+.claude/settings.local.json
+/backend/uploads/klaviyo-previews/
+/backend/uploads/klaviyo_plan_screenshots/
+/backend/uploads/tasks/
+/backend/uploads/work_orders/
+/backend/uploads/listing/
+/backend/private/
+/data/uploads/
+/uploads/
+/outputs
+/.codex_tmp_sheet
+/backend/tests*
+/graphify-out*
+/.claude*
+/tmp*
+
+# Codex task tracker (local only)
+CODEX_TRACKER.md
+INVENTORY_HISTORY_TRACKER.md
+RETURNS_TRACKER.md
+AGENTS.md
+.agents/AGENTS.md
+# autoharness plugin drops session/lock files wherever the shell cwd is
+**/.claude/autoharness/
+
+# SEO console Google credentials
+/backend/seo_console_oauth_client.json
+/backend/seo_console_token.json
+/backend/seo_console.db*
+/backend/seo_console_api_key.txt
+backend/errorsheet/token.json
+!frontend/tests/recordTools.test.mjs
+!frontend/tests/productPriceAccess.test.mjs
+!frontend/tests/klaviyoLoading.test.mjs
+
+# Rebuild (v2): keep the plan and tests, not the private recap pages
+!/docs/rebuild/
+/docs/rebuild/*recap*.html
+!frontend/tests/v2Audit.test.mjs
+
+# Pictures: copied to the server by hand
+/backend/uploads/buying/
+/frontend/public/factory-ref/
+/frontend/public/design-ref/
+
+# Local-only files: keys, settings, backups
+backend/env
+backend/gsc_token*.json
+backend/backups/
+NOTE_FOR_DEVELOPER.md
+
+# Local agent / browser tool scratch
+.superpowers/
+.playwright-mcp/
+*.stackdump
+
+# TDO export cache and built workbooks (data, not code)
+backend/tdo_exports/
+# Google credentials
+backend/service-account.json
+backend/seo_console_token*.json
+backend/seo_console_oauth_client*.json
+backend/client_secret_drive.json
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials and tokens
+*credentials*.json
+*token*.json
+*client_secret*.json

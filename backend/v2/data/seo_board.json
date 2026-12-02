@@ -1,0 +1,1227 @@
+{
+ "_about": "Snapshot of the SEO Communication board (artifact PYDZRWtyWRbw1cMdQwJ3ud): audit findings, access and open ideas, moved into the dashboard 2026-11-30.",
+ "areas": [
+  {
+   "name": "Indexing",
+   "pct": 8,
+   "leaves": [
+    {
+     "d": "Google knows 803K URLs but only 73K are indexed.",
+     "k": "warn",
+     "plan": "p9",
+     "t": "Only 9% of pages indexed"
+    },
+    {
+     "d": "Google visited these pages but did not keep them; a fix check already failed.",
+     "k": "warn",
+     "plan": "p9",
+     "t": "36,873 crawled, skipped"
+    },
+    {
+     "d": "Fix the important pages that are not indexed; task not started.",
+     "k": "idea",
+     "link": "https://claude.ai/artifact/PYDZRWtyWRbw1cMdQwJ3ud",
+     "plan": "p9",
+     "t": "Technical SEO master checklist"
+    }
+   ]
+  },
+  {
+   "name": "Broken pages",
+   "pct": 10,
+   "leaves": [
+    {
+     "d": "Mostly deleted products that were never redirected.",
+     "k": "warn",
+     "plan": "p6",
+     "t": "42,654 broken pages (404)"
+    },
+    {
+     "d": "Pages that failed to load when Google visited.",
+     "k": "warn",
+     "plan": "p9",
+     "t": "1,303 server errors (5xx)"
+    },
+    {
+     "d": "Send the most visited dead pages to live ones.",
+     "k": "idea",
+     "plan": "p6",
+     "t": "Redirect the top broken pages"
+    },
+    {
+     "d": "Veneet has a method for duplicate and 404 collection URLs.",
+     "k": "idea",
+     "plan": "p8",
+     "t": "Fix duplicate collection URLs"
+    },
+    {
+     "d": "Backlink tools in Nox can help find broken URLs that still have outside links.",
+     "k": "ok",
+     "plan": "p6",
+     "t": "Nox: backlink tools for 404s"
+    }
+   ]
+  },
+  {
+   "name": "Technical",
+   "pct": 15,
+   "leaves": [
+    {
+     "d": "4,143 pages have video but Google finds none.",
+     "k": "warn",
+     "plan": "p19",
+     "t": "0 videos indexed"
+    },
+    {
+     "d": "Veneet's Screaming Frog crawl was small, so the picture is partial.",
+     "k": "warn",
+     "plan": "p17",
+     "t": "Crawl was small"
+    },
+    {
+     "d": "Audit task is not started yet.",
+     "k": "gap",
+     "plan": "p13",
+     "t": "Technical audit, 5 stores"
+    }
+   ]
+  },
+  {
+   "name": "Titles & meta",
+   "pct": 15,
+   "leaves": [
+    {
+     "d": "In 100 recent products, most had no title and about 1 in 3 no meta.",
+     "k": "warn",
+     "plan": "p4",
+     "t": "Most products no SEO title"
+    },
+    {
+     "d": "77 titles too long, 223 descriptions too long, 11 missing.",
+     "k": "warn",
+     "plan": "p1",
+     "t": "Titles and meta too long"
+    },
+    {
+     "d": "Roll out one product title and meta template; task not started.",
+     "k": "idea",
+     "plan": "p4",
+     "t": "One title template"
+    },
+    {
+     "d": "Show review stars next to our products.",
+     "k": "idea",
+     "plan": "p3",
+     "t": "Star ratings in Google"
+    },
+    {
+     "d": "Finish the 28-day review of the top-10 collection titles before Nox access ends (~24 Dec 2026).",
+     "k": "idea",
+     "plan": "p1",
+     "t": "28-day title review before Nox ends"
+    }
+   ]
+  },
+  {
+   "name": "UK / US sites",
+   "pct": 12,
+   "leaves": [
+    {
+     "d": "hreflang is live, but the UK link points to www, which redirects.",
+     "k": "warn",
+     "plan": "p5",
+     "t": "UK link points to www"
+    },
+    {
+     "d": "Search Console on KOS, WDO and IA is restricted read-only.",
+     "k": "gap",
+     "plan": "p13",
+     "t": "Other 3 stores unchecked"
+    },
+    {
+     "d": "Titles, redirects and speed on .co.uk.",
+     "k": "idea",
+     "plan": "p12",
+     "t": "Same fixes on UK site"
+    }
+   ]
+  },
+  {
+   "name": "Speed",
+   "pct": 10,
+   "leaves": [
+    {
+     "d": "Mobile: 315 Good, 7,231 Need work, 894 Poor.",
+     "k": "warn",
+     "plan": "p10",
+     "t": "Mobile pages mostly slow"
+    },
+    {
+     "d": "41 of 316 crawled pages are over 2 MB.",
+     "k": "warn",
+     "plan": "p10",
+     "t": "Heavy pages, 80+ scripts"
+    },
+    {
+     "d": "Klaviyo loads 15 scripts on every TDO page.",
+     "k": "idea",
+     "plan": "p10",
+     "t": "Remove heavy apps"
+    },
+    {
+     "d": "Upgrade Prestige after prom season.",
+     "k": "idea",
+     "plan": "p11",
+     "t": "Theme upgrade after prom"
+    }
+   ]
+  },
+  {
+   "name": "Content & blogs",
+   "pct": 28,
+   "leaves": [
+    {
+     "d": "Some blogs are empty, like New Year 2026 and Christmas Party.",
+     "k": "warn",
+     "plan": "p18",
+     "t": "11+ blogs overlap"
+    },
+    {
+     "d": "Prom sale page still says 2026; typos; fixed prices in meta.",
+     "k": "warn",
+     "plan": "p16",
+     "t": "Old years, typos, prices"
+    },
+    {
+     "d": "Rewrite top-10 page copy; task in progress.",
+     "k": "idea",
+     "plan": "p14",
+     "t": "Rewrite AI-sounding copy"
+    },
+    {
+     "d": "Build or edit seasonal landing pages ahead of time.",
+     "k": "idea",
+     "plan": "p2",
+     "t": "Early seasonal pages"
+    }
+   ]
+  },
+  {
+   "name": "Products",
+   "pct": 10,
+   "leaves": [
+    {
+     "d": "Sale listings sit beside the main product.",
+     "k": "warn",
+     "plan": "p7",
+     "t": "Single-size Sale copies"
+    },
+    {
+     "d": "Live Adrianna Papell products have no photos.",
+     "k": "warn",
+     "plan": "p15",
+     "t": "~20 products no images"
+    },
+    {
+     "d": "Weekly fix of weakest product pages; not started.",
+     "k": "idea",
+     "plan": "p1",
+     "t": "Fix 20 weakest pages weekly"
+    }
+   ]
+  },
+  {
+   "name": "Keywords & links",
+   "pct": null,
+   "leaves": [
+    {
+     "d": "Formal dresses and prom dresses get many views but few clicks.",
+     "k": "warn",
+     "plan": "p1",
+     "t": "Big searches ~1% clicks"
+    },
+    {
+     "d": "Bing Webmaster access still needs verification.",
+     "k": "gap",
+     "plan": "p13",
+     "t": "Bing Webmaster not verified"
+    }
+   ]
+  },
+  {
+   "name": "Google Shopping",
+   "pct": null,
+   "leaves": [
+    {
+     "d": "A Google Shopping feed audit skill is written.",
+     "k": "ok",
+     "plan": "p20",
+     "t": "Feed audit skill ready"
+    },
+    {
+     "d": "Bot has no access; audit task is in progress.",
+     "k": "gap",
+     "plan": "p20",
+     "t": "No Merchant Center access"
+    }
+   ]
+  },
+  {
+   "name": "Local / GBP",
+   "pct": null,
+   "leaves": [
+    {
+     "d": "Bot has no Google Business Profile access.",
+     "k": "gap",
+     "plan": "p21",
+     "t": "No GBP access"
+    },
+    {
+     "d": "US text number and weekend hours differ between two live pages.",
+     "k": "warn",
+     "plan": "p21",
+     "t": "Store phone and hours clash"
+    }
+   ]
+  },
+  {
+   "name": "Reports & access",
+   "pct": null,
+   "leaves": [
+    {
+     "d": "Needs Claude in Chrome profile, Google Business Profile, Bing Webmaster and Merchant Center. Semrush is only via Nox Tools (temporary).",
+     "k": "gap",
+     "plan": "p13",
+     "t": "Access still missing"
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "idea-mc-countries-20261124",
+   "kind": "idea",
+   "title": "Show TDO products on Google Shopping in 7 more countries",
+   "area": "Reports & access",
+   "store": "TDO",
+   "priority": 2,
+   "status": "proposed",
+   "summary": "Show our products on Google Shopping in 7 more countries.",
+   "why": "Free extra visibility where people already buy from us.",
+   "how": [
+    "Add the countries in Merchant Center settings, with shipping and returns."
+   ],
+   "human": "Farzan decides; it's an account setting.",
+   "created": "2026-11-24"
+  },
+  {
+   "id": "acc15",
+   "kind": "access",
+   "title": "Claude in Chrome (bot Chrome profile)",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 1,
+   "status": "need",
+   "summary": "Claude in Chrome installed and signed in, in the bot account's Chrome profile",
+   "why": "Turns on every bot login above: Search Console, GA4, Shopify staff, Merchant Center",
+   "giver": "Farzan (holds the bot account password)",
+   "level": "Bot logins exist (Search Console, GA4, Shopify staff) but can't be used without Claude in Chrome in the bot's own Chrome profile",
+   "cost": "Free",
+   "risk": "Low: the profile only has read-only roles",
+   "created": "2026-11-22"
+  },
+  {
+   "id": "i05",
+   "kind": "idea",
+   "title": "Hide Adrianna Papell products with no images",
+   "area": "Products",
+   "store": "TDO",
+   "priority": 2,
+   "status": "proposed",
+   "summary": "Add images to the live Adrianna Papell products that have none, or set them to draft.",
+   "why": "About 20 active Adrianna Papell products had no images (Nov 10). Empty product pages rank poorly and look broken to shoppers.",
+   "how": [],
+   "human": "",
+   "created": "2026-11-13"
+  },
+  {
+   "id": "a14",
+   "kind": "issue",
+   "title": "Small crawl issues",
+   "area": "Technical",
+   "store": "TDO",
+   "priority": 3,
+   "status": "open",
+   "summary": "4 broken internal links, 8 links to robots-blocked pages, 6 internal redirects, 63 images over 100 KB.",
+   "why": "Easy cleanup once the page lists are exported.",
+   "evidence": "SEO manager's crawl, Nov 12.",
+   "created": "2026-11-12",
+   "plan": {
+    "id": "p17",
+    "t": "Take over: small crawl fixes",
+    "how": [
+     "I list the 4 broken links, the 8 links to blocked pages and the 63 big images.",
+     "After you approve, I fix the links and shrink the images."
+    ],
+    "human": "",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "a02",
+   "kind": "issue",
+   "title": "Only 9% of known pages are in Google",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "Google knows about 803K URLs but only 73K are indexed.",
+   "why": "Most excluded URLs are duplicates or noindexed on purpose, but some real pages are missing too.",
+   "evidence": "Search Console Pages report, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p9",
+    "t": "Take over: pages Google skips",
+    "how": [
+     "I check a sample of 200.",
+     "I group them by type (filters, old products, blogs).",
+     "For each group I propose: improve, merge or hide."
+    ],
+    "human": "",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "bug-20261130-02",
+   "kind": "issue",
+   "title": "UK clicks fell about half in 4 weeks",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "UK clicks: 373 (27 Oct to 2 Nov) vs 192 (17 to 23 Nov), down 49%. Impressions down 16%, so CTR and position are the main drop.",
+   "why": "Biggest UK traffic loss in the window; not yet checked against the last week of November.",
+   "evidence": "Search Console dashboard cache, synced 30 Nov; data ends 23 Nov (UK).",
+   "created": "2026-11-30",
+   "plan": null
+  },
+  {
+   "id": "idea-s-filters",
+   "kind": "idea",
+   "title": "Stop filter URLs from flooding Google",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 2,
+   "status": "proposed",
+   "summary": "Filter and sort combinations create endless URLs; keep real landing pages, hide the rest from Google.",
+   "why": "Google wastes time on junk URLs and skips our good pages (only 9% indexed).",
+   "how": [
+    "I sample the crawled-but-not-indexed URLs and count filter URLs.",
+    "I write a rule (canonical / noindex) with the developer.",
+    "Test on the copy theme; a person publishes."
+   ],
+   "human": "Developer bot / website developer for the theme change.",
+   "created": "2026-11-25"
+  },
+  {
+   "id": "bug-20261130-03",
+   "kind": "issue",
+   "title": "fustansahra.com performance data stops on 2 Nov",
+   "area": "Technical",
+   "store": "fustansahra.com",
+   "priority": 2,
+   "status": "open",
+   "summary": "No Search Console clicks or impressions after 2 Nov, even though the cache synced 30 Nov.",
+   "why": "We cannot see the current trend for this site, so we cannot judge it.",
+   "evidence": "Dashboard cache: fustansahra performance data ends 2 Nov 2026; sitemap last downloaded 29 Nov.",
+   "created": "2026-11-30",
+   "plan": null
+  },
+  {
+   "id": "a03",
+   "kind": "issue",
+   "title": "42,654 broken pages (404)",
+   "area": "Broken pages",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "Mostly deleted products that were never redirected.",
+   "why": "Wastes Google's visits and loses old link value.",
+   "evidence": "Search Console Pages report, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p6",
+    "t": "Take over: redirects for broken pages",
+    "how": [
+     "I export the broken-page list from Search Console.",
+     "I keep only the ones with clicks or outside links.",
+     "I match each one to the closest product or collection.",
+     "After you approve, I add the redirects and test them."
+    ],
+    "human": "",
+    "status": "done",
+    "result": "Done 2026-11-25. 264 redirects in 3 batches (23-24 Nov) plus 5 today: /collections/undefined and /collections/types -> /collections/all, /products/cdp211 -> /collections/ladivine (temporary), /collections/prom and /collections/prom-dresses-2025 -> /collections/prom-dresses. All tested live (200). None of the 421 GSC 404s had clicks (GSC 3-month export, 24 Nov). Removed unused /collections/all -> /collections/blush redirect. Log: audits/2026-11-25-redirect-change-log.csv. Tracker (Daily SEO Operations > 404 & Redirect Tracker) updated 2026-11-25: rows 404-057, 079, 178, 190-192 marked Redirected - verified; new rows 404-193 and 404-194 added."
+   }
+  },
+  {
+   "id": "a15",
+   "kind": "issue",
+   "title": "11+ blogs overlap, some are empty",
+   "area": "Content & blogs",
+   "store": "TDO",
+   "priority": 3,
+   "status": "open",
+   "summary": "News, Fashion, Dresses, Occasions, Prom Guide overlap. \"New Year 2026\" and \"Christmas Party\" blogs are empty.",
+   "why": "Splits topic strength. Empty pages get indexed.",
+   "evidence": "Shopify blogs, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p18",
+    "t": "Take over: blog clean-up (11 overlapping blogs)",
+    "how": [
+     "I map every post.",
+     "I propose which blogs to keep.",
+     "Move the posts and redirect the old blog links."
+    ],
+    "human": "A person moves the posts, if Shopify needs it by hand.",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "acc14",
+   "kind": "access",
+   "title": "Google Merchant Center",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 1,
+   "status": "need",
+   "summary": "Read-only (Standard user without admin) for the bot account",
+   "why": "Check feed disapprovals, shipping and return policy errors, and review stars without screenshots from Veneet",
+   "giver": "Veneet adds it; Farzan OKs (access change)",
+   "level": "None",
+   "cost": "Free",
+   "risk": "Low with Standard access; the bot won't change the feed without a Yes",
+   "created": "2026-11-22"
+  },
+  {
+   "id": "i04",
+   "kind": "idea",
+   "title": "Remove heavy apps to speed up mobile",
+   "area": "Speed",
+   "store": "TDO",
+   "priority": 2,
+   "status": "proposed",
+   "summary": "Remove or delay apps that slow every page, starting with ones nobody uses.",
+   "why": "Mobile Core Web Vitals (Nov 10): 315 Good, 7,231 Need improvement, 894 Poor. SEO manager's crawl (Nov 12): 41 of 316 pages are over 2 MB of HTML.",
+   "how": [],
+   "human": "",
+   "created": "2026-11-13"
+  },
+  {
+   "id": "prius5zj0x43urjhtixz",
+   "kind": "idea",
+   "title": "Upgrade Prestige Shopify Theme",
+   "area": "Speed",
+   "store": "TDO",
+   "priority": 1,
+   "status": "proposed",
+   "summary": "",
+   "why": "Update the current Prestige theme to the latest compatible version. Back up the live theme, preserve all custom code and app integrations, test product pages, collections, filters, cart, reviews and tracking, and obtain approval before publishing.",
+   "how": [],
+   "human": "",
+   "created": "2026-11-24"
+  },
+  {
+   "id": "a12",
+   "kind": "issue",
+   "title": "Titles and descriptions too long or missing",
+   "area": "Titles & meta",
+   "store": "TDO",
+   "priority": 3,
+   "status": "open",
+   "summary": "77 titles too long, 5 too short, 223 meta descriptions too long, 11 missing.",
+   "why": "Google cuts them off or writes its own.",
+   "evidence": "SEO manager's crawl (316 pages), Nov 12.",
+   "created": "2026-11-12",
+   "plan": {
+    "id": "p1",
+    "t": "Big move: win clicks on the top 10 collections",
+    "how": [
+     "I pull the top 10 collections from Search Console.",
+     "I write new titles and descriptions and show them here.",
+     "After you approve, I change them in Shopify.",
+     "After 4 weeks I compare the clicks."
+    ],
+    "human": "",
+    "status": "doing",
+    "result": "In progress (2026-11-25): 5 of 10 collections are live with new titles and descriptions (cocktail, prom, formal, Adrianna Papell, black formal), approved by Veenit and checked on the live site. Why still in progress: (1) we must wait 4 weeks to see if clicks go up; the bot checks Search Console automatically on 2026-12-23 against the 28-day baseline; (2) plus-size formal and evening gowns are drafted but held for round 2, which goes live only if round 1 improves clicks, impressions and organic sales; (3) wedding, wedding guest and vestidos pages are left alone on purpose (wedding pages are on page 2 and need ranking work; vestidos already gets 1.37% CTR)."
+   }
+  },
+  {
+   "id": "a04",
+   "kind": "issue",
+   "title": "36,873 pages Google crawled but skipped",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 2,
+   "status": "open",
+   "summary": "\"Crawled, currently not indexed\". A fix validation already failed.",
+   "why": "Google sees these pages as thin or duplicate.",
+   "evidence": "Search Console Pages report, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p9",
+    "t": "Take over: pages Google skips",
+    "how": [
+     "I check a sample of 200.",
+     "I group them by type (filters, old products, blogs).",
+     "For each group I propose: improve, merge or hide."
+    ],
+    "human": "",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "bug-20261130-04",
+   "kind": "issue",
+   "title": "fustansahra.com: low click rate at position 9",
+   "area": "On-page",
+   "store": "fustansahra.com",
+   "priority": 2,
+   "status": "open",
+   "summary": "About 8 to 11 clicks a day on about 30,500 impressions (CTR about 0.8%), average position about 9.",
+   "why": "Impressions are steady, so better titles and descriptions on top pages could lift clicks.",
+   "evidence": "Dashboard cache, 6 Oct to 2 Nov 2026 (28 days).",
+   "created": "2026-11-30",
+   "plan": null
+  },
+  {
+   "id": "acc05",
+   "kind": "access",
+   "title": "Shopify",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 2,
+   "status": "partial",
+   "summary": "View-only staff on IA. Edit access to an unpublished 'SEO bot \u2013 draft' theme on each store (TDO first). The live theme stays untouched.",
+   "why": "Read products and collections on every store; build SEO fixes (titles, hreflang, schema) on a draft theme for a human to publish",
+   "giver": "Veneet (draft theme); Farzan OKs the staff or permission change",
+   "level": "Read-only on TDO, UK, KOS and WDO. Can't edit any theme yet.",
+   "cost": "Free",
+   "risk": "Medium: theme access could touch the live theme, so the bot edits the draft only and a human publishes",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "a08",
+   "kind": "issue",
+   "title": "Most products have no SEO title",
+   "area": "Titles & meta",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "In 100 recent products, most had no SEO title and about 1 in 3 had no meta description.",
+   "why": "Google writes its own snippets, so fewer people click.",
+   "evidence": "Shopify sample of 100 recently updated products, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p4",
+    "t": "Take over: product SEO titles (one template)",
+    "how": [
+     "I propose the pattern here, e.g. 'Style \u00e2\u20ac\u201c Color | Brand Prom Dress | The Dress Outlet'.",
+     "After you approve, I test it on 20 products.",
+     "Then the top 500 products, and every new product."
+    ],
+    "human": "",
+    "status": "doing",
+    "result": "In progress (2026-11-25): Pattern approved by Veenit. Live on 20 test products (12 Adrianna Papell, 7 Alex Evenings, 1 London Times), verified in Shopify. Old + new title/meta saved for rollback in audits/2026-11-25-p4-product-title-test-rollback.csv. Q9 finding: new imports already fill meta descriptions (titles empty), so a re-import could overwrite. Why still in progress: wait ~4 weeks (check 2026-12-23) for clicks before rolling out to top 500."
+   }
+  },
+  {
+   "id": "idea-s-collcopy",
+   "kind": "idea",
+   "title": "Fix wrong text on collection pages (long-sleeve example)",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 1,
+   "status": "proposed",
+   "summary": "Some collection pages have FAQs about the wrong dress (tulle/summer on long-sleeve), promises we can't back, and tracking codes in links.",
+   "why": "Wrong text loses trust and the search match.",
+   "how": [
+    "Veneet fixed one collection already.",
+    "I check the 20 top collections for the same template problem and list each fix.",
+    "Veneet fixes them after your OK."
+   ],
+   "human": "Veneet + merchandising review.",
+   "created": "2026-11-25"
+  },
+  {
+   "id": "acc09",
+   "kind": "access",
+   "title": "TDO OS dashboard",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 2,
+   "status": "partial",
+   "summary": "Read-only, confirmed working",
+   "why": "SEO numbers from the company dashboard without Chrome",
+   "giver": "Veneet / dashboard team",
+   "level": "The connector is in my tools (seo_data), not tested yet",
+   "cost": "Free",
+   "risk": "Low: read-only",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "acc08",
+   "kind": "access",
+   "title": "Google Business Profile",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 1,
+   "status": "need",
+   "summary": "Read access for the bot account",
+   "why": "Local SEO check: reviews, photos, opening hours, map searches",
+   "giver": "Farzan (owner)",
+   "level": "None",
+   "cost": "Free",
+   "risk": "Medium: Manager role can edit the listing, so read first",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "a09",
+   "kind": "issue",
+   "title": "Big searches get only ~1% clicks",
+   "area": "Keywords & links",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "\"formal dresses\" 569K impressions, ~1% click rate. \"prom dresses\" 299K, ~1%.",
+   "why": "Average position is 11.5, just below page 1. Small ranking gains here pay the most.",
+   "evidence": "Search Console Performance, 16 months to Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p1",
+    "t": "Big move: win clicks on the top 10 collections",
+    "how": [
+     "I pull the top 10 collections from Search Console.",
+     "I write new titles and descriptions and show them here.",
+     "After you approve, I change them in Shopify.",
+     "After 4 weeks I compare the clicks."
+    ],
+    "human": "",
+    "status": "doing",
+    "result": "In progress (2026-11-25): 5 of 10 collections are live with new titles and descriptions (cocktail, prom, formal, Adrianna Papell, black formal), approved by Veenit and checked on the live site. Why still in progress: (1) we must wait 4 weeks to see if clicks go up; the bot checks Search Console automatically on 2026-12-23 against the 28-day baseline; (2) plus-size formal and evening gowns are drafted but held for round 2, which goes live only if round 1 improves clicks, impressions and organic sales; (3) wedding, wedding guest and vestidos pages are left alone on purpose (wedding pages are on page 2 and need ranking work; vestidos already gets 1.37% CTR)."
+   }
+  },
+  {
+   "id": "bug-20261130-05",
+   "kind": "issue",
+   "title": "UK robots.txt Sitemap line uses the www host",
+   "area": "UK / US sites",
+   "store": "TDO",
+   "priority": 3,
+   "status": "open",
+   "summary": "Sitemap line points to www.thedressoutlet.co.uk, which redirects to the non-www host.",
+   "why": "Google accepts it, but the sitemap line should use the canonical host.",
+   "evidence": "Live robots.txt check, 30 Nov 2026.",
+   "created": "2026-11-30",
+   "plan": {
+    "id": "p5",
+    "t": "Take over: UK \u2194 US site links (hreflang)",
+    "how": [
+     "I change one line of code on the copy theme.",
+     "I check the page code shows the right link."
+    ],
+    "human": "A person publishes the theme.",
+    "status": "done",
+    "result": "Verified live 25 Nov 2026: en-GB now points to https://thedressoutlet.co.uk/... (no www) on US and UK sites. Monthly re-check scheduled."
+   }
+  },
+  {
+   "id": "a05",
+   "kind": "issue",
+   "title": "1,303 server errors (5xx)",
+   "area": "Broken pages",
+   "store": "TDO",
+   "priority": 2,
+   "status": "open",
+   "summary": "Pages that failed to load when Google visited.",
+   "why": "Also 12 redirect errors and 3,814 pages indexed though blocked by robots.txt.",
+   "evidence": "Search Console Pages report, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p9",
+    "t": "Take over: pages Google skips",
+    "how": [
+     "I check a sample of 200.",
+     "I group them by type (filters, old products, blogs).",
+     "For each group I propose: improve, merge or hide."
+    ],
+    "human": "",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "a13",
+   "kind": "issue",
+   "title": "Old years, typos and fixed prices",
+   "area": "Content & blogs",
+   "store": "TDO",
+   "priority": 3,
+   "status": "open",
+   "summary": "Prom sale page still says 2026. Typos like \"May Quenn\". Meta descriptions with $139, $159.",
+   "why": "Outdated snippets lower clicks.",
+   "evidence": "Live site and Shopify, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p16",
+    "t": "Take over: old years, typos and fixed prices",
+    "how": [
+     "Most were fixed on Nov 24.",
+     "I scan again and fix the rest after you approve."
+    ],
+    "human": "",
+    "status": "doing",
+    "result": ""
+   }
+  },
+  {
+   "id": "i02",
+   "kind": "idea",
+   "title": "Redirect the top broken pages",
+   "area": "Broken pages",
+   "store": "TDO",
+   "priority": 1,
+   "status": "proposed",
+   "summary": "Redirect broken product pages that still get links or visits to the closest live product or collection.",
+   "why": "Search Console (Nov 10): 42,654 URLs return 404. Each one wastes Google's visits and loses old link value.",
+   "how": [],
+   "human": "",
+   "created": "2026-11-13"
+  },
+  {
+   "id": "acc12",
+   "kind": "access",
+   "title": "Google Sheets and Drive",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 2,
+   "status": "have",
+   "summary": "Keep as is",
+   "why": "Questions and tasks for Veneet, reading his answers",
+   "giver": "\u2014",
+   "level": "Read and write sheets I made (SEO manager sheet)",
+   "cost": "Free",
+   "risk": "Low: I only write in my own columns",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "acc07",
+   "kind": "access",
+   "title": "Bing Webmaster Tools",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 1,
+   "status": "need",
+   "summary": "Read-only user",
+   "why": "Bing indexing, errors, and a second set of keyword data",
+   "giver": "Farzan (owner)",
+   "level": "None",
+   "cost": "Free",
+   "risk": "Low: read-only",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "bug-20261130-06",
+   "kind": "issue",
+   "title": "UK sitemap_products_5.xml has a warning",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 3,
+   "status": "open",
+   "summary": "One warning on sitemap_products_5.xml, no errors. Warning text not shown in the dashboard.",
+   "why": "A warning can mean some product URLs are not read by Google.",
+   "evidence": "Search Console sitemaps, last downloaded 23 Nov 2026.",
+   "created": "2026-11-30",
+   "plan": null
+  },
+  {
+   "id": "a06",
+   "kind": "issue",
+   "title": "Almost no mobile pages pass speed test",
+   "area": "Speed",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "Mobile Core Web Vitals: 315 Good, 7,231 Need improvement, 894 Poor.",
+   "why": "Mobile is 74% of visits. Slow pages rank and sell less.",
+   "evidence": "Search Console Core Web Vitals, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p10",
+    "t": "Big move: fast mobile pages",
+    "how": [
+     "I list the apps that load on every page.",
+     "I propose which ones to delay or load only where needed.",
+     "Shweta builds it on the copy theme and I measure the speed."
+    ],
+    "human": "Shweta builds it, a person publishes.",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "pilot-2026-11-25-cluster-b-blog-merge",
+   "kind": "idea",
+   "title": "Pilot: merge blog B03 into B02 (plus-size wedding guest dresses for a big tummy) with one 301",
+   "area": "Keywords & links",
+   "store": "TDO",
+   "priority": 3,
+   "status": "proposed",
+   "summary": "",
+   "why": "",
+   "how": [],
+   "human": "Farzan decides.",
+   "created": ""
+  },
+  {
+   "id": "a10",
+   "kind": "issue",
+   "title": "~20 live Adrianna Papell products have no images",
+   "area": "Products",
+   "store": "TDO",
+   "priority": 2,
+   "status": "open",
+   "summary": "Active products with no photos.",
+   "why": "Empty product pages rank poorly and look broken.",
+   "evidence": "Shopify admin, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p15",
+    "t": "Take over: products with no images",
+    "how": [
+     "I list active products with no images.",
+     "After you approve, I set them to draft and redirect each link to its collection."
+    ],
+    "human": "",
+    "status": "done",
+    "result": "25 Nov 2026: 11 no-image products are Draft (3 others got photos and stay live); 11 links now 301 to their brand collection. List: audits/2026-11-25-no-image-redirect-proposal.csv"
+   }
+  },
+  {
+   "id": "acc11",
+   "kind": "access",
+   "title": "Semrush",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 1,
+   "status": "need",
+   "summary": "Read-only seat, or regular exports (top and lost keywords, backlinks) from the account Veneet uses",
+   "why": "Keyword volumes, competitor gaps, backlinks",
+   "giver": "Veneet; Farzan only if it's a new paid tool",
+   "level": "None",
+   "cost": "Paid if new (about $130+/month)",
+   "risk": "Low",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "idea-s-newcoll",
+   "kind": "idea",
+   "title": "Build collections for searches we don't cover",
+   "area": "Broken pages",
+   "store": "TDO",
+   "priority": 1,
+   "status": "proposed",
+   "summary": "Find dress searches with real demand where we have no good page (e.g. long-sleeve formal), and build a stocked collection.",
+   "why": "People search for things we sell but land on competitors.",
+   "how": [
+    "I compare Search Console + Semrush searches with our collections.",
+    "I list 10 gaps that have 15+ stocked dresses each.",
+    "After your OK, I draft the collection (title, text, rules) on Shopify, hidden.",
+    "A person checks and publishes."
+   ],
+   "human": "Veneet: check the product rules; a content writer for the text.",
+   "created": "2026-11-25"
+  },
+  {
+   "id": "a11",
+   "kind": "issue",
+   "title": "Single-size Sale listings copy main products",
+   "area": "Products",
+   "store": "TDO",
+   "priority": 2,
+   "status": "open",
+   "summary": "E.g. \"LaDivine CD684 Black 10 Sale\" sits beside the main product.",
+   "why": "Thin near-copies compete with the real product page.",
+   "evidence": "Shopify admin, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p7",
+    "t": "Take over: single-size Sale copies",
+    "how": [
+     "I list all single-size Sale products.",
+     "On the copy theme, I tell Google the main product is the real page (canonical).",
+     "I test it."
+    ],
+    "human": "A person publishes the theme.",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "a07",
+   "kind": "issue",
+   "title": "Pages are over 2 MB with 80+ scripts",
+   "area": "Speed",
+   "store": "TDO",
+   "priority": 2,
+   "status": "open",
+   "summary": "41 of 316 crawled pages are over 2 MB of HTML.",
+   "why": "Homepage is 2.0 MB with 82 scripts and 291 images (Nov 10).",
+   "evidence": "SEO manager's Screaming Frog crawl, Nov 12.",
+   "created": "2026-11-12",
+   "plan": {
+    "id": "p10",
+    "t": "Big move: fast mobile pages",
+    "how": [
+     "I list the apps that load on every page.",
+     "I propose which ones to delay or load only where needed.",
+     "Shweta builds it on the copy theme and I measure the speed."
+    ],
+    "human": "Shweta builds it, a person publishes.",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "bug-20261130-07",
+   "kind": "issue",
+   "title": "fustansahra.com mobile LCP around 1.9 s",
+   "area": "Technical",
+   "store": "fustansahra.com",
+   "priority": 3,
+   "status": "open",
+   "summary": "Mobile LCP p75 1,946 ms: still good (under 2.5 s) but the weakest metric, and 4.6% of visits are poor.",
+   "why": "It may get worse, so check hero images and app scripts before it does.",
+   "evidence": "Search Console Core Web Vitals (mobile), 11 weeks of data.",
+   "created": "2026-11-30",
+   "plan": null
+  },
+  {
+   "id": "acc06",
+   "kind": "access",
+   "title": "Google Analytics 4",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 2,
+   "status": "partial",
+   "summary": "Viewer on the UK, KOS, WDO and IA GA4 properties",
+   "why": "Organic sales per landing page on every store, so fixes are ranked by money",
+   "giver": "Veneet or Farzan; Farzan OKs (access change)",
+   "level": "Analyst on TDO only. Works once Claude in Chrome runs in the bot's Chrome profile.",
+   "cost": "Free",
+   "risk": "Low: Viewer only",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "3yjqhmugin55jdfzgx34",
+   "kind": "idea",
+   "title": "Build or Edit the seasonal landing pages early",
+   "area": "Content & blogs",
+   "store": "TDO",
+   "priority": 1,
+   "status": "proposed",
+   "summary": "",
+   "why": "Create or edit the prom 2027 and homecoming pages now, in November, so they're indexed before the January\u2013March search peak.",
+   "how": [],
+   "human": "",
+   "created": "2026-11-16"
+  },
+  {
+   "id": "idea-s-links",
+   "kind": "idea",
+   "title": "Link parent pages, guides and products to key collections",
+   "area": "Broken pages",
+   "store": "TDO",
+   "priority": 2,
+   "status": "proposed",
+   "summary": "Add useful links so our main collections are never isolated (parent \u2192 sub-collection, guide \u2192 collection, product \u2192 related collection).",
+   "why": "Google and shoppers find pages through links; isolated pages rank worse.",
+   "how": [
+    "I list the 20 top collections and how many internal links each has.",
+    "I suggest where to add links (menu, parent page, guides).",
+    "After your OK, Veneet adds them."
+   ],
+   "human": "Veneet adds the links; a content writer for guide text.",
+   "created": "2026-11-25"
+  },
+  {
+   "id": "acc01",
+   "kind": "access",
+   "title": "Google Search Console",
+   "area": "Reports & access",
+   "store": "All",
+   "priority": 2,
+   "status": "partial",
+   "summary": "Restricted (read-only) user on KOS, WDO and IA too",
+   "why": "Weekly clicks, indexing and 404 checks on every store, not just TDO and UK",
+   "giver": "Veneet adds it; Farzan OKs (access change)",
+   "level": "Read-only on TDO and UK via the bot account. Works once Claude in Chrome runs in the bot's Chrome profile.",
+   "cost": "Free",
+   "risk": "Low: read-only, cannot change the site",
+   "created": "2026-11-14"
+  },
+  {
+   "id": "2ug7nq0tu813dknazt86",
+   "kind": "idea",
+   "title": "Rewrite AI copy on top sellers collection | products | blog | pages",
+   "area": "Content & blogs",
+   "store": "TDO",
+   "priority": 1,
+   "status": "proposed",
+   "summary": "",
+   "why": "Find the more than 20% AI-written pages. Because the drop lines up with Google's September spam update. Rewrite your top revenue pages",
+   "how": [],
+   "human": "",
+   "created": "2026-11-16"
+  },
+  {
+   "id": "a16",
+   "kind": "issue",
+   "title": "Videos not found by Google",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 3,
+   "status": "open",
+   "summary": "4,143 pages have video, 0 videos indexed.",
+   "why": "Lost chance to show in video results.",
+   "evidence": "Search Console Video pages, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p9",
+    "t": "Take over: pages Google skips",
+    "how": [
+     "I check a sample of 200.",
+     "I group them by type (filters, old products, blogs).",
+     "For each group I propose: improve, merge or hide."
+    ],
+    "human": "",
+    "status": "todo",
+    "result": ""
+   }
+  },
+  {
+   "id": "i07",
+   "kind": "idea",
+   "title": "Fix old years, typos and fixed prices",
+   "area": "Content & blogs",
+   "store": "TDO",
+   "priority": 3,
+   "status": "proposed",
+   "summary": "Update outdated years, typos and hard-coded prices in page text and Google snippets.",
+   "why": "Nov 10: the prom sale page still says 2026, typos like \"May Quenn\", and meta descriptions with fixed prices ($139, $159).",
+   "how": [],
+   "human": "",
+   "created": "2026-11-13"
+  },
+  {
+   "id": "i06",
+   "kind": "idea",
+   "title": "Merge single-size Sale duplicates",
+   "area": "Products",
+   "store": "TDO",
+   "priority": 2,
+   "status": "proposed",
+   "summary": "Stop single-size \"Sale\" listings from competing with the main product page in Google.",
+   "why": "Listings like \"LaDivine CD684 Black 10 Sale\" sit beside the main product (Nov 10). Thin near-copies split ranking.",
+   "how": [],
+   "human": "",
+   "created": "2026-11-13"
+  },
+  {
+   "id": "a17",
+   "kind": "issue",
+   "title": "Robots.txt and product schema work well",
+   "area": "Titles & meta",
+   "store": "TDO",
+   "priority": 3,
+   "status": "good",
+   "summary": "Robots.txt blocks search and filter pages. Product schema is valid.",
+   "why": "24K product snippets, 200K merchant listings, 9.4K review snippets valid.",
+   "evidence": "Search Console Enhancements, Nov 10.",
+   "created": "2026-11-10",
+   "plan": {
+    "id": "p4",
+    "t": "Take over: product SEO titles (one template)",
+    "how": [
+     "I propose the pattern here, e.g. 'Style \u00e2\u20ac\u201c Color | Brand Prom Dress | The Dress Outlet'.",
+     "After you approve, I test it on 20 products.",
+     "Then the top 500 products, and every new product."
+    ],
+    "human": "",
+    "status": "doing",
+    "result": "In progress (2026-11-25): Pattern approved by Veenit. Live on 20 test products (12 Adrianna Papell, 7 Alex Evenings, 1 London Times), verified in Shopify. Old + new title/meta saved for rollback in audits/2026-11-25-p4-product-title-test-rollback.csv. Q9 finding: new imports already fill meta descriptions (titles empty), so a re-import could overwrite. Why still in progress: wait ~4 weeks (check 2026-12-23) for clicks before rolling out to top 500."
+   }
+  },
+  {
+   "id": "a01",
+   "kind": "issue",
+   "title": "UK and US sites don't point to each other",
+   "area": "UK / US sites",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "No working hreflang between thedressoutlet.com and thedressoutlet.co.uk.",
+   "why": "UK homepage only tags itself (en-gb). US homepage has no hreflang at all.",
+   "evidence": "Checked homepage HTML on Nov 13.",
+   "created": "2026-11-13",
+   "plan": {
+    "id": "p13",
+    "t": "Take over: Search Console for all 5 stores",
+    "how": [
+     "Veneet says his Google login sees all 5 stores.",
+     "I need Claude in Chrome on his or the bot's Chrome profile."
+    ],
+    "human": "Veneet or Farzan sets it up.",
+    "status": "blocked",
+    "result": ""
+   }
+  },
+  {
+   "id": "bug-20261130-01",
+   "kind": "issue",
+   "title": "UK mobile layout shift is getting worse",
+   "area": "Technical",
+   "store": "TDO",
+   "priority": 1,
+   "status": "open",
+   "summary": "Mobile CLS p75 rose from 0.01 (31 Oct) to 0.24 (21 Nov); 24.9% of UK mobile visits are rated poor.",
+   "why": "Shoppers see the page jump while loading, and Google uses CLS in page experience scoring.",
+   "evidence": "Search Console Core Web Vitals (Chrome UX report), 25 Oct to 21 Nov 2026. Lab test 30 Nov: no shift reproduced, so source still unknown.",
+   "created": "2026-11-30",
+   "plan": null
+  },
+  {
+   "id": "idea-s-guides",
+   "kind": "idea",
+   "title": "Weekly buying guides that lead to a collection",
+   "area": "Indexing",
+   "store": "TDO",
+   "priority": 3,
+   "status": "proposed",
+   "summary": "Keep the weekly guides (dress codes, fit, occasion), each ending with a link to the right stocked collection.",
+   "why": "Guides bring shoppers who are still deciding, and send them to products.",
+   "how": [
+    "Veneet already does this weekly.",
+    "I pick each week's topic from real search questions.",
+    "I check every guide links to a collection with stock."
+   ],
+   "human": "Veneet + content writer.",
+   "created": "2026-11-25"
+  }
+ ]
+}

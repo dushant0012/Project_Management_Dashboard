@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "id": "viktor",
+      "name": "Viktor",
+      "transport": "viktor_api",
+      "spreadsheet_id": "1xrHZjuCbNXCBpaOL7suTLltjQMlTouKc6r2owdsEkjY",
+      "sheet_gid": 1346703078,
+      "header_row": 1,
+      "timezone": "Asia/Kolkata",
+      "date_format": null,
+      "default_currency": null,
+      "default_unit": "credits",
+      "granularity": "daily_summary",
+      "default_cost_status": "unavailable",
+      "column_map": {
+        "date": "Month",
+        "task": "Channel / source",
+        "quantity": "Credits",
+        "cost": "Est. value (USD)",
+        "threads": "Threads"
+      }
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "refresh_seconds": 3600,
+      "monthly_subscription_usd": "200",
+      "weekly_allocation_usd": "50",
+      "spreadsheet_id": "1V9xoJn5i-FoZy8yYzCvkSdDBqqltIoX4YXUsfLOdrTg",
+      "sheet_gid": 630474873,
+      "header_row": 1,
+      "timezone": "Asia/Kolkata",
+      "date_format": null,
+      "default_currency": null,
+      "default_unit": null,
+      "granularity": "task_run",
+      "source_kind": "routine_inventory",
+      "column_map": {}
+    }
+  ]
+}
+

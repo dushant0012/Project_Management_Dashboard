@@ -1,0 +1,58 @@
+/* Dispatch-style table treatment, scoped to the OOS workspace. */
+.oos-template-table {
+  overflow: hidden;
+  background: rgb(var(--bg2));
+}
+
+.oos-template-table table,
+.oos-style-items table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.oos-template-table thead th,
+.oos-style-items thead th {
+  padding: 8px;
+  border-bottom: 1px solid rgb(var(--border));
+  background: rgb(var(--bg2));
+  text-align: center !important; /* Override the shared table's text-column alignment. */
+  vertical-align: middle;
+}
+
+.oos-template-table tbody tr {
+  height: 53px;
+}
+
+.oos-template-table tbody td,
+.oos-style-items tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgb(var(--border) / .7);
+  background: rgb(var(--bg2));
+  text-align: center;
+  vertical-align: middle;
+}
+
+.oos-template-table tbody tr:nth-child(even) > td,
+.oos-style-items tbody tr:nth-child(even) > td {
+  background: color-mix(in srgb, rgb(var(--bg3)) 55%, rgb(var(--bg2)));
+}
+
+.oos-template-table tbody tr:hover > td,
+.oos-style-items tbody tr:hover > td {
+  background: color-mix(in srgb, rgb(var(--primary)) 6%, rgb(var(--bg2)));
+}
+
+.oos-template-table tbody tr:last-child > td,
+.oos-style-items tbody tr:last-child > td {
+  border-bottom: 0;
+}
+
+.oos-template-table [data-cell-value] {
+  text-align: center;
+}
+
+.oos-style-items tbody tr {
+  height: 36px;
+}

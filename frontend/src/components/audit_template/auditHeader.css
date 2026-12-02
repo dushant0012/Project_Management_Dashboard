@@ -1,0 +1,95 @@
+/*
+ * The audit-style page header (the Audit Template, Google health and the standalone health pages): one fixed arrangement.
+ *
+ *   Audit Template  [Status]                  [search …………] [date] [bell] [Checks|Connection] [Customize] [New audit check]
+ *   [Merchant Center] [Shared with child audits] [Update status as you go]
+ *
+ * The title and the controls share the first row (the controls on the right, the search taking the free room), the pills sit under the
+ * title. It no longer depends on whether the sidebar is open: the controls never drop under the title and never climb back up beside it.
+ * Only a content area narrower than 1000px (a very small window) stacks title, controls and pills.
+ */
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top {
+   container: audithead / inline-size;
+}
+
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead {
+   display: grid;
+   grid-template-columns: auto minmax(0, 1fr);
+   grid-template-areas:
+      "title controls"
+      "pills pills";
+   align-items: center;
+   column-gap: 16px;
+   row-gap: 8px;
+}
+
+/* The title block's two children (the title with its Status chip, then the pills) become cells of the header's own grid. */
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > div:first-child {
+   display: contents;
+}
+
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > div:first-child > :not(.tm-lead) {
+   grid-area: title;
+   min-width: 0;
+}
+
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > div:first-child > .tm-lead {
+   grid-area: pills;
+   margin-top: 0;
+}
+
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > .tm-row {
+   grid-area: controls;
+   width: 100%;
+   margin-left: 0;
+   flex-wrap: nowrap;
+   justify-content: flex-end;
+   min-width: 0;
+}
+
+/* The search takes the free width (between a floor and a ceiling) and pushes the buttons to the right; the buttons never shrink. */
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > .tm-row > .tm-hsearch {
+   display: flex;
+   flex: 1 1 220px;
+   min-width: 100px;
+   max-width: 340px;
+   margin-right: auto;
+}
+
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > .tm-row > .tm-hsearch .tm-search {
+   width: 100% !important;
+   flex: 1 1 auto !important;
+}
+
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > .tm-row > :not(.tm-hsearch) {
+   flex: none;
+}
+
+/* A very narrow content area: title, then the controls (wrapping among themselves), then the pills. */
+@container audithead (max-width: 1000px) {
+   .tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+         "title"
+         "controls"
+         "pills";
+   }
+
+   .tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > .tm-row {
+      flex-wrap: wrap;
+      row-gap: 8px;
+   }
+}
+
+/* ---------------------------------------------------------------- The Audit page: the search beside the place pill, on the pills' row */
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > div:first-child > .tm-lead > .au-head-search {
+   display: flex;
+   flex: 0 1 340px;
+   min-width: 200px;
+   max-width: 100%;
+}
+
+.tm-e.tm-page.oh-head:not(.embedded) > .tm-top > .tm-phead > div:first-child > .tm-lead > .au-head-search .tm-search {
+   width: 100% !important;
+   flex: 1 1 auto !important;
+}

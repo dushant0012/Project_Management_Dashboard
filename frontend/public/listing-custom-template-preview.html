@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Listing Workspace – HTML Prototype</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#f6f8fc; --surface:#fff; --surface-2:#f8fafc; --surface-3:#eef2f7;
+      --text:#101828; --muted:#667085; --subtle:#98a2b3; --line:#e3e8ef; --line-strong:#d0d7e2;
+      --primary:#5b5cf0; --primary-soft:#eef0ff; --primary-line:#cfd2ff;
+      --success:#15803d; --success-soft:#f0fdf4; --warning:#b45309; --warning-soft:#fffbeb;
+      --danger:#b91c1c; --danger-soft:#fef2f2; --info:#0369a1; --info-soft:#f0f9ff;
+      --shadow:0 10px 28px -18px rgba(16,24,40,.28); --radius:12px; --button-radius:8px;
+    }
+    html[data-theme="dark"] {
+      color-scheme:dark;
+      --bg:#0c111d; --surface:#151b28; --surface-2:#1b2231; --surface-3:#222b3b;
+      --text:#f5f7fb; --muted:#aab4c4; --subtle:#778399; --line:#2a3446; --line-strong:#3a465b;
+      --primary:#8b8cff; --primary-soft:#25274a; --primary-line:#444782;
+      --success:#4ade80; --success-soft:#102d1b; --warning:#fbbf24; --warning-soft:#35250d;
+      --danger:#f87171; --danger-soft:#3a1717; --info:#38bdf8; --info-soft:#102b3a;
+      --shadow:0 14px 34px -18px rgba(0,0,0,.7);
+    }
+    * { box-sizing:border-box; }
+    html { font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body { margin:0; min-width:320px; background:var(--bg); color:var(--text); font-size:13px; }
+    button,input,select,textarea { font:inherit; }
+    button { color:inherit; }
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid color-mix(in srgb,var(--primary) 25%,transparent); outline-offset:1px; }
+    .app { width:min(1800px,100%); min-height:100vh; margin:auto; padding:24px; }
+    .topbar { display:flex; align-items:flex-start; gap:16px; margin-bottom:18px; }
+    .identity { min-width:240px; flex:1; }
+    .eyebrow { margin:0 0 4px; color:var(--primary); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:23px; line-height:1.2; letter-spacing:-.025em; }
+    .description { margin:6px 0 0; color:var(--muted); font-size:12px; }
+    .header-actions,.toolbar,.toolbar-group,.tabs,.modal-actions { display:flex; align-items:center; gap:8px; }
+    .header-actions { flex-wrap:wrap; justify-content:flex-end; }
+    .btn { display:inline-flex; min-height:36px; align-items:center; justify-content:center; gap:7px; padding:7px 12px; border:1px solid var(--line-strong); border-radius:var(--button-radius); background:var(--surface); color:var(--text); font-weight:700; cursor:pointer; box-shadow:0 1px 2px rgba(16,24,40,.04); transition:.16s ease; }
+    .btn:hover { border-color:var(--primary-line); background:var(--primary-soft); color:var(--primary); }
+    .btn.primary { border-color:var(--primary); background:var(--primary); color:#fff; }
+    .btn.primary:hover { filter:brightness(1.06); color:#fff; }
+    .btn.icon { width:36px; padding:0; }
+    .btn.danger { border-color:color-mix(in srgb,var(--danger) 35%,var(--line)); color:var(--danger); }
+    .btn.small { min-height:30px; padding:5px 9px; font-size:11px; }
+    .icon { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+    .btn .chevron { width:13px; height:13px; flex:none; }
+    .toolbar { flex-wrap:wrap; justify-content:space-between; margin-bottom:14px; }
+    .toolbar-group { flex-wrap:wrap; }
+    .field { position:relative; }
+    .field svg { position:absolute; left:11px; top:50%; width:15px; transform:translateY(-50%); color:var(--subtle); pointer-events:none; }
+    input,select,textarea { min-height:36px; border:1px solid var(--line-strong); border-radius:8px; background:var(--surface); color:var(--text); }
+    input,textarea { padding:8px 11px; }
+    select { padding:7px 30px 7px 11px; }
+    .search { width:min(340px,70vw); padding-left:36px; }
+    .date { width:138px; color:var(--muted); }
+    .kpis { display:grid; grid-template-columns:repeat(4,minmax(160px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { position:relative; overflow:hidden; min-height:112px; padding:16px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); text-align:left; cursor:pointer; box-shadow:var(--shadow); }
+    .kpi::before { position:absolute; inset:0 auto 0 0; width:4px; background:var(--tone,var(--primary)); content:""; }
+    .kpi:hover,.kpi.active { border-color:color-mix(in srgb,var(--tone,var(--primary)) 55%,var(--line)); background:color-mix(in srgb,var(--tone,var(--primary)) 5%,var(--surface)); }
+    .kpi-head { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-size:11px; font-weight:800; letter-spacing:.045em; text-transform:uppercase; }
+    .kpi-icon { display:grid; width:34px; height:34px; place-items:center; border-radius:8px; background:color-mix(in srgb,var(--tone,var(--primary)) 11%,transparent); color:var(--tone,var(--primary)); }
+    .kpi-value { margin-top:8px; font-size:28px; font-weight:800; letter-spacing:-.04em; }
+    .kpi-note { margin-top:2px; color:var(--subtle); font-size:10px; }
+    .viewbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+    .tabs { overflow-x:auto; }
+    .tab { min-height:34px; padding:6px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--muted); font-weight:750; white-space:nowrap; cursor:pointer; }
+    .tab:hover,.tab.active { border-color:var(--primary-line); background:var(--primary-soft); color:var(--primary); }
+    .count { display:inline-grid; min-width:20px; margin-left:6px; padding:1px 5px; place-items:center; border-radius:6px; background:var(--surface-3); font-size:10px; }
+    .panel { overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--line); }
+    .panel-head strong { font-size:12px; }
+    .panel-head span { color:var(--muted); font-size:11px; }
+    .table-wrap { overflow:auto; min-height:420px; }
+    table { width:100%; min-width:980px; border-collapse:separate; border-spacing:0; }
+    th { position:sticky; top:0; z-index:2; padding:11px 14px; border-bottom:1px solid var(--line); background:var(--surface-2); color:var(--muted); font-size:10px; letter-spacing:.055em; text-align:left; text-transform:uppercase; }
+    th:first-child,td:first-child { position:sticky; left:0; z-index:1; background:inherit; }
+    th:first-child { z-index:3; }
+    td { padding:13px 14px; border-bottom:1px solid var(--line); background:var(--surface); vertical-align:middle; }
+    tbody tr { cursor:pointer; }
+    tbody tr:hover td { background:color-mix(in srgb,var(--primary) 4%,var(--surface)); }
+    .vendor { display:flex; align-items:center; gap:10px; min-width:220px; }
+    .avatar { display:grid; width:34px; height:34px; flex:none; place-items:center; border-radius:9px; background:linear-gradient(135deg,var(--primary-soft),var(--info-soft)); color:var(--primary); font-weight:850; }
+    .vendor strong { display:block; font-size:12px; }
+    .vendor small,.cell-sub { display:block; margin-top:3px; color:var(--subtle); font-size:10px; }
+    .badge { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border:1px solid transparent; border-radius:7px; font-size:10px; font-weight:800; white-space:nowrap; }
+    .badge::before { width:6px; height:6px; border-radius:50%; background:currentColor; content:""; }
+    .badge.warning { border-color:color-mix(in srgb,var(--warning) 45%,var(--line)); background:var(--warning-soft); color:var(--warning); }
+    .badge.success { border-color:color-mix(in srgb,var(--success) 45%,var(--line)); background:var(--success-soft); color:var(--success); }
+    .badge.info { border-color:color-mix(in srgb,var(--info) 45%,var(--line)); background:var(--info-soft); color:var(--info); }
+    .badge.danger { border-color:color-mix(in srgb,var(--danger) 45%,var(--line)); background:var(--danger-soft); color:var(--danger); }
+    .badge.approval { border-color:var(--primary-line); background:var(--primary-soft); color:var(--primary); }
+    .stores { display:flex; width:100%; align-items:center; justify-content:center; gap:5px; flex-wrap:wrap; }
+    .store { padding:3px 6px; border:1px solid var(--line); border-radius:6px; background:var(--surface-2); color:var(--muted); font-size:10px; font-weight:750; }
+    .empty { display:none; min-height:300px; place-items:center; color:var(--muted); text-align:center; }
+    .empty.visible { display:grid; }
+    .modal-backdrop { position:fixed; inset:0; z-index:50; display:none; place-items:center; padding:22px; background:rgba(12,17,29,.58); backdrop-filter:blur(4px); }
+    .modal-backdrop.open { display:grid; }
+    .modal { display:flex; width:min(1180px,96vw); max-height:92vh; flex-direction:column; overflow:hidden; border:1px solid var(--line-strong); border-radius:16px; background:var(--surface); box-shadow:0 30px 80px -25px rgba(0,0,0,.65); }
+    .modal.medium { width:min(900px,96vw); }
+    .modal.intake-modal { width:min(1380px,97vw); }
+    .modal-header { display:flex; align-items:center; gap:14px; padding:15px 18px; border-bottom:1px solid var(--line); }
+    .modal-title { min-width:0; flex:1; }
+    .modal-title h2 { overflow:hidden; margin:0; font-size:17px; text-overflow:ellipsis; white-space:nowrap; }
+    .modal-title p { margin:3px 0 0; color:var(--muted); font-size:10px; }
+    .close { display:grid; width:34px; height:34px; place-items:center; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); cursor:pointer; }
+    .modal-body { overflow:auto; padding:18px; }
+    .modal-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px; border-top:1px solid var(--line); background:var(--surface-2); }
+    .workflow { display:grid; grid-template-columns:repeat(8,minmax(90px,1fr)); gap:6px; margin-bottom:16px; overflow-x:auto; padding-bottom:4px; }
+    .step { position:relative; min-width:90px; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:var(--surface-2); }
+    .step span { display:block; color:var(--subtle); font-size:9px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .step strong { display:block; margin-top:3px; font-size:10px; }
+    .step.done { border-color:color-mix(in srgb,var(--success) 32%,var(--line)); background:var(--success-soft); color:var(--success); }
+    .step.current { border-color:var(--primary-line); background:var(--primary-soft); color:var(--primary); }
+    .detail-tabs { margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .detail-pane { display:none; }
+    .detail-pane.active { display:block; }
+    .detail-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr); gap:14px; }
+    .card { padding:15px; border:1px solid var(--line); border-radius:11px; background:var(--surface-2); }
+    .card h3 { margin:0 0 11px; font-size:12px; }
+    .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .summary div { padding:10px; border:1px solid var(--line); border-radius:9px; background:var(--surface); }
+    .summary span { display:block; color:var(--muted); font-size:9px; text-transform:uppercase; }
+    .summary strong { display:block; margin-top:5px; font-size:18px; }
+    .source-list,.product-list { display:grid; gap:8px; margin:0; padding:0; list-style:none; }
+    .source-list li,.product { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px; border:1px solid var(--line); border-radius:9px; background:var(--surface); }
+    .source-list small,.product small { display:block; margin-top:3px; color:var(--muted); font-size:10px; }
+    .product-meta { min-width:0; flex:1; }
+    .product-meta strong { display:block; overflow:hidden; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+    .callout { margin-bottom:12px; padding:11px 12px; border:1px solid color-mix(in srgb,var(--warning) 30%,var(--line)); border-radius:9px; background:var(--warning-soft); color:var(--warning); font-size:11px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    label { display:block; color:var(--muted); font-size:10px; font-weight:700; }
+    label span { display:block; margin-bottom:5px; }
+    label input,label select,label textarea { width:100%; color:var(--text); font-weight:500; }
+    .full { grid-column:1/-1; }
+    .upload { display:grid; min-height:120px; place-items:center; border:1.5px dashed var(--line-strong); border-radius:11px; background:var(--surface-2); color:var(--muted); text-align:center; cursor:pointer; }
+    .upload:hover { border-color:var(--primary); color:var(--primary); }
+    .segmented { display:flex; gap:5px; padding:4px; border:1px solid var(--line); border-radius:9px; background:var(--surface-2); }
+    .segmented button { flex:1; padding:7px; border:0; border-radius:6px; background:transparent; color:var(--muted); font-weight:700; cursor:pointer; }
+    .segmented button.active { background:var(--surface); color:var(--primary); box-shadow:0 1px 3px rgba(16,24,40,.12); }
+    .store-checks { display:flex; gap:8px; flex-wrap:wrap; }
+    .store-check { display:flex; align-items:center; gap:7px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--text); cursor:pointer; }
+    .store-check input { min-height:auto; accent-color:var(--primary); }
+    .intake-form { display:grid; gap:14px; }
+    .intake-card { padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .intake-step { display:flex; align-items:flex-start; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .intake-step-icon { display:grid; width:36px; height:36px; flex:0 0 36px; place-items:center; border-radius:8px; background:var(--primary-soft); color:var(--primary); }
+    .intake-step h3,.intake-section h3 { margin:0; color:var(--text); font-size:14px; }
+    .intake-step p,.intake-section p { margin:3px 0 0; color:var(--muted); font-size:11px; font-weight:500; }
+    .intake-source-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:14px; align-items:start; }
+    .intake-source-grid label,.intake-source-grid .source-mode-wrap { min-width:0; }
+    .source-mode-wrap > span { display:block; margin-bottom:5px; color:var(--muted); font-size:10px; font-weight:700; }
+    .source-detail { grid-column:1/-1; }
+    .source-input[hidden],.source-mode-wrap[hidden] { display:none!important; }
+    .intake-upload { min-height:104px; }
+    .intake-upload strong { display:block; color:inherit; font-size:11px; }
+    .intake-upload p { margin:5px 0 0; font-size:10px; font-weight:500; }
+    .intake-support-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(320px,.75fr); gap:20px; }
+    .intake-section { min-width:0; }
+    .intake-section .upload { min-height:92px; margin-top:12px; }
+    .intake-section fieldset { margin:0; padding:0; border:0; }
+    .intake-section legend { color:var(--text); font-size:14px; font-weight:700; }
+    .intake-section .store-checks { margin-top:12px; }
+    .store-check:has(input:checked) { border-color:var(--primary-line); background:var(--primary-soft); color:var(--primary); }
+    .prototype-note { margin-top:10px; color:var(--subtle); font-size:10px; text-align:center; }
+    /* Products-section chrome: compact rails, indigo header pills, dense table and pagination. */
+    .products-heading { display:flex; min-width:0; align-items:flex-start; justify-content:space-between; gap:16px; }
+    .updated { color:var(--subtle); font-size:10px; white-space:nowrap; }
+    .window-switch { display:flex; height:36px; align-items:center; gap:2px; padding:3px; border:1px solid var(--line); border-radius:8px; background:var(--surface); }
+    .window-switch button { height:28px; padding:0 9px; border:0; border-radius:6px; background:transparent; color:var(--muted); font-size:10px; font-weight:750; cursor:pointer; }
+    .window-switch button.active { background:var(--primary-soft); color:var(--primary); }
+    .menu-wrap { position:relative; }
+    .menu { position:absolute; right:0; top:calc(100% + 6px); z-index:40; display:none; width:288px; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:var(--surface); box-shadow:0 18px 42px -14px rgba(0,0,0,.6); }
+    .menu.open { display:block; }
+    .menu-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line); font-size:11px; font-weight:800; }
+    .menu-head button { border:0; background:none; color:var(--primary); font-size:10px; cursor:pointer; }
+    .menu-presets { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:9px 12px; border-bottom:1px solid var(--line); }
+    .menu-presets button { padding:6px; border:1px solid var(--primary-line); border-radius:6px; background:var(--primary-soft); color:var(--primary); font-size:9px; font-weight:800; cursor:pointer; }
+    .menu-list { max-height:260px; overflow:auto; padding:5px 0; }
+    .menu-list label { display:flex; align-items:center; gap:8px; padding:8px 12px; color:var(--text); font-size:11px; cursor:pointer; }
+    .menu-list label:hover { background:var(--surface-2); }
+    .menu-list input { width:14px; min-height:auto; accent-color:var(--primary); }
+    .tabs.product-tabs { gap:0; width:100%; border-bottom:1px solid var(--line); overflow:visible; }
+    .tabs.product-tabs .tab { margin-bottom:-1px; padding:8px 14px; border-color:transparent; border-bottom-color:var(--line); border-radius:8px 8px 0 0; background:transparent; font-size:11px; font-weight:650; }
+    .tabs.product-tabs .tab.active { border-color:var(--line); border-bottom-color:var(--surface); background:var(--surface); color:var(--text); }
+    .tabs.product-tabs .count { background:var(--surface-3); color:var(--muted); }
+    .product-filter-grid { display:grid; width:100%; grid-template-columns:minmax(200px,1.35fr) minmax(160px,1fr) 128px 128px 128px 36px 112px auto; align-items:center; gap:8px; }
+    .product-filter-grid .search { width:100%; }
+    .filter-divider { display:grid; height:36px; place-items:center; border-left:1px solid var(--line); color:var(--subtle); }
+    .kpis { gap:12px; margin-bottom:20px; }
+    .kpi { min-height:82px; padding:14px 16px; border-top:3px solid var(--tone,var(--primary)); border-radius:12px; box-shadow:var(--shadow); }
+    .kpi::before { display:none; }
+    .kpi-head { font-size:10px; font-weight:500; letter-spacing:0; text-transform:none; }
+    .kpi-icon { display:none; }
+    .kpi-value { margin-top:4px; font-size:18px; font-weight:700; letter-spacing:0; }
+    .kpi-note { display:block; margin-top:2px; color:var(--subtle); font-size:10px; }
+    .kpi.active { box-shadow:0 0 0 2px color-mix(in srgb,var(--tone,var(--primary)) 25%,transparent),var(--shadow); }
+    .panel { border-radius:9px; box-shadow:none; }
+    .panel-head { background:var(--surface-2); }
+    .table-wrap { height:calc(100vh - 430px); min-height:385px; overflow:auto; }
+    th { padding:8px 7px; border-bottom:1px solid var(--line); text-align:center; }
+    .th-pill { display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:5px 9px; border:1px solid color-mix(in srgb,var(--primary) 26%,transparent); border-radius:6px; background:color-mix(in srgb,var(--primary) 12%,transparent); color:color-mix(in srgb,var(--primary) 74%,var(--text)); font-size:9px; font-weight:750; letter-spacing:.045em; white-space:nowrap; }
+    td { height:52px; padding:6px 9px; border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent); font-size:11px; text-align:center; }
+    td:first-child,th:first-child { width:44px; min-width:44px; text-align:center; }
+    td:nth-child(2),th:nth-child(2) { position:sticky; left:44px; z-index:1; background:var(--surface); text-align:left; box-shadow:1px 0 0 var(--line); }
+    th:nth-child(2) { z-index:3; background:var(--surface-2); }
+    tbody tr:hover td:nth-child(2) { background:color-mix(in srgb,var(--primary) 4%,var(--surface)); }
+    .row-check { width:14px; min-height:auto; accent-color:var(--primary); }
+    .vendor { text-align:left; }
+    .avatar { width:30px; height:38px; border:1px solid var(--line); border-radius:5px; background:var(--surface-3); font-size:10px; }
+    .badge { border-radius:6px; }
+    .table-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; border-top:1px solid var(--line); background:var(--surface-2); }
+    .page-summary { color:var(--subtle); font-size:10px; }
+    .pager { display:flex; align-items:center; gap:4px; }
+    .pager button { display:grid; width:30px; height:30px; place-items:center; border:1px solid var(--line); border-radius:7px; background:var(--surface-3); color:var(--muted); font-size:10px; font-weight:800; cursor:pointer; }
+    .pager button.active { border-color:var(--primary-line); background:var(--primary-soft); color:var(--primary); }
+    .pager select { min-height:30px; height:30px; margin-right:4px; padding-top:0; padding-bottom:0; font-size:10px; }
+    @media (max-width:1180px) { .product-filter-grid { grid-template-columns:repeat(4,minmax(120px,1fr)); } }
+    @media (max-width:1000px) { .kpis { grid-template-columns:repeat(2,1fr); } .detail-grid { grid-template-columns:1fr; } }
+    @media (max-width:900px) { .intake-source-grid,.intake-support-grid { grid-template-columns:1fr; } .source-detail { grid-column:auto; } }
+    @media (max-width:720px) { .app { padding:15px; } .topbar { flex-direction:column; } .header-actions { justify-content:flex-start; } .product-filter-grid { grid-template-columns:1fr 1fr; } .kpis { grid-template-columns:1fr 1fr; } .form-grid { grid-template-columns:1fr; } .full { grid-column:auto; } .modal-backdrop { padding:8px; } .modal { max-height:97vh; border-radius:12px; } .modal-footer { align-items:stretch; flex-direction:column; } .modal-actions { width:100%; } .modal-actions .btn { flex:1; } }
+    @media (max-width:470px) { .kpis { grid-template-columns:1fr; } .date { width:calc(50vw - 27px); } .search { width:100%; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7h-5V2M4 17h5v5M5.5 9a7.5 7.5 0 0 1 12.2-3L20 7M4 17l2.3 1a7.5 7.5 0 0 0 12.2-3"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8 8 0 1 1 8.5 4 6.5 6.5 0 0 0 20 15.5Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  </defs></svg>
+
+  <main class="app">
+    <header class="topbar products-heading">
+      <div class="identity">
+        <h1>Listing</h1>
+        <p class="description">Vendor source checks - Shopify listing preparation and publishing</p>
+      </div>
+      <div class="header-actions">
+        <span class="updated">Updated 10:42 AM</span>
+        <div class="menu-wrap">
+          <button class="btn" id="columnsBtn" aria-expanded="false"><svg class="icon"><use href="#i-columns"/></svg><span>Columns</span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="menu" id="columnsMenu">
+            <div class="menu-head"><span>Show/Hide Columns</span><button type="button" id="resetColumns">Reset</button></div>
+            <div class="menu-presets"><button type="button">Results</button><button type="button">Workflow</button><button type="button">Sources</button></div>
+            <div class="menu-list">
+              <label><input type="checkbox" checked data-column="result">Result</label><label><input type="checkbox" checked data-column="stores">Stores</label><label><input type="checkbox" checked data-column="styles">Styles</label><label><input type="checkbox" checked data-column="variants">Variants</label><label><input type="checkbox" checked data-column="owner">Owner</label><label><input type="checkbox" checked data-column="added">Added</label><label><input type="checkbox" checked data-column="next">Next action</label>
+            </div>
+          </div>
+        </div>
+        <div class="window-switch" aria-label="Activity date window"><button type="button">24h</button><button type="button" class="active">7D</button><button type="button">30D</button><button type="button">90D</button></div>
+        <button class="btn primary" id="refreshBtn"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
+        <button class="btn primary" data-open="intakeModal"><svg class="icon"><use href="#i-plus"/></svg>Check a source</button>
+        <button class="btn icon" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon"><use href="#i-moon"/></svg></button>
+      </div>
+    </header>
+
+    <nav class="tabs product-tabs" aria-label="Listing views">
+      <button class="tab active" data-view="incoming">Incoming <span class="count">12</span></button>
+      <button class="tab" data-view="attention">Needs attention <span class="count">4</span></button>
+      <button class="tab" data-view="approval">Awaiting approval <span class="count">7</span></button>
+      <button class="tab" data-view="published">Ready / published <span class="count">128</span></button>
+    </nav>
+
+    <div class="toolbar" style="margin-top:14px">
+      <div class="product-filter-grid">
+        <div class="field"><svg class="icon"><use href="#i-search"/></svg><input id="searchInput" class="search" type="search" placeholder="Search vendor, store, owner..." aria-label="Search listing checks"></div>
+        <select aria-label="Filter by vendor"><option>All Vendors</option><option>Jovani (12)</option><option>Mac Duggal (8)</option><option>Sherri Hill (7)</option></select>
+        <select id="storeFilter" aria-label="Filter by store"><option value="">All Stores</option><option>TDO</option><option>WDO</option><option>IM</option><option>Faire</option></select>
+        <select id="resultFilter" aria-label="Filter by result"><option value="">All Results</option><option>In progress</option><option>Needs your help</option><option>Awaiting approval</option><option>Published</option></select>
+        <select aria-label="Filter by owner"><option>All Owners</option><option>Adelina</option><option>Bisma</option><option>Charisse</option></select>
+        <span class="filter-divider" title="Date filter">&#128197;</span>
+        <select id="datePreset" aria-label="Filter by date"><option value="">All time</option><option value="7">7D</option><option value="30">30D</option><option value="90">90D</option><option value="custom">Custom</option></select>
+        <div class="menu-wrap">
+          <button class="btn" id="exportBtn"><svg class="icon"><use href="#i-download"/></svg><span>Export CSV</span><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="menu" id="exportMenu"><div class="menu-head"><span>Export CSV</span><button type="button">Reset</button></div><div style="padding:10px 12px;border-bottom:1px solid var(--line)"><label><span>Vendor</span><select style="width:100%"><option>All Vendors</option><option>Current view</option></select></label></div><div class="menu-list"><label><input type="checkbox" checked>Vendor</label><label><input type="checkbox" checked>Result</label><label><input type="checkbox" checked>Stores</label><label><input type="checkbox" checked>Styles and variants</label><label><input type="checkbox" checked>Owner and next action</label></div><div style="display:flex;justify-content:flex-end;padding:10px 12px;border-top:1px solid var(--line)"><button class="btn primary small" type="button" id="downloadCsv">Download CSV</button></div></div>
+        </div>
+      </div>
+      <div id="customDates" class="toolbar-group" hidden><input class="date" id="dateFrom" type="date" aria-label="Added from date"><span style="color:var(--subtle)">-&gt;</span><input class="date" id="dateTo" type="date" aria-label="Added to date"></div>
+    </div>
+
+    <section class="kpis" aria-label="Listing summary">
+      <button class="kpi active" data-view="incoming" style="--tone:var(--info)"><div class="kpi-head"><span>In progress</span><span class="kpi-icon">↻</span></div><div class="kpi-value">12</div><div class="kpi-note">sources currently being checked</div></button>
+      <button class="kpi" data-view="attention" style="--tone:var(--warning)"><div class="kpi-head"><span>Needs your help</span><span class="kpi-icon">!</span></div><div class="kpi-value">4</div><div class="kpi-note">missing or ambiguous information</div></button>
+      <button class="kpi" data-view="approval" style="--tone:var(--primary)"><div class="kpi-head"><span>Awaiting approval</span><span class="kpi-icon">✓</span></div><div class="kpi-value">7</div><div class="kpi-note">plans ready for review</div></button>
+      <button class="kpi" data-view="published" style="--tone:var(--success)"><div class="kpi-head"><span>Published</span><span class="kpi-icon">↗</span></div><div class="kpi-value">128</div><div class="kpi-note">verified Shopify products</div></button>
+    </section>
+
+    <section class="panel" aria-label="Source checks">
+      <div class="panel-head"><strong>Source checks</strong><span id="resultCount">4 records</span></div>
+      <div class="table-wrap" id="tableWrap">
+        <table>
+          <thead><tr><th><input class="row-check" type="checkbox" aria-label="Select all rows"></th><th><span class="th-pill">Vendor &#8645;</span></th><th data-column-cell="result"><span class="th-pill">Result &#8645;</span></th><th data-column-cell="stores"><span class="th-pill">Stores</span></th><th data-column-cell="styles"><span class="th-pill">Styles &#8645;</span></th><th data-column-cell="variants"><span class="th-pill">Variants &#8645;</span></th><th data-column-cell="owner"><span class="th-pill">Owner</span></th><th data-column-cell="added"><span class="th-pill">Added &#8645;</span></th><th data-column-cell="next"><span class="th-pill">Next action</span></th><th></th></tr></thead>
+          <tbody id="listingRows">
+            <tr data-view="incoming" data-step="3" data-search="jovani tdo wdo in progress adelina" data-store="TDO WDO" data-result="In progress" data-date="2026-11-02" data-open="detailModal">
+              <td><input class="row-check" type="checkbox" aria-label="Select Jovani" onclick="event.stopPropagation()"></td><td><div class="vendor"><span class="avatar">JO</span><div><strong>Jovani</strong><small>3 source files</small></div></div></td><td data-column-cell="result"><span class="badge info">In progress</span><span class="cell-sub">Extracting line sheet</span></td><td data-column-cell="stores"><div class="stores"><span class="store">TDO</span><span class="store">WDO</span></div></td><td data-column-cell="styles">24</td><td data-column-cell="variants">71</td><td data-column-cell="owner">Adelina</td><td data-column-cell="added">Nov 2, 2026<span class="cell-sub">10:42 AM</span></td><td data-column-cell="next">Viktor is checking</td><td><button class="btn icon small" aria-label="Open Jovani"><svg class="icon"><use href="#i-arrow"/></svg></button></td>
+            </tr>
+            <tr data-view="attention" data-step="5" data-search="mac duggal tdo needs your help bisma" data-store="TDO" data-result="Needs your help" data-date="2026-11-01" data-open="detailModal">
+              <td><input class="row-check" type="checkbox" aria-label="Select Mac Duggal" onclick="event.stopPropagation()"></td><td><div class="vendor"><span class="avatar">MD</span><div><strong>Mac Duggal</strong><small>Freshdesk #14822</small></div></div></td><td data-column-cell="result"><span class="badge warning">Needs your help</span><span class="cell-sub">4 missing fields</span></td><td data-column-cell="stores"><div class="stores"><span class="store">TDO</span></div></td><td data-column-cell="styles">16</td><td data-column-cell="variants">48</td><td data-column-cell="owner">Bisma</td><td data-column-cell="added">Nov 1, 2026<span class="cell-sub">4:18 PM</span></td><td data-column-cell="next">Complete details</td><td><button class="btn icon small" aria-label="Open Mac Duggal"><svg class="icon"><use href="#i-arrow"/></svg></button></td>
+            </tr>
+            <tr data-view="approval" data-step="6" data-search="sherri hill faire awaiting approval charisse" data-store="Faire" data-result="Awaiting approval" data-date="2026-10-31" data-open="detailModal">
+              <td><input class="row-check" type="checkbox" aria-label="Select Sherri Hill" onclick="event.stopPropagation()"></td><td><div class="vendor"><span class="avatar">SH</span><div><strong>Sherri Hill</strong><small>Google Sheet</small></div></div></td><td data-column-cell="result"><span class="badge approval">Awaiting approval</span><span class="cell-sub">12 products ready</span></td><td data-column-cell="stores"><div class="stores"><span class="store">Faire</span></div></td><td data-column-cell="styles">12</td><td data-column-cell="variants">32</td><td data-column-cell="owner">Charisse</td><td data-column-cell="added">Oct 31, 2026<span class="cell-sub">1:05 PM</span></td><td data-column-cell="next">Review publishing plan</td><td><button class="btn icon small" aria-label="Open Sherri Hill"><svg class="icon"><use href="#i-arrow"/></svg></button></td>
+            </tr>
+            <tr data-view="published" data-step="8" data-search="la femme im faire published adelina" data-store="IM Faire" data-result="Published" data-date="2026-10-30" data-open="detailModal">
+              <td><input class="row-check" type="checkbox" aria-label="Select La Femme" onclick="event.stopPropagation()"></td><td><div class="vendor"><span class="avatar">LF</span><div><strong>La Femme</strong><small>2 source files</small></div></div></td><td data-column-cell="result"><span class="badge success">Published</span><span class="cell-sub">Verified live</span></td><td data-column-cell="stores"><div class="stores"><span class="store">IM</span><span class="store">Faire</span></div></td><td data-column-cell="styles">18</td><td data-column-cell="variants">54</td><td data-column-cell="owner">Adelina</td><td data-column-cell="added">Oct 30, 2026<span class="cell-sub">9:30 AM</span></td><td data-column-cell="next">Complete</td><td><button class="btn icon small" aria-label="Open La Femme"><svg class="icon"><use href="#i-arrow"/></svg></button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty" id="emptyState"><div><strong>No source checks found</strong><p>Change the filters or check a new vendor source.</p></div></div>
+      </div>
+      <footer class="table-footer"><div class="page-summary">Page 1 of 9 - Showing 1-50 of 428 source checks</div><div class="pager"><select aria-label="Rows per page"><option>50/page</option><option>100/page</option><option>250/page</option></select><button disabled aria-label="Previous page">&lsaquo;</button><button class="active">1</button><button>2</button><button>3</button><button>4</button><button>5</button><button aria-label="Next page">&rsaquo;</button></div></footer>
+    </section>
+    <p class="prototype-note">Interactive HTML prototype · Uses sample data only · No API calls are made</p>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <section class="modal">
+      <header class="modal-header"><span class="avatar">MD</span><div class="modal-title"><h2 id="detailTitle">Mac Duggal</h2><p>Source result · Added Nov 1, 2026 · TDO</p></div><span class="badge warning">Needs your help</span><button class="close" data-close aria-label="Close details">×</button></header>
+      <div class="modal-body">
+        <div class="workflow" aria-label="Listing workflow">
+          <div class="step done"><span>01</span><strong>Collect</strong></div><div class="step done"><span>02</span><strong>Discover</strong></div><div class="step done"><span>03</span><strong>Extract</strong></div><div class="step done"><span>04</span><strong>Check Shopify</strong></div><div class="step current"><span>05</span><strong>Complete details</strong></div><div class="step"><span>06</span><strong>Prepare plan</strong></div><div class="step"><span>07</span><strong>Publish</strong></div><div class="step"><span>08</span><strong>Verify</strong></div>
+        </div>
+        <nav class="tabs product-tabs detail-tabs" aria-label="Batch details"><button class="tab active" data-detail-tab="results">Check results</button><button class="tab" data-detail-tab="drafts">Draft products <span class="count" data-modal-count="drafts">4</span></button><button class="tab" data-detail-tab="publish">Publish to Shopify <span class="count" data-modal-count="publish">0</span></button></nav>
+        <div class="detail-pane active" data-detail-pane="results">
+          <div class="callout"><strong>4 products need information.</strong> Complete the highlighted fields before Viktor can prepare the publishing plan.</div>
+          <div class="detail-grid"><div class="card"><h3>Shopify check summary</h3><div class="summary"><div><span>Products checked</span><strong data-modal-stat="checked">16</strong></div><div><span>Already listed</span><strong data-modal-stat="listed">12</strong></div><div><span>Need attention</span><strong data-modal-stat="attention">4</strong></div></div><h3 style="margin-top:15px">Inventory opportunities</h3><ul class="product-list" data-modal-list="opportunities"></ul></div><aside class="card"><h3>Sources</h3><ul class="source-list" data-modal-list="sources"></ul></aside></div>
+        </div>
+        <div class="detail-pane" data-detail-pane="drafts"><div class="callout" data-modal-draft-message>Complete the missing fields below. Saved changes invalidate any earlier publishing plan.</div><div class="card"><h3>Products needing information</h3><ul class="product-list" data-modal-list="drafts"></ul></div></div>
+        <div class="detail-pane" data-detail-pane="publish"><div class="card"><h3 data-modal-publish-title>Publishing is not ready yet</h3><p data-modal-publish-copy style="color:var(--muted);font-size:11px">Complete all required product information, run the Shopify preflight check, and approve the generated plan before publishing.</p><button class="btn" data-modal-publish-action disabled style="opacity:.5">Prepare publishing plan</button></div></div>
+      </div>
+      <footer class="modal-footer"><span data-modal-position style="color:var(--muted);font-size:10px">Use the table to open another source check</span><div class="modal-actions"><button class="btn" data-close>Close</button><button class="btn primary" data-modal-primary data-detail-target="drafts">Complete product details</button></div></footer>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="intakeModal" role="dialog" aria-modal="true" aria-labelledby="intakeTitle">
+    <section class="modal intake-modal">
+      <header class="modal-header"><span class="avatar"><svg class="icon"><use href="#i-plus"/></svg></span><div class="modal-title"><h2 id="intakeTitle">Check a source</h2><p>Add the vendor source Viktor should review.</p></div><button class="close" data-close aria-label="Close intake">×</button></header>
+      <div class="modal-body">
+        <form id="intakeForm" class="intake-form">
+          <section class="intake-card">
+            <div class="intake-step"><span class="intake-step-icon"><svg class="icon"><use href="#i-plus"/></svg></span><div><h3>1. Add the source</h3><p>Tell us the vendor and where their product information is.</p></div></div>
+            <div class="intake-source-grid">
+              <label><span>Vendor</span><input required maxlength="300" placeholder="Vendor name"></label>
+              <label><span>Where is the source?</span><select id="sourceType"><option value="upload">File (Excel, CSV, PDF, Google Sheet)</option><option value="image">Product image</option><option value="freshdesk">Freshdesk ticket</option></select></label>
+              <div class="source-mode-wrap" id="sourceModeWrap"><span>How will you add the source?</span><div class="segmented"><button type="button" class="active" data-source-mode="browse">Browse</button><button type="button" data-source-mode="link">Add link</button></div></div>
+
+              <label class="source-detail source-input upload intake-upload" data-source-input="file"><div><strong id="sourceFileTitle">Choose the source file</strong><p id="sourceFileHelp">CSV, Excel, or PDF · maximum 25 MB</p><input id="sourceFile" type="file" accept=".csv,.xls,.xlsx,.pdf" hidden></div></label>
+              <label class="source-detail source-input" data-source-input="link" hidden><span id="sourceLinkLabel">Google Sheet or Google Drive file link</span><input id="sourceLink" type="url" maxlength="4000" placeholder="https://docs.google.com/spreadsheets/d/... or Google Drive file link"><small id="sourceLinkHelp">Make sure “Anyone with the link can view” is enabled so Viktor can read the file.</small></label>
+              <label class="source-input" data-source-input="freshdesk" hidden><span>Freshdesk ticket number</span><input id="freshdeskTicket" type="text" maxlength="500" placeholder="Paste the ticket number"></label>
+            </div>
+          </section>
+
+          <section class="intake-card intake-support-grid">
+            <div class="intake-section"><h3>Add another file <span style="color:var(--muted);font-weight:500">(optional)</span></h3><p>Add any other file or photo that helps Viktor understand the products.</p><label><span style="margin-top:12px">Extra files</span><span class="upload intake-upload"><span><strong>Choose or drop extra files</strong><p>CSV, Excel, PDF, PNG, JPG, or WebP · maximum 25 MB each</p><input id="extraFiles" type="file" accept=".csv,.xls,.xlsx,.pdf,.png,.jpg,.jpeg,.webp" multiple hidden></span></span></label></div>
+            <div class="intake-section"><fieldset><legend>2. Choose the store</legend><p>Viktor will check the products in these stores.</p><div class="store-checks"><label class="store-check"><input name="store" type="checkbox" checked> The Dress Outlet</label><label class="store-check"><input name="store" type="checkbox"> WDO</label><label class="store-check"><input name="store" type="checkbox"> IM</label><label class="store-check"><input name="store" type="checkbox"> Kos Couture</label><label class="store-check"><input name="store" type="checkbox"> Faire</label></div></fieldset></div>
+          </section>
+        </form>
+      </div>
+      <footer class="modal-footer"><span style="color:var(--muted);font-size:10px">Viktor continues checking after you close this window.</span><div class="modal-actions"><button class="btn" data-close>Cancel</button><button class="btn primary" form="intakeForm"><svg class="icon"><use href="#i-plus"/></svg>Start check</button></div></footer>
+    </section>
+  </div>
+
+  <script>
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const $ = (selector, root = document) => root.querySelector(selector);
+    let activeView = "incoming";
+
+    const dummyVendors = ["Alyce Paris","Amarra","Andrea and Leo","Ashley Lauren","Ava Presley","Clarisse","Colette","Colors Dress","Faviana","Feriani Couture","Gia Franco","Ieena Duggal","Johnathan Kayne","Ladivine","Montage","Nicole Bakti","Portia and Scarlett","Rachel Allan","Rina di Montella","Terani Couture","Tony Bowls","Val Stefani"];
+    const dummyOwners = ["Adelina","Bisma","Charisse","Ferzan","Mariam","Noor"];
+    const dummySources = ["Google Sheet","Freshdesk ticket","Excel upload","Inventory CSV","Vendor PDF","Drive folder"];
+    const workflowRows = {
+      incoming: {
+        result:"In progress", tone:"info",
+        details:["Collecting vendor files","Reading the line sheet","Checking inventory SKUs","Comparing Shopify products","Organizing product images","Verifying style and color data"],
+        actions:["Viktor is checking","Review source quality","Wait for Shopify check","Confirm imported styles"]
+      },
+      attention: {
+        result:"Needs your help", tone:"warning",
+        details:["Approved price is missing","Product images need review","Style number could not be confirmed","Color names need confirmation","Possible duplicate found","Vendor sheet has incomplete rows"],
+        actions:["Add approved price","Review product images","Confirm style number","Resolve possible duplicate","Complete missing details"]
+      },
+      approval: {
+        result:"Awaiting approval", tone:"approval",
+        details:["Publishing plan is ready","Products passed Shopify preflight","Pricing changes are ready","New product drafts are ready","Store assignments are confirmed"],
+        actions:["Review publishing plan","Approve selected products","Confirm store assignments","Review proposed changes"]
+      },
+      published: {
+        result:"Published", tone:"success",
+        details:["Verified live on Shopify","All selected stores are synced","Product pages are active","Inventory connection verified","Publishing completed successfully"],
+        actions:["Complete","Monitor inventory","Open live products","Review verification report"]
+      }
+    };
+
+    function seedDummyRows() {
+      const tbody = $("#listingRows");
+      const storeGroups = [["TDO"],["WDO"],["IM"],["Faire"],["TDO","WDO"],["IM","Faire"],["TDO","WDO","IM","Faire"]];
+      Object.entries(workflowRows).forEach(([view, config], viewIndex) => {
+        for (let index = 1; index <= 44; index++) {
+          const vendor = dummyVendors[(index + viewIndex * 5 - 1) % dummyVendors.length];
+          const owner = dummyOwners[(index + viewIndex * 2) % dummyOwners.length];
+          const source = dummySources[(index + viewIndex) % dummySources.length];
+          const detail = config.details[(index + viewIndex) % config.details.length];
+          const nextAction = config.actions[(index + viewIndex * 2) % config.actions.length];
+          const stores = storeGroups[(index + viewIndex) % storeGroups.length];
+          const styles = 4 + (index * 7 + viewIndex * 3) % 39;
+          const variants = styles * 2 + (index + viewIndex) % 11;
+          const date = new Date(Date.UTC(2026, 10, 2));
+          date.setUTCDate(date.getUTCDate() - index - viewIndex * 3);
+          const isoDate = date.toISOString().slice(0, 10);
+          const dateLabel = date.toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric", timeZone:"UTC" });
+          const hour = 8 + (index + viewIndex) % 10;
+          const timeLabel = new Date(Date.UTC(2026, 0, 1, hour, (index * 7 + viewIndex * 11) % 60)).toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit", timeZone:"UTC" });
+          const initials = vendor.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+          const batch = `LS-${String(26000 + viewIndex * 100 + index).padStart(5,"0")}`;
+          tbody.insertAdjacentHTML("beforeend", `<tr data-view="${view}" data-search="${vendor.toLowerCase()} ${stores.join(" ").toLowerCase()} ${config.result.toLowerCase()} ${owner.toLowerCase()} ${source.toLowerCase()} ${detail.toLowerCase()}" data-store="${stores.join(" ")}" data-result="${config.result}" data-date="${isoDate}" data-source="${source}" data-date-label="${dateLabel}" data-open="detailModal"><td><input class="row-check" type="checkbox" aria-label="Select ${vendor}" onclick="event.stopPropagation()"></td><td><div class="vendor"><span class="avatar">${initials}</span><div><strong>${vendor}</strong><small>${source} &middot; ${batch}</small></div></div></td><td data-column-cell="result"><span class="badge ${config.tone}">${config.result}</span><span class="cell-sub">${detail}</span></td><td data-column-cell="stores"><div class="stores">${stores.map(store => `<span class="store">${store}</span>`).join("")}</div></td><td data-column-cell="styles">${styles}</td><td data-column-cell="variants">${variants}</td><td data-column-cell="owner">${owner}</td><td data-column-cell="added">${dateLabel}<span class="cell-sub">${timeLabel}</span></td><td data-column-cell="next">${nextAction}</td><td><button class="btn icon small" aria-label="Open ${vendor}"><svg class="icon"><use href="#i-arrow"/></svg></button></td></tr>`);
+        }
+      });
+    }
+    function updateViewCounts() {
+      const counts = { incoming:0, attention:0, approval:0, published:0 };
+      $$("#listingRows tr").forEach(row => { counts[row.dataset.view] = (counts[row.dataset.view] || 0) + 1; });
+      $$(".tab[data-view]").forEach(tab => { const count = $(".count", tab); if (count) count.textContent = counts[tab.dataset.view] || 0; });
+      $$(".kpi[data-view]").forEach(kpi => { const value = $(".kpi-value", kpi); if (value) value.textContent = counts[kpi.dataset.view] || 0; });
+    }
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      $("button,input,select", modal)?.focus();
+    }
+    function closeModal(modal) {
+      modal.classList.remove("open");
+      if (!$(".modal-backdrop.open")) document.body.style.overflow = "";
+    }
+    function setView(view) {
+      activeView = view;
+      $$('[data-view]').forEach(node => node.classList.toggle("active", node.dataset.view === view));
+      filterRows();
+    }
+    function filterRows() {
+      const query = $("#searchInput").value.trim().toLowerCase();
+      const store = $("#storeFilter").value;
+      const result = $("#resultFilter").value;
+      const from = $("#dateFrom").value;
+      const to = $("#dateTo").value;
+      let visible = 0;
+      $$("#listingRows tr").forEach(row => {
+        const match = row.dataset.view === activeView && (!query || row.dataset.search.includes(query)) && (!store || row.dataset.store.includes(store)) && (!result || row.dataset.result === result) && (!from || row.dataset.date >= from) && (!to || row.dataset.date <= to);
+        row.hidden = !match;
+        if (match) visible++;
+      });
+      $("#resultCount").textContent = `${visible} record${visible === 1 ? "" : "s"}`;
+      $(".page-summary").textContent = `Page 1 of 1 - Showing ${visible ? `1-${visible}` : "0"} of ${visible} source checks`;
+      $("#tableWrap table").style.display = visible ? "table" : "none";
+      $("#emptyState").classList.toggle("visible", !visible);
+    }
+    function setDetailTab(tab) {
+      $$('[data-detail-tab]').forEach(button => button.classList.toggle("active", button.dataset.detailTab === tab));
+      $$('[data-detail-pane]').forEach(pane => pane.classList.toggle("active", pane.dataset.detailPane === tab));
+    }
+    function toggleMenu(button, menu) {
+      const next = !menu.classList.contains("open");
+      $$(".menu.open").forEach(item => item.classList.remove("open"));
+      menu.classList.toggle("open", next);
+      button.setAttribute("aria-expanded", String(next));
+    }
+    function setColumnVisible(column, visible) {
+      $$(`[data-column-cell="${column}"]`).forEach(cell => { cell.hidden = !visible; });
+    }
+    function populateDetail(row) {
+      const modal = $("#detailModal");
+      const vendor = $(".vendor strong", row)?.textContent || "Vendor source";
+      const initials = $(".vendor .avatar", row)?.textContent || vendor.slice(0, 2).toUpperCase();
+      const source = row.dataset.source || $(".vendor small", row)?.textContent || "Vendor source";
+      const date = row.dataset.dateLabel || $('[data-column-cell="added"]', row)?.childNodes[0]?.textContent?.trim() || "Date not recorded";
+      const stores = $$(".store", row).map(store => store.textContent).join(", ") || "No store selected";
+      const result = row.dataset.result || "In progress";
+      const view = row.dataset.view || "incoming";
+      const styles = Number($('[data-column-cell="styles"]', row)?.textContent) || 0;
+      const variants = Number($('[data-column-cell="variants"]', row)?.textContent) || 0;
+      const needsAttention = view === "attention" ? Math.min(styles, Math.max(1, styles % 5)) : 0;
+      const alreadyListed = Math.max(0, styles - needsAttention);
+      const styleBase = 55000 + styles * 17 + variants;
+      const statusBadge = $(".modal-header .badge", modal);
+      $("#detailTitle").textContent = vendor;
+      $(".modal-header .avatar", modal).textContent = initials;
+      $(".modal-title p", modal).textContent = `${source} · Added ${date} · ${stores}`;
+      statusBadge.textContent = result;
+      statusBadge.className = `badge ${result === "Published" ? "success" : result === "Needs your help" ? "warning" : result === "Awaiting approval" ? "approval" : "info"}`;
+      const messages = {
+        incoming:"Viktor is checking this source now. You can close the window and return later.",
+        attention:"This source needs a quick human decision before the listing workflow can continue.",
+        approval:"The publishing plan is ready. Review the proposed product and store changes before approval.",
+        published:"Publishing is complete and the selected Shopify stores have been verified."
+      };
+      $("[data-detail-pane='results'] .callout", modal).textContent = messages[view] || messages.incoming;
+
+      const currentStep = Number(row.dataset.step) || ({ incoming:3, attention:5, approval:6, published:8 }[view] || 3);
+      $$(".workflow .step", modal).forEach((step, index) => {
+        const number = index + 1;
+        step.classList.toggle("done", view === "published" || number < currentStep);
+        step.classList.toggle("current", view !== "published" && number === currentStep);
+      });
+
+      $("[data-modal-stat='checked']", modal).textContent = styles;
+      $("[data-modal-stat='listed']", modal).textContent = alreadyListed;
+      $("[data-modal-stat='attention']", modal).textContent = needsAttention;
+      $("[data-modal-count='drafts']", modal).textContent = view === "attention" ? needsAttention : view === "approval" ? styles : 0;
+      $("[data-modal-count='publish']", modal).textContent = view === "published" ? styles : view === "approval" ? styles : 0;
+
+      $("[data-modal-list='opportunities']", modal).innerHTML = `<li class="product"><div class="product-meta"><strong>SKU ${styleBase}-BLK-06</strong><small>${view === "published" ? "Verified on Shopify" : "No exact Shopify match"} · ${Math.max(2, variants % 12)} available</small></div><button class="btn small">${view === "published" ? "View live" : "Add to drafts"}</button></li><li class="product"><div class="product-meta"><strong>SKU ${styleBase + 6}-RED-08</strong><small>${view === "attention" ? "Possible match found · review required" : "Store and inventory match confirmed"}</small></div><button class="btn small">${view === "attention" ? "Review" : "View"}</button></li>`;
+      $("[data-modal-list='sources']", modal).innerHTML = `<li><div><strong>${source}</strong><small>Primary source · ${styles} styles found</small></div><span class="badge success">Synced</span></li><li><div><strong>${vendor} vendor record</strong><small>${stores} · ${variants} variants</small></div><span class="badge info">Linked</span></li>`;
+      $("[data-modal-list='drafts']", modal).innerHTML = `<li class="product"><div class="product-meta"><strong>${vendor} Evening Gown · Style ${styleBase}</strong><small>${view === "attention" ? "Missing materials, approved price, and target store" : "Product details extracted from the source"}</small></div><button class="btn small">${view === "attention" ? "Edit details" : "View details"}</button></li><li class="product"><div class="product-meta"><strong>${vendor} Ruffle Dress · Style ${styleBase + 6}</strong><small>${view === "attention" ? "Missing description and image approval" : "Ready for the selected stores"}</small></div><button class="btn small">${view === "attention" ? "Edit details" : "View details"}</button></li>`;
+      $("[data-modal-draft-message]", modal).textContent = view === "attention" ? "Complete the missing fields below. Saved changes invalidate any earlier publishing plan." : view === "published" ? "These are the product records used for the completed publication." : "Review the extracted product details for this source check.";
+
+      const publishState = {
+        incoming:["Shopify check is still running", "Viktor is comparing the extracted products with Shopify before a plan can be prepared.", "View current check", true],
+        attention:["Product details are not complete", "Resolve the highlighted information before preparing the publishing plan.", "Complete product details", true],
+        approval:["Publishing plan is ready", `${styles} products are ready for ${stores}. Review the plan before publishing.`, "Approve and publish", false],
+        published:["Products are live", `${styles} products and ${variants} variants were published and verified for ${stores}.`, "Open verification report", false]
+      }[view];
+      $("[data-modal-publish-title]", modal).textContent = publishState[0];
+      $("[data-modal-publish-copy]", modal).textContent = publishState[1];
+      const publishAction = $("[data-modal-publish-action]", modal);
+      publishAction.textContent = publishState[2];
+      publishAction.disabled = publishState[3];
+      publishAction.style.opacity = publishState[3] ? ".5" : "1";
+
+      const viewRows = $$(`#listingRows tr[data-view="${view}"]`);
+      $("[data-modal-position]", modal).textContent = `${viewRows.indexOf(row) + 1} of ${viewRows.length} · ${styles} styles · ${variants} variants`;
+      const primary = $("[data-modal-primary]", modal);
+      const primaryState = {
+        incoming:["View current check", "results"],
+        attention:["Complete product details", "drafts"],
+        approval:["Review publishing plan", "publish"],
+        published:["View live verification", "publish"]
+      }[view];
+      primary.textContent = primaryState[0];
+      primary.dataset.detailTarget = primaryState[1];
+      setDetailTab(view === "attention" ? "drafts" : view === "approval" || view === "published" ? "publish" : "results");
+    }
+
+    seedDummyRows();
+    Object.keys(workflowRows).forEach(view => {
+      if ($$( `#listingRows tr[data-view="${view}"]` ).length !== 45) throw new Error(`${view} requires exactly 45 dummy rows`);
+    });
+    updateViewCounts();
+    $$('[data-open]').forEach(node => node.addEventListener("click", event => { event.stopPropagation(); if (node.matches("tr")) populateDetail(node); openModal(node.dataset.open); }));
+    $$('[data-close]').forEach(button => button.addEventListener("click", () => closeModal(button.closest(".modal-backdrop"))));
+    $$(".modal-backdrop").forEach(backdrop => backdrop.addEventListener("mousedown", event => { if (event.target === backdrop) closeModal(backdrop); }));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") { const open = $(".modal-backdrop.open"); if (open) closeModal(open); } });
+    $$('[data-view]').forEach(button => button.addEventListener("click", () => setView(button.dataset.view)));
+    ["#searchInput","#storeFilter","#resultFilter","#dateFrom","#dateTo"].forEach(selector => $(selector).addEventListener("input", filterRows));
+    $$('[data-detail-tab]').forEach(button => button.addEventListener("click", () => setDetailTab(button.dataset.detailTab)));
+    $$('[data-detail-target]').forEach(button => button.addEventListener("click", () => setDetailTab(button.dataset.detailTarget)));
+    let sourceMode = "browse";
+    const syncSourceInputs = () => {
+      const type = $("#sourceType").value;
+      const hasMode = type === "upload" || type === "image";
+      $("#sourceModeWrap").hidden = !hasMode;
+      const activeInput = type === "freshdesk" ? "freshdesk" : sourceMode === "link" ? "link" : "file";
+      $$('[data-source-input]').forEach(field => {
+        const active = field.dataset.sourceInput === activeInput;
+        field.hidden = !active;
+        const input = field.querySelector("input");
+        if (input) input.required = active;
+      });
+      const image = type === "image";
+      $("#sourceFileTitle").textContent = image ? "Choose the image file" : "Choose the source file";
+      $("#sourceFileHelp").textContent = image ? "PNG, JPG, or WebP · maximum 25 MB" : "CSV, Excel, or PDF · maximum 25 MB";
+      $("#sourceFile").accept = image ? ".png,.jpg,.jpeg,.webp" : ".csv,.xls,.xlsx,.pdf";
+      $("#sourceLinkLabel").textContent = image ? "Google Drive image link" : "Google Sheet or Google Drive file link";
+      $("#sourceLink").placeholder = image ? "https://drive.google.com/file/d/.../view" : "https://docs.google.com/spreadsheets/d/... or Google Drive file link";
+      $("#sourceLinkHelp").textContent = image ? "Make sure anyone with the link can view the image." : "Make sure “Anyone with the link can view” is enabled so Viktor can read the file.";
+    };
+    $$('[data-source-mode]').forEach(button => button.addEventListener("click", () => {
+      sourceMode = button.dataset.sourceMode;
+      $$('[data-source-mode]').forEach(item => item.classList.toggle("active", item === button));
+      syncSourceInputs();
+    }));
+    $("#sourceType").addEventListener("change", () => { sourceMode = "browse"; $$('[data-source-mode]').forEach(button => button.classList.toggle("active", button.dataset.sourceMode === "browse")); syncSourceInputs(); });
+    $$(".window-switch button").forEach(button => button.addEventListener("click", () => { $$(".window-switch button").forEach(item => item.classList.toggle("active", item === button)); }));
+    $("#themeBtn").addEventListener("click", () => { document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; });
+    $("#refreshBtn").addEventListener("click", event => { $("svg", event.currentTarget).animate([{transform:"rotate(0)"},{transform:"rotate(360deg)"}],{duration:500}); });
+    $("#columnsBtn").addEventListener("click", event => { event.stopPropagation(); toggleMenu(event.currentTarget, $("#columnsMenu")); });
+    $("#exportBtn").addEventListener("click", event => { event.stopPropagation(); toggleMenu(event.currentTarget, $("#exportMenu")); });
+    $$(".menu").forEach(menu => menu.addEventListener("click", event => event.stopPropagation()));
+    document.addEventListener("click", () => $$(".menu.open").forEach(menu => menu.classList.remove("open")));
+    $$("[data-column]").forEach(input => input.addEventListener("change", () => setColumnVisible(input.dataset.column, input.checked)));
+    $("#resetColumns").addEventListener("click", () => { $$("[data-column]").forEach(input => { input.checked = true; setColumnVisible(input.dataset.column, true); }); });
+    $("#datePreset").addEventListener("change", event => { const custom = event.target.value === "custom"; $("#customDates").hidden = !custom; if (!custom) { $("#dateFrom").value = ""; $("#dateTo").value = ""; filterRows(); } });
+    $("#downloadCsv").addEventListener("click", () => {
+      const rows = $$("#listingRows tr").filter(row => !row.hidden).map(row => $$('td', row).slice(1, -1).map(cell => `"${cell.innerText.trim().replaceAll('"', '""')}"`).join(","));
+      const csv = ["Vendor,Result,Stores,Styles,Variants,Owner,Added,Next action", ...rows].join("\n");
+      const url = URL.createObjectURL(new Blob([csv], { type:"text/csv" }));
+      const link = document.createElement("a"); link.href = url; link.download = "listing-source-checks.csv"; link.click(); URL.revokeObjectURL(url);
+      $("#exportMenu").classList.remove("open");
+    });
+    $("#intakeForm").addEventListener("submit", event => { event.preventDefault(); closeModal($("#intakeModal")); alert("Prototype only: the production page will start the Viktor source check here."); });
+    syncSourceInputs();
+    if (location.href.includes("modal=source")) openModal("intakeModal");
+    filterRows();
+  </script>
+</body>
+</html>

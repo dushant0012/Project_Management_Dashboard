@@ -1,0 +1,170 @@
+{
+  "_about": "Snapshot of the Email Communication board (claude.ai artifact PHQMEbuRauUvJukosmUZjZ: audit findings + flow and campaign plans), taken 2026-11-30 so the Email Marketing page can show what the board knows. 'match' links an item to a Klaviyo campaign/flow by name; items without a match become their own row. Owners follow the board: Email bot = technical, Shweta = design, Farzan = approval.",
+  "items": [
+    {
+      "id": "tdo-cart", "store": "TDO", "group": "flows", "name": "Abandoned Cart (cart reminder)", "state": "Broken",
+      "findings": [{"label": "Sends no emails", "severity": "problem", "why": "It sends 0 emails while 600–900 carts a week get no reminder. This is the biggest money leak in email."}],
+      "review": {"verdict": "Broken — fix first", "next": "Rebuild on the working cart event as a draft, test with a real cart, then turn on after Farzan's Yes."},
+      "task": {"title": "TDO abandoned cart: rebuild", "owner": "bot:email-bot", "approval": "Farzan", "priority": "Urgent", "due_in": 2,
+        "steps": ["Build on the working cart event, as a draft", "Test with a real cart", "Turn on after Farzan's Yes"]}
+    },
+    {
+      "id": "tdo-aos", "store": "TDO", "group": "flows", "match": ["Active on Site - Flow"],
+      "findings": [{"label": "Made $0 last week", "severity": "problem", "why": "One of the top TDO flows (about $12.6K total). A sudden $0 usually means a broken trigger or tracking."}],
+      "review": {"next": "Check recent sends and the trigger before anything else."},
+      "task": {"title": "TDO Active on Site: find why $0", "owner": "bot:email-bot", "priority": "Urgent", "due_in": 1,
+        "steps": ["Check recent sends and the trigger", "Fix and report on this task"]}
+    },
+    {
+      "id": "tdo-allshop", "store": "TDO", "group": "flows", "match": ["Joined 'All Shopify'"],
+      "findings": [{"label": "Sales dropped from $3,357 to about $81 a week", "severity": "problem", "why": "It was our second-best welcome flow. Check the skip filter before turning anything off."}],
+      "task": {"title": "TDO 'All Shopify' welcome: fix sales drop", "owner": "bot:email-bot", "priority": "High", "due_in": 3,
+        "steps": ["Compare filters and emails before and after the drop", "Check the skip filter before turning anything off", "Fix as a draft and report"]}
+    },
+    {
+      "id": "tdo-browse", "store": "TDO", "group": "flows", "match": ["Browse Abandonment Series"],
+      "findings": [
+        {"label": "Email 4: 'GRADUATION DRESSES' link is broken", "severity": "problem", "why": "Live flow with about 4,700 browse emails in 30 days. Clicks on that link go nowhere."},
+        {"label": "Shows fixed dresses, not the one viewed", "severity": "attention", "why": "Fixed dresses can show the same dress twice. The catalog is synced now, so the block can be dynamic."}
+      ],
+      "task": {"title": "Browse emails: fix the broken link and show the viewed dress", "owner": "Shweta", "priority": "High", "due_in": 2,
+        "steps": ["Fix the 'GRADUATION DRESSES' link in Email 4", "Switch the product block to dynamic (viewed dress)", "Send a test and check every link"]}
+    },
+    {
+      "id": "tdo-bis", "store": "TDO", "group": "flows", "match": ["Back In Stock"],
+      "findings": [{"label": "Shows fixed dresses, one sold out", "severity": "attention", "why": "Rule: check price, stock and link of every product. Swap to in-stock picks or a dynamic block."}],
+      "task": {"title": "Back In Stock: swap to in-stock picks or a dynamic block", "owner": "Shweta", "priority": "Medium", "due_in": 4,
+        "steps": ["Check price, stock and link of every product", "Swap sold-out dresses for in-stock picks, or use a dynamic block"]}
+    },
+    {
+      "id": "tdo-sunset", "store": "TDO", "group": "flows", "match": ["Sunset Flow"],
+      "findings": [
+        {"label": "No unsubscribe link in the email body", "severity": "problem", "why": "CAN-SPAM needs an unsubscribe link in every marketing email."},
+        {"label": "Removes people who still open", "severity": "attention", "why": "We lose readers we could still sell to."}
+      ],
+      "task": {"title": "Sunset flow: add unsubscribe link, stop removing openers", "owner": "bot:email-bot", "priority": "High", "due_in": 2,
+        "steps": ["Add an unsubscribe link to the body of every sunset email", "Change the filter so people who opened in 90 days are kept"]}
+    },
+    {
+      "id": "tdo-pricedrop", "store": "TDO", "group": "flows", "name": "Price drop + Winback flows", "state": "Ready, not live",
+      "findings": [{"label": "Finished but not turned on", "severity": "attention", "why": "Price drops stack well with holiday prices. Both flows are built and checked."}],
+      "review": {"verdict": "Ready — waiting for a Yes", "next": "Last check of filters and Smart Sending, then turn on after Farzan's Yes."},
+      "task": {"title": "TDO price-drop + winback: go live", "owner": "Farzan", "priority": "High", "due_in": 1,
+        "steps": ["Last check of filters and Smart Sending", "Farzan says Yes", "Turn both flows on"]}
+    },
+    {
+      "id": "tdo-ebf", "store": "TDO", "group": "campaigns", "name": "Early Black Friday (draft)", "state": "Draft",
+      "findings": [{"label": "Wrong main link, old date, no trust bar", "severity": "problem", "why": "Shoppers clicking 'Black Friday deals' land on prom only."}],
+      "review": {"verdict": "Draft — fix before sending", "next": "Fix the main link and date, add the trust bar, then send to subscribers only after Farzan's Yes."},
+      "task": {"title": "TDO Early Black Friday: fix draft and send", "owner": "Shweta", "approval": "Farzan", "priority": "Urgent", "due_in": 1,
+        "steps": ["Point the main button to the Black Friday collection", "Update the date and add the trust bar", "Final check of prices, stock and links", "Send to subscribers only after Farzan's Yes"]}
+    },
+    {
+      "id": "tdo-bfcm", "store": "TDO", "group": "campaigns", "name": "Black Friday + Cyber Monday emails", "state": "Not built",
+      "findings": [{"label": "Not sent yet", "severity": "problem", "why": "Biggest sales week of the year. Last year's best TDO sends made $9–13K each."}],
+      "review": {"verdict": "Missing — biggest money at stake", "next": "Copy the Early Black Friday layout with a new subject and banner, subscribers only."},
+      "task": {"title": "TDO Black Friday + Cyber Monday emails", "owner": "Shweta", "approval": "Farzan", "priority": "Urgent", "due_in": 1,
+        "steps": ["Copy the Early Black Friday layout", "New subject and banner text", "Subscribers only, no 'Draft' in the name", "Send after Farzan's Yes"]}
+    },
+    {
+      "id": "tdo-glamour", "store": "TDO", "group": "campaigns", "name": "Holiday Glamour (draft)", "state": "Draft",
+      "findings": [{"label": "Main links go to an empty search, old social links", "severity": "attention", "why": "A blank search page loses the click. All 10 dresses are live and prices match the site."}],
+      "task": {"title": "Holiday Glamour draft: fix links", "owner": "Shweta", "priority": "Medium", "due_in": 4,
+        "steps": ["Point main links to the holiday collection", "Update the footer social links"]}
+    },
+    {
+      "id": "tdo-bestsellers", "store": "TDO", "group": "campaigns", "name": "Holiday Best-Sellers (draft)", "state": "Draft",
+      "findings": [{"label": "Mostly ready, 3 small fixes", "severity": "attention", "why": "Designer name under each dress, trust bar on every email, no 'DRAFT' in sent names."}],
+      "review": {"verdict": "Almost ready", "next": "Three small fixes, then it can go out."},
+      "task": {"title": "Holiday Best-Sellers draft: 3 small fixes", "owner": "Shweta", "priority": "Medium", "due_in": 3,
+        "steps": ["Add the designer name under each dress", "Add the trust bar", "Remove 'DRAFT' from the campaign name"]}
+    },
+    {
+      "id": "tdo-weekly", "store": "TDO", "group": "campaigns", "name": "Weekly '$ & under' email (December)", "state": "Planned",
+      "findings": [{"label": "Not scheduled yet", "severity": "attention", "why": "'$ & under' is our best kind of email ($5,418 from one IA send)."}],
+      "review": {"verdict": "Planned — our best email type", "next": "Draft each Monday, post a preview, send Tuesday after Farzan's Yes."},
+      "task": {"title": "Weekly '$ & under' email: set up December", "owner": "bot:email-bot", "approval": "Farzan", "priority": "Medium", "due_in": 3,
+        "steps": ["Draft Monday and post a preview on the task", "Send Tuesday after Farzan's Yes"]}
+    },
+    {
+      "id": "tdo-account", "store": "TDO", "group": "account", "name": "TDO Klaviyo account", "state": "Live",
+      "findings": [
+        {"label": "Email brings only 0–12% of TDO sales", "severity": "problem", "why": "Healthy stores get 20–30% from email. Main gap: too few campaigns and a broken cart flow."},
+        {"label": "Non-subscribers in every campaign", "severity": "problem", "why": "Spam complaints from them can push all TDO email, even order emails, into spam."},
+        {"label": "Smart Sending off, SMS quiet hours off", "severity": "problem", "why": "People can get too many emails, and texts at night are a legal risk."},
+        {"label": "Too few campaigns", "severity": "attention", "why": "Only 1 campaign Nov 8–24 (target 2 a week). Campaign sales fell 53%."},
+        {"label": "A '(Draft)' campaign got sent again", "severity": "attention", "why": "Draft names that go out make tracking messy and suggest sends happen before review."},
+        {"label": "Old footer social links in 13 of 25 flow emails", "severity": "attention", "why": "Fix once in the shared footer block."},
+        {"label": "Near the 30,000 profile cap", "severity": "attention", "why": "Over 30,000 costs about $50 a month more."}
+      ],
+      "good": ["Spam and bounce rates are healthy.", "Duplicate reminders and double back-in-stock flows were fixed."],
+      "review": {"verdict": "Under-used — email should bring 20–30% of sales", "next": "Send 2 campaigns a week to subscribers only, fix the cart flow, and turn on Smart Sending."},
+      "task": {"title": "TDO account: subscribers-only sends + Smart Sending", "owner": "bot:email-bot", "approval": "Farzan", "priority": "High", "due_in": 2,
+        "steps": ["Make every campaign go to subscribers only", "Turn on Smart Sending and SMS quiet hours", "Fix the shared footer social links", "Plan 2 campaigns a week"]}
+    },
+    {
+      "id": "kos-welcome", "store": "KOS", "group": "flows", "name": "Welcome (old) → Welcome v2", "state": "Live",
+      "findings": [{"label": "Old welcome: 522 sent, 0 orders", "severity": "problem", "why": "New subscribers are the easiest buyers. Welcome v2's code is fixed."}],
+      "review": {"verdict": "Not earning — swap to v2", "next": "Turn on Welcome v2 and turn off the old welcome at the same time."},
+      "task": {"title": "KOS welcome: swap old for v2", "owner": "bot:email-bot", "approval": "Farzan", "priority": "High", "due_in": 2,
+        "steps": ["Check v2 code and links", "Farzan says Yes", "Swap both at the same time"]}
+    },
+    {
+      "id": "kos-bf", "store": "KOS", "group": "campaigns", "name": "Black Friday 20% off select styles", "state": "In progress",
+      "findings": [{"label": "Waiting for a Yes to send", "severity": "attention", "why": "20% off 12 gowns with code BF20. Code and collection are made."}],
+      "review": {"verdict": "Nearly ready", "next": "Finish the draft from the KOS 20% template, live banner text, then send after Farzan's Yes."},
+      "task": {"title": "KOS Black Friday 20% email", "owner": "Shweta", "approval": "Farzan", "priority": "High", "due_in": 1,
+        "steps": ["Finish the draft from the KOS 20% template", "Banner text live, not in a picture", "Post a preview on the task", "Send after Farzan's Yes"]}
+    },
+    {
+      "id": "kos-account", "store": "KOS", "group": "account", "name": "KOS email account", "state": "Live",
+      "findings": [{"label": "Flows show 'runs had errors'", "severity": "attention", "why": "Some shoppers may not get these emails."}],
+      "good": ["Welcome discount code was fixed."],
+      "task": {"title": "KOS flows: clear 'runs had errors'", "owner": "bot:email-bot", "priority": "Medium", "due_in": 4,
+        "steps": ["Open each flow with errors and read the error", "Fix and re-run", "Report what was wrong"]}
+    },
+    {
+      "id": "ia-account", "store": "IA", "group": "account", "name": "IA Klaviyo account", "state": "Ending",
+      "findings": [
+        {"label": "About 1,700 subscribers missing in Shopify", "severity": "problem", "why": "They stop getting emails when IA Klaviyo is cancelled (renews Nov 30, $325)."},
+        {"label": "2 SPF records", "severity": "problem", "why": "Two SPF records can make email checks fail, so mail lands in spam."}
+      ],
+      "good": ["Old and new flows no longer double-send.", "Sender address now matches the website."],
+      "review": {"verdict": "Urgent — move before renewal", "next": "Match both lists, import the missing subscribers into Shopify, then cancel Klaviyo."},
+      "task": {"title": "IA: move list to Shopify before renewal", "owner": "bot:email-bot", "approval": "Farzan", "priority": "Urgent", "due_in": 1,
+        "steps": ["Export and compare both lists", "Prepare the import file and remove bots", "Fix the duplicate SPF record", "Farzan cancels IA Klaviyo"]}
+    },
+    {
+      "id": "ia-bf", "store": "IA", "group": "campaigns", "name": "Black Friday '$ & under'", "state": "Planned",
+      "findings": [{"label": "Not built yet", "severity": "attention", "why": "'$39 & Under' was our best email ($5,418 from one IA send)."}],
+      "task": {"title": "IA Black Friday '$ & under' email", "owner": "Shweta", "approval": "Farzan", "priority": "High", "due_in": 2,
+        "steps": ["Use the '$ & under' skill", "In-stock dresses only", "Send after Farzan's Yes"]}
+    },
+    {
+      "id": "wdo-bf", "store": "WDO", "group": "campaigns", "name": "Black Friday '$ & under'", "state": "Planned",
+      "findings": [{"label": "Not built yet", "severity": "attention", "why": "Same '$ & under' format that made $5,418 on IA."}],
+      "task": {"title": "WDO Black Friday '$ & under' email", "owner": "Shweta", "approval": "Farzan", "priority": "High", "due_in": 2,
+        "steps": ["Use the '$ & under' skill", "In-stock dresses only", "Send from Shopify after Farzan's Yes"]}
+    },
+    {
+      "id": "wdo-account", "store": "WDO", "group": "account", "name": "WDO email account", "state": "Live",
+      "findings": [],
+      "good": ["Old flows that were double-sending are off.", "Welcome discount code was fixed."],
+      "review": {"verdict": "Healthy — nothing urgent", "next": "Add a weekly '$ & under' email in December."}
+    },
+    {
+      "id": "uk-welcome", "store": "UK", "group": "flows", "name": "Welcome email", "state": "Missing",
+      "findings": [{"label": "UK has no welcome email", "severity": "attention", "why": "New UK subscribers get nothing after signing up."}],
+      "review": {"verdict": "Missing — easy win", "next": "Copy the TDO welcome as a draft and turn on after Farzan's Yes."},
+      "task": {"title": "UK welcome email", "owner": "bot:email-bot", "approval": "Farzan", "priority": "Medium", "due_in": 5,
+        "steps": ["Copy the TDO welcome", "Build as a draft", "Turn on after Farzan's Yes"]}
+    },
+    {
+      "id": "uk-account", "store": "UK", "group": "account", "name": "UK email account", "state": "Live",
+      "findings": [{"label": "Email setup never fully checked", "severity": "attention", "why": "We don't know what UK shoppers get beyond the 2 checkout flows."}],
+      "good": ["The double checkout flow was fixed."],
+      "task": {"title": "UK: full email setup check", "owner": "bot:email-bot", "priority": "Medium", "due_in": 5,
+        "steps": ["List every live flow and campaign", "Check links, codes and sender", "Report what's missing"]}
+    }
+  ]
+}

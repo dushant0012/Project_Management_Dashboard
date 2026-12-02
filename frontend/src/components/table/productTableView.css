@@ -1,0 +1,286 @@
+.product-table-view table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.product-table-view thead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgb(var(--bg2));
+}
+
+.product-table-view th {
+  background: rgb(var(--bg2));
+  border-bottom: 2px solid rgb(var(--border));
+  text-align: center;
+}
+
+.product-table-view tbody>tr {
+  height: 52px;
+}
+
+.product-table-view tbody>tr>td {
+  border-bottom: 1px solid rgb(var(--border) / .5);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.product-table-view tbody>tr:hover {
+  background: rgb(var(--bg3) / .4);
+}
+
+.product-table-view th .tc-pill {
+  background-image: none;
+  border-radius: 6px;
+}
+
+.product-table-view tbody>tr>td.sticky {
+  background: rgb(var(--bg2));
+}
+
+.product-table-view th,
+.product-table-view td {
+  border-left-width: 0;
+  border-right-width: 0;
+}
+
+.product-table-view th [data-column-header-content] {
+  min-height: 24px;
+}
+
+.product-table-view th .shared-column-header-pill {
+  justify-content: center;
+}
+
+.product-table-view tbody>tr>td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.wholesale-oos-page .product-table-view tbody>tr>td {
+  padding: 12px;
+}
+
+.security-logs-table :is(th, td) {
+  padding-inline: 12px;
+  vertical-align: middle;
+}
+
+.security-logs-table td button[aria-haspopup] {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr) 13px;
+  column-gap: 8px;
+  padding-inline: 10px;
+}
+
+.security-logs-table td button[aria-haspopup] > span {
+  grid-column: 2;
+  text-align: center;
+}
+
+.security-logs-table td :is(input, textarea, [contenteditable="true"]) {
+  text-align: center;
+}
+
+
+/* Sheet content must never dictate the report's column geometry. */
+.product-table-fit {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.product-table-fit table[data-fixed-columns] {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  table-layout: fixed !important;
+}
+
+.product-table-fit col {
+  width: auto !important;
+}
+
+.product-table-fit col:first-child {
+  width: 72px !important;
+}
+
+.product-table-fit th,
+.product-table-fit td {
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding-left: 8px;
+  padding-right: 8px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.product-table-fit td input:not([type="radio"]):not([type="checkbox"]) {
+  min-width: 0 !important;
+  max-width: 100%;
+  width: 100%;
+  text-align: center;
+}
+
+.product-table-fit td>span,
+.product-table-fit td>a {
+  max-width: 100% !important;
+  text-align: center;
+}
+
+.product-table-fit td>span.block {
+  margin-inline: auto;
+}
+
+.product-table-fit th [data-column-header-content] {
+  padding-right: 0;
+}
+
+.product-table-fit th .shared-column-header-pill {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding-left: 5px;
+  padding-right: 5px;
+  gap: 2px;
+}
+
+.product-table-fit th [data-column-header-label],
+.product-table-fit th [data-column-header-label]>div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.product-table-fit th [data-column-header-label] .tc-pill {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.stylehub-asset-table th .shared-column-header-pill [data-column-header-label] span[class*="ring-inset"] {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000;
+  white-space: nowrap;
+}
+
+.stylehub-asset-table th [data-column-header-label] button {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tdo-loading-boundary.stylehub-table-boundary {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  height: 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stylehub-table-boundary>.tdo-loading-content {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  height: 0;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stylehub-asset-table th .shared-column-header-pill {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.stylehub-asset-table th .shared-column-header-pill [data-column-header-label] {
+  align-items: center;
+}
+
+.stylehub-asset-table th .shared-column-header-pill [data-column-header-label] :is(button, span[class*="ring-inset"], .tc-pill) {
+  height: auto;
+  min-height: 0;
+  padding-block: 0;
+  font-size: 10px;
+  line-height: 14px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stylehub-table-footer>div {
+  border-top: 0;
+  padding: 0;
+}
+
+.reviews-shared-table col:first-child {
+  width: auto !important;
+}
+
+.risky-orders-table th .shared-column-header-pill {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.risky-orders-table th :is(.truncate, .line-clamp-1, .line-clamp-2) {
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+  white-space: normal;
+}
+
+.risky-orders-table th [data-column-header-label] {
+  overflow: visible;
+  max-width: none;
+}
+
+/* Keep the Images sheet readable as browser zoom reduces available space.
+   The surrounding region owns horizontal scrolling, not the whole page. */
+.stylehub-asset-table table[data-fixed-columns] {
+  min-width: var(--asset-table-min-width, 1392px) !important;
+}
+
+.stylehub-asset-table td {
+  overflow-wrap: anywhere;
+}
+
+.stylehub-asset-table td>button {
+  max-width: 100%;
+}
+
+.stylehub-asset-table th [data-column-header-label] .tc-pill {
+  white-space: nowrap;
+}
+
+/* Use the shared measured column widths instead of equal-width fit overrides.
+   Palette, drag grip, label and sort arrow must all fit inside each pill. */
+.stylehub-asset-table th .shared-column-header-pill {
+  width: max-content;
+  max-width: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.stylehub-asset-table th [data-column-header-label],
+.stylehub-asset-table th [data-column-header-label] button {
+  max-width: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.stylehub-asset-table td {
+  min-width: 0;
+  padding-inline: 8px;
+}
+
+.stylehub-asset-table td input {
+  max-width: 100%;
+}

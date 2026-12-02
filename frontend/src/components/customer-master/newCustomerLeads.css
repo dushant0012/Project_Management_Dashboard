@@ -1,0 +1,125 @@
+/* Leads and its portalled popup, in the SAME palette as the Overview sheet
+   (`HEADER_TONE` in CustomerMasterPage.tsx), so the two tabs read as one
+   dashboard. The tone NAMES are unchanged — markup keeps saying
+   data-lead-tone="blue" etc. — only what each name paints was remapped:
+     blue -> indigo, teal -> sky, green -> emerald, gold -> amber,
+     terracotta -> rose.
+   Light: 50 fill / 300 border / 700 text. Dark: 500 at 15% fill, 40% border,
+   300 text — the exact recipe the Overview's header pills use. */
+.new-customer-leads {
+  --lead-surface: #ffffff;
+  --lead-ink: rgb(var(--text));
+}
+.dark .new-customer-leads {
+  --lead-surface: rgb(var(--bg2));
+}
+
+.new-customer-leads [data-lead-tone="blue"]       { --t50: #eef2ff; --t200: #c7d2fe; --t300: #a5b4fc; --t500: 99 102 241; --t700: #4338ca; }
+.new-customer-leads [data-lead-tone="teal"]       { --t50: #f0f9ff; --t200: #bae6fd; --t300: #7dd3fc; --t500: 14 165 233; --t700: #0369a1; }
+.new-customer-leads [data-lead-tone="green"]      { --t50: #ecfdf5; --t200: #a7f3d0; --t300: #6ee7b7; --t500: 16 185 129; --t700: #047857; }
+.new-customer-leads [data-lead-tone="gold"]       { --t50: #fffbeb; --t200: #fde68a; --t300: #fcd34d; --t500: 245 158 11; --t700: #b45309; }
+.new-customer-leads [data-lead-tone="terracotta"] { --t50: #fff1f2; --t200: #fecdd3; --t300: #fda4af; --t500: 244 63 94;  --t700: #be123c; }
+
+.new-customer-leads [data-lead-tone] {
+  --lead-fill: var(--t50);
+  --lead-edge: var(--t200);
+  --lead-text: var(--t700);
+  --lead-tint: var(--t700);
+}
+.dark .new-customer-leads [data-lead-tone] {
+  --lead-fill: rgb(var(--t500) / 0.15);
+  --lead-edge: rgb(var(--t500) / 0.4);
+  --lead-text: var(--t300);
+  --lead-tint: var(--t300);
+}
+
+.new-customer-leads .lead-cell-pill,
+.new-customer-leads .lead-cell-input {
+  color: var(--lead-text);
+  background-color: var(--lead-fill);
+  border-color: var(--lead-edge);
+}
+
+.new-customer-leads .lead-cell-input:placeholder-shown {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.new-customer-leads .lead-cell-input::placeholder {
+  color: rgb(var(--text2));
+  opacity: 1;
+}
+
+.new-customer-leads .lead-cell-input:focus-visible {
+  background-color: var(--lead-surface);
+  border-color: var(--lead-tint);
+  outline: 2px solid color-mix(in srgb, var(--lead-tint) 25%, transparent);
+  outline-offset: 1px;
+}
+
+.new-customer-leads .lead-column-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid var(--t300, var(--lead-edge));
+  border-radius: 6px;
+  background-color: var(--lead-fill);
+  color: var(--lead-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), inset 0 0 0 1px rgb(var(--t500) / 0.15);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dark .new-customer-leads .lead-column-header {
+  border-color: var(--lead-edge);
+}
+
+.new-customer-leads .lead-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: start;
+  gap: 8px;
+}
+
+.new-customer-leads .lead-detail-card {
+  padding: 10px;
+  background-color: rgb(var(--bg2));
+  border-color: rgb(var(--border));
+}
+
+.new-customer-leads .lead-detail-card dt {
+  color: var(--lead-text);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.new-customer-leads .lead-detail-card dd {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.new-customer-leads .lead-section-title,
+.new-customer-leads .lead-action {
+  color: var(--lead-ink);
+}
+
+.new-customer-leads .lead-section-icon {
+  color: var(--lead-ink);
+  background-color: rgb(99 102 241 / 0.1);
+  border-color: rgb(99 102 241 / 0.25);
+}
+
+.new-customer-leads .lead-section-rule {
+  background-color: rgb(var(--border));
+}
+
+.new-customer-leads .lead-tab[aria-selected="true"] {
+  background-color: #4f46e5;
+  color: #ffffff;
+}

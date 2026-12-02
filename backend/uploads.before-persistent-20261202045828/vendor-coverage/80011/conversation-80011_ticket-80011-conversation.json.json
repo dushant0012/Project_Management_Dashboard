@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "review",
+  "generated_at": "2026-10-28T04:55:50.151458+00:00",
+  "source": {
+    "file_id": 3,
+    "vendor": "R&M Richards",
+    "ticket_id": 80011,
+    "attachment_id": "conversation-80011",
+    "filename": "ticket-80011-conversation.json",
+    "sha256": "c58cf0a682104b603e06770252596bfec593c00e0706a4c938655e773ff9b24c",
+    "received_at": "2026-10-14T12:43:45Z"
+  },
+  "mapping": {
+    "method": "viktor",
+    "sheet_name": "Freshdesk conversation",
+    "confidence": 1.0,
+    "warnings": [
+      "Inventory-related conversation has no explicit SKU/style and numeric quantity."
+    ]
+  },
+  "shopify_settings": {
+    "store": "tdo",
+    "inventory_mode": "unknown",
+    "inventory_location_id": null,
+    "vendor_names": [
+      "R&M Richards"
+    ]
+  },
+  "summary": {
+    "source_rows": 0,
+    "records": 0,
+    "changes": 0,
+    "ready_records": 0,
+    "blocked_records": 1,
+    "issue_counts": {
+      "no_actionable_inventory": 1
+    },
+    "work_types": [],
+    "review_reason": "Inventory-related conversation has no explicit SKU/style and numeric quantity.",
+    "conversation_message_count": 1,
+    "source_kind": "conversation"
+  },
+  "records": []
+}

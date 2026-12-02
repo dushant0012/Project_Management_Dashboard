@@ -1,0 +1,466 @@
+<title>Dashboard Team Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a work board. Header with people (whose turn) + progress, tabs, then one expandable row per task with its update thread. */
+:root{
+  --bg:#f5f6f8;--card:#fff;--soft:#eef1f5;--line:#dde2ea;--ink:#18202d;--mute:#5d6878;
+  --brand:#2f47c4;--brand-ink:#fff;--brand-soft:#e7eafb;
+  --todo:#eceff3;--todo-t:#4d5868;--doing:#e3edfb;--doing-t:#1f4f8f;--blocked:#fde8e6;--blocked-t:#a12a1c;
+  --review:#fdf2dd;--review-t:#8a560c;--ok:#e2f4e9;--ok-t:#1c6d40;
+  --dev:#e4f1ef;--dev-t:#12625a;--own:#fdf0dc;--own-t:#8a560c;--cl:#ece8fb;--cl-t:#4b37a8;
+  --f:"IBM Plex Sans",system-ui,-apple-system,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10141b;--card:#171c25;--soft:#1e2430;--line:#2b3341;--ink:#e6e9f0;--mute:#9ba6b6;
+  --brand:#8fa0ff;--brand-ink:#10141b;--brand-soft:#232b4a;
+  --todo:#262d39;--todo-t:#b8c1ce;--doing:#1b2a40;--doing-t:#9cc3f0;--blocked:#3a1c1a;--blocked-t:#ff9a8f;
+  --review:#3a2a12;--review-t:#f3c06b;--ok:#16301f;--ok-t:#7fd8a3;
+  --dev:#13302d;--dev-t:#86d8cc;--own:#3a2a12;--own-t:#f3c06b;--cl:#272046;--cl-t:#b9acff;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10141b;--card:#171c25;--soft:#1e2430;--line:#2b3341;--ink:#e6e9f0;--mute:#9ba6b6;
+  --brand:#8fa0ff;--brand-ink:#10141b;--brand-soft:#232b4a;
+  --todo:#262d39;--todo-t:#b8c1ce;--doing:#1b2a40;--doing-t:#9cc3f0;--blocked:#3a1c1a;--blocked-t:#ff9a8f;
+  --review:#3a2a12;--review-t:#f3c06b;--ok:#16301f;--ok-t:#7fd8a3;
+  --dev:#13302d;--dev-t:#86d8cc;--own:#3a2a12;--own-t:#f3c06b;--cl:#272046;--cl-t:#b9acff;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 72px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:28px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:18px;font-weight:600}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+a{color:var(--brand)}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 13px}
+button:hover{border-color:var(--brand)}
+button.main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+button.warn{color:var(--blocked-t)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+textarea{width:100%;resize:vertical}
+
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sub{color:var(--mute);margin-top:4px;max-width:70ch}
+.people{display:flex;gap:8px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px 5px 5px}
+.who.on{outline:2px solid var(--brand);background:var(--soft)}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.av.dev{background:var(--dev);color:var(--dev-t)}.av.own{background:var(--own);color:var(--own-t)}.av.cl{background:var(--cl);color:var(--cl-t)}
+.n{font-size:12px;font-weight:700;background:var(--brand);color:var(--brand-ink);border-radius:999px;padding:0 8px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.prog{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--ok-t)}
+
+.how{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.how summary{cursor:pointer;font-weight:600}
+.how ol{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+
+.latest{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.lt{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 14px;font-size:14px}
+.lt .w{color:var(--mute);font-size:13px}
+.lt a{cursor:pointer}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border-radius:999px;padding:8px 18px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar input[type=search]{flex:1 1 220px}
+
+.area{display:flex;flex-direction:column;gap:8px}
+.area h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.area h2 span{font-size:13px;font-weight:500;color:var(--mute)}
+.table{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 160px 120px 92px;gap:12px;padding:11px 16px;align-items:center;cursor:pointer;border-top:1px solid var(--line)}
+.table>.row:first-child{border-top:0}
+.row:hover{background:var(--soft)}
+.row.open{background:var(--soft);box-shadow:inset 3px 0 0 var(--brand)}
+.head{cursor:default;background:var(--soft);font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.t{min-width:0}
+.t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t .s{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.star{color:var(--review-t);font-weight:700;font-size:11px;letter-spacing:.04em;margin-right:6px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.st-todo{background:var(--todo);color:var(--todo-t)}.st-doing{background:var(--doing);color:var(--doing-t)}.st-blocked{background:var(--blocked);color:var(--blocked-t)}
+.st-review{background:var(--review);color:var(--review-t)}.st-checked{background:var(--ok);color:var(--ok-t)}.st-no{background:var(--todo);color:var(--todo-t);text-decoration:line-through}
+.turn{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tw-dev{background:var(--dev);color:var(--dev-t)}.tw-own{background:var(--own);color:var(--own-t)}.tw-cl{background:var(--cl);color:var(--cl-t)}
+.pri{font-size:13px;font-weight:600}.p1{color:var(--blocked-t)}.p2{color:var(--review-t)}.p3{color:var(--mute)}
+.upd{font-size:13px;color:var(--mute);white-space:nowrap}
+
+.panel{border-top:1px solid var(--line);padding:18px 20px 22px;background:var(--bg);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:2px}
+.info ol,.info ul{margin:0;padding-left:20px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.thread{display:flex;flex-direction:column;gap:10px;min-width:0}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.msg .w{font-size:12.5px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.msg .x{white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.k-done{border-left:3px solid var(--review-t)}.msg.k-blocked{border-left:3px solid var(--blocked-t)}.msg.k-check{border-left:3px solid var(--ok-t)}.msg.k-back{border-left:3px solid var(--blocked-t)}.msg.k-answer{border-left:3px solid var(--dev-t)}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.write{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.err{font-size:13px;color:var(--blocked-t)}
+.okm{font-size:13px;color:var(--ok-t)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.note{background:var(--review);color:var(--review-t);border-radius:10px;padding:10px 14px;font-size:14px}
+
+.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.feed{display:flex;flex-direction:column;gap:12px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.dcard .w{font-size:13px;color:var(--mute)}
+.dcard dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.dcard dt{color:var(--mute);font-weight:600}
+.dcard dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.guide{display:flex;flex-direction:column;gap:16px}
+.gbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.gbox ul,.gbox ol{margin:0;padding-left:20px;display:grid;gap:4px}
+pre{font-family:var(--mono);font-size:12.5px;line-height:1.55;background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:0}
+pre code{background:none;padding:0}
+.tbox{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+
+@media (max-width:820px){
+  .head{display:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+  .row>.c-pri,.row>.c-upd{display:none}
+  .row>.c-turn{grid-column:1}
+  .panel,.daily{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .lt{grid-template-columns:1fr}
+  h1{font-size:24px}
+}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Dashboard Team Board</h1>
+      <p class="sub">The developer to-do list for the new dashboard. Developers post what they did on each task, Claude checks the work, and Farzan sees everything in one place.</p>
+    </div>
+    <div class="people" id="people"></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <details class="how" id="how">
+    <summary>How this board works</summary>
+    <ol>
+      <li><b>Developers:</b> pick a task, press <b>Start</b>, and put your name in "Who's on it".</li>
+      <li>Write updates inside the task as you go. If you're stuck, press <b>Blocked</b> and say what you need; it goes to Farzan.</li>
+      <li>When it's finished, press <b>Report done</b>: say what you did and paste the pull request or commit link.</li>
+      <li><b>Claude</b> checks the work. It either marks the task <b>Checked</b> or sends it back with what's missing.</li>
+      <li>At the end of each day, post a short <b>Daily update</b>: done today, next, and anything you need from Farzan.</li>
+      <li><b>Farzan:</b> the people buttons at the top show whose turn it is. Click your name to see what waits for you.</li>
+    </ol>
+  </details>
+
+  <div class="note" id="conn" hidden>Loading the board…</div>
+
+  <div class="latest" id="latest" hidden></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="view"></div>
+</div>
+
+<script>
+const AREAS=[
+  ["week","Start here","No new code needed."],
+  ["live","Go live safely",""],
+  ["bots","Bots that run on their own",""],
+  ["conn","Connections",""],
+  ["speed","Speed",""],
+  ["safety","Safety",""],
+  ["clean","Clean-up",""]
+];
+const ST={todo:["st-todo","To do"],doing:["st-doing","In progress"],blocked:["st-blocked","Blocked"],review:["st-review","Done, being checked"],checked:["st-checked","Checked ✓"],no:["st-no","Not doing"]};
+const QST={open:["st-todo","Open"],answered:["st-review","Answered"],understood:["st-checked","Understood ✓"]};
+const PRI={1:["p1","High"],2:["p2","Medium"],3:["p3","Low"]};
+const ROLE={dev:["dev","Developer","tw-dev"],owner:["own","Farzan","tw-own"],claude:["cl","Claude","tw-cl"]};
+const S={tasks:[],notes:[],daily:[],tab:"tasks",who:null,q:"",open:null,draft:{},msg:{},me:null,isOwner:false,loaded:false};
+let db=null,user=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\/\S+$/.test(u||"")?u:"";
+const when=t=>{if(!t)return"";const x=new Date(t),n=new Date();const tm=x.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});return x.toDateString()===n.toDateString()?"Today "+tm:x.toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+tm};
+const ago=t=>{if(!t)return"—";const d=Math.floor((Date.now()-t)/864e5);return d<=0?"Today":d===1?"Yesterday":d+" days ago"};
+const notesFor=id=>S.notes.filter(n=>n.taskId===id).sort((a,b)=>(a.ts||0)-(b.ts||0));
+const lastTs=t=>Math.max(t.updatedAt||0,...notesFor(t.id).map(n=>n.ts||0));
+const isQ=t=>t.kind==="question";
+function turn(t){
+  if(isQ(t)){const s=t.status||"open";return s==="open"?"dev":s==="answered"?"claude":null}
+  const s=t.status||"todo";
+  return s==="todo"||s==="doing"?"dev":s==="blocked"?"owner":s==="review"?"claude":null;
+}
+const turnPill=t=>{const w=turn(t);if(!w)return`<span class="upd">—</span>`;const r=ROLE[w];return`<span class="turn ${r[2]}">${esc(r[1])}</span>`};
+const statusPill=t=>{const m=isQ(t)?(QST[t.status]||QST.open):(ST[t.status]||ST.todo);return`<span class="pill ${m[0]}">${esc(m[1])}</span>`};
+
+let NAMES={};
+async function refreshNames(){
+  if(!user)return;
+  const ids=[...new Set([...S.notes.map(n=>n.authorId),...S.daily.map(d=>d.authorId)].filter(x=>x&&x!=="claude"))];
+  if(!ids.length)return;
+  let ps={};try{ps=await user.profiles(ids)}catch(e){return}
+  let ch=false;
+  for(const id of ids){const nm=(ps[id]&&ps[id].name)||"";if(NAMES[id]!==nm){NAMES[id]=nm;ch=true}}
+  if(ch)safeRender();
+}
+const author=n=>{if(n.role==="claude")return"Claude";return NAMES[n.authorId]||(n.role==="owner"?"Farzan":"Developer")};
+
+/* Don't redraw the open form while someone is typing in it; refresh the rest. */
+function typing(){const a=document.activeElement;return a&&$("view").contains(a)&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName)&&a.id!=="q"}
+function safeRender(){if(typing()){renderPeople();renderStats();renderLatest();renderTabs()}else render()}
+
+/* ---------- rendering ---------- */
+function render(){
+  renderPeople();renderStats();renderLatest();renderTabs();
+  if(S.tab==="tasks")renderTasks(false);
+  else if(S.tab==="questions")renderTasks(true);
+  else if(S.tab==="daily")renderDaily();
+  else renderGuide();
+}
+function renderPeople(){
+  const c={dev:0,owner:0,claude:0};S.tasks.forEach(t=>{const w=turn(t);if(w)c[w]++});
+  $("people").innerHTML=Object.keys(ROLE).map(k=>{const r=ROLE[k];return`<button class="who ${S.who===k?"on":""}" data-who="${k}" title="What waits for ${esc(r[1])}"><span class="av ${r[0]}">${esc(r[1].slice(0,1))}</span>${esc(k==="dev"?"Developers":r[1])}${c[k]?`<span class="n">${c[k]}</span>`:""}</button>`}).join("");
+  $("people").querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{S.who=S.who===b.dataset.who?null:b.dataset.who;if(S.tab!=="tasks"&&S.tab!=="questions")S.tab="tasks";S.open=null;render()});
+}
+function renderStats(){
+  if(!S.loaded){$("stats").innerHTML="";return}
+  const T=S.tasks.filter(t=>!isQ(t)&&t.status!=="no");
+  const done=T.filter(t=>t.status==="checked").length,doing=T.filter(t=>t.status==="doing"||t.status==="review").length,blocked=T.filter(t=>t.status==="blocked").length;
+  const qOpen=S.tasks.filter(isQ).filter(q=>(q.status||"open")==="open").length;
+  const pct=T.length?Math.round(done/T.length*100):0;
+  const lastDaily=S.daily.reduce((m,d)=>Math.max(m,d.ts||0),0);
+  $("stats").innerHTML=
+   `<div class="stat"><b>${done} of ${T.length}</b><span>tasks checked</span><div class="prog" aria-hidden="true"><i style="width:${pct}%"></i></div></div>
+    <div class="stat"><b>${doing}</b><span>in progress or being checked</span></div>
+    <div class="stat"><b>${blocked}</b><span>blocked, waiting for Farzan</span></div>
+    <div class="stat"><b>${qOpen}</b><span>questions not answered</span></div>
+    <div class="stat"><b>${esc(ago(lastDaily))}</b><span>last daily update</span></div>`;
+}
+function renderLatest(){
+  const L=[...S.notes].sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,5);
+  const el=$("latest");if(!L.length){el.hidden=true;return}
+  el.hidden=false;
+  el.innerHTML=`<h3>Latest on the board</h3>`+L.map(n=>{const t=S.tasks.find(x=>x.id===n.taskId);return`<div class="lt"><span class="w">${esc(when(n.ts))}</span><span><b>${esc(author(n))}</b> on <a href="#" data-go="${esc(n.taskId)}">${esc(t?t.title:"a task")}</a>: ${esc(String(n.text||"").slice(0,140))}</span></div>`}).join("");
+  el.querySelectorAll("[data-go]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=S.tasks.find(x=>x.id===a.dataset.go);if(!t)return;S.tab=isQ(t)?"questions":"tasks";S.who=null;S.q="";S.open=t.id;render();setTimeout(()=>{const r=document.querySelector(`[data-row="${CSS.escape(t.id)}"]`);if(r)r.scrollIntoView({block:"center"})},30)});
+}
+function renderTabs(){
+  const nT=S.tasks.filter(t=>!isQ(t)).length,nQ=S.tasks.filter(isQ).length;
+  $("tabs").innerHTML=[["tasks",`Tasks (${nT})`],["questions",`Questions (${nQ})`],["daily","Daily updates"],["guide","Technical guide"]].map(([k,v])=>`<button class="${S.tab===k?"on":""}" data-tab="${k}">${esc(v)}</button>`).join("");
+  $("tabs").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.open=null;render()});
+}
+function matches(t){
+  if(S.who&&turn(t)!==S.who)return false;
+  if(!S.q)return true;
+  return[t.title,t.why,[].concat(t.steps||[]).join(" "),t.assignee,t.refs].join(" ").toLowerCase().includes(S.q.toLowerCase());
+}
+function renderTasks(q){
+  const list=S.tasks.filter(t=>isQ(t)===q).filter(matches).sort((a,b)=>(a.priority||2)-(b.priority||2)||(a.order||0)-(b.order||0));
+  const hadFocus=document.activeElement&&document.activeElement.id==="q";
+  let h=`<div class="bar"><input type="search" id="q" placeholder="${q?"Search questions":"Search tasks"}" value="${esc(S.q)}" aria-label="Search">${S.who?`<button id="clearWho">Showing what waits for ${esc(S.who==="dev"?"Developers":ROLE[S.who][1])} ✕</button>`:""}</div>`;
+  if(!S.loaded){$("view").innerHTML=h+`<div class="table"><div class="empty">Loading…</div></div>`;wireBar();return}
+  const headRow=`<div class="row head"><span>${q?"Question":"Task"}</span><span>Priority</span><span>Status</span><span>Whose turn</span><span>Updated</span></div>`;
+  const rowHtml=t=>{const p=PRI[t.priority||2]||PRI[2],op=S.open===t.id;
+    return`<div class="row ${op?"open":""}" data-row="${esc(t.id)}" role="button" tabindex="0" aria-expanded="${op}"><span class="t"><b>${esc(t.title)}</b><span class="s">${esc(t.assignee?("On it: "+t.assignee+" · "):"")}${esc(t.why||"")}</span></span><span class="c-pri pri ${p[0]}">${esc(p[1])}</span><span class="c-st">${statusPill(t)}</span><span class="c-turn">${turnPill(t)}</span><span class="c-upd upd">${esc(ago(lastTs(t)))}</span></div>${op?panel(t):""}`};
+  if(!list.length){h+=`<div class="table"><div class="empty">${S.who?"Nothing waits for them right now.":S.tasks.length?"Nothing matches.":"No tasks yet."}</div></div>`}
+  else if(q){h+=`<div class="table">${headRow}${list.map(rowHtml).join("")}</div>`}
+  else{
+    for(const [k,name,sub] of AREAS){const L=list.filter(t=>t.area===k);if(!L.length)continue;
+      const all=S.tasks.filter(t=>!isQ(t)&&t.area===k&&t.status!=="no"),done=all.filter(t=>t.status==="checked").length;
+      h+=`<div class="area"><h2>${esc(name)} <span>${done} of ${all.length} checked${sub?" · "+esc(sub):""}</span></h2><div class="table">${headRow}${L.map(rowHtml).join("")}</div></div>`}
+  }
+  $("view").innerHTML=h;wireBar();
+  if(hadFocus){const i=$("q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+  $("view").querySelectorAll("[data-row]").forEach(r=>{const go=()=>{S.open=S.open===r.dataset.row?null:r.dataset.row;render()};r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+  if(S.open)wirePanel(S.open);
+}
+function wireBar(){const i=$("q");if(i)i.oninput=()=>{S.q=i.value;render()};const c=$("clearWho");if(c)c.onclick=()=>{S.who=null;render()}}
+
+function panel(t){
+  const q=isQ(t),ns=notesFor(t.id),d=S.draft[t.id]||{},id=esc(t.id);
+  const steps=[].concat(t.steps||[]);
+  const info=`<div class="info">
+    <div><div class="lab">${q?"Why it matters":"Why"}</div><p>${esc(t.why||"")}</p></div>
+    ${steps.length?`<div><div class="lab">${q?"What we need to know":"What done looks like"}</div><ol>${steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
+    ${t.refs?`<div><div class="lab">Reference</div><p class="upd" style="white-space:normal">${esc(t.refs)}</p></div>`:""}
+    ${q?"":`<div class="fields">
+      <label>Who's on it<input id="as-${id}" value="${esc(t.assignee||"")}" placeholder="Name"></label>
+      <label>Due<input id="du-${id}" type="date" value="${esc(t.due||"")}"></label>
+    </div><div class="acts"><button id="sv-${id}">Save name and date</button></div>`}
+    ${S.isOwner?`<div class="fields"><label>Priority<select id="pr-${id}">${[1,2,3].map(p=>`<option value="${p}" ${(t.priority||2)==p?"selected":""}>${PRI[p][1]}</option>`).join("")}</select></label></div>`:""}
+  </div>`;
+  const KIND={done:"Reported done",blocked:"Blocked",check:"Checked",back:"Sent back",answer:"Answer",start:"Started",unblock:"Unblocked"};
+  const thread=ns.length?ns.map(n=>{const r=ROLE[n.role]||ROLE.dev,K=KIND[n.kind]||"",lk=safeUrl(n.link);
+    return`<div class="msg k-${esc(n.kind||"note")}"><div class="w"><span class="tag ${r[2]}">${esc(author(n))}</span>${K?`<b>${esc(K)}</b>`:""}<span>${esc(when(n.ts))}</span>${lk?`<a href="${esc(lk)}" target="_blank" rel="noopener">Link ↗</a>`:""}</div><div class="x">${esc(n.text||"")}</div></div>`}).join(""):`<div class="upd">No updates yet.</div>`;
+  const s=t.status||(q?"open":"todo");
+  let btns="";
+  if(q){btns=`<button class="main" data-act="answer">Post answer</button>`}
+  else{
+    if(s==="todo")btns+=`<button class="main" data-act="start">Start</button>`;
+    if(s==="todo"||s==="doing"||s==="blocked")btns+=`<button data-act="note">Post update</button><button ${s==="doing"?'class="main"':""} data-act="done">Report done</button>`;
+    if(s==="todo"||s==="doing")btns+=`<button class="warn" data-act="blocked">Blocked</button>`;
+    if(s==="blocked")btns+=`<button data-act="unblock">Unblocked</button>`;
+    if(s==="review"||s==="checked"||s==="no")btns+=`<button data-act="note">Post note</button>`;
+    if(S.isOwner&&(s==="review"||s==="checked"))btns+=`<button class="warn" data-act="back">Send back</button>`;
+    if(S.isOwner&&s!=="checked"&&s!=="no")btns+=`<button data-act="ok">Mark checked</button>`;
+    if(S.isOwner&&s!=="no"&&s!=="checked")btns+=`<button data-act="no">Not doing</button>`;
+    if(S.isOwner&&s==="no")btns+=`<button data-act="reopen">Reopen</button>`;
+  }
+  const m=S.msg[t.id]||"";
+  const write=`<div class="write"><textarea id="tx-${id}" rows="3" placeholder="${q?"Your answer":"What you did, what's next, or what you need"}" aria-label="Message">${esc(d.text||"")}</textarea>
+    <input id="lk-${id}" type="url" placeholder="Link: pull request, commit or Loom (optional)" value="${esc(d.link||"")}" aria-label="Link">
+    <div class="acts">${btns}</div>
+    <div id="m-${id}" class="${m.startsWith("✓")?"okm":"err"}" role="status">${esc(m)}</div></div>`;
+  return`<div class="panel">${info}<div class="thread"><div class="lab">Updates</div>${thread}${write}</div></div>`;
+}
+function wirePanel(id){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  const tx=$("tx-"+id),lk=$("lk-"+id);
+  const keep=()=>{S.draft[id]={text:tx.value,link:lk.value}};
+  if(tx){tx.oninput=keep;lk.oninput=keep}
+  const sv=$("sv-"+id);if(sv)sv.onclick=()=>save(id,{assignee:$("as-"+id).value.trim().slice(0,60),due:$("du-"+id).value},"✓ Saved.");
+  const pr=$("pr-"+id);if(pr)pr.onchange=()=>save(id,{priority:Number(pr.value)},"✓ Priority changed.");
+  document.querySelectorAll(".panel [data-act]").forEach(b=>b.onclick=()=>act(t,b.dataset.act,b));
+}
+function say(id,m){S.msg[id]=m;const el=$("m-"+id);if(el){el.textContent=m;el.className=m.startsWith("✓")?"okm":"err"}}
+const denied=e=>e&&e.code==="permission_denied"?"you need edit access to this board. Ask Farzan.":(e&&e.message||"error");
+async function save(id,patch,ok){
+  if(!db){say(id,"Not connected. Open this board in claude.ai while signed in.");return}
+  try{await db.collection("tasks").doc(id).update({...patch,updatedAt:Date.now()});say(id,ok)}catch(e){say(id,"Couldn't save: "+denied(e))}
+}
+async function act(t,a,btn){
+  const id=t.id,tx=$("tx-"+id),lk=$("lk-"+id);
+  const text=tx?tx.value.trim():"",link=lk?lk.value.trim():"";
+  if(!db){say(id,"Not connected. Open this board in claude.ai while signed in.");return}
+  if(link&&!safeUrl(link)){say(id,"The link must start with https://");return}
+  const need={note:"Write the update first.",answer:"Write the answer first.",done:"Say what you did. A pull request or commit link helps Claude check it.",blocked:"Say what you're waiting for.",back:"Say what's missing."};
+  if(need[a]&&!text){say(id,need[a]);return}
+  const next={start:"doing",done:"review",blocked:"blocked",unblock:"doing",back:"doing",ok:"checked",no:"no",reopen:"todo",answer:"answered"}[a];
+  const kind={note:"note",answer:"answer",start:"start",done:"done",blocked:"blocked",unblock:"unblock",back:"back",ok:"check",no:"note",reopen:"note"}[a];
+  const auto={start:"Started work.",unblock:"Unblocked.",ok:"Marked as checked.",no:"Marked as not doing.",reopen:"Reopened."}[a];
+  btn.disabled=true;
+  try{
+    const n={taskId:id,kind,text:text||auto||"",role:S.isOwner?"owner":"dev",authorId:S.me||"",ts:Date.now()};if(link)n.link=link;
+    await db.collection("notes").add(n);
+    if(next)await db.collection("tasks").doc(id).update({status:next,updatedAt:Date.now()});
+    S.draft[id]={};S.msg[id]="✓ Posted.";if(document.activeElement)document.activeElement.blur();render();
+  }catch(e){btn.disabled=false;say(id,"Couldn't post: "+denied(e))}
+}
+
+function renderDaily(){
+  const L=[...S.daily].sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const d=S.draft.daily||{},m=S.msg.daily||"";
+  $("view").innerHTML=`<div class="daily">
+    <div class="write"><h3>Post today's update</h3>
+      <label class="lab" for="dd">Done today</label><textarea id="dd" rows="3">${esc(d.done||"")}</textarea>
+      <label class="lab" for="dn">Next</label><textarea id="dn" rows="2">${esc(d.next||"")}</textarea>
+      <label class="lab" for="df">Need from Farzan</label><textarea id="df" rows="2" placeholder="Logins, decisions, access…">${esc(d.need||"")}</textarea>
+      <input id="dl" type="url" placeholder="Loom or pull request link (optional)" value="${esc(d.link||"")}" aria-label="Link">
+      <div class="acts"><button class="main" id="dpost">Post update</button></div><div id="dmsg" class="${m.startsWith("✓")?"okm":"err"}" role="status">${esc(m)}</div></div>
+    <div class="feed">${L.length?L.map(x=>{const lk=safeUrl(x.link);return`<div class="dcard"><div class="w"><b>${esc(author(x))}</b> · ${esc(when(x.ts))}${lk?` · <a href="${esc(lk)}" target="_blank" rel="noopener">Link ↗</a>`:""}</div><dl>${x.done?`<dt>Done</dt><dd>${esc(x.done)}</dd>`:""}${x.next?`<dt>Next</dt><dd>${esc(x.next)}</dd>`:""}${x.need?`<dt>Need</dt><dd>${esc(x.need)}</dd>`:""}</dl></div>`}).join(""):`<div class="dcard"><div class="upd">No daily updates yet. The first one shows here.</div></div>`}</div>
+  </div>`;
+  const keep=()=>{S.draft.daily={done:$("dd").value,next:$("dn").value,need:$("df").value,link:$("dl").value}};
+  ["dd","dn","df","dl"].forEach(k=>$(k).oninput=keep);
+  $("dpost").onclick=async()=>{keep();const v=S.draft.daily;const say2=t=>{S.msg.daily=t;$("dmsg").textContent=t;$("dmsg").className=t.startsWith("✓")?"okm":"err"};
+    if(!(v.done||"").trim()){say2("Write what you did today.");return}
+    if(v.link&&v.link.trim()&&!safeUrl(v.link.trim())){say2("The link must start with https://");return}
+    if(!db){say2("Not connected. Open this board in claude.ai while signed in.");return}
+    $("dpost").disabled=true;
+    try{const doc={done:v.done.trim(),next:(v.next||"").trim(),need:(v.need||"").trim(),role:S.isOwner?"owner":"dev",authorId:S.me||"",ts:Date.now()};if(v.link&&v.link.trim())doc.link=v.link.trim();
+      await db.collection("daily").add(doc);S.draft.daily={};S.msg.daily="✓ Posted.";if(document.activeElement)document.activeElement.blur();render()}
+    catch(e){$("dpost").disabled=false;say2("Couldn't post: "+denied(e))}};
+}
+
+function renderGuide(){
+  $("view").innerHTML=`<div class="guide">
+  <div class="gbox"><h3>Where the code is</h3><ul>
+    <li>Branch <code>farzan</code>. New screens in <code>frontend/src/v2</code>, new backend in <code>backend/v2</code>. 15 pages under <code>/v2</code>.</li>
+    <li>Plan: <code>docs/rebuild/PLAN.md</code>. All 62 questions in detail: <code>docs/rebuild/DEVELOPER_QUESTIONS.md</code>. SEO data list: <code>docs/rebuild/SEO_DATA.md</code>.</li>
+    <li>Empty slots for every missing key, labelled by page: <code>backend/.env</code> (not committed).</li></ul></div>
+  <div class="gbox"><h3>Run it locally</h3>
+<pre><code># backend (no auto-reload: restart after backend changes)
+cd backend
+LOCAL_NO_PUSH=1 TASKS_LOCAL_ONLY=1 venv/bin/python3.12 main.py
+
+# frontend
+cd frontend
+npm run dev        # http://localhost:5174/v2/tasks
+npx tsc --noEmit -p .</code></pre>
+    <ul><li><code>LOCAL_NO_PUSH=1</code> blocks every change to the live stores from a local copy.</li><li><code>TASKS_LOCAL_ONLY=1</code> skips the task Google Sheet (no Google login locally).</li></ul></div>
+  <div class="gbox"><h3>How a page gets data</h3>
+    <p>Each page is one file in <code>backend/v2/sources/</code>, registered in <code>__init__.py</code>, returning rows in one shape (<code>backend/v2/contract.py</code>). To connect data, change the source; the screens don't change.</p>
+<pre><code>Source(key="wholesale", section="customer_master", load=load,
+       series=None, workspace=workspace,
+       extra={"create": ..., "update": ..., "detail": ...})
+
+row(id, fields, group=..., title=..., subtitle=...,
+    findings=[{key, label, severity, message,
+               fix: [steps], human: "what only a person can do"}])</code></pre>
+    <ul><li>Each finding becomes a proposal with an Approve button. A finding with <code>human</code> set never runs on autopilot.</li>
+    <li>If <code>meta</code> has <code>start</code> and <code>end</code>, the previous period loads too, so numbers show their change.</li>
+    <li>Big tables: return <code>meta.total</code>, <code>offset</code>, <code>limit</code>, <code>server: true</code> (see <code>wholesale.py</code>).</li></ul></div>
+  <div class="gbox"><h3>The v2 API (prefix <code>/api/v2</code>)</h3><div class="tbox"><table><thead><tr><th>Route</th><th>What it does</th></tr></thead><tbody>
+    <tr><td>GET /pages/{page}</td><td>Rows, fields, meta and each row's saved meta.</td></tr>
+    <tr><td>GET /pages/{page}/series</td><td>Daily numbers for one row.</td></tr>
+    <tr><td>GET · PUT /pages/{page}/workspace</td><td>Plan, Audits and Skills.</td></tr>
+    <tr><td>GET · PUT /pages/{page}/look</td><td>Customize: names, colours, added columns.</td></tr>
+    <tr><td>PUT /pages/{page}/rows/{row}/meta</td><td>Owner, pinned, dismissed findings, added-column values.</td></tr>
+    <tr><td>POST · PATCH /pages/{page}/rows</td><td>Add or change records (Orders, Wholesale).</td></tr>
+    <tr><td>GET /pages/{page}/rows/{row}/detail</td><td>Extra pop-up data loaded on open.</td></tr>
+    <tr><td>GET · POST /pages/{page}/rows/{row}/work</td><td>The Work tab. Bots should post here too.</td></tr>
+    <tr><td>GET /pages/{page}/work-done</td><td>How much each person or bot did per day.</td></tr>
+    <tr><td>/me, /access/…</td><td>Who sees which page and tab; invites; safety checks.</td></tr>
+  </tbody></table></div>
+    <p>New tables: <code>v2_workspace</code>, <code>v2_record_meta</code>, <code>v2_work_log</code>, <code>v2_access</code>, <code>v2_activity</code>, created on first use. Tasks stay in Task Management; a fix task's style is <code>Audit: &lt;page&gt;:&lt;row id&gt;</code>.</p></div>
+  <div class="gbox"><h3>Bots to register on the live server</h3><div class="tbox"><table><thead><tr><th>Bot id</th><th>Pages</th><th>Must be able to</th></tr></thead><tbody>
+    <tr><td>listing-bot</td><td>Products</td><td>Change prices, tags, status and photos through the existing push endpoints.</td></tr>
+    <tr><td>wholesale-bot</td><td>Wholesale</td><td>Message buyers, log each reach-out in Work.</td></tr>
+    <tr><td>factory-bot</td><td>Factory Orders</td><td>Message the China agent in English and Chinese, draft POs.</td></tr>
+    <tr><td>orders-bot</td><td>Orders, Pick Desk</td><td>Update steps and conf numbers, follow up with vendors.</td></tr>
+    <tr><td>cs-bot</td><td>Customer Service</td><td>Answer routine tickets; anything with money waits for a person.</td></tr>
+    <tr><td>seo-bot</td><td>SEO</td><td>SEO titles, redirects, Search Console reports.</td></tr>
+    <tr><td>email-bot</td><td>Email Marketing</td><td>Edit Klaviyo flows and campaigns.</td></tr>
+    <tr><td>sales-bot</td><td>Sales</td><td>Explain why sales moved; Monday report.</td></tr>
+    <tr><td>bookkeeping-bot</td><td>Bookkeeping</td><td>Read statements and receipts; cancel only after approval. Never enters card details.</td></tr>
+    <tr><td>buying-bot</td><td>Buying</td><td>Refresh vendor sheets, check styles elsewhere, send approved orders.</td></tr>
+    <tr><td>viktor</td><td>All</td><td>Existing assistant.</td></tr>
+  </tbody></table></div>
+    <p>A bot picks up tasks with its <code>bot_id</code>, reports in the task's Activity and Report tab, posts record work to <code>/rows/{row}/work</code>, and marks the task done. The page re-checks the finding; if the problem is still there after 7 days, the task comes back.</p></div>
+  <div class="gbox"><h3>Rules that stay</h3><ul>
+    <li>Deposits, refunds, order changes and discounts always wait for a person. Bots spend nothing unless Farzan sets a limit.</li>
+    <li>Autopilot never takes a fix that needs a person. Farzan can turn any rule off on the Company page.</li>
+    <li>Back up the database before the new tables go live.</li></ul></div>
+  </div>`;
+}
+
+/* ---------- start ---------- */
+render();
+const slow=setTimeout(()=>{if(!S.loaded){$("conn").hidden=false;$("conn").textContent="The board couldn't load. Open it in claude.ai while signed in to see and update tasks."}},10000);
+(async()=>{
+  try{user=await claude.use("user")}catch(e){user=null}
+  try{db=await claude.use("db")}catch(e){db=null}
+  if(user){try{const me=await user.me();S.me=me.id;S.isOwner=!!me.isOwner}catch(e){}}
+  if(!db){clearTimeout(slow);$("conn").hidden=false;$("conn").textContent="Sign in to claude.ai to see and update the board.";return}
+  const seen={tasks:false,notes:false,daily:false};
+  const ready=k=>{if(!seen[k]){seen[k]=true;if(seen.tasks&&seen.notes&&seen.daily){S.loaded=true;clearTimeout(slow);$("conn").hidden=true;render()}}};
+  const fail=e=>{clearTimeout(slow);$("conn").hidden=false;$("conn").textContent="Couldn't load the board: "+(e&&e.message||"error")};
+  db.collection("tasks").onSnapshot(s=>{S.tasks=s.docs.map(d=>({id:d.id,...d.data()}));ready("tasks");safeRender()},fail);
+  db.collection("notes").onSnapshot(s=>{S.notes=s.docs.map(d=>({id:d.id,...d.data()}));ready("notes");safeRender();refreshNames()},fail);
+  db.collection("daily").onSnapshot(s=>{S.daily=s.docs.map(d=>({id:d.id,...d.data()}));ready("daily");safeRender();refreshNames()},fail);
+})();
+</script>

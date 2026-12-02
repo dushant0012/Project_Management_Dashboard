@@ -1,0 +1,3 @@
+# Preserve imported bytes so provenance checksums survive Windows/Linux checkouts.
+library.html -text
+seed.json -text

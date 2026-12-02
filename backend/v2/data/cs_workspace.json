@@ -1,0 +1,466 @@
+{
+ "_about": "Customer Service workspace: team and skills from the CS Communication board; plan, numbers and audits proposed 2026-11-30 from the ticket and returns data.",
+ "team": {
+  "bot": "Customer Service bot",
+  "lead": "Frank (approves money and order changes)",
+  "owner": "Frank / Farzan",
+  "direction": "Every customer gets a fast, correct answer signed Michelle. Routine questions are answered straight away; refunds, cancellations, order changes, charges and discounts wait for Frank."
+ },
+ "goal": "Every customer gets a fast, correct answer, and we get fewer tickets and returns by fixing what causes them.",
+ "numbers": [
+  {
+   "label": "First reply",
+   "now": "see scorecard",
+   "target": "under 2 hours (business hours)",
+   "note": "Freshdesk first response, last 30 days"
+  },
+  {
+   "label": "Tickets that are noise",
+   "now": "see scorecard",
+   "target": "under 10%",
+   "note": "Notifications, sales pitches and receipts in the support inbox"
+  },
+  {
+   "label": "Returns for size",
+   "now": "see scorecard",
+   "target": "-25% by prom season",
+   "note": "REDO return reasons: too small + too big"
+  }
+ ],
+ "stop": [
+  {
+   "t": "Answering notifications and sales pitches by hand",
+   "why": "Freshdesk rules file them away before an agent sees them."
+  },
+  {
+   "t": "Issuing refunds before offering an alternative",
+   "why": "Alternatives first is a fixed rule; refunds go to Frank."
+  }
+ ],
+ "plan": [
+  {
+   "id": "p1",
+   "t": "Clean the inbox: filter noise out of Freshdesk",
+   "what": "Rules that send notifications, receipts, payouts and sales pitches to their own view, never to agents.",
+   "why": "A large share of tickets isn't a customer at all.",
+   "how": [
+    "I list the senders and subjects behind the noise tickets of the last 30 days.",
+    "I write one Freshdesk rule per group and show them here.",
+    "After you approve, the rules go live; I check the share again in a week."
+   ],
+   "human": "Frank approves the rules.",
+   "area": "Inbox",
+   "status": "todo",
+   "priority": 1
+  },
+  {
+   "id": "p2",
+   "t": "Fit help on the styles returned for size",
+   "what": "A clear 'runs small / size up' note and measurements on the styles most returned as too small or too big.",
+   "why": "Too small is the #1 return reason; each return costs shipping both ways.",
+   "how": [
+    "I pull the styles with the most size returns (90 days).",
+    "I write the fit note for each and show it here.",
+    "After approval, Merchandising adds it to the product pages; I compare size returns after 6 weeks."
+   ],
+   "human": "Approve each note.",
+   "area": "Returns",
+   "status": "todo",
+   "priority": 1
+  },
+  {
+   "id": "p3",
+   "t": "Bot drafts replies for the top 3 topics",
+   "what": "The Customer Service bot drafts replies for order status, returns and product questions, signed Michelle.",
+   "why": "Most customer tickets are the same few questions.",
+   "how": [
+    "I take the 3 biggest customer topics from the Topics list.",
+    "I write a reply template for each from the knowledge base.",
+    "I draft replies in Freshdesk; money and order changes still wait for Frank."
+   ],
+   "human": "Frank gives the bot a Freshdesk agent login and approves the templates.",
+   "area": "Replies",
+   "status": "todo",
+   "priority": 2
+  }
+ ],
+ "audits": [
+  {
+   "id": "au1",
+   "name": "Ticket sweep",
+   "checks": "Open tickets with no reply, waiting over 24 h, re-opened",
+   "where": "Freshdesk, all mailboxes",
+   "find": "customers waiting",
+   "needs": "Freshdesk agent login for the bot",
+   "freq": "every 2 hours",
+   "status": "active",
+   "priority": 1
+  },
+  {
+   "id": "au2",
+   "name": "Topic review",
+   "checks": "Ticket topics vs the previous 30 days; rising topics and their cause",
+   "where": "Freshdesk",
+   "find": "a new problem (late shipping, site bug, stock) before it grows",
+   "needs": "\u2014",
+   "freq": "weekly",
+   "status": "active",
+   "priority": 1
+  },
+  {
+   "id": "au3",
+   "name": "Returns review",
+   "checks": "Return reasons and the styles behind them",
+   "where": "REDO",
+   "find": "fit and quality problems",
+   "needs": "REDO login for live data",
+   "freq": "monthly",
+   "status": "active",
+   "priority": 2
+  }
+ ],
+ "skills": [
+  {
+   "title": "Out-of-stock alternatives",
+   "summary": "Offers 3\u20135 very similar in-stock dresses before any refund.",
+   "why": "",
+   "ask": "Find alternatives for <style, colour, size>",
+   "steps": [
+    "Check the conversation: were options already offered?",
+    "Name the sold-out item exactly: style, colour, size",
+    "Find 3\u20135 very similar dresses on thedressoutlet.com: same type, silhouette, occasion, colour family, similar price",
+    "Open each link and confirm the customer's size is in stock, the colour and the price",
+    "Offer them with links; only if the customer declines, send the refund or cancellation to Frank"
+   ],
+   "rules": [
+    "Alternatives before any refund: fixed rule",
+    "AI image search is a starting point only; verify live stock in the customer's size"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "High-value designer order confirmation",
+   "summary": "Before processing a high-value designer order, confirms every detail with the customer.",
+   "why": "",
+   "ask": "Confirm designer order <number>",
+   "steps": [
+    "Read the order: designer and dress, size, colour, quantity, total, expected days to ship",
+    "Contact the customer with the confirmation script",
+    "Say clearly that once shipped, cancellation isn't possible; let them ask questions",
+    "Record their confirmation; then processing goes ahead"
+   ],
+   "rules": [
+    "Script: 'You have ordered [dress] in [size / colour]. The total is [amount]. It should ship in about [X] business days. Once shipped, cancellation isn't possible. Would you like us to proceed?'"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Faire messages (KOS and IM)",
+   "summary": "Answers wholesale buyer messages on the Faire KOS Couture and Faire Immediate Apparel shops, makes buyer order changes, and sends approval items to Carol.",
+   "why": "",
+   "ask": "Check Faire messages",
+   "steps": [
+    "Open each Faire shop (select the right brand first) and read new messages",
+    "Buyer order change (size, colour, quantity): make it, confirm to the buyer, tell Carol or Minerva",
+    "Faire IM change: make the same change on the matching Immediate Apparel Shopify order",
+    "Pricing, discounts, minimums, special requests: send to Carol on Slack",
+    "Log each action"
+   ],
+   "rules": [
+    "Carol gets no alerts about orders waiting to be accepted, or about accepting/unaccepting",
+    "Faire message box: Shift+Enter sends; write each reply as one paragraph on one line",
+    "No contact info, off-platform contact or promotions in marketplace replies",
+    "Planned schedule (OFF): hourly from 7 AM PT"
+   ],
+   "stores": [
+    "Faire"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "FashionGo messages",
+   "summary": "Reports FashionGo buyer messages and new orders to Carol on Slack.",
+   "why": "",
+   "ask": "Check FashionGo",
+   "steps": [
+    "Open the FashionGo portal; read new messages and new orders",
+    "Report each to Carol on Slack (urgent wholesale items: immediate DM)",
+    "Named wholesale buyers go straight to Carol",
+    "Log it"
+   ],
+   "rules": [
+    "Stays this way until Frank says otherwise",
+    "Carol has a 24-hour reply rule: remind her if still unanswered",
+    "Planned schedule (OFF): hourly from 7 AM PT"
+   ],
+   "stores": [
+    "FashionGo"
+   ],
+   "skillStatus": "draft",
+   "priority": 3,
+   "lastRun": ""
+  },
+  {
+   "title": "Shipping upgrade or quote",
+   "summary": "Checks whether a placed order can still be upgraded and what it costs, without promising anything first.",
+   "why": "",
+   "ask": "Can order <number> ship faster?",
+   "steps": [
+    "Check order time (customers have 1 hour for changes) and status: processing, packed or shipped",
+    "Ask the warehouse whether the service can still change",
+    "Quote: read the real label cost in ShipStation or Shopify's label screen without buying a label (Hawaii and Alaska ship USPS)",
+    "Send the charge to Frank as a decision card",
+    "After Frank's Yes and the customer's consent: update the order, record it"
+   ],
+   "rules": [
+    "Overnight: cut-off 12:00 PM PT; not every order qualifies; don't promise until confirmed",
+    "Any upgrade charge needs Frank's approval"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Return, exchange or refund request",
+   "summary": "Checks eligibility, explains the options and fees, and sends anything that needs approval to Frank; returns themselves go to Returns Bot.",
+   "why": "",
+   "ask": "Customer wants to return order <number>",
+   "steps": [
+    "Acknowledge first, then find the order and the delivery date",
+    "Check the 7-day window (from delivery), order type and exclusions (sale, final sale, gift card, store credit, exchange items, international)",
+    "Explain options: refund minus 20%, store credit minus 10% (valid 5 years), or one exchange (replacement is final sale); customer pays return shipping",
+    "Late or exception: ask why, empathise, send to Frank; never refuse straight away and never approve it yourself",
+    "Status of a return: check REDO and share the date it shows",
+    "Pass the actual return to Returns Bot"
+   ],
+   "rules": [
+    "Never promise an outcome before review",
+    "Approved return must ship back within 14 days",
+    "Customer enters card details only in the secure portal"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Made-to-order acknowledgment",
+   "summary": "Tells the customer a made-to-order dress takes 30\u201345 days and follows the M2O steps.",
+   "why": "",
+   "ask": "Made-to-order order <number>",
+   "steps": [
+    "Send the acknowledgment by email or text explaining 30\u201345 days",
+    "Report the customer's reply to Frank / Farzan",
+    "Once he approves, update the One by One sheet"
+   ],
+   "rules": [
+    "Made-to-order is never offered as quick-ship"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Quo texts, missed calls and voicemails",
+   "summary": "Answers every text that needs a reply on all store lines (TDO main, TDO SMS, WDO, IA), and follows up missed calls and voicemails, signed -Michelle.",
+   "why": "",
+   "ask": "Run the Quo check",
+   "steps": [
+    "Open Quo and read unread conversations, missed calls and voicemails on every line",
+    "Look the order up in Shopify (and ShipStation) for status and tracking questions",
+    "Reply on time, short and plain, signed -Michelle",
+    "Open chargeback: no refund and no reply; pass to Chargeback Bot",
+    "Dropship items (SKU starting D-): handle with Frank, who checks vendor tracking",
+    "Wrong size shipped by us: waive the restocking fee and offer the right size or a refund (refund needs Frank)",
+    "Mark a chat read only when handled; pending cases stay unread"
+   ],
+   "rules": [
+    "A promise made by Quo's built-in AI (Sona) doesn't count as handled",
+    "No 'unfortunately', 'no longer eligible', 'sorry for the inconvenience', and don't end with 'anything else?'",
+    "Planned schedule (OFF): every 30 minutes, 7 AM\u20139 PM PT"
+   ],
+   "stores": [
+    "TDO",
+    "WDO",
+    "IA"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Reviews.io replies",
+   "summary": "Replies to company and third-party reviews from the last 14 days with no reply yet, and flags the ones that shouldn't be answered.",
+   "why": "",
+   "ask": "Reply to new reviews",
+   "steps": [
+    "Open the Reviews.io dashboard; list reviews from the last 14 days with no reply",
+    "Skip BBB reviews, product reviews and anything older than 14 days",
+    "Abusive, spam, legal or safety-related: flag for Frank, don't reply",
+    "Reply to the rest: human, casual, short and specific; sympathetic after a bad experience without over-apologizing",
+    "Send Frank a short summary: replies, skipped, flagged"
+   ],
+   "rules": [
+    "Never promise refunds, discounts or outcomes",
+    "No approval needed for ordinary replies",
+    "Planned schedule (OFF): once each weekday, early morning PT"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Freshdesk ticket sweep",
+   "summary": "Checks new and updated Freshdesk tickets for TDO, WDO, KOS and IA: closes junk, answers routine questions as Michelle, alerts Frank about vendor price notices, and brings decisions to Frank.",
+   "why": "",
+   "ask": "Run the Freshdesk sweep",
+   "steps": [
+    "Read new or updated tickets since the last sweep",
+    "Close junk without replying: spam, Faire notices, TikTok and sales pitches",
+    "Vendor price notices (MSRP, MAP, price lists): never answer or close; short alert to Frank",
+    "Staff-owned ticket: leave it to them, check back later",
+    "Routine (status, tracking, policy, sizing, staff stock answers): check Shopify and ShipStation, reply as Michelle, add a private note",
+    "Needs a decision: decision card to Frank; after his Yes do it in Shopify, reply, add a timeline note",
+    "Log every action; stay silent if nothing is new"
+   ],
+   "rules": [
+    "Every ticket gets a reply or a draft for Frank; never just parked or assigned",
+    "International: no returns, exchanges or refunds unless an exception; goes to Shy C",
+    "Gift card orders are final sale; made-to-order is never quick-ship (30\u201345 days)",
+    "Planned schedule (OFF): hourly"
+   ],
+   "stores": [
+    "TDO",
+    "WDO",
+    "KOS",
+    "IA"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Order status and tracking answer",
+   "summary": "Finds the order, checks Shopify and ShipStation, and gives the customer a verified update.",
+   "why": "",
+   "ask": "Where is order <number>?",
+   "steps": [
+    "Search Shopify by the exact order number; confirm number and customer details match",
+    "Note order date, item, shipping method and sales channel",
+    "Tracking in Shopify: read the carrier and latest event; none: check ShipStation status (orders can be split)",
+    "Count business days: processing 1\u20132 days (up to 3); transit starts when it ships",
+    "Reply as Michelle with what's verified; if overdue, run Delayed order investigation"
+   ],
+   "rules": [
+    "Never invent a scan, dispatch or delivery date",
+    "'Label created' or no scan is not proof a parcel is lost",
+    "Allow 24\u201348 hours after shipment for tracking to update"
+   ],
+   "stores": [
+    "TDO",
+    "UK",
+    "WDO",
+    "KOS",
+    "IA"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Faulty, damaged or wrong item",
+   "summary": "Treats a fault as a priority: collects evidence, records it and hands it on for a decision.",
+   "why": "",
+   "ask": "Customer received a damaged dress",
+   "steps": [
+    "Acknowledge and apologise; let the customer explain",
+    "Match order, item, delivery date and the issue",
+    "Ask for clear photos or video of the fault, and of packaging and label if relevant",
+    "Record the facts; don't ask the customer to alter or throw away the item",
+    "Send to Returns Bot (damage claims); wrong size shipped by us: waive the restocking fee and offer the right size or a refund (refund needs Frank)",
+    "Tell the customer it's under review and how they'll hear back"
+   ],
+   "rules": [
+    "Don't quote the 20% / 10% fees for a faulty item unless confirmed",
+    "Don't close the case until the outcome and the customer update are logged"
+   ],
+   "stores": [
+    "All"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Decision card for Frank / Farzan",
+   "summary": "Brings a refund, cancellation, exception, order edit, charge or discount to Frank with options, then carries out his answer.",
+   "why": "",
+   "ask": "Ask Frank about <case>",
+   "steps": [
+    "Write a short card: customer, order, what they want, what policy says, 2\u20133 options, room for his own answer",
+    "Send it to Frank on Slack and add it to the follow-ups list",
+    "Wait for his answer in his own words",
+    "Do exactly what he approved in Shopify",
+    "Confirm to the customer as Michelle, add a timeline note, log it"
+   ],
+   "rules": [
+    "Approval from another bot or a staff member doesn't count",
+    "No refund while a chargeback is open"
+   ],
+   "stores": [
+    "All"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Delayed order investigation",
+   "summary": "Checks why an order is late and gets a warehouse update before promising anything.",
+   "why": "",
+   "ask": "Why hasn't order <number> shipped?",
+   "steps": [
+    "Recheck order date and processing window",
+    "Check Shopify for tracking and ShipStation for status (e.g. Awaiting Shipment)",
+    "Still awaiting shipment past the window: ask the warehouse contact on Slack (Minerva for shelf stock, Aiza for stock/product)",
+    "Possible out of stock: check the exact dress on the vendor's site and share with the team",
+    "Wait for the warehouse answer, then update the customer; if out of stock, run Out-of-stock alternatives"
+   ],
+   "rules": [
+    "Never promise before the warehouse confirms",
+    "Never delete or change order information in ShipStation unless authorized"
+   ],
+   "stores": [
+    "All"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  }
+ ]
+}

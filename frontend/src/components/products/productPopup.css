@@ -1,0 +1,61 @@
+
+.product-popup-header .tm-mh { flex-wrap: wrap; }
+.product-popup-navigation > div { border: 0; background: transparent; }
+.product-popup-navigation { min-width: 0; max-width: 100%; }
+.product-popup-navigation button { width: auto; min-width: 24px; max-width: 100%; min-height: 24px; height: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.product-popup-navigation button > svg { flex-shrink: 0; }
+.product-popup-navigation button[aria-label^="Previous"] svg.lucide-chevron-left, .product-popup-navigation button[aria-label^="Next"] svg.lucide-chevron-right { transform: rotate(90deg); }
+.product-popup-navigation span { border: 0; padding: 0 4px; font-size: 10px; font-weight: 400; }
+.product-popup-header .tm-ttl { font-size: 20px; }
+.product-popup-header .product-popup-image { display: inline-flex; }
+.product-popup-header .product-popup-image > button { width: 28px; height: 28px; border-radius: 5px; }
+.product-popup-header .product-popup-image img { width: 28px; height: 28px; border-radius: 5px; object-fit: cover; }
+.product-popup-actions > button { height: 30px; font-size: 12px; border-radius: 5px; }
+.product-popup-actions > .relative > button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap; height: 30px; gap: 6px; padding: 0 10px; border: 1px solid rgb(var(--border)); border-radius: 5px; background: transparent; color: rgb(var(--text2)); box-shadow: none; font-size: 12px; font-weight: 400; }
+.product-popup-actions > .relative > button > svg { flex-shrink: 0; }
+.product-popup-actions > .relative > button > span.grid { width: auto; height: auto; background: transparent; box-shadow: none; }
+/* Wrap instead of a hidden sideways scroll: tabs past the edge were cut off with no hint (tester BUG-186). */
+.product-popup-tabs { display: flex; flex: none; flex-wrap: wrap; gap: 2px; padding: 0 32px; border-bottom: 1px solid rgb(var(--border)); }
+.product-popup-tabs::-webkit-scrollbar { display: none; }
+.product-popup-tabs > button, .product-popup-tabs [data-popup-tab] { display: inline-flex; flex-shrink: 0; align-items: center; gap: 7px; height: 38px; padding: 0 12px; border-bottom: 2px solid transparent; color: rgb(var(--text2)); font-size: 12px; white-space: nowrap; cursor: pointer; }
+.product-popup-tabs > button:hover, .product-popup-tabs [data-popup-tab]:hover { color: rgb(var(--text)); }
+.product-popup-tabs > button[aria-selected="true"], .product-popup-tabs [data-popup-tab][aria-selected="true"] { color: rgb(var(--accent)); border-bottom-color: rgb(var(--accent)); font-weight: 500; }
+.product-popup-tabs > button:focus-visible, .product-popup-tabs [data-popup-tab]:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: -3px; }
+@media (max-width: 640px) { .product-popup-tabs { padding-left: 16px; padding-right: 16px; } }
+/* Shared header geometry for record and workspace popups, based on Collection. */
+.product-popup-header { --popup-header-gutter: 32px; }
+.product-popup-header .tm-mh { padding: 10px var(--popup-header-gutter); min-height: 54px; gap: 12px; }
+.product-popup-header .tm-ttop { padding: 18px var(--popup-header-gutter) 8px; min-height: 54px; flex-wrap: wrap; gap: 12px; }
+.popup-header-context { display: flex; align-items: center; gap: 10px; flex: 1 1 180px; min-width: 0; }
+.popup-header-context .tm-crumbs { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.popup-header-context .tm-crumbs > :last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.popup-header-actions { position: relative; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-left: auto; min-width: 0; max-width: 100%; }
+.popup-header-actions > button, .popup-header-actions > a { display: inline-flex; align-items: center; justify-content: center; height: 32px; min-width: 32px; flex-shrink: 0; }
+.popup-header-badges, .popup-header-badges > div { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+.popup-header-badges > :is(span, button, a), .popup-header-badges > div > :is(span, button, a) { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 32px; padding: 0 10px; border-radius: 5px; font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.popup-header-kind, .popup-header-status { display: flex; align-items: center; gap: 8px; flex: none; max-width: 100%; }
+.popup-header-status { flex-wrap: wrap; }
+/* Operational badges beside the review control use the same size in every popup header. */
+.popup-header-status > span:not(.pta-pill, .pta-skeleton) { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
+.popup-header-status > span:not(.pta-pill, .pta-skeleton) > svg { width: 13px; height: 13px; flex-shrink: 0; }
+.popup-header-title { min-width: 0; flex: 0 1 auto; max-width: 100%; }
+.popup-header-title > h2, .popup-header-title > .tm-ttl-input { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
+/* Editable titles must size to their text, just like the read-only heading. */
+.popup-header-title:has(.tm-ttl-input) { flex: 0 1 auto; width: fit-content; }
+.popup-header-title .tm-ttl-input { width: auto; min-width: 3ch; max-width: 100%; margin: 0; padding: 0; field-sizing: content; }
+.popup-header-subtitle { padding: 0 var(--popup-header-gutter) 12px; color: rgb(var(--text3)); font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .product-popup-header { --popup-header-gutter: 16px; }
+  .popup-header-context { flex-basis: 100%; flex-wrap: wrap; }
+  .popup-header-actions { width: 100%; }
+  .product-popup-header .tm-ttop { padding-top: 12px; gap: 8px; }
+}
+.popup-header-actions > button[aria-label^="Close"] { order: 100; }
+.dashboard-popup-header + nav { padding-left: 32px; padding-right: 32px; flex-shrink: 0; }
+@media (max-width: 640px) { .dashboard-popup-header + nav { padding-left: 16px; padding-right: 16px; } }
+
+/* Section menus stay above sticky headers and column controls in the dialog body. */
+.dashboard-popup-header:has(.tm-panel) { position: relative; z-index: 120; container-type: inline-size; }
+.dashboard-popup-header [data-popup-actions] > .tm-panel { width: min(420px, calc(100cqi - 32px)); }
+.dashboard-popup-header .tm-tmr-name { overflow: hidden; white-space: nowrap; }
+.dashboard-popup-header .tm-tmr-name > svg { flex-shrink: 0; }

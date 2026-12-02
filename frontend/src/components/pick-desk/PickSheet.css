@@ -1,0 +1,51 @@
+/* Pick sheet. On screen the paper sits in a dialog preview. When the person prints, a print-only copy of the
+   paper is put in #pd-print-root and everything else on the page is hidden, so only the sheet is printed.
+   US Letter, 12 mm margins, black on white, header repeats on every page, a line never splits across pages,
+   "Page X of Y" at the foot. */
+
+.pd-paper {
+  page: pd-sheet;
+  box-sizing: border-box; width: 8.5in; max-width: none; min-height: 11in; margin: 0 auto; padding: 12mm;
+  background: #fff; color: #000; border-radius: 2px; box-shadow: 0 2px 18px rgb(0 0 0 / 0.28);
+  font: 11px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+.pd-paper * { color: #000; border-color: #000; }
+.pd-sheet-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 4mm; padding-bottom: 2mm; border-bottom: 0.5mm solid #000; }
+.pd-sheet-head h1 { font-size: 18px; font-weight: 800; }
+.pd-sheet-head p { font-size: 11px; }
+.pd-sheet-group { margin-bottom: 6mm; }
+.pd-sheet-group h2 { margin-bottom: 1.5mm; font-size: 13px; font-weight: 800; break-after: avoid; page-break-after: avoid; }
+.pd-sheet-group h2 span { font-weight: 400; }
+.pd-paper table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pd-paper thead { display: table-header-group; }
+.pd-paper tr { break-inside: avoid; page-break-inside: avoid; }
+.pd-paper th { padding: 1mm 1.5mm; border-bottom: 0.4mm solid #000; text-align: left; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.pd-paper td { padding: 2mm 1.5mm; border-bottom: 0.2mm solid #888; vertical-align: middle; overflow-wrap: anywhere; }
+.pd-paper .c-box { width: 8mm; }
+.pd-paper .c-rack { width: 17mm; }
+.pd-paper .c-qty { width: 10mm; text-align: center; }
+.pd-paper .c-order { width: 29mm; }
+.pd-paper .c-chan { width: 22mm; }
+.pd-paper .c-notes { width: 26%; }
+.pd-box { display: inline-block; width: 4.4mm; height: 4.4mm; border: 0.4mm solid #000; vertical-align: middle; }
+.pd-rack { font-size: 16px; font-weight: 800; letter-spacing: 0.01em; }
+.pd-mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+.pd-tag { display: inline-block; margin-left: 1.5mm; padding: 0 1mm; border: 0.3mm solid #000; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+.pd-line-note { border-bottom: 0.3mm solid #000; min-height: 5mm; font-size: 10px; font-style: italic; }
+.pd-sheet-sign { display: flex; flex-wrap: wrap; gap: 8mm; margin-top: 8mm; break-inside: avoid; page-break-inside: avoid; font-size: 11px; }
+.pd-sheet-sign span { flex: 1 1 40mm; padding-top: 7mm; border-top: 0.3mm solid #000; }
+
+#pd-print-root { display: none; }
+
+@page pd-sheet {
+  size: letter portrait;
+  margin: 12mm;
+  @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 9px Arial, sans-serif; color: #000; }
+}
+
+@media print {
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body > *:not(#pd-print-root) { display: none !important; }
+  #pd-print-root { display: block; }
+  #pd-print-root .pd-paper { width: auto; min-height: 0; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+}

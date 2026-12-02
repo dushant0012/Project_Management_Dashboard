@@ -1,0 +1,44 @@
+.product-select {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.product-select > .relative > [role="button"] {
+  height: 100%;
+  min-height: 0;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  box-shadow: none;
+}
+
+.product-select:focus-within,
+.product-select:has([aria-expanded="true"]) {
+  border-color: #6366f1;
+  outline: none;
+  box-shadow: 0 0 0 2px rgb(99 102 241 / 15%);
+}
+
+.product-select[data-disabled] {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.product-select[data-disabled] [role="button"] {
+  opacity: 1;
+}
+
+.product-select-menu {
+  border-radius: 6px;
+  background: rgb(var(--bg2));
+  border-color: rgb(var(--border));
+}
+
+.product-select-menu [role="option"] {
+  font-size: 12px;
+}

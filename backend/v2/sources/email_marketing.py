@@ -1,0 +1,255 @@
+"""Email Marketing: Klaviyo campaigns, flows and the emails inside each flow.
+
+Reads ``klaviyo_message_performance`` (one row per message per day, filled by
+services/klaviyo/klaviyo_sync.py) and totals it over the chosen date range.
+Rates are recomputed from the totals, never averaged from daily rates.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from collections import defaultdict
+from datetime import date, timedelta
+from typing import Any
+
+from database import get_db
+from v2.contract import Field, Source, row
+from v2.sources import email_board
+
+FIELDS = [
+    Field("name", "Name"),
+    Field("store", "Store", "status"),
+    Field("type", "Type", "status"),
+    Field("subject", "Subject line"),
+    Field("status", "Status", "status"),
+    Field("sent_date", "Sent", "date", description="Day this email was sent the most in the range."),
+    Field("delivered", "Delivered", "number", "sum"),
+    Field("opened", "Opens", "number", "sum"),
+    Field("open_rate", "Open rate", "percent", description="Opens ÷ delivered. Klaviyo counts every open, not each person, so this can pass 100%."),
+    Field("clicked", "Clicks", "number", "sum"),
+    Field("click_rate", "Click rate", "percent", description="Clicks ÷ delivered."),
+    Field("unsubscribed", "Unsubscribes", "number", "sum"),
+    Field("unsub_rate", "Unsub rate", "percent", description="Unsubscribes ÷ delivered."),
+    Field("bounced", "Bounces", "number", "sum"),
+    Field("bounce_rate", "Bounce rate", "percent", description="Bounces ÷ delivered."),
+    Field("spam", "Spam", "number", "sum"),
+    Field("spam_rate", "Spam rate", "percent", description="Spam complaints ÷ delivered."),
+    Field("orders", "Orders", "number", "sum", description="Orders Klaviyo attributes to this email."),
+    Field("conversion_rate", "Conversion", "percent", description="Orders ÷ delivered."),
+    Field("revenue", "Revenue", "currency", "sum", description="Placed-order value Klaviyo attributes to this email."),
+    Field("revenue_per_recipient", "Rev / recipient", "currency", description="Revenue ÷ delivered."),
+    Field("preview_image", "Preview", "image"),
+]
+
+COUNTS = ("delivered", "opened", "clicked", "unsubscribed", "bounced", "spam", "orders", "revenue")
+
+_MESSAGE_KEY = "COALESCE(NULLIF(message_id, ''), message_name)"
+
+
+def _default_range(start: str | None, end: str | None) -> tuple[str, str]:
+    end_d = date.fromisoformat(end) if end else date.today()
+    start_d = date.fromisoformat(start) if start else end_d - timedelta(days=29)
+    if start_d > end_d:
+        start_d, end_d = end_d, start_d
+    return start_d.isoformat(), end_d.isoformat()
+
+
+def _flow_name(attribute_name: str | None, message_name: str | None) -> str:
+    if attribute_name and attribute_name.strip():
+        return attribute_name.strip()
+    if message_name and " - " in message_name:
+        return message_name.split(" - ", 1)[0].strip()
+    return "Other flow emails"
+
+
+def _email_name(flow: str, message_name: str | None) -> str:
+    name = (message_name or "").strip()
+    prefix = f"{flow} - "
+    return name[len(prefix):] if name.startswith(prefix) else (name or "Untitled email")
+
+
+def _with_rates(totals: dict[str, Any]) -> dict[str, Any]:
+    delivered = totals.get("delivered") or 0
+
+    def pct(n: float) -> float | None:
+        return round(n / delivered * 100, 2) if delivered else None
+
+    totals["open_rate"] = pct(totals.get("opened") or 0)
+    totals["click_rate"] = pct(totals.get("clicked") or 0)
+    totals["unsub_rate"] = pct(totals.get("unsubscribed") or 0)
+    totals["bounce_rate"] = pct(totals.get("bounced") or 0)
+    totals["spam_rate"] = round((totals.get("spam") or 0) / delivered * 100, 3) if delivered else None
+    totals["conversion_rate"] = pct(totals.get("orders") or 0)
+    totals["revenue_per_recipient"] = round((totals.get("revenue") or 0) / delivered, 2) if delivered else None
+    totals["revenue"] = round(totals.get("revenue") or 0, 2)
+    return totals
+
+
+def _sample(key: str, salt: str) -> float:
+    """A steady number between 0 and 1 for this message, so sample values don't jump on refresh."""
+    return int(hashlib.md5(f"{salt}:{key}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+
+
+def _fill_sample(mkey: str, base: dict[str, Any]) -> None:
+    """Made-up but realistic numbers for what the local data lacks (never saved).
+
+    Unique opens 35-60% of delivered, unsubscribes 0.05-0.4%, and orders from
+    revenue at a $70-150 average order.
+    """
+    delivered = base["delivered"]
+    base["opened"] = round(delivered * (0.35 + 0.25 * _sample(mkey, "open")))
+    base["unsubscribed"] = round(delivered * (0.0005 + 0.0035 * _sample(mkey, "unsub")))
+    base["orders"] = round(base["revenue"] / (70 + 80 * _sample(mkey, "aov"))) if base["revenue"] else 0
+
+
+def load(start: str | None = None, end: str | None = None, sample: bool = False, **_: Any) -> dict[str, Any]:
+    start, end = _default_range(start, end)
+    with get_db() as conn:
+        # `orders` arrives with the next Klaviyo sync; until then count none.
+        has_orders = any(c["name"] == "orders" for c in conn.execute("PRAGMA table_info(klaviyo_message_performance)"))
+        orders_col = "orders" if has_orders else "NULL"
+        messages = conn.execute(
+            f"""
+            SELECT {_MESSAGE_KEY} AS mkey,
+                   MAX(message_type) AS message_type,
+                   MAX(attribute_name) AS attribute_name,
+                   MAX(message_name) AS message_name,
+                   MAX(subject_line) AS subject,
+                   MAX(status) AS status,
+                   MAX(preview_image) AS preview_image,
+                   SUM(delivered) AS delivered, SUM(opened) AS opened, SUM(clicked) AS clicked,
+                   SUM(unsubscribed) AS unsubscribed, SUM(bounced) AS bounced,
+                   SUM(spam_complaints) AS spam, SUM({orders_col}) AS orders,
+                   SUM(revenue_generated) AS revenue
+            FROM klaviyo_message_performance
+            WHERE date BETWEEN ? AND ?
+            GROUP BY mkey
+            """,
+            (start, end),
+        ).fetchall()
+        # The send day is the day with the most deliveries for that message.
+        send_days = {
+            r["mkey"]: r["date"]
+            for r in conn.execute(
+                f"""
+                SELECT mkey, date FROM (
+                    SELECT {_MESSAGE_KEY} AS mkey, date,
+                           ROW_NUMBER() OVER (PARTITION BY {_MESSAGE_KEY} ORDER BY delivered DESC, date) AS rn
+                    FROM klaviyo_message_performance
+                    WHERE date BETWEEN ? AND ? AND delivered > 0
+                ) WHERE rn = 1
+                """,
+                (start, end),
+            ).fetchall()
+        }
+        last_sync = conn.execute("SELECT MAX(imported_at), MAX(date) FROM klaviyo_message_performance").fetchone()
+
+    rows: list[dict[str, Any]] = []
+    flows: dict[str, dict[str, Any]] = defaultdict(lambda: {k: 0 for k in COUNTS} | {"emails": 0, "active": False})
+
+    for m in messages:
+        base = {k: (m[k] or 0) for k in COUNTS}
+        if sample:
+            _fill_sample(m["mkey"], base)
+        is_flow = (m["message_type"] or "").lower() == "flow"
+        status = m["status"] or ""
+        common = {
+            "subject": m["subject"] or "",
+            "status": status,
+            "sent_date": send_days.get(m["mkey"]),
+            "preview_image": m["preview_image"] or "",
+        }
+        if is_flow:
+            flow = _flow_name(m["attribute_name"], m["message_name"])
+            fid = f"flow:{flow}"
+            agg = flows[fid]
+            agg["name"] = flow
+            for k in COUNTS:
+                agg[k] += base[k]
+            agg["emails"] += 1
+            agg["active"] = agg["active"] or status.lower() == "active"
+            rows.append(row(
+                f"email:{m['mkey']}",
+                _with_rates(base | common | {"name": _email_name(flow, m["message_name"]), "type": "Flow email"}),
+                parent_id=fid, group="flows", subtitle=flow,
+            ))
+        else:
+            rows.append(row(
+                f"campaign:{m['mkey']}",
+                _with_rates(base | common | {"name": m["attribute_name"] or m["message_name"] or "Untitled campaign", "type": "Campaign"}),
+                group="campaigns",
+            ))
+
+    for fid, agg in flows.items():
+        emails = agg.pop("emails")
+        active = agg.pop("active")
+        rows.append(row(
+            fid,
+            _with_rates(agg | {"type": "Flow", "status": "Active" if active else "Inactive", "subject": "",
+                               "sent_date": None, "preview_image": ""}),
+            group="flows", subtitle=f"{emails} email{'s' if emails != 1 else ''}",
+        ))
+
+    unavailable = [] if has_orders or sample else ["orders", "conversion_rate"]
+    for r in rows:
+        for k in unavailable:
+            r["fields"][k] = None
+    rows = email_board.enrich(rows, unavailable)
+
+    return {
+        "fields": [f.to_dict() for f in FIELDS],
+        "rows": rows,
+        "meta": {
+            # Fields with no data yet: shown as "–", never as 0.
+            "unavailable": unavailable,
+            "supports_sample": True,
+            "sample": sample,
+            "start": start,
+            "end": end,
+            "last_synced_at": last_sync[0],
+            "latest_data_date": last_sync[1],
+            "groups": [
+                {"key": "campaigns", "label": "Campaigns"},
+                {"key": "flows", "label": "Flows"},
+                {"key": "account", "label": "Account"},
+            ],
+            "stores": email_board.STORES,
+        },
+    }
+
+
+def series(row_id: str, start: str | None = None, end: str | None = None, **_: Any) -> dict[str, Any]:
+    """Daily totals for one campaign, flow or flow email."""
+    start, end = _default_range(start, end)
+    kind, _, key = row_id.partition(":")
+    if kind in ("campaign", "email"):
+        where, params = f"{_MESSAGE_KEY} = ?", [key]
+    elif kind == "flow":
+        # Flow rows are named after attribute_name (or the message-name prefix when it is blank).
+        where = "message_type = 'Flow' AND (attribute_name = ? OR ((attribute_name IS NULL OR attribute_name = '') AND message_name LIKE ?))"
+        params = [key, f"{key} - %"]
+    else:
+        return {"points": []}
+    with get_db() as conn:
+        points = conn.execute(
+            f"""
+            SELECT date, SUM(delivered) AS delivered, SUM(opened) AS opened, SUM(clicked) AS clicked,
+                   SUM(unsubscribed) AS unsubscribed, ROUND(SUM(revenue_generated), 2) AS revenue
+            FROM klaviyo_message_performance
+            WHERE {where} AND date BETWEEN ? AND ?
+            GROUP BY date ORDER BY date
+            """,
+            (*params, start, end),
+        ).fetchall()
+    return {
+        "metrics": [
+            {"key": "delivered", "label": "Delivered", "type": "number"},
+            {"key": "opened", "label": "Opens", "type": "number"},
+            {"key": "clicked", "label": "Clicks", "type": "number"},
+            {"key": "revenue", "label": "Revenue", "type": "currency"},
+        ],
+        "points": [dict(p) for p in points],
+    }
+
+
+SOURCE = Source(key="email-marketing", section="email", load=load, series=series, workspace=email_board.workspace)

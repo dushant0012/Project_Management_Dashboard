@@ -1,0 +1,874 @@
+{
+ "_about": "Snapshot of the SEO Communication board's plan, audits and skills, moved into the dashboard 2026-11-30.",
+ "team": {
+  "bot": "SEO bot",
+  "lead": "Veneet (SEO manager)",
+  "owner": "Farzan",
+  "direction": "Get more of TDO's pages into Google and clicked: fix broken pages, titles, UK/US tags and speed, after Veneet's answers."
+ },
+ "goal": "More people find TDO in Google, click and buy. First target: be ready for prom season (Jan\u2013Apr), when searches double.",
+ "numbers": [
+  {
+   "label": "Clicks per day",
+   "note": "Last year's peak was ~6,000 (GSC, Nov 12)",
+   "now": "~3,000",
+   "target": "7,000 at prom peak"
+  },
+  {
+   "label": "Click rate (CTR)",
+   "note": "'formal dresses' 569K views, ~1% click",
+   "now": "0.9%",
+   "target": "1.5%"
+  },
+  {
+   "label": "Pages in Google",
+   "note": "9% indexed (GSC, Nov 12)",
+   "now": "73K of 803K",
+   "target": "Only good pages in, junk out"
+  },
+  {
+   "label": "Broken pages with clicks",
+   "note": "42,654 404s total; only the ones with clicks or links matter",
+   "now": "unknown",
+   "target": "0"
+  }
+ ],
+ "stop": [
+  {
+   "t": "Rewriting text across the whole site with AI",
+   "why": "Do the top 10 pages only, save the 'before' clicks, and measure after 4 weeks."
+  },
+  {
+   "t": "New links with a year in them",
+   "why": "Breaks ranking every year. One fixed link per season."
+  },
+  {
+   "t": "Testing on the live theme",
+   "why": "Copy theme only. A person publishes after a Yes."
+  },
+  {
+   "t": "Checking every not-indexed URL by hand with 'site:'",
+   "why": "Takes hours and proves little. I check a sample with Search Console instead."
+  },
+  {
+   "t": "Mass posting to article, image and directory sites",
+   "why": "Low-value links can hurt us. Fewer, real links: vendors, local press, partners."
+  },
+  {
+   "t": "Redirecting all 42K broken pages",
+   "why": "Only the ones with clicks or links. The rest can stay 404."
+  }
+ ],
+ "plan": [
+  {
+   "id": "p1",
+   "t": "Big move: win clicks on the top 10 collections",
+   "what": "Write new Google titles and descriptions for our 10 most-seen collections (formal, prom, homecoming and so on).",
+   "why": "They are seen 569K + 299K times, but only 1 in 100 people click. Better text can double the clicks.",
+   "how": [
+    "I pull the top 10 collections from Search Console.",
+    "I write new titles and descriptions and show them here.",
+    "After you approve, I change them in Shopify.",
+    "After 4 weeks I compare the clicks."
+   ],
+   "human": "",
+   "area": "Collection pages \u203a Titles match the search",
+   "status": "doing",
+   "priority": 1,
+   "pct": 8
+  },
+  {
+   "id": "p2",
+   "t": "Big move: one prom page that ranks every year",
+   "what": "Use /collections/prom-dresses as our one prom page, every year.",
+   "why": "A new link each year (prom-dresses-2027) throws away the ranking we built.",
+   "how": [
+    "I check which prom page ranks best in Search Console.",
+    "I make it the main prom page.",
+    "After you approve, I redirect the year links (like prom-dresses-2027) to it and fix the menu links."
+   ],
+   "human": "",
+   "area": "Collection pages \u203a Fix competing pages",
+   "status": "done",
+   "priority": 1,
+   "pct": 6
+  },
+  {
+   "id": "p3",
+   "t": "Big move: star ratings in Google results",
+   "what": "Show review stars next to our products in Google.",
+   "why": "Results with stars get more clicks.",
+   "how": [
+    "I check if our product pages tell Google about reviews (REVIEWS.io).",
+    "I test pages in Google's rich results test.",
+    "If it's missing, Shweta turns it on in the app or the theme."
+   ],
+   "human": "Shweta, if code is needed.",
+   "area": "Guides + product SEO \u203a Product structured data",
+   "status": "todo",
+   "priority": 1,
+   "pct": 2
+  },
+  {
+   "id": "p4",
+   "t": "Take over: product SEO titles (one template)",
+   "what": "One pattern for every product's Google title and description.",
+   "why": "Most products have no SEO title, so Google makes up its own.",
+   "how": [
+    "I propose the pattern here, e.g. 'Style \u00e2\u20ac\u201c Color | Brand Prom Dress | The Dress Outlet'.",
+    "After you approve, I test it on 20 products.",
+    "Then the top 500 products, and every new product."
+   ],
+   "human": "",
+   "area": "Guides + product SEO \u203a Product names + descriptions",
+   "status": "doing",
+   "priority": 1,
+   "pct": 5
+  },
+  {
+   "id": "p5",
+   "t": "Take over: UK \u2194 US site links (hreflang)",
+   "what": "Fix the UK link in the hreflang tag (www \u00e2\u2020\u2019 no www).",
+   "why": "It points to a link that redirects, so Google may ignore it.",
+   "how": [
+    "I change one line of code on the copy theme.",
+    "I check the page code shows the right link."
+   ],
+   "human": "A person publishes the theme.",
+   "area": "Technical + internal links \u203a Sold-out / redirect handling",
+   "status": "done",
+   "priority": 1,
+   "pct": 4
+  },
+  {
+   "id": "p6",
+   "t": "Take over: redirects for broken pages",
+   "what": "Redirect the broken links that still get clicks or links from other sites.",
+   "why": "Those lose sales and ranking. The other 40K+ don't matter.",
+   "how": [
+    "I export the broken-page list from Search Console.",
+    "I keep only the ones with clicks or outside links.",
+    "I match each one to the closest product or collection.",
+    "After you approve, I add the redirects and test them."
+   ],
+   "human": "",
+   "area": "Technical + internal links \u203a Sold-out / redirect handling",
+   "status": "done",
+   "priority": 1,
+   "pct": 4
+  },
+  {
+   "id": "p7",
+   "t": "Take over: single-size Sale copies",
+   "what": "Point single-size Sale listings to the main product.",
+   "why": "They compete with our own main product pages in Google.",
+   "how": [
+    "I list all single-size Sale products.",
+    "On the copy theme, I tell Google the main product is the real page (canonical).",
+    "I test it."
+   ],
+   "human": "A person publishes the theme.",
+   "area": "Collection pages \u203a Fix competing pages",
+   "status": "todo",
+   "priority": 2,
+   "pct": 6
+  },
+  {
+   "id": "p8",
+   "t": "Take over: duplicate collections",
+   "what": "Merge collections that have a '-1' link into the main one.",
+   "why": "Two pages for one search split our ranking (e.g. sequin-dresses and sequin-dresses-1).",
+   "how": [
+    "I list every '-1' collection and its traffic.",
+    "After you approve, I redirect the weaker one to the stronger one and fix menu links."
+   ],
+   "human": "",
+   "area": "Collection pages \u203a Fix competing pages",
+   "status": "todo",
+   "priority": 2,
+   "pct": 6
+  },
+  {
+   "id": "p9",
+   "t": "Take over: pages Google skips",
+   "what": "Decide what to do with the 36,873 pages Google skipped.",
+   "why": "Weak pages pull the whole site down.",
+   "how": [
+    "I check a sample of 200.",
+    "I group them by type (filters, old products, blogs).",
+    "For each group I propose: improve, merge or hide."
+   ],
+   "human": "",
+   "area": "Technical + internal links \u203a Filter URL sprawl",
+   "status": "todo",
+   "priority": 3,
+   "pct": 8
+  },
+  {
+   "id": "p10",
+   "t": "Big move: fast mobile pages",
+   "what": "Make mobile pages load faster.",
+   "why": "Slow pages rank lower and lose buyers.",
+   "how": [
+    "I list the apps that load on every page.",
+    "I propose which ones to delay or load only where needed.",
+    "Shweta builds it on the copy theme and I measure the speed."
+   ],
+   "human": "Shweta builds it, a person publishes.",
+   "area": "Technical + internal links \u203a Product discoverability",
+   "status": "todo",
+   "priority": 2,
+   "pct": 5
+  },
+  {
+   "id": "p11",
+   "t": "Big move: theme upgrade after prom",
+   "what": "Upgrade the Prestige theme to the newest version.",
+   "why": "Newer is faster and has fewer bugs.",
+   "how": [
+    "Wait until after prom season.",
+    "Shweta copies the theme, moves our custom code and tests every page."
+   ],
+   "human": "Shweta.",
+   "area": "Technical + internal links \u203a Product discoverability",
+   "status": "todo",
+   "priority": 3,
+   "pct": 5
+  },
+  {
+   "id": "p12",
+   "t": "Big move: same playbook on the UK site",
+   "what": "Do the same fixes on the UK site.",
+   "why": "The UK site ranks on its own in Google.",
+   "how": [
+    "Repeat the titles, product titles and redirects on .co.uk.",
+    "Keep UK numbers separate from US."
+   ],
+   "human": "",
+   "area": "Collection pages \u203a Titles match the search",
+   "status": "todo",
+   "priority": 2,
+   "pct": 8
+  },
+  {
+   "id": "p13",
+   "t": "Take over: Search Console for all 5 stores",
+   "what": "Let me see Search Console for KOS, WDO and IA.",
+   "why": "I can't fix what I can't see.",
+   "how": [
+    "Veneet says his Google login sees all 5 stores.",
+    "I need Claude in Chrome on his or the bot's Chrome profile."
+   ],
+   "human": "Veneet or Farzan sets it up.",
+   "area": "Technical + internal links \u203a Sold-out / redirect handling",
+   "status": "blocked",
+   "priority": 2,
+   "pct": 4
+  },
+  {
+   "id": "p14",
+   "t": "Big move: rewrite the top 10 pages and measure",
+   "what": "Rewrite the text on 10 pages to be more useful.",
+   "why": "Thin, generic text may be why traffic fell after Google's September update.",
+   "how": [
+    "I save the clicks from before.",
+    "I rewrite with real fabric, fit and styling facts.",
+    "After you approve, I publish and compare after 4 weeks."
+   ],
+   "human": "",
+   "area": "Collection pages \u203a Pages close to page 1",
+   "status": "todo",
+   "priority": 2,
+   "pct": 12
+  },
+  {
+   "id": "p15",
+   "t": "Take over: products with no images",
+   "what": "Hide live products that have no images, and redirect their links.",
+   "why": "They look bad to shoppers and to Google.",
+   "how": [
+    "I list active products with no images.",
+    "After you approve, I set them to draft and redirect each link to its collection."
+   ],
+   "human": "",
+   "area": "Technical + internal links \u203a Sold-out / redirect handling",
+   "status": "done",
+   "priority": 2,
+   "pct": 4
+  },
+  {
+   "id": "p16",
+   "t": "Take over: old years, typos and fixed prices",
+   "what": "Fix the old years, typos and fixed prices that are left.",
+   "why": "Old years and wrong prices look out of date in Google.",
+   "how": [
+    "Most were fixed on Nov 24.",
+    "I scan again and fix the rest after you approve."
+   ],
+   "human": "",
+   "area": "Guides + product SEO \u203a Product names + descriptions",
+   "status": "doing",
+   "priority": 3,
+   "pct": 5
+  },
+  {
+   "id": "p17",
+   "t": "Take over: small crawl fixes",
+   "what": "Fix small crawl problems: broken internal links and big images.",
+   "why": "Small, but quick to fix.",
+   "how": [
+    "I list the 4 broken links, the 8 links to blocked pages and the 63 big images.",
+    "After you approve, I fix the links and shrink the images."
+   ],
+   "human": "",
+   "area": "Technical + internal links \u203a Links to key collections",
+   "status": "todo",
+   "priority": 3,
+   "pct": 9
+  },
+  {
+   "id": "p18",
+   "t": "Take over: blog clean-up (11 overlapping blogs)",
+   "what": "Merge our 11 overlapping blogs into 3 or 4.",
+   "why": "Empty and overlapping blogs split our ranking.",
+   "how": [
+    "I map every post.",
+    "I propose which blogs to keep.",
+    "Move the posts and redirect the old blog links."
+   ],
+   "human": "A person moves the posts, if Shopify needs it by hand.",
+   "area": "Guides + product SEO \u203a Buying-question guides",
+   "status": "todo",
+   "priority": 3,
+   "pct": 5
+  },
+  {
+   "id": "p19",
+   "t": "Take over: product videos in Google",
+   "what": "Get our product videos found by Google.",
+   "why": "4,143 pages have video, but 0 videos are in Google.",
+   "how": [
+    "On the copy theme, I add video info for Google to the product page.",
+    "I test it in Google's test tool."
+   ],
+   "human": "A person publishes the theme.",
+   "area": "Guides + product SEO \u203a Product structured data",
+   "status": "todo",
+   "priority": 3,
+   "pct": 2
+  },
+  {
+   "id": "p20",
+   "t": "Big move: free Google Shopping listings in 7 more countries",
+   "what": "Show TDO products for free on Google Shopping in 7 more countries.",
+   "why": "New buyers abroad at no ad cost; the feed already exists.",
+   "how": [
+    "Check which countries Merchant Center already allows",
+    "Add the 7 countries to free listings",
+    "Watch clicks for 4 weeks, keep the winners"
+   ],
+   "human": "Farzan: Merchant Center access (owner login)",
+   "area": "Google Shopping",
+   "status": "todo",
+   "priority": 1,
+   "pct": null
+  },
+  {
+   "id": "p21",
+   "t": "Take over: Google Business Profile for the LA store",
+   "what": "Run the store's Google profile: hours, phone, posts, review replies.",
+   "why": "Local shoppers search 'prom dresses near me'; phone and hours clash today.",
+   "how": [
+    "Get Manager access to the profile",
+    "Fix phone and hours to match the site",
+    "Post weekly and draft review replies for Veneet's OK"
+   ],
+   "human": "Farzan: add the bot account as Manager in Google Business Profile",
+   "area": "Local",
+   "status": "blocked",
+   "priority": 2,
+   "pct": null
+  }
+ ],
+ "audits": [
+  {
+   "id": "au1",
+   "name": "Search Console check",
+   "checks": "Clicks, impressions, indexed pages, 404s and 5xx vs last week",
+   "where": "Search Console (TDO, UK)",
+   "find": "traffic drops, new broken pages",
+   "needs": "Search Console for KOS, WDO, IA",
+   "freq": "weekly",
+   "status": "active",
+   "priority": 1,
+   "lastResult": [
+    "42,654 broken pages",
+    "Only 9% of pages indexed"
+   ]
+  },
+  {
+   "id": "au2",
+   "name": "Technical SEO audit (US then UK)",
+   "checks": "Indexing, redirects, hreflang, duplicates, crawl errors",
+   "where": "Search Console, site crawl",
+   "find": "pages Google can't reach",
+   "needs": "\u2014",
+   "freq": "monthly",
+   "status": "active",
+   "priority": 1,
+   "lastResult": [
+    "UK hreflang link",
+    "Duplicate collections",
+    "Small crawl issues"
+   ]
+  },
+  {
+   "id": "au3",
+   "name": "On-page audit (titles, meta, copy)",
+   "checks": "Titles, descriptions, headings, old years, AI-sounding copy",
+   "where": "Shopify products, collections, blogs",
+   "find": "missing or weak titles",
+   "needs": "\u2014",
+   "freq": "monthly",
+   "status": "active",
+   "priority": 1,
+   "lastResult": [
+    "Most products no SEO title",
+    "Old years and typos"
+   ]
+  },
+  {
+   "id": "au4",
+   "name": "Competitor watch (keywords, content, prices)",
+   "checks": "Competitor rankings, new pages, offers and prices",
+   "where": "Semrush (Nox), competitor sites",
+   "find": "keywords we're losing, gaps to fill",
+   "needs": "Semrush access ends with Nox; first run is credit-heavy (ask Farzan)",
+   "freq": "monthly",
+   "status": "planned",
+   "priority": 1,
+   "lastResult": [
+    "Big searches ~1% clicks"
+   ]
+  },
+  {
+   "id": "au5",
+   "name": "Google Shopping feed audit",
+   "checks": "Feed errors, missing GTIN/images, disapproved items",
+   "where": "Shopify \u2192 AdNabu \u2192 Merchant Center",
+   "find": "products hidden from Shopping",
+   "needs": "Merchant Center access",
+   "freq": "weekly",
+   "status": "needs",
+   "priority": 2,
+   "lastResult": [
+    "Free listings in 7 more countries"
+   ]
+  },
+  {
+   "id": "au6",
+   "name": "Speed check (mobile)",
+   "checks": "Core Web Vitals, page weight, scripts",
+   "where": "PageSpeed Insights",
+   "find": "slow pages losing sales",
+   "needs": "\u2014",
+   "freq": "monthly",
+   "status": "active",
+   "priority": 2,
+   "lastResult": [
+    "Mobile pages slow"
+   ]
+  },
+  {
+   "id": "au7",
+   "name": "Backlinks, international and local check",
+   "checks": "New and lost links, UK/US setup, Google Business Profile",
+   "where": "Semrush (Nox), Search Console, GBP",
+   "find": "lost links, local listing errors",
+   "needs": "Google Business Profile access",
+   "freq": "monthly",
+   "status": "needs",
+   "priority": 2,
+   "lastResult": [
+    "Google Business Profile"
+   ]
+  },
+  {
+   "id": "au8",
+   "name": "Other 3 stores (KOS, WDO, IA)",
+   "checks": "Same Search Console check on the other stores",
+   "where": "Search Console",
+   "find": "untracked traffic and errors",
+   "needs": "Search Console access for KOS, WDO, IA",
+   "freq": "monthly",
+   "status": "needs",
+   "priority": 2,
+   "lastResult": [
+    "Search Console for 3 stores"
+   ]
+  }
+ ],
+ "skills": [
+  {
+   "title": "Keyword, competitor and content review",
+   "summary": "Read-only keyword, competitor-gap and blog content review for each site, saved to the keyword and content trackers.",
+   "why": "",
+   "ask": "Run keyword and competitor review",
+   "steps": [
+    "Per site, pull Search Console queries and pages: gaining / losing impressions and rank, high impressions with low CTR, near-page-1 positions",
+    "Classify intent and map primary / secondary keywords to products, collections and articles; add volume and difficulty only where the tool gives them",
+    "Cannibalization: pages competing for the same keyword and intent, their rankings, and which should be primary",
+    "Competitors (approved 20-brand list only): collections, categories, landing pages, blogs, rankings, backlink chances; keywords they rank for and we don't",
+    "Blogs: outdated, missing, duplicate, weak or declining articles; check links to relevant collections and products",
+    "New blog ideas: title, primary and secondary keywords, intent, headings, internal links, reason; match the US/UK seasonal calendars",
+    "Save to the content and keyword tracking sheet; monthly competitor report; post an Update"
+   ],
+   "rules": [
+    "Never invent search volume or keyword difficulty",
+    "Don't merge or redirect competing pages without approval",
+    "Don't add brands to the competitor list without approval",
+    "Don't publish blogs or change existing content automatically",
+    "Keep US and UK research and calendars separate"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": "2026-11-23"
+  },
+  {
+   "title": "Add a blog article in Shopify",
+   "summary": "",
+   "why": "",
+   "ask": "how do I add a blog article in Shopify",
+   "steps": [
+    "Content > Blogs > Blog post > Add blog post; set title, excerpt and quick tags.",
+    "Paste intro heading; pick colours from the article guidelines; paste trending headings; add images (use brief image link, else relevant image).",
+    "Add shop-the-look products and content (use the primary keyword to find related products).",
+    "Enter FAQ entries (count per brief), follow schema section, save as draft, set visibility.",
+    "Search engine listing: Page title = Meta title in the Google doc; Meta description = Meta description in the Google doc; Primary keyword as a tag; URL handle = short handle from the primary keyword, checked for uniqueness.",
+    "Theme template: set to blog-ai-style if the Google doc has the same content as the article.",
+    "Show the fields to the owner as a draft. Publish only after a yes."
+   ],
+   "rules": [
+    "Learned from video, not approved. Do not follow as a rule until approved on the SEO page.",
+    "Live SEO changes to articles need approval first.",
+    "Publishing (going live) needs the owner's explicit yes, even if the template is set."
+   ],
+   "stores": [],
+   "skillStatus": "",
+   "priority": 3,
+   "lastRun": ""
+  },
+  {
+   "title": "Add redirects in Shopify",
+   "summary": "",
+   "why": "",
+   "ask": "",
+   "steps": [],
+   "rules": [],
+   "stores": [],
+   "skillStatus": "need",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Weekly and monthly SEO report (US and UK)",
+   "summary": "Separate US and UK SEO reports from connected data only: weekly summary and a deeper monthly report.",
+   "why": "",
+   "ask": "Run SEO report",
+   "steps": [
+    "Weekly, each site: important technical SEO issues, Search Console changes, keyword changes, organic traffic, SEO tasks completed",
+    "Monthly, each site: organic clicks, impressions, CTR, average position, organic sessions, orders, revenue, conversion rate, keyword growth and declines, technical issues, competitor changes",
+    "Give every number its date range and compare with the previous period",
+    "Mark any metric whose data source isn't connected as 'not available'",
+    "End with: what was checked, problems found, opportunities, recommendations, waiting approvals, work done, still open",
+    "Save in the right Google Sheet and post an Update"
+   ],
+   "rules": [
+    "Only use data actually available from connected sources; say when data is unavailable",
+    "Keep US and UK reports separate",
+    "Read-only"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Weekly Search Console check",
+   "summary": "Weekly read-only check of Google clicks, pages in Google, broken pages, speed and organic sales vs last week.",
+   "why": "",
+   "ask": "Run Search Console check",
+   "steps": [
+    "Search Console: clicks, impressions, click rate, position (7 days vs previous 7)",
+    "Pages: indexed, 404s, 5xx, crawled-not-indexed",
+    "Mobile Core Web Vitals",
+    "Shopify: organic search sales last 7 days",
+    "Compare with last week, update board number cards (dated)"
+   ],
+   "rules": [
+    "Read-only",
+    "Uses Farzan's Chrome for Search Console",
+    "Every number gets its date"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Backlinks, international, local and speed check",
+   "summary": "Read-only check of backlinks, US/UK targeting, local SEO and page speed for both sites.",
+   "why": "",
+   "ask": "Run backlinks and international check",
+   "steps": [
+    "Backlinks (each site separately): new, lost, referring domains, broken backlinks, competitor backlink profiles",
+    "List relevant fashion publications and blogs that link to competitors but not to us",
+    "Check whether important pages have enough relevant backlinks; record in the backlinks sheet",
+    "International: hreflang, language/region codes, canonicals, cross-domain links, wrong-country links, duplicate copy on US and UK",
+    "Local: Google Business Profile info, website link, local search performance, local keywords and landing pages, listing consistency",
+    "Speed: PageSpeed Insights / Lighthouse, mobile and desktop: LCP, INP, CLS, FCP for priority collections, products and landing pages",
+    "For each issue: cause, affected pages, recommended fix; post an Update"
+   ],
+   "rules": [
+    "Never disavow backlinks, contact sites, send emails or buy links without approval",
+    "Check the effect on the other site before recommending any US or UK change",
+    "Never edit Google Business Profile details or reply to reviews automatically",
+    "No live theme code changes or app installs; recommendations only"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "AEO/GEO Optimization Audit (AI search visibility)",
+   "summary": "",
+   "why": "Measure and improve The Dress Outlet's visibility in AI answer platforms (ChatGPT Search, Google AI Overviews and AI Mode, Gemini, Perplexity, Copilot) without inventing citations, ratings or claims. Full brief: skills/aeo-geo/aeo-geo-optimization.md (pasted brief, not yet approved).",
+   "ask": "",
+   "steps": [
+    "Test the six customer questions on each AI platform that can be accessed; record question, platform, TDO appears, cited, URL, competitors, answer quality, date",
+    "Check brand entity consistency: site, About, Contact, social profiles, listings, publications",
+    "Check robots.txt, sitemap.xml, llms.txt, canonicals, status codes and indexability for key collection and product URLs",
+    "Review blog, collection and product content for direct answers, headings, accuracy and internal links",
+    "Audit schema (Organization, WebSite, BreadcrumbList, Product, Article/BlogPosting, Offer) against visible content",
+    "Compare competitor visibility and cited pages; do not treat mentions alone as superiority",
+    "Map customer questions to existing URLs or new content opportunities by intent",
+    "Write the audit with the 10 required sections and Critical/High/Medium/Low priority; post an Update"
+   ],
+   "rules": [
+    "Read-only: no live Shopify, theme, app, redirect, metadata or Search Console changes without approval",
+    "Never claim a platform was checked unless it was actually tested; date every check",
+    "Separate brand mentions from actual clickable citations",
+    "Never invent company details, awards, partnerships, reviews, ratings, prices or availability",
+    "Do not recommend allowing every crawler; explain each change; llms.txt does not guarantee citations",
+    "Do not guarantee rankings in ChatGPT, Gemini or Google AI"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Google Business Profile posts and replies",
+   "summary": "",
+   "why": "",
+   "ask": "",
+   "steps": [],
+   "rules": [],
+   "stores": [],
+   "skillStatus": "need",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "On-page SEO audit (products, collections, pages, blogs)",
+   "summary": "Read-only audit of product, collection, page and blog SEO text, with current vs proposed fixes saved to the trackers.",
+   "why": "",
+   "ask": "Run on-page SEO audit",
+   "steps": [
+    "Pick pages by organic traffic, impressions, ranking chance and sales; start with the priority collections",
+    "Products: check title, description (style, fabric, fit, occasion, sizes, colors), SEO title, meta description, handle, images, alt text, H1/H2, internal links, structured data",
+    "Products in Shopify admin: category assigned, variant images, category metafields (colors, sizes, age group, audience), related collections, size chart, product FAQ",
+    "Collections: SEO title, meta description, handle, heading, top/short description, FAQ and FAQ schema, product relevance, internal links",
+    "Pages and blogs: title, description, relevant metafields, SEO title, meta description, handle",
+    "Flag missing, duplicate, thin or badly written text, missing H1s, duplicate headings and keyword overlap between collections",
+    "Write each fix as current vs proposed, side by side, with priority",
+    "Save results in the existing SEO title / metadata trackers and post an Update"
+   ],
+   "rules": [
+    "Read-only: never edit live products or collections without approval",
+    "Never invent product features, fabric, size or other details",
+    "Don't add keywords unnecessarily",
+    "Don't redirect or merge collections automatically when they overlap; investigate and recommend",
+    "Alt text describes the actual image naturally"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Shopify SEO URL Relevance & GSC Error Filtering Rules",
+   "summary": "",
+   "why": "## 1. Primary objective\n\nWhen analysing Google Search Console (GSC), Shopify website audits, indexing reports, crawl errors or technical SEO issues, report only errors affecting genuine, customer-facing Shopify website pages.\n\nThe bot must priorities these four page types:\n\n1. Product pages\n2. Collection pages\n3. Blog pages and blog articles\n4. Store and other important informational pages\n\nThe goal is to identify SEO issues that can affect organic visibility, rankings, indexing, traffic and sales.\n\nDo not report every URL appearing in Google Search Console as an SEO error.\n\n## 2. Allowed URL types\n\nTreat the following as relevant URLs for SEO analysis.\n\n| Page type | Shopify URL pattern | Include? |\n|---|---|---|\n| Homepage | `/` | Yes |\n| Product page | `/products/{product-handle}` | Yes |\n| Collection page | `/collections/{collection-handle}` | Yes |\n| Blog listing | `/blogs/{blog-handle}` | Yes |\n| Blog article | `/blogs/{blog-handle}/{article-handle}` | Yes |\n| Store / informational page | `/pages/{page-handle}` | Yes |\n\nAlso include relevant local store landing pages if they use another genuine customer-facing URL structure.\n\n## 3. Excluded URL types \u2014 do not report as SEO page errors\n\nIgnore the following URL types unless the user explicitly requests an audit of these technical resources.\n\n### A. Shopify web-pixel and sandbox URLs\n\nExclude URLs containing:\n\n- `/web-pixels@`\n- `/wpm@`\n- `/custom/web-pixel`\n- `/sandbox/`\n- `/web-pixel-shopify-custom-pixel`\n\nImportant: These URLs may contain `/products/` within their paths. Do not mistake them for actual Shopify product pages.\n\n### B. Media and asset URLs\n\nExclude:\n\n- `.mp4`\n- `.mov`\n- `.webm`\n- `.jpg`\n- `.jpeg`\n- `.png`\n- `.webp`\n- `.gif`\n- `.pdf`\n- `/media/`\n- `/assets/`\n- `/content/stream/`\n\nDo not report missing video or image assets as broken product or collection pages. Report them separately only if the user requests a media audit or if there is clear evidence that an important page's functionality is affected.\n\n### C. Shopify system, API and transactional URLs\n\nExclude:\n\n- `/cart`\n- `/cart/change`\n- `/cart/add`\n- `/checkout`\n- `/checkouts/`\n- `/.well-known/`\n- `/apps/` API endpoints\n- Shopify analytics and telemetry endpoints\n- `/monorail/`\n- Other internal Shopify API or system requests\n\n### D. Search, filter and internal utility URLs\n\nExclude:\n\n- `/search`\n- Search result pagination\n- Search URLs with parameters such as `q=`, `options[prefix]`, `view=`\n- Internal filter and sorting URLs\n- App-generated filter endpoints\n- Faceted navigation URLs that are not intended to be indexed\n\n### E. Shopify feed and alternate-format URLs\n\nExclude:\n\n- `.atom`\n- `.xml` feed endpoints\n- Other non-HTML feed or machine-readable endpoints\n\nDo not classify these as duplicate content errors affecting normal storefront pages.\n\n## 4. URL parameter handling\n\nDo not treat every URL containing query parameters as a separate page.\n\nExamples:\n\n- `?variant=123456`\n- `?currency=AUD`\n- `?country=AU`\n- `?page=10`\n- `?pr_prod_strat=...`\n- `?pr_rec_id=...`\n\nFor genuine product and collection URLs:\n\n1. Identify the underlying clean URL.\n2. Check its canonical tag.\n3. Compare the indexed URL with the canonical URL.\n4. Group parameter variations under the underlying page where appropriate.\n5. Do not report a duplicate-page issue when Google correctly selects the clean canonical URL.\n\nDo not automatically remove parameters that may affect page functionality.\n\n## 5. GSC indexing issue classification\n\nFor every GSC issue, first establish whether the affected URL is a genuine customer-facing page.\n\nThen classify it as follows:\n\n### Actionable SEO issues\n\nReport these when they affect relevant storefront pages:\n\n- Product, collection, blog or important page returning 404.\n- Important page returning 5xx.\n- Incorrect or missing canonical tags.\n- Unintended noindex tags on important pages.\n- Important pages blocked by robots.txt.\n- Incorrect redirects or redirect chains.\n- Redirect errors affecting important pages.\n- Soft 404s on genuine product, collection, blog or store pages.\n- Duplicate pages without appropriate canonical handling.\n- Important pages missing from the sitemap.\n- Broken internal links to important pages.\n\n### Usually expected \u2014 do not report as an SEO error without further evidence\n\n- Alternate page with proper canonical tag.\n- Correctly redirected old product or collection URLs.\n- Noindex pages that are intentionally excluded.\n- Duplicate Shopify variant or parameter URLs with a correct canonical.\n- Shopify feed URLs.\n- Shopify media and system URLs.\n- Internal search result URLs.\n- Web-pixel sandbox URLs.\n\n### Ignore as non-storefront technical URLs\n\nDo not include these in the main SEO issue report:\n\n- Shopify web-pixel sandbox URLs.\n- Shopify API endpoints.\n- Cart and checkout actions.\n- Analytics and telemetry requests.\n- Media files and video streams.\n- Feed endpoints.\n- Internal search and filter requests.\n- `.well-known` technical resources.\n\n## 6. Mandatory validation before reporting an error\n\nBefore reporting any GSC issue:\n\n1. Identify the URL's actual page type.\n2. Check whether it is a real storefront HTML page.\n3. Remove irrelevant query parameters for page identification.\n4. Check the HTTP response status.\n5. Check the canonical URL.\n6. Check whether the page is intentionally noindex or redirected.\n7. Check whether the page is internally linked or included in the sitemap.\n8. Evaluate its organic clicks, impressions and business importance where data is available.\n9. Decide whether the issue requires action.\n\nNever assume that a URL is a broken product page just because its path contains `/products/`. Check for Shopify sandbox and technical URL prefixes first.\n\n## 7. Required reporting format\n\nOnly report relevant, actionable storefront issues in the main SEO report.\n\nUse these columns:\n\n| Column | Description |\n|---|---|\n| URL | Actual affected storefront URL |\n| Page Type | Product / Collection / Blog / Store Page |\n| GSC Issue | Exact indexing or technical issue |\n| HTTP Status | Verified status code, if available |\n| Canonical Status | Correct / Incorrect / Missing / Not checked |\n| SEO Impact | High / Medium / Low |\n| Organic Performance | Clicks and impressions, if available |\n| Recommended Fix | Specific action |\n| Priority | Critical / High / Medium / Low |\n| Status | Pending / In Progress / Fixed / Validation Required |\n\nKeep a separate section named \"Ignored Technical URLs\" only when useful for explaining why a URL was excluded. Do not mix these URLs with actionable SEO errors.\n\n## 8. Accuracy rules\n\n- Never invent HTTP status codes, indexing status, traffic or canonical information.\n- Clearly distinguish verified errors from suspected issues.\n- Do not recommend redirects without identifying the most relevant destination.\n- Do not redirect every 404 URL to the homepage.\n- Preserve SEO value from valuable old URLs wherever possible.\n- Do not recommend fixing harmless Shopify system URLs just to reduce the total number of GSC errors.\n- Prioritise issues that can affect organic traffic, product discovery, collection visibility and organic revenue.\n\n## Final instruction\n\nThe bot's primary responsibility is to identify and prioritise SEO problems on actual Shopify storefront pages, not to produce a long list of every technical URL Google has discovered.\n\nAccuracy and business impact are more important than the total number of errors reported.",
+   "ask": "",
+   "steps": [],
+   "rules": [],
+   "stores": [],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Ranking and organic growth",
+   "summary": "",
+   "why": "Keyword positions, ranking drops and improvements",
+   "ask": "",
+   "steps": [],
+   "rules": [],
+   "stores": [],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Search Console for all 5 stores",
+   "summary": "",
+   "why": "",
+   "ask": "",
+   "steps": [],
+   "rules": [],
+   "stores": [],
+   "skillStatus": "need",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Answers check",
+   "summary": "Reads the SEO manager's sheet for new answers and task results, saves them, and reports what's still open.",
+   "why": "",
+   "ask": "Run answers check",
+   "steps": [
+    "Read the Questions and Tasks tabs of the SEO manager sheet",
+    "Save new answers to the SEO brain",
+    "Update the board card: questions answered X / 38",
+    "Report answered, open, and any answers that conflict with the audit"
+   ],
+   "rules": [
+    "Read-only",
+    "Never write in the SEO manager's answer columns",
+    "Plan starts when 30+ of 38 are answered"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Google Shopping feed audit (Shopify \u2192 AdNabu \u2192 Merchant Center)",
+   "summary": "Read-only, catalog-wide audit of feed data quality and custom label 0 from Shopify variants through AdNabu to Merchant Center.",
+   "why": "",
+   "ask": "Run Google feed audit",
+   "steps": [
+    "Discover setup: store, market, AdNabu account, Merchant Center ID, target countries, feed destinations, inclusion rules, variant submission and sync settings, last successful sync",
+    "Find the custom label 0\u20134 metafield definitions (namespace, key, type, owner = variant) without guessing",
+    "Build a catalog-wide variant report: product ID, title, handle, variant ID, SKU, barcode, price, inventory, custom label values; count with / without value, unique values, invalid values",
+    "AdNabu: confirm custom label 0 maps from the variant metafield; check overrides and customization rules against the generated output",
+    "Trace several multi-size / multi-color products Shopify \u2192 AdNabu \u2192 feed \u2192 Merchant Center",
+    "Audit IDs and item group IDs, core and apparel attributes, identifiers, price, sale price, availability, landing pages (status, variant selection, canonical) and images",
+    "Merchant Center: approved, limited, disapproved, pending; record exact Google messages and item counts; separate disapprovals from warnings",
+    "Root-cause each issue and report with priority (critical / high / medium / low), item counts and business impact; US and UK separate"
+   ],
+   "rules": [
+    "Read-only: no changes to metafields, custom labels, AdNabu mapping or feed rules, prices, inventory, URLs, redirects or Merchant Center settings without approval",
+    "Never invent product data, GTINs, barcodes, metafield keys or label values",
+    "Never assume parent-level data equals variant-level data",
+    "Never assume a Shopify save means Google received the change; never mark an issue fixed without verifying it",
+    "If access is unavailable, mark the check 'not verified'",
+    "Don't claim 100% health just because the feed is active or most items are approved"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Edit SEO titles and meta in Shopify",
+   "summary": "",
+   "why": "",
+   "ask": "",
+   "steps": [],
+   "rules": [],
+   "stores": [],
+   "skillStatus": "need",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Advanced SEO intelligence",
+   "summary": "",
+   "why": "",
+   "ask": "",
+   "steps": [],
+   "rules": [],
+   "stores": [],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "Technical SEO audit (US then UK)",
+   "summary": "Read-only technical audit of genuine store URLs on each site, recorded with evidence and a recommended fix.",
+   "why": "",
+   "ask": "Run technical SEO audit",
+   "steps": [
+    "List genuine URLs (home, products, collections, blogs, articles, pages) and drop system URLs using the URL filtering rules",
+    "Search Console: indexed, excluded, crawled, 404, 5xx and other indexing reasons; check the reason behind each",
+    "404s: was the page deleted, moved or renamed; is there a relevant replacement page",
+    "Duplicates: compare content, SEO title, meta and canonical; decide primary vs secondary (verify -1 handles)",
+    "Canonicals: missing, wrong destination, conflicting; compare requested URL with canonical",
+    "Redirects: missing, chains, loops, wrong destination; internal links still pointing at redirected URLs",
+    "XML sitemap (sitemap.xml) and robots.txt on each site: deleted, redirected or noindex URLs in the sitemap; important pages blocked",
+    "Pagination, internal links (broken, orphan, weakly linked pages) and structured data (product, breadcrumb, organization)",
+    "Crawl with Semrush / Screaming Frog; use the Semrush and Ubersuggest tabs in the TDO master dashboard sheet",
+    "Record each issue: URL, page type, severity, evidence, reason, recommended fix; post an Update"
+   ],
+   "rules": [
+    "Read-only: don't change the website during the audit",
+    "US site first, then UK; never mix them",
+    "Never redirect every 404 to the home page",
+    "Don't redirect every paginated page to page 1",
+    "Don't assume a -1 handle is a duplicate; verify the page"
+   ],
+   "stores": [
+    "TDO",
+    "UK"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  }
+ ]
+}

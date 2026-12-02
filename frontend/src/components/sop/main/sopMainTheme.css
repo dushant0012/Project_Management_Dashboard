@@ -1,0 +1,140 @@
+:root {
+  --main-bg: rgb(var(--host-background));
+  --main-surface: rgb(var(--host-surface));
+  --main-secondary: rgb(var(--host-surface-secondary));
+  --main-text: rgb(var(--host-text-primary));
+  --main-muted: rgb(var(--host-text-secondary));
+  --main-border: rgb(var(--host-border));
+  --main-primary: rgb(var(--host-primary));
+  --main-primary-soft: rgb(var(--host-primary) / .10);
+  --main-warning: rgb(var(--host-warning));
+  --main-warning-soft: rgb(var(--host-warning) / .12);
+  --ink: var(--main-text); --muted: var(--main-muted);
+  --bg: var(--main-bg); --paper: var(--main-surface);
+  --line: var(--main-border); --green: var(--main-primary);
+  --green-soft: var(--main-primary-soft); --accent: var(--main-primary);
+  --gold: var(--main-warning); --shadow: 0 16px 55px rgb(0 0 0 / .18);
+  --rail: 220px;
+  font-family: var(--host-font, Inter, ui-sans-serif, system-ui, sans-serif);
+}
+html, body { min-width: 0; background: var(--main-bg); color: var(--main-text); }
+body, button, input, select, textarea { font-family: inherit; }
+body { margin: 0; font-size: 13px; }
+* { scrollbar-width: thin; scrollbar-color: var(--main-border) transparent; }
+button, a, input, select, textarea, summary { outline-color: var(--main-primary); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--main-primary); outline-offset: 3px; }
+.sidebar { width: 220px; padding: 18px 12px; background: var(--main-surface); border-color: var(--main-border); }
+.brand { margin-bottom: 20px; }
+.brand-mark { background: var(--main-primary); color: white; border-radius: 9px; }
+.brand-name { color: var(--main-text); }
+.nav-label { font-size: 10px; letter-spacing: .07em; margin: 22px 10px 10px; color: var(--main-muted); }
+.nav-button { padding: 10px; gap: 9px; font-size: 12px; border-radius: 7px; color: var(--main-muted); }
+.nav-button.active { background: var(--main-primary-soft); color: var(--main-primary); box-shadow: inset 3px 0 var(--main-primary); }
+.nav-button:hover { background: var(--main-secondary); }
+.nav-button .count, .nav-button.active .count { color: inherit; }
+.workspace { margin-left: 220px; }
+.topbar { background: var(--main-surface); border-color: var(--main-border); padding: 16px 24px; }
+.main { padding: 26px; }
+#main { max-width: none; }
+.hero { gap: 24px; margin-bottom: 24px; }
+.hero h1 { font-size: clamp(24px, 2.6vw, 38px); letter-spacing: -.035em; }
+.hero-description { font-size: 13px; line-height: 1.7; }
+.flow, .resource-banner, .prereq { background: var(--main-primary-soft); border-color: var(--main-border); color: var(--main-text); }
+.flow-icon, .avatar, .inline-sop, .agent-tag, .open-arrow { background: var(--main-primary-soft); color: var(--main-primary); }
+.stat-strip, .sop-card, .resource-card, .setup-list, .aside-card, .review-box, .subtask-item,
+.handoff, .workflow-summary, .guide-block, .screenshot-card, .kb-policy, .kb-store, .kb-tool, .op-kpi { background: var(--main-surface); border-color: var(--main-border); }
+.sop-card:hover { background: var(--main-secondary); border-color: var(--main-primary); box-shadow: 0 3px 12px rgb(0 0 0 / .05); }
+.sop-card h3, .resource-card h3, .review-box h3, .detail-head h2, .department-title h3 { color: var(--main-text); }
+.sop-row { padding: 16px; min-height: 0; }
+.sop-row.compact-row { padding: 11px 14px; }
+[style*="--dept"] { --dept: var(--main-primary) !important; --dept-soft: var(--main-primary-soft) !important; }
+.dept-square { background: var(--main-primary-soft) !important; }
+.eyebrow, .section-label, .role, .resource-card .role, .step-extras button,
+.detail-tab[aria-selected="true"], .flow-title, .stat:last-child strong { color: var(--main-primary); }
+.detail-tab[aria-selected="true"] { border-color: var(--main-primary); }
+.detail-tabs { overflow-x: auto; }
+.detail-tab { flex: none; }
+.cadence, .view-switch, .library-view-switch, .app-chip { background: var(--main-secondary); color: var(--main-muted); border-color: var(--main-border); }
+.library-view-switch button[aria-pressed="true"], .view-switch button.active,
+.op-presets button[aria-pressed="true"], .kb-tabs [aria-selected="true"], .kb-departments .selected { background: var(--main-primary-soft); color: var(--main-primary); border-color: var(--main-primary); }
+input, select, textarea, .search-wrap input, .filter-tools select { background: var(--main-surface); color: var(--main-text); border-color: var(--main-border); }
+input, select, textarea { color-scheme: inherit !important; }
+input::placeholder, textarea::placeholder { color: var(--main-muted); }
+.icon-button, .small-button { background: var(--main-secondary); color: var(--main-text); border-color: var(--main-border); }
+.small-button.primary, .detail-next { background: var(--main-primary); border-color: var(--main-primary); color: white; }
+dialog { background: var(--main-bg); color: var(--main-text); border-color: var(--main-border); max-width: calc(100vw - 28px); max-height: calc(100vh - 28px); }
+.detail-head, .detail-tabs, .detail-bottom, .image-head, .assignment-head, .assignment-footer { background: var(--main-surface); border-color: var(--main-border); }
+.detail-purpose, .detail-breadcrumb, .note, .quick-action, .step-copy,
+.aside-card p, .review-box p, .review-box li, .related-step, .subtask-body p { color: var(--main-muted); }
+.step-number, .step-type, .summary-chip { background: var(--main-primary-soft); color: var(--main-primary); border-color: var(--main-border); }
+.step-type.human, .review-box.attention, .op-warning { background: var(--main-warning-soft); color: var(--main-text); border-color: var(--main-warning); }
+.guide-thumb, .atlas-thumb { background: var(--main-secondary); }
+.guide-thumb img, .atlas-thumb img, #zoom-image { filter: none; }
+.op-kpi.primary, .op-today { background: var(--main-primary-soft); border-color: var(--main-border); }
+.op-kpi strong, .op-today strong { color: var(--main-text); }
+.op-bar-row i { background: var(--main-primary); }
+.toast { background: var(--main-text); color: var(--main-surface); }
+.side-bottom { border-color: var(--main-border); font-size: 10px; }
+.footer, .brand-sub, .side-bottom p { color: var(--main-muted); }
+.side-bottom a, .save-library { color: var(--main-primary); }
+html[data-main-readonly="true"] [data-edit-assignments],
+html[data-main-readonly="true"] [data-add-screenshot],
+html[data-main-readonly="true"] [data-remove-screenshot],
+html[data-main-readonly="true"] .kb-edit,
+html[data-main-readonly="true"] [data-kb-question-form],
+html[data-main-readonly="true"] .op-imports { display: none !important; }
+@media (max-width: 1050px) { .hero { grid-template-columns: 1fr; } .flow { max-width: none; } }
+@media (max-width: 880px) {
+  .sidebar { width: 220px; } .workspace { margin-left: 0; }
+  .topbar { padding: 12px 16px; } .main { padding: 18px; }
+  .hero h1 { font-size: 26px; } dialog { max-width: calc(100vw - 12px); max-height: calc(100vh - 12px); }
+}
+
+/* Navigation lives in the dashboard's Overview-style tab strip. Keep the
+   original sidebar available in standalone HTML exports (config is removed). */
+html:has(#sop-main-config) .sidebar,
+html:has(#sop-main-config) .mobile-menu { display: none !important; }
+html:has(#sop-main-config) .workspace { margin-left: 0; }
+
+/* Dashboard density: keep the actual procedure list near the section tabs. */
+html:has(#sop-main-config) .topbar { height: auto; min-height: 0; padding: 6px 16px; }
+html:has(#sop-main-config) .topbar .search-wrap,
+html:has(#sop-main-config) .library-tools > .filter-tools { display: none; }
+html:has(#sop-main-config) .main { padding: 12px 16px 20px; }
+/* Keep every heading, explanation, workflow stage and metric visible. */
+html:has(#sop-main-config) .hero { padding: 0; margin-bottom: 12px; gap: 20px; }
+html:has(#sop-main-config) .hero h1 { font-size: 26px; margin: 7px 0; }
+html:has(#sop-main-config) .hero-description { font-size: 12px; line-height: 1.6; }
+html:has(#sop-main-config) .eyebrow { font-size: 9px; letter-spacing: 1.3px; }
+html:has(#sop-main-config) .flow { padding: 12px 16px; margin-top: 0; }
+html:has(#sop-main-config) .flow-title { margin-bottom: 10px; }
+html:has(#sop-main-config) .flow-icon { width: 26px; height: 26px; margin-bottom: 5px; }
+html:has(#sop-main-config) .stat-strip { margin-bottom: 14px; }
+html:has(#sop-main-config) .stat { padding: 9px 16px; gap: 10px; }
+html:has(#sop-main-config) .stat strong { font-size: 20px; }
+html:has(#sop-main-config) .stat:last-child strong { font-size: 17px; }
+html:has(#sop-main-config) .library-tools { margin-bottom: 10px; gap: 10px; }
+html:has(#sop-main-config) .library-heading h2 { font-size: 15px; }
+html:has(#sop-main-config) .library-heading p { margin-top: 3px; }
+html:has(#sop-main-config) .library-view-bar { margin: 0 0 12px; gap: 10px; }
+html:has(#sop-main-config) .library-view-switch { padding: 3px; }
+html:has(#sop-main-config) .library-view-switch button { padding: 6px 10px; font-size: 11px; }
+html:has(#sop-main-config) .department-title { margin-bottom: 10px; }
+/* Match the Overview SOP popup's default box between the dashboard rails.
+   The existing iframe expands in-place only while a native dialog is open. */
+@media screen {
+  html:has(#sop-main-config)[data-main-modal-open="true"],
+  html:has(#sop-main-config)[data-main-modal-open="true"] body { background: transparent; }
+  html:has(#sop-main-config)[data-main-modal-open="true"] .workspace { visibility: hidden; }
+  html:has(#sop-main-config) #sop-dialog {
+    width: min(1760px, 97vw); height: min(880px, 86dvh);
+    max-width: calc(100vw - 48px); max-height: calc(100dvh - 48px);
+    margin: auto; border-radius: 16px;
+  }
+  html:has(#sop-main-config) #sop-dialog::backdrop { background: rgb(15 23 42 / .45); backdrop-filter: none; }
+}
+@media (max-width: 640px) {
+  html:has(#sop-main-config) .flow { margin-top: 12px; }
+  html:has(#sop-main-config) .main { padding: 10px 12px 16px; }
+  html:has(#sop-main-config) #sop-dialog { max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+}

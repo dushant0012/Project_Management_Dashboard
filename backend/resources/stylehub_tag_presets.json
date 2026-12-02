@@ -1,0 +1,91 @@
+[
+  {
+    "id": "pin",
+    "title": "Pin Tag",
+    "tags": [
+      "PinProm",
+      "PinFormal",
+      "PinMOB",
+      "PinPlus",
+      "PinLongSleeve",
+      "PinCocktail",
+      "PinWedding",
+      "PinCouture",
+      "PinQuince",
+      "PinBridesmaid",
+      "PinShortMob",
+      "PinHomecoming",
+      "PinSexy",
+      "PinSequins",
+      "PinMermaid",
+      "PinCorset"
+    ]
+  },
+  {
+    "id": "best",
+    "title": "Best Tag",
+    "tags": [
+      "BestProm",
+      "BestFormal",
+      "BestMOB",
+      "BestPlus",
+      "BestLongSleeve",
+      "BestCocktail",
+      "BestWedding",
+      "BestCouture",
+      "BestQuince",
+      "BestBridesmaid",
+      "BestShortMob",
+      "BestHomecoming",
+      "BestSexy",
+      "BestSequins",
+      "BestMermaid",
+      "BestCorset"
+    ]
+  },
+  {
+    "id": "top",
+    "title": "Top Tag",
+    "tags": [
+      "TopProm",
+      "TopFormal",
+      "TopMOB",
+      "TopPlus",
+      "TopLongSleeve",
+      "TopCocktail",
+      "TopWedding",
+      "TopCouture",
+      "TopQuince",
+      "TopBridesmaid",
+      "TopShortMOB",
+      "TopHomecoming",
+      "TopSexy",
+      "TopSequins",
+      "TopMermaid",
+      "TopCorset"
+    ]
+  },
+  {
+    "id": "no",
+    "title": "No Tag",
+    "tags": [
+      "NoProm",
+      "NoFormal"
+    ]
+  },
+  {
+    "id": "collection",
+    "title": "Collection Tag",
+    "tags": [
+      "Prom",
+      "Formal",
+      "Short",
+      "Long",
+      "Mother of the Bride",
+      "Plus Size",
+      "Long Sleeve",
+      "Cocktail",
+      "Wedding Dress"
+    ]
+  }
+]

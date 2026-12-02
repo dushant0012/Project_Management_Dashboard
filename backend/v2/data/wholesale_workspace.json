@@ -1,0 +1,97 @@
+{
+ "team": {
+  "bot": "Wholesale bot",
+  "lead": "Sales",
+  "owner": "Farzan",
+  "direction": "Every wholesale buyer reorders on their own rhythm without anyone chasing them by hand."
+ },
+ "goal": "Grow wholesale reorders; no buyer goes quiet unnoticed.",
+ "skills": [
+  {
+   "title": "Win back a quiet buyer",
+   "summary": "Messages a buyer who is past their usual reorder gap with 6 picks from what they bought before.",
+   "ask": "Win back <buyer>",
+   "steps": [
+    "Read the buyer's past orders",
+    "Pick 6 new arrivals in the same styles and price range that are in stock",
+    "Write a short personal message on their usual channel",
+    "Send after approval (or straight away if on autopilot)",
+    "Log it in Work and follow up in 5 days"
+   ],
+   "rules": [
+    "Never offer a discount without approval",
+    "One message and one follow-up, then stop"
+   ],
+   "stores": [
+    "WDO",
+    "KOS",
+    "IA",
+    "Faire"
+   ],
+   "skillStatus": "draft",
+   "priority": 1,
+   "lastRun": ""
+  },
+  {
+   "title": "Second-order nudge",
+   "summary": "Asks first-time buyers how the order sold and sends the best sellers in their styles.",
+   "ask": "Nudge first-time buyers",
+   "steps": [
+    "List buyers with one order 30\u2013120 days ago",
+    "Send the check-in with best sellers in stock",
+    "Log the answer in Work"
+   ],
+   "rules": [],
+   "stores": [
+    "WDO",
+    "KOS",
+    "IA",
+    "Faire"
+   ],
+   "skillStatus": "draft",
+   "priority": 2,
+   "lastRun": ""
+  },
+  {
+   "title": "New sign-up check",
+   "summary": "Checks a new wholesale sign-up is a real shop and sends the welcome line sheet.",
+   "ask": "Check new sign-ups",
+   "steps": [
+    "Look up the shop's website or Instagram",
+    "Mark real shops and send the line sheet with minimums",
+    "Flag doubtful ones for a person"
+   ],
+   "rules": [
+    "Never approve a wholesale account without a real shop"
+   ],
+   "stores": [
+    "WDO",
+    "KOS",
+    "IA"
+   ],
+   "skillStatus": "draft",
+   "priority": 3,
+   "lastRun": ""
+  },
+  {
+   "title": "Pre-sell a factory order",
+   "summary": "Offers styles in production to the buyers of the sister styles, from the China photos.",
+   "ask": "Pre-sell <style>",
+   "steps": [
+    "Build a one-page line sheet from Factory Orders",
+    "Send to buyers of the same or sister style",
+    "Add pre-orders to the Factory Orders page"
+   ],
+   "rules": [
+    "Use the approved wholesale price and ship date only"
+   ],
+   "stores": [
+    "WDO",
+    "Faire"
+   ],
+   "skillStatus": "draft",
+   "priority": 4,
+   "lastRun": ""
+  }
+ ]
+}

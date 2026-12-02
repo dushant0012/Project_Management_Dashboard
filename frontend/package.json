@@ -1,0 +1,45 @@
+{
+  "name": "tdo-ops-dashboard",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "test:order-management": "node --test --experimental-test-isolation=none --experimental-strip-types tests/orderManagementHelpers.test.mjs tests/customPageSheetSources.test.mjs",
+    "test:custom-page-smart": "node --test --experimental-test-isolation=none --experimental-strip-types tests/customPagePresentationDefaults.test.mjs",
+    "test:vendor-pipeline": "node --test --experimental-test-isolation=none --experimental-strip-types tests/vendorPipelinePresentation.test.mjs",
+    "test:product-sync": "node --test --experimental-test-isolation=none --experimental-strip-types src/components/products/productSync/productSyncModel.test.mjs",
+    "test:email-audit": "node --test --experimental-test-isolation=none --experimental-strip-types src/components/klaviyo/emailAuditModel.test.mjs",
+    "test:customer-sorting": "node --test --experimental-test-isolation=none tests/customerSorting.test.mjs",
+    "test:ads": "node --test --experimental-test-isolation=none --experimental-strip-types src/components/ads/meta/metaSource.test.mjs src/components/ads/meta/metaKpis.test.mjs src/components/ads/meta/campaignSignals.test.mjs src/components/ads/meta/metaPlacements.test.mjs src/components/ads/meta/metaHierarchy.test.mjs src/components/workorders/adsTaskPermissions.test.mjs src/components/custom-pages/productTaskTabsModel.test.mjs src/components/ads/adsTemplateHierarchy.test.mjs",
+    "test:customer-reach-outs": "node --test --experimental-test-isolation=none --experimental-strip-types src/components/customer-master/customerReachOutOwnership.test.mjs",
+    "test:customer-directory": "node --test --experimental-test-isolation=none tests/customerDirectory.test.mjs tests/customerDirectoryOwner.test.mjs tests/customerIdentityGrouping.test.mjs tests/recipientProfiles.test.mjs tests/stylehubReplace.test.mjs",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test:v2": "node --test --experimental-test-isolation=none --experimental-strip-types tests/v2Audit.test.mjs"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.12.0",
+    "@tanstack/react-table": "8.21.3",
+    "@tanstack/react-virtual": "3.14.26",
+    "emoji-picker-react": "^5.0.0",
+    "html2pdf.js": "^0.14.0",
+    "lucide-react": "^0.511.0",
+    "marked": "^18.0.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-redux": "^9.3.0",
+    "react-router-dom": "^7.6.0",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "@vitejs/plugin-react": "^4.4.1",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,3429 @@
+/*
+ * Task Management's published design (Task Template › Customize › Publish).
+ * Only the Task Management and Task Template pages mark <html> with these (useApplyDesign),
+ * so the other pages that share the tm- classes keep their own look. Every value is a step
+ * on the scale template.css already uses; no attribute = Task Management's own look.
+ */
+
+/* Accent. --btn (buttons, white text) is the deep shade in both themes, 4.5:1 with white;
+   --accent (text, borders, active marks) is lighter on the dark theme so it still reads. */
+:root[data-td][data-td-accent="blue"] .tm-e {
+   --accent: 107 134 255;
+   --btn: #3358FF;
+}
+
+:root[data-td][data-td-accent="teal"] .tm-e {
+   --accent: 12 192 187;
+   --btn: #08827E;
+}
+
+:root[data-td][data-td-accent="green"] .tm-e {
+   --accent: 0 204 119;
+   --btn: #00854E;
+}
+
+:root[data-td][data-td-accent="orange"] .tm-e {
+   --accent: 207 119 2;
+   --btn: #AC6302;
+}
+
+:root[data-td][data-td-accent="rose"] .tm-e {
+   --accent: 231 96 117;
+   --btn: #DF2F4B;
+}
+
+:root[data-td][data-td-accent="slate"] .tm-e {
+   --accent: 127 142 163;
+   --btn: #64748B;
+}
+
+:root[data-td][data-theme="light"][data-td-accent="blue"] .tm-e {
+   --accent: 51 88 255;
+}
+
+:root[data-td][data-theme="light"][data-td-accent="teal"] .tm-e {
+   --accent: 8 130 126;
+}
+
+:root[data-td][data-theme="light"][data-td-accent="green"] .tm-e {
+   --accent: 0 133 78;
+}
+
+:root[data-td][data-theme="light"][data-td-accent="orange"] .tm-e {
+   --accent: 172 99 2;
+}
+
+:root[data-td][data-theme="light"][data-td-accent="rose"] .tm-e {
+   --accent: 223 47 75;
+}
+
+:root[data-td][data-theme="light"][data-td-accent="slate"] .tm-e {
+   --accent: 100 116 139;
+}
+
+/* ---------------------------------------------------------------- The main page
+   Canvas: plain (default) · soft (boards float on a quiet grey) · tinted (a whisper of the accent)
+   · framed (the page as a raised sheet). Board columns follow through --col-bg. */
+:root[data-td][data-td-canvas="soft"] .tm-e .tm-page {
+   background: rgb(var(--col-bg));
+}
+
+:root[data-td][data-td-canvas="soft"] .tm-e .tm-page>* {
+   --col-bg: var(--bg2);
+}
+
+:root[data-td][data-td-canvas="tinted"] .tm-e .tm-page {
+   background: color-mix(in srgb, rgb(var(--accent)) 5%, rgb(var(--bg)));
+}
+
+:root[data-td][data-td-canvas="framed"] .tm-e.tm-shell {
+   background: rgb(var(--col-bg));
+}
+
+:root[data-td][data-td-canvas="framed"] .tm-e.tm-shell>.tm-page {
+   margin: 10px 10px 10px 0;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-lg);
+   box-shadow: 0 1px 3px rgb(0 0 0 / 0.05), 0 12px 32px -20px rgb(0 0 0 / 0.25);
+}
+
+:root[data-td][data-td-canvas="framed"] .tm-e.tm-shell .tm-sp {
+   background: transparent;
+   border-right-color: transparent;
+}
+
+/* Header: standard · compact (tighter spacing) · divided (a line between the top and the tasks).
+   Fonts and sizes stay the company's: only spacing and lines change. */
+:root[data-td][data-td-header="compact"] .tm-e .tm-top {
+   padding-top: 12px;
+   gap: 8px;
+}
+
+:root[data-td][data-td-header="divided"] .tm-e .tm-top {
+   padding-bottom: 14px;
+   border-bottom: 1px solid rgb(var(--border));
+}
+
+/* Tabs and the Sheet / Board switch at the top: segmented (default) · underline · pills. */
+:root[data-td][data-td-tabstyle="underline"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) {
+   gap: 18px;
+   padding: 0;
+   border-radius: 0;
+   background: transparent;
+   box-shadow: inset 0 -1px 0 rgb(var(--border));
+}
+
+:root[data-td][data-td-tabstyle="underline"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) button {
+   padding: 0 2px;
+   border-radius: 0;
+}
+
+:root[data-td][data-td-tabstyle="underline"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) button.on {
+   background: transparent;
+   color: rgb(var(--text));
+   box-shadow: inset 0 -2px 0 rgb(var(--accent));
+}
+
+:root[data-td][data-td-tabstyle="pills"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) {
+   gap: 6px;
+   padding: 0;
+   background: transparent;
+}
+
+:root[data-td][data-td-tabstyle="pills"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) button {
+   border-radius: 999px;
+   box-shadow: inset 0 0 0 1px rgb(var(--border));
+}
+
+:root[data-td][data-td-tabstyle="pills"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) button.on {
+   background: var(--btn);
+   color: #fff;
+   box-shadow: none;
+}
+
+:root[data-td][data-td-tabstyle="pills"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) button.on svg {
+   color: #fff;
+}
+
+:root[data-td][data-td-tabstyle="pills"] .tm-e .tm-top :is(.tm-sectabs, .tm-seg) button.on .tm-n {
+   color: #fff;
+   background: rgb(255 255 255 / 0.22);
+}
+
+/* Spaces panel: standard · tinted · minimal; the open board in it: soft fill · accent bar · solid. */
+:root[data-td][data-td-panel="tinted"] .tm-e.tm-shell .tm-sp {
+   background: color-mix(in srgb, rgb(var(--accent)) 6%, rgb(var(--bg2)));
+}
+
+:root[data-td][data-td-panel="minimal"] .tm-e.tm-shell .tm-sp {
+   background: transparent;
+   border-right-color: transparent;
+}
+
+:root[data-td][data-td-active="bar"] .tm-e .tm-sp-row.on {
+   background: rgb(var(--hover));
+   box-shadow: inset 3px 0 0 rgb(var(--accent));
+}
+
+:root[data-td][data-td-active="solid"] .tm-e .tm-sp-row.on {
+   background: var(--btn);
+}
+
+:root[data-td][data-td-active="solid"] .tm-e .tm-sp-row.on :is(.tm-sp-label, .tm-sp-main, .tm-sp-ic, .tm-sp-count, .tm-n, svg, button) {
+   color: #fff;
+}
+
+/* Toolbar pills (Subtasks, Sort, Filter…): outline (default) · soft · ghost. */
+:root[data-td][data-td-toolbar="soft"] .tm-e .tm-tpill {
+   border-color: transparent;
+   background: rgb(var(--bg3));
+}
+
+:root[data-td][data-td-toolbar="ghost"] .tm-e .tm-tpill {
+   border-color: transparent;
+   background: transparent;
+}
+
+:root[data-td][data-td-toolbar="ghost"] .tm-e .tm-tpill:hover {
+   background: rgb(var(--hover));
+}
+
+
+/* Sheet rows. Group rows keep their own padding. */
+:root[data-td][data-td-rows="compact"] .tm-e .tm-sheet tr:not(.tm-sgroup)>td {
+   padding-top: 3px;
+   padding-bottom: 3px;
+}
+
+:root[data-td][data-td-rows="roomy"] .tm-e .tm-sheet tr:not(.tm-sgroup)>td {
+   padding-top: 10px;
+   padding-bottom: 10px;
+}
+
+:root[data-td][data-td-rows="compact"] .tm-e .tm-mtable td {
+   height: 34px;
+}
+
+:root[data-td][data-td-rows="roomy"] .tm-e .tm-mtable td {
+   height: 52px;
+}
+
+:root[data-td][data-td-stripes="off"] .tm-e .tm-sheet tbody tr.tm-row-click:nth-child(even):not(:hover):not(.tm-picked) td {
+   background: rgb(var(--bg2));
+}
+
+:root[data-td][data-td-lines="off"] .tm-e :is(.tm-sheet, .tm-mtable) :is(td, th) {
+   border-right-color: transparent;
+}
+
+/* Group colour: the list's colour as a bar (default), a tint, or not at all. */
+:root[data-td][data-td-groups="tint"] .tm-e .tm-sheet tr.tm-sgroup td {
+   background: color-mix(in srgb, var(--g) 10%, rgb(var(--bg2)));
+}
+
+:root[data-td][data-td-groups="tint"] .tm-e .tm-kcol:not(.over) {
+   background: color-mix(in srgb, var(--c) 13%, rgb(var(--col-bg)));
+}
+
+:root[data-td][data-td-groups="plain"] .tm-e .tm-sheet tr.tm-sgroup td {
+   box-shadow: none;
+}
+
+:root[data-td][data-td-groups="plain"] .tm-e .tm-kcol:not(.over) {
+   background: rgb(var(--col-bg));
+}
+
+/* Status pills and the Board's column labels. The text is mixed toward the theme's text colour so it reads on both themes. */
+:root[data-td][data-td-pills="soft"] .tm-e :is(.tm-status, .tm-glabel) {
+   background: color-mix(in srgb, var(--c) 16%, transparent);
+   color: color-mix(in srgb, var(--c) 70%, rgb(var(--text)));
+}
+
+:root[data-td][data-td-pills="outline"] .tm-e :is(.tm-status, .tm-glabel) {
+   background: transparent;
+   color: color-mix(in srgb, var(--c) 70%, rgb(var(--text)));
+   box-shadow: inset 0 0 0 1px var(--c);
+}
+
+/* Board cards and columns. Phones keep their own column width. */
+:root[data-td][data-td-cards="compact"] .tm-e .tm-kcard {
+   padding: 10px 11px;
+   gap: 8px;
+}
+
+:root[data-td][data-td-cards="roomy"] .tm-e .tm-kcard {
+   padding: 18px;
+   gap: 14px;
+}
+
+@media (min-width: 641px) {
+   :root[data-td][data-td-columns="narrow"] .tm-e .tm-kan {
+      --tm-board-column-width: 248px;
+   }
+
+   :root[data-td][data-td-columns="wide"] .tm-e .tm-kan {
+      --tm-board-column-width: 344px;
+   }
+}
+
+/* Card edge: a strip in the card's column colour (the column carries --c: its status or list colour). */
+:root[data-td][data-td-edge="column"] .tm-e .tm-kcol .tm-kcard {
+   box-shadow: inset 3px 0 0 var(--c), 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+/* Late tasks stand out: a red edge and a faint red wash on the card, a red edge on the Sheet row
+   (data-late: the task's own date has passed and it is not done). Red is the BLOCKED status colour. */
+:root[data-td][data-td-late="strong"] .tm-e .tm-kcard[data-late] {
+   box-shadow: inset 3px 0 0 #E5484D, 0 1px 2px rgb(0 0 0 / 0.04);
+   background: color-mix(in srgb, #E5484D 6%, rgb(var(--bg2)));
+}
+
+/* A strip, not an inset shadow: at the app's 0.8 zoom rows sit on part pixels and a shadow leaves a pink hairline on top.
+   The first cell is sticky in the main Sheet, so it holds the strip. */
+:root[data-td][data-td-late="strong"] .tm-e .tm-mainsheet tr.tm-row-click[data-late]>td:first-child::before {
+   content: "";
+   position: absolute;
+   inset: 0 auto 0 0;
+   width: 3px;
+   background: #E5484D;
+}
+
+/* Done cards fade so open work reads first; hovering brings one back. */
+:root[data-td][data-td-done="faded"] .tm-e .tm-kcard.is-done:not(:hover) {
+   opacity: 0.55;
+}
+
+/* The task pop-up's layout (WorkPopup: its panel starts with the pop-up header). Small dialogs
+   (name, confirm) and Customize itself keep theirs. Side and full screen have no resize edges. */
+:root[data-td]:is([data-td-popup="side"], [data-td-popup="full"]) .tm-e.tm-modal:has(> .tm-mpanel > .dashboard-popup-header):not(:has(.td-frame)) {
+   padding: 0;
+}
+
+:root[data-td][data-td-popup="side"] .tm-e.tm-modal:has(> .tm-mpanel > .dashboard-popup-header):not(:has(.td-frame)) {
+   justify-content: flex-end;
+}
+
+:root[data-td][data-td-popup="side"] .tm-e.tm-modal:has(> .tm-mpanel > .dashboard-popup-header):not(:has(.td-frame))>.tm-mback {
+   background: rgb(var(--scrim) / 0.16);
+   backdrop-filter: none;
+}
+
+:root[data-td][data-td-popup="side"] .tm-e.tm-modal:has(> .tm-mpanel > .dashboard-popup-header):not(:has(.td-frame))>.tm-mpanel {
+   width: min(820px, 100%) !important;
+   height: 100% !important;
+   border-width: 0 0 0 1px;
+   border-radius: 0;
+   box-shadow: -24px 0 48px -24px rgb(0 0 0 / 0.35);
+   animation: td-slide 0.2s ease-out;
+}
+
+:root[data-td][data-td-popup="full"] .tm-e.tm-modal:has(> .tm-mpanel > .dashboard-popup-header):not(:has(.td-frame))>.tm-mpanel {
+   width: 100% !important;
+   height: 100% !important;
+   border: 0;
+   border-radius: 0;
+}
+
+:root[data-td]:is([data-td-popup="side"], [data-td-popup="full"]) .tm-e.tm-modal:not(:has(.td-frame))>.tm-mpanel>span[aria-hidden] {
+   display: none;
+}
+
+@keyframes td-slide {
+   from {
+      opacity: 0;
+      transform: translateX(28px);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   :root[data-td] .tm-e.tm-modal>.tm-mpanel {
+      animation: none;
+   }
+}
+
+/* The task pop-up's Overview: parts and details hidden for everyone; subtasks and notes stacked. */
+:root[data-td][data-td-sec-hide~="lights"] .tm-e .tm-mpanel .tm-lights,
+:root[data-td][data-td-sec-hide~="details"] .tm-e .tm-mpanel .tm-fgrid2,
+:root[data-td][data-td-sec-hide~="subtasks"] .tm-e .tm-mpanel .tm-ov-half,
+:root[data-td][data-td-sec-hide~="notes"] .tm-e .tm-mpanel .tm-ov-notes,
+:root[data-td][data-td-sec-hide~="files"] .tm-e .tm-mpanel .tm-ov-files {
+   display: none;
+}
+
+:root[data-td]:is([data-td-split="stacked"], [data-td-sec-hide~="subtasks"], [data-td-sec-hide~="notes"]) .tm-e .tm-ov-split {
+   grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-td][data-td-sec-hide~="subtasks"][data-td-sec-hide~="notes"] .tm-e .tm-ov-split {
+   display: none;
+}
+
+:root[data-td][data-td-field-hide~="status"] .tm-e .tm-mpanel [data-pf="status"],
+:root[data-td][data-td-field-hide~="assignee"] .tm-e .tm-mpanel [data-pf="assignee"],
+:root[data-td][data-td-field-hide~="priority"] .tm-e .tm-mpanel [data-pf="priority"],
+:root[data-td][data-td-field-hide~="start-end"] .tm-e .tm-mpanel [data-pf="start-end"],
+:root[data-td][data-td-field-hide~="due-date"] .tm-e .tm-mpanel [data-pf="due-date"],
+:root[data-td][data-td-field-hide~="list"] .tm-e .tm-mpanel [data-pf="list"],
+:root[data-td][data-td-field-hide~="style"] .tm-e .tm-mpanel [data-pf="style"],
+:root[data-td][data-td-field-hide~="content-type"] .tm-e .tm-mpanel [data-pf="content-type"] {
+   display: none;
+}
+
+/* Work at a glance on cards and rows (views/extras.tsx): nothing shows until a design turns a part on. */
+.td-x,
+.td-x>* {
+   display: none;
+}
+
+:root[data-td][data-td-show~="due"] .tm-e .td-x:has(> .td-x-due),
+:root[data-td][data-td-show~="lights"] .tm-e .td-x:has(> .td-x-lights),
+:root[data-td][data-td-show~="next"] .tm-e .td-x:has(> .td-x-next),
+:root[data-td][data-td-show~="progress"] .tm-e .td-x:has(> .td-x-progress) {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 6px;
+   margin-top: 8px;
+}
+
+:root[data-td][data-td-show] .tm-e .td-x.row {
+   margin: 0;
+   flex-wrap: nowrap;
+}
+
+/* A Sheet row is one line: a light is its dot there, its words on hover (title) and for screen readers. */
+.td-x.row .td-x-light {
+   gap: 0;
+   padding: 0 3px;
+   font-size: 0;
+   background: none;
+}
+
+:root[data-td][data-td-show~="due"] .tm-e .td-x>.td-x-due {
+   display: inline-flex;
+}
+
+:root[data-td][data-td-show~="lights"] .tm-e .td-x>.td-x-lights {
+   display: inline-flex;
+}
+
+:root[data-td][data-td-show~="next"] .tm-e .td-x>.td-x-next {
+   display: flex;
+}
+
+:root[data-td][data-td-show~="progress"] .tm-e .td-x>.td-x-progress {
+   display: block;
+}
+
+.td-x-due {
+   align-items: center;
+   height: 20px;
+   padding: 0 7px;
+   border-radius: 999px;
+   font-size: 11px;
+   font-weight: 600;
+   white-space: nowrap;
+}
+
+.td-x-due.late {
+   color: color-mix(in srgb, #E5484D 80%, rgb(var(--text)));
+   background: color-mix(in srgb, #E5484D 14%, transparent);
+}
+
+.td-x-due.today {
+   color: color-mix(in srgb, #F7A41D 70%, rgb(var(--text)));
+   background: color-mix(in srgb, #F7A41D 16%, transparent);
+}
+
+.td-x-due.soon {
+   color: rgb(var(--text2));
+   background: rgb(var(--bg3));
+}
+
+.td-x-lights {
+   flex-wrap: wrap;
+   gap: 4px;
+}
+
+.td-x.row .td-x-lights {
+   flex-wrap: nowrap;
+}
+
+.td-x-light {
+   display: inline-flex;
+   align-items: center;
+   gap: 5px;
+   height: 20px;
+   padding: 0 8px 0 6px;
+   border-radius: 999px;
+   font-size: 11px;
+   font-weight: 500;
+   color: rgb(var(--text));
+   background: color-mix(in srgb, var(--l) 14%, transparent);
+   white-space: nowrap;
+}
+
+.td-x-light i {
+   width: 7px;
+   height: 7px;
+   border-radius: 999px;
+   background: var(--l);
+}
+
+.td-x-next {
+   flex-basis: 100%;
+   align-items: flex-start;
+   gap: 5px;
+   font-size: 11px;
+   line-height: 1.4;
+   color: rgb(var(--text2));
+   font-weight: 400;
+}
+
+.td-x-next svg {
+   flex: none;
+   margin-top: 1px;
+   color: rgb(var(--accent));
+}
+
+.td-x-progress {
+   flex-basis: 100%;
+   height: 4px;
+   border-radius: 999px;
+   background: rgb(var(--bg3));
+   overflow: hidden;
+}
+
+.td-x-progress i {
+   display: block;
+   height: 100%;
+   border-radius: 999px;
+   background: rgb(var(--accent));
+}
+
+/* What a Board card shows (each chip carries data-field). */
+:root[data-td][data-td-hide~="people"] .tm-e .tm-kcard [data-field="people"],
+:root[data-td][data-td-hide~="due"] .tm-e .tm-kcard [data-field="due"],
+:root[data-td][data-td-hide~="priority"] .tm-e .tm-kcard [data-field="priority"],
+:root[data-td][data-td-hide~="tags"] .tm-e .tm-kcard [data-field="tags"],
+:root[data-td][data-td-hide~="marks"] .tm-e .tm-kcard [data-field="marks"],
+:root[data-td][data-td-hide~="subtasks"] .tm-e .tm-kcard> :is(.tm-ksubs, .tm-ksublist) {
+   display: none;
+}
+
+/* ---------------------------------------------------------------- Customize (CustomizeModal.tsx)
+   The task pop-up's frame (WorkPopup) on Task Management's tokens: a side panel of sections, then
+   the settings and a live preview. Everything follows the pop-up's own width (container queries),
+   so a small screen or a resized pop-up re-arranges it: the side panel becomes a strip on top, the
+   preview moves under the settings, a setting's control moves under its name. The pop-up's own
+   controls use deep teal (a Task Management list colour), not the page's accent: only the preview
+   and the page behind show the design being made. */
+.tm-ptbody>.td-frame {
+   flex: 1 1 auto;
+   min-height: 0;
+   margin: -20px -32px -24px;
+}
+
+@media (max-width: 980px) {
+   .tm-ptbody>.td-frame {
+      margin: -20px -16px -24px;
+   }
+}
+
+.td-frame {
+   container-type: inline-size;
+   display: flex;
+   flex-direction: column;
+   min-width: 0;
+}
+
+/* "Close without publishing?": a warning banner across the top of the pop-up, with its two answers. */
+.td-alert {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 10px 14px;
+   flex: none;
+   padding: 12px 28px;
+   background: color-mix(in srgb, #F59E0B 13%, rgb(var(--bg2)));
+   border-bottom: 1px solid color-mix(in srgb, #F59E0B 45%, transparent);
+   box-shadow: inset 4px 0 0 #F59E0B;
+   animation: td-alert-in 0.2s ease-out;
+}
+
+.td-alert-icon {
+   display: grid;
+   place-items: center;
+   width: 34px;
+   height: 34px;
+   flex: none;
+   border-radius: 999px;
+   background: color-mix(in srgb, #F59E0B 24%, transparent);
+   color: #B45309;
+}
+
+:root:not([data-theme="light"]) .td-alert-icon {
+   color: #FCD34D;
+}
+
+.td-alert-text {
+   flex: 1 1 260px;
+   min-width: 0;
+}
+
+.td-alert-title {
+   font: var(--head-w) 14px/1.3 var(--font-head);
+   color: rgb(var(--text));
+}
+
+.td-alert-sub {
+   margin-top: 2px;
+   font-size: 12px;
+   line-height: 1.45;
+   color: rgb(var(--text2));
+}
+
+.td-alert-actions {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-left: auto;
+}
+
+.td-alert-btn {
+   height: 34px;
+   padding: 0 14px;
+   border: 1px solid rgb(var(--border-strong));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg2));
+   font-size: 12px;
+   font-weight: 600;
+   color: rgb(var(--text));
+   cursor: pointer;
+   transition: background-color 0.15s, border-color 0.15s;
+}
+
+.td-alert-btn:hover {
+   border-color: rgb(var(--text2));
+}
+
+.td-alert-btn:focus-visible {
+   outline: 2px solid rgb(var(--text));
+   outline-offset: 2px;
+}
+
+.td-alert-btn.danger {
+   border-color: #DC2626;
+   background: #DC2626;
+   color: #fff;
+}
+
+.td-alert-btn.danger:hover {
+   border-color: #B91C1C;
+   background: #B91C1C;
+}
+
+@keyframes td-alert-in {
+   from {
+      opacity: 0;
+      transform: translateY(-8px);
+   }
+
+   to {
+      opacity: 1;
+      transform: none;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .td-alert {
+      animation: none;
+   }
+}
+
+@media (max-width: 980px) {
+   .td-alert {
+      padding: 12px 16px;
+   }
+}
+
+.td-shell {
+   display: grid;
+   grid-template-columns: 252px minmax(0, 1fr);
+   flex: 1;
+   min-height: 0;
+   min-width: 0;
+}
+
+.td-side,
+.td-settings,
+.td-preview-head,
+.td-foot {
+   --accent: 8 130 126;
+   --btn: #08827E;
+}
+
+:root:not([data-theme="light"]) :is(.td-side, .td-settings, .td-preview-head, .td-foot) {
+   --accent: 12 192 187;
+}
+
+.td-side {
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   min-height: 0;
+   overflow-y: auto;
+   padding: 18px 14px;
+   background: rgb(var(--sub-bg));
+   border-right: 1px solid rgb(var(--border));
+}
+
+.td-side-title {
+   padding: 0 8px;
+   font-size: 11px;
+   font-weight: 600;
+   color: rgb(var(--text2));
+}
+
+.td-side-list {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+}
+
+.td-side-item {
+   position: relative;
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   width: 100%;
+   padding: 9px 10px;
+   border-radius: var(--r-sm);
+   text-align: left;
+   color: rgb(var(--text2));
+   cursor: pointer;
+   transition: background-color 0.15s, box-shadow 0.15s, color 0.15s;
+}
+
+.td-side-item:hover {
+   background: rgb(var(--bg2) / 0.75);
+   color: rgb(var(--text));
+}
+
+.td-side-item[aria-selected="true"] {
+   background: rgb(var(--bg2));
+   color: rgb(var(--text));
+   box-shadow: 0 1px 3px rgb(0 0 0 / 0.07), 0 0 0 1px rgb(var(--border));
+}
+
+.td-side-item[aria-selected="true"]::before {
+   content: "";
+   position: absolute;
+   left: -14px;
+   top: 9px;
+   bottom: 9px;
+   width: 3px;
+   border-radius: 0 3px 3px 0;
+   background: var(--sc);
+}
+
+.td-side-icon {
+   display: grid;
+   place-items: center;
+   width: 32px;
+   height: 32px;
+   flex: none;
+   border-radius: var(--r-sm);
+   background: color-mix(in srgb, var(--sc) 16%, transparent);
+   color: color-mix(in srgb, var(--sc) 72%, rgb(var(--text)));
+}
+
+.td-side-text {
+   display: flex;
+   flex-direction: column;
+   flex: 1;
+   min-width: 0;
+}
+
+.td-side-label {
+   font-size: 13px;
+   font-weight: 600;
+   color: rgb(var(--text));
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-side-short {
+   margin-top: 1px;
+   font-size: 11px;
+   color: rgb(var(--text2));
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-side-count {
+   display: grid;
+   place-items: center;
+   min-width: 20px;
+   height: 20px;
+   padding: 0 6px;
+   flex: none;
+   border-radius: 999px;
+   font-size: 11px;
+   font-weight: 600;
+   font-variant-numeric: tabular-nums;
+   background: color-mix(in srgb, var(--sc) 18%, transparent);
+   color: color-mix(in srgb, var(--sc) 72%, rgb(var(--text)));
+}
+
+.td-side-live {
+   margin-top: auto;
+   padding: 12px;
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg2));
+   border: 1px solid rgb(var(--border));
+}
+
+.td-side-live-title {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 12px;
+   font-weight: 600;
+   color: rgb(var(--text));
+}
+
+.td-dot {
+   width: 8px;
+   height: 8px;
+   flex: none;
+   border-radius: 999px;
+   background: #00B884;
+   box-shadow: 0 0 0 3px color-mix(in srgb, #00B884 22%, transparent);
+}
+
+.td-side-live-accent {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   margin-top: 10px;
+   font-size: 12px;
+   color: rgb(var(--text));
+}
+
+.td-side-live-accent span {
+   width: 16px;
+   height: 16px;
+   flex: none;
+   border-radius: 4px;
+}
+
+.td-side-live p {
+   margin: 6px 0 0;
+   font-size: 11px;
+   line-height: 1.45;
+   color: rgb(var(--text2));
+}
+
+.td-main {
+   min-width: 0;
+   min-height: 0;
+   overflow-y: auto;
+   padding: 22px 28px 28px;
+}
+
+.td-layout {
+   container-type: inline-size;
+}
+
+.td-grid {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr);
+   gap: 20px;
+   align-items: start;
+}
+
+.td-settings {
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+   min-width: 0;
+}
+
+.td-main-head h3 {
+   margin: 0;
+   font: var(--head-w) 16px/1.3 var(--font-head);
+   letter-spacing: -0.01em;
+   color: rgb(var(--text));
+}
+
+.td-main-head p {
+   margin: 4px 0 0;
+   max-width: 62ch;
+   font-size: 12px;
+   line-height: 1.5;
+   color: rgb(var(--text2));
+}
+
+.td-group {
+   background: rgb(var(--bg2));
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   overflow: hidden;
+}
+
+.td-group>h4 {
+   margin: 0;
+   padding: 10px 16px;
+   font: var(--head-w) 12px/1.4 var(--font-head);
+   color: rgb(var(--text));
+   background: rgb(var(--sub-bg));
+   border-bottom: 1px solid rgb(var(--border));
+}
+
+.td-row {
+   display: flex;
+   align-items: center;
+   gap: 10px 24px;
+   min-height: 54px;
+   padding: 12px 16px;
+}
+
+.td-row+.td-row {
+   border-top: 1px solid rgb(var(--border-soft));
+}
+
+.td-row.stacked {
+   flex-direction: column;
+   align-items: stretch;
+}
+
+.td-row-text {
+   flex: 1;
+   min-width: 0;
+}
+
+.td-row-label {
+   font-size: 12px;
+   font-weight: 500;
+   color: rgb(var(--text));
+}
+
+.td-row-hint {
+   margin-top: 2px;
+   font-size: 11px;
+   line-height: 1.45;
+   color: rgb(var(--text2));
+}
+
+.td-row-control {
+   flex: none;
+}
+
+.td-seg {
+   display: inline-flex;
+   padding: 2px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg3));
+}
+
+.td-seg button {
+   min-width: 60px;
+   height: 28px;
+   padding: 0 12px;
+   border-radius: 5px;
+   font-size: 12px;
+   font-weight: 500;
+   color: rgb(var(--text2));
+   white-space: nowrap;
+   cursor: pointer;
+   transition: background-color 0.15s, color 0.15s;
+}
+
+.td-seg button:hover {
+   color: rgb(var(--text));
+}
+
+.td-seg button[aria-checked="true"] {
+   background: rgb(var(--bg2));
+   color: rgb(var(--text));
+   box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.td-switch {
+   position: relative;
+   display: inline-flex;
+   align-items: center;
+   width: 36px;
+   height: 20px;
+   padding: 0 2px;
+   border-radius: 999px;
+   background: rgb(var(--border-strong));
+   cursor: pointer;
+   transition: background-color 0.15s;
+}
+
+.td-switch[aria-checked="true"] {
+   background: rgb(var(--accent));
+}
+
+.td-switch>span {
+   width: 16px;
+   height: 16px;
+   border-radius: 999px;
+   background: #fff;
+   box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+   transition: transform 0.15s;
+}
+
+.td-switch[aria-checked="true"]>span {
+   transform: translateX(16px);
+}
+
+.td-swatches {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 12px;
+}
+
+.td-swatches [role="radiogroup"] {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+}
+
+.td-swatches button {
+   display: grid;
+   place-items: center;
+   width: 28px;
+   height: 28px;
+   border-radius: var(--r-sm);
+   color: #fff;
+   cursor: pointer;
+   transition: box-shadow 0.15s;
+}
+
+.td-swatches button:hover {
+   box-shadow: 0 0 0 2px rgb(var(--bg2)), 0 0 0 4px rgb(var(--border-strong));
+}
+
+.td-swatches button[aria-checked="true"] {
+   box-shadow: 0 0 0 2px rgb(var(--bg2)), 0 0 0 4px rgb(var(--text));
+}
+
+.td-swatches>span {
+   font-size: 12px;
+   color: rgb(var(--text2));
+}
+
+/* A colour setting: the swatches, then lighter and darker shades of the picked colour as one joined strip. */
+.td-color {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+}
+
+.td-swatches button.td-swatch-auto {
+   border: 1px dashed rgb(var(--border-strong));
+   background: rgb(var(--bg3));
+   color: rgb(var(--text2));
+   font-size: 12px;
+   font-weight: 600;
+}
+
+.td-shades {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.td-shades>span {
+   width: 40px;
+   flex: none;
+   font-size: 11px;
+   color: rgb(var(--text2));
+}
+
+.td-shades>div {
+   display: flex;
+   flex: 1;
+   max-width: 300px;
+   height: 24px;
+   border-radius: var(--r-sm);
+   overflow: hidden;
+   box-shadow: 0 0 0 1px rgb(var(--border));
+}
+
+.td-shades button {
+   display: grid;
+   place-items: center;
+   flex: 1;
+   min-width: 0;
+   cursor: pointer;
+   transition: flex-grow 0.15s;
+}
+
+.td-shades button:hover,
+.td-shades button[aria-pressed="true"] {
+   flex-grow: 1.6;
+}
+
+.td-shades button:focus-visible {
+   outline: 2px solid rgb(var(--text));
+   outline-offset: -2px;
+}
+
+/* The font library: search and kind filter, then a card per font, its name in its own typeface. */
+.td-seg {
+   max-width: 100%;
+   flex-wrap: wrap;
+}
+
+.td-fonts {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+}
+
+.td-fonts-tools {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 8px 12px;
+}
+
+.td-fonts-search {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   flex: 1 1 180px;
+   max-width: 260px;
+   height: 30px;
+   padding: 0 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg));
+   color: rgb(var(--text2));
+}
+
+.td-fonts-search:focus-within {
+   border-color: rgb(var(--accent));
+}
+
+.td-fonts-search input {
+   flex: 1;
+   min-width: 0;
+   border: 0;
+   background: none;
+   outline: 0;
+   font-size: 12px;
+   color: rgb(var(--text));
+}
+
+.td-chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 4px;
+}
+
+.td-chips button {
+   height: 26px;
+   padding: 0 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: 999px;
+   font-size: 11px;
+   font-weight: 500;
+   color: rgb(var(--text2));
+   cursor: pointer;
+   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.td-chips button:hover {
+   color: rgb(var(--text));
+   border-color: rgb(var(--border-strong));
+}
+
+.td-chips button[aria-pressed="true"] {
+   border-color: rgb(var(--accent) / 0.45);
+   background: rgb(var(--accent) / 0.1);
+   color: rgb(var(--accent));
+}
+
+.td-fonts-grid {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+   gap: 8px;
+   max-height: 292px;
+   overflow-y: auto;
+   padding: 2px;
+}
+
+.td-font {
+   display: grid;
+   grid-template-columns: auto minmax(0, 1fr);
+   align-items: center;
+   gap: 0 10px;
+   padding: 8px 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg));
+   text-align: left;
+   cursor: pointer;
+   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.td-font:hover {
+   border-color: rgb(var(--border-strong));
+}
+
+.td-font[aria-checked="true"] {
+   border-color: rgb(var(--accent));
+   box-shadow: 0 0 0 1px rgb(var(--accent));
+   background: rgb(var(--accent) / 0.06);
+}
+
+.td-font-sample {
+   grid-row: span 2;
+   font-size: 22px;
+   line-height: 1;
+   color: rgb(var(--text));
+}
+
+.td-font-name {
+   font-size: 12px;
+   font-weight: 500;
+   color: rgb(var(--text));
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-font-kind {
+   font-size: 10px;
+   color: rgb(var(--text2));
+}
+
+/* Font dropdown (Master Template): the picked font on a button; the list opens under it with search and kinds. */
+.td-fontdd {
+   max-width: 420px;
+}
+
+.td-fontdd-button {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   width: 100%;
+   height: 40px;
+   padding: 0 10px 0 12px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg));
+   color: rgb(var(--text2));
+   text-align: left;
+   cursor: pointer;
+   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.td-fontdd-button:hover {
+   border-color: rgb(var(--border-strong));
+}
+
+.td-fontdd-button[aria-expanded="true"] {
+   border-color: rgb(var(--accent));
+   box-shadow: 0 0 0 1px rgb(var(--accent));
+}
+
+.td-fontdd-button .td-font-sample {
+   font-size: 18px;
+}
+
+.td-fontdd-button svg {
+   flex: none;
+   transition: transform 0.15s;
+}
+
+.td-fontdd-name {
+   flex: 1;
+   min-width: 0;
+   font-size: 13px;
+   font-weight: 500;
+   color: rgb(var(--text));
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-fontdd-panel {
+   position: fixed;
+   z-index: 30;
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   padding: 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-md);
+   background: rgb(var(--bg2));
+   box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.4);
+}
+
+.td-fontdd-panel .td-fonts-search {
+   flex: none;
+   max-width: none;
+}
+
+.td-fontdd-panel .td-chips {
+   padding: 0;
+   gap: 6px;
+}
+
+.td-fontdd-list {
+   display: flex;
+   flex-direction: column;
+   min-height: 0;
+   overflow-y: auto;
+   margin: 0 -4px;
+   padding: 0 4px;
+}
+
+.td-fontdd-option {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   flex: none;
+   height: 34px;
+   padding: 0 10px;
+   border-radius: var(--r-sm);
+   text-align: left;
+   cursor: pointer;
+   color: rgb(var(--accent));
+}
+
+.td-fontdd-option:hover,
+.td-fontdd-option:focus-visible {
+   background: rgb(var(--bg3));
+   outline: 0;
+}
+
+.td-fontdd-option[aria-selected="true"] {
+   background: rgb(var(--accent) / 0.08);
+}
+
+.td-fonts-empty {
+   grid-column: 1 / -1;
+   margin: 0;
+   padding: 18px 8px;
+   text-align: center;
+   font-size: 12px;
+   color: rgb(var(--text2));
+}
+
+/* A named block in the big pop-up drawing (Master Template: the Overview's parts and the tabs placed inside it). */
+.td-pop-block {
+   display: none;
+}
+
+.td-preview .td-pop-block {
+   display: flex;
+   align-items: center;
+   flex: none;
+   height: 30px;
+   padding: 0 10px;
+   border: 1px dashed rgb(var(--border-strong));
+   border-radius: var(--r-sm);
+   font: 500 11px/1 var(--font-body);
+   color: rgb(var(--text2));
+   background: rgb(var(--bg));
+}
+
+/* Pinned columns: a card per column; a pinned one shows its place (1, 2). */
+.td-pins-note {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px 16px;
+   padding: 12px 16px 0;
+   font-size: 11px;
+   line-height: 1.45;
+   color: rgb(var(--text2));
+}
+
+.td-pins {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+   gap: 8px;
+   padding: 12px 16px 16px;
+}
+
+.td-pin {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   min-width: 0;
+   padding: 7px 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg));
+   text-align: left;
+   cursor: pointer;
+   transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.td-pin:hover:not(:disabled) {
+   border-color: rgb(var(--border-strong));
+}
+
+.td-pin:disabled {
+   cursor: not-allowed;
+   opacity: 0.45;
+}
+
+.td-pin[aria-pressed="true"] {
+   border-color: rgb(var(--accent));
+   box-shadow: 0 0 0 1px rgb(var(--accent));
+   background: rgb(var(--accent) / 0.06);
+}
+
+.td-pin-mark {
+   display: grid;
+   place-items: center;
+   width: 20px;
+   height: 20px;
+   flex: none;
+   border-radius: 999px;
+   background: rgb(var(--bg3));
+   font-size: 11px;
+   font-weight: 700;
+   color: rgb(var(--text2));
+}
+
+.td-pin[aria-pressed="true"] .td-pin-mark {
+   background: rgb(var(--accent));
+   color: #fff;
+}
+
+.td-pin-label {
+   min-width: 0;
+   font-size: 12px;
+   font-weight: 500;
+   color: rgb(var(--text));
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-change {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 10px 16px;
+   font-size: 12px;
+   color: rgb(var(--text));
+}
+
+.td-change+.td-change {
+   border-top: 1px solid rgb(var(--border-soft));
+}
+
+.td-change svg {
+   flex: none;
+   color: rgb(var(--accent));
+}
+
+/* Ready-made looks: a card per look with its thumbnail. */
+.td-presets {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+   gap: 12px;
+}
+
+.td-preset {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   padding: 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg2));
+   text-align: left;
+   cursor: pointer;
+   transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.td-preset:hover {
+   border-color: rgb(var(--border-strong));
+   box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.3);
+}
+
+.td-preset[aria-pressed="true"] {
+   border-color: rgb(var(--accent));
+   box-shadow: 0 0 0 1px rgb(var(--accent));
+}
+
+.td-preset-name {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 6px;
+   margin-top: 2px;
+   font-size: 12px;
+   font-weight: 600;
+   color: rgb(var(--text));
+}
+
+.td-preset-name svg {
+   flex: none;
+   color: rgb(var(--accent));
+}
+
+.td-preset-desc {
+   font-size: 11px;
+   line-height: 1.4;
+   color: rgb(var(--text2));
+}
+
+/* A whole look in miniature (CustomizeModal's Thumb): spaces panel, header, tabs, toolbar and board. */
+.tp {
+   --tp-bg: rgb(var(--bg));
+   --tp-col: rgb(var(--col-bg));
+   display: flex;
+   height: 104px;
+   border: 1px solid rgb(var(--border-soft));
+   border-radius: 5px;
+   background: rgb(var(--bg2));
+   overflow: hidden;
+}
+
+.tp-side {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   width: 24%;
+   padding: 8px 5px;
+   background: rgb(var(--bg2));
+   border-right: 1px solid rgb(var(--border));
+}
+
+.tp-side i {
+   height: 5px;
+   border-radius: 2px;
+   background: rgb(var(--border-strong) / 0.7);
+}
+
+.tp-side i.on {
+   background: color-mix(in srgb, var(--tp-a) 30%, transparent);
+}
+
+.tp-page {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   flex: 1;
+   min-width: 0;
+   padding: 7px 7px 0;
+   background: var(--tp-bg);
+}
+
+.tp-head {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+}
+
+.tp-head b {
+   width: 36%;
+   height: 6px;
+   border-radius: 2px;
+   background: rgb(var(--text) / 0.65);
+}
+
+.tp-tools {
+   display: flex;
+   gap: 3px;
+}
+
+.tp-tools i {
+   width: 12px;
+   height: 5px;
+   border-radius: 999px;
+   box-shadow: inset 0 0 0 1px rgb(var(--border-strong));
+}
+
+.tp-tabs {
+   display: flex;
+   gap: 2px;
+   padding: 2px;
+   border-radius: 3px;
+   background: rgb(var(--bg3));
+   align-self: flex-start;
+}
+
+.tp-tabs i {
+   width: 14px;
+   height: 5px;
+   border-radius: 2px;
+}
+
+.tp-tabs i.on {
+   background: rgb(var(--bg2));
+   box-shadow: 0 0 0 1px rgb(var(--border));
+}
+
+.tp-board {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 5px;
+   flex: 1;
+   min-height: 0;
+   padding-top: 2px;
+}
+
+.tp-col {
+   display: flex;
+   flex-direction: column;
+   gap: 3px;
+   min-width: 0;
+   padding: 4px;
+   border-radius: 3px 3px 0 0;
+   background-color: var(--tp-col);
+}
+
+.tp-label {
+   width: 22px;
+   height: 5px;
+   flex: none;
+   border-radius: 2px;
+}
+
+.tp-card {
+   display: flex;
+   flex-direction: column;
+   gap: 3px;
+   border: 1px solid rgb(var(--border));
+   border-radius: 3px;
+   background: rgb(var(--bg2));
+}
+
+.tp-line {
+   height: 3px;
+   border-radius: 2px;
+   background: rgb(var(--border-strong));
+}
+
+.tp-line.short {
+   width: 45%;
+}
+
+.tp-due {
+   width: 30%;
+   height: 4px;
+   border-radius: 999px;
+   background: color-mix(in srgb, #E5484D 45%, transparent);
+}
+
+/* The page looks, as the thumbnail draws them. */
+.tp-canvas-soft {
+   --tp-bg: rgb(var(--col-bg));
+   --tp-col: rgb(var(--bg2));
+}
+
+.tp-canvas-tinted {
+   --tp-bg: color-mix(in srgb, var(--tp-a) 7%, rgb(var(--bg)));
+}
+
+.tp-canvas-framed {
+   background: rgb(var(--col-bg));
+}
+
+.tp-canvas-framed .tp-side {
+   background: transparent;
+   border-right-color: transparent;
+}
+
+.tp-canvas-framed .tp-page {
+   margin: 4px 4px 0 0;
+   border: 1px solid rgb(var(--border));
+   border-bottom: 0;
+   border-radius: 4px 4px 0 0;
+}
+
+.tp-panel-tinted .tp-side {
+   background: color-mix(in srgb, var(--tp-a) 8%, rgb(var(--bg2)));
+}
+
+.tp-panel-minimal .tp-side {
+   background: transparent;
+   border-right-color: transparent;
+}
+
+.tp-active-bar .tp-side i.on {
+   background: rgb(var(--border-strong) / 0.5);
+   box-shadow: inset 2px 0 0 var(--tp-a);
+}
+
+.tp-active-solid .tp-side i.on {
+   background: var(--tp-a);
+}
+
+.tp-header-compact .tp-page {
+   gap: 2px;
+   padding-top: 4px;
+}
+
+.tp-header-divided .tp-head {
+   padding-bottom: 3px;
+   border-bottom: 1px solid rgb(var(--border));
+}
+
+.tp-tabstyle-underline .tp-tabs {
+   gap: 4px;
+   padding: 0 0 1px;
+   border-radius: 0;
+   background: transparent;
+   box-shadow: inset 0 -1px 0 rgb(var(--border));
+}
+
+.tp-tabstyle-underline .tp-tabs i {
+   background: rgb(var(--border-strong) / 0.5);
+}
+
+.tp-tabstyle-underline .tp-tabs i.on {
+   background: rgb(var(--border-strong) / 0.5);
+   box-shadow: 0 2px 0 var(--tp-a);
+}
+
+.tp-tabstyle-pills .tp-tabs {
+   gap: 3px;
+   padding: 0;
+   background: transparent;
+}
+
+.tp-tabstyle-pills .tp-tabs i {
+   border-radius: 999px;
+   box-shadow: inset 0 0 0 1px rgb(var(--border));
+}
+
+.tp-tabstyle-pills .tp-tabs i.on {
+   background: var(--tp-a);
+   box-shadow: none;
+}
+
+.tp-toolbar-soft .tp-tools i {
+   background: rgb(var(--bg3));
+   box-shadow: none;
+}
+
+.tp-toolbar-ghost .tp-tools i {
+   background: rgb(var(--border-strong) / 0.4);
+   box-shadow: none;
+   height: 3px;
+}
+
+.td-preset[aria-checked="true"] {
+   border-color: rgb(var(--accent));
+   box-shadow: 0 0 0 1px rgb(var(--accent));
+}
+
+/* Task pop-up layouts: a pop-up in miniature over a board (in the layout cards, and over the preview). */
+.td-screen {
+   position: relative;
+   display: block;
+   height: 104px;
+   border: 1px solid rgb(var(--border-soft));
+   border-radius: 5px;
+   background: rgb(var(--bg));
+   overflow: hidden;
+}
+
+.td-screen-board {
+   position: absolute;
+   inset: 8px;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 6px;
+}
+
+.td-screen-board i {
+   border-radius: 3px;
+   background: color-mix(in srgb, var(--k) 16%, rgb(var(--bg3)));
+}
+
+.td-screen-board i:nth-child(1) {
+   --k: #87909E;
+}
+
+.td-screen-board i:nth-child(2) {
+   --k: #4466FF;
+}
+
+.td-screen-board i:nth-child(3) {
+   --k: #00B884;
+}
+
+.td-pop-scrim {
+   position: absolute;
+   inset: 0;
+   z-index: 1;
+   background: rgb(var(--scrim) / 0.22);
+}
+
+.td-pop-scrim.side {
+   background: rgb(var(--scrim) / 0.08);
+}
+
+.td-pop-scrim.full {
+   display: none;
+}
+
+.td-pop-mock {
+   position: absolute;
+   z-index: 2;
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+   padding: 8px;
+   background: rgb(var(--bg2));
+   border: 1px solid rgb(var(--border));
+   box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.4);
+   overflow: hidden;
+}
+
+.td-pop-mock.center {
+   inset: 12% 14%;
+   border-radius: 5px;
+}
+
+.td-pop-mock.side {
+   top: 0;
+   right: 0;
+   bottom: 0;
+   width: 52%;
+   border-width: 0 0 0 1px;
+}
+
+.td-pop-mock.full {
+   inset: 0;
+   border: 0;
+   box-shadow: none;
+}
+
+.td-pop-mock i,
+.td-pop-mock b {
+   display: block;
+   border-radius: 2px;
+   background: rgb(var(--border-strong));
+}
+
+.td-pop-top {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   color: rgb(var(--text2));
+}
+
+.td-pop-top .crumb {
+   width: 34%;
+   height: 3px;
+}
+
+.td-pop-top svg {
+   width: 8px;
+   height: 8px;
+}
+
+.td-pop-mock .title {
+   width: 58%;
+   height: 6px;
+   background: rgb(var(--text) / 0.6);
+}
+
+.td-pop-tabs {
+   display: flex;
+   gap: 5px;
+   padding-bottom: 3px;
+   border-bottom: 1px solid rgb(var(--border));
+}
+
+.td-pop-tabs b {
+   width: 14%;
+   height: 3px;
+}
+
+.td-pop-tabs b.on {
+   background: rgb(var(--accent));
+}
+
+.td-pop-body {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+}
+
+.td-pop-body>i {
+   height: 3px;
+}
+
+.td-pop-body>i.short {
+   width: 60%;
+}
+
+.td-pop-fields {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 4px;
+   margin-top: 2px;
+}
+
+.td-pop-fields i {
+   height: 9px;
+   border-radius: 3px;
+   background: rgb(var(--bg3));
+}
+
+/* Over the preview the pop-up is bigger, so are its parts. */
+.td-preview {
+   position: relative;
+}
+
+.td-preview .td-pop-mock {
+   gap: 10px;
+   padding: 14px 16px;
+}
+
+.td-preview .td-pop-mock.center {
+   inset: 32px 24px;
+   border-radius: var(--r-md);
+}
+
+.td-preview .td-pop-top .crumb {
+   height: 6px;
+}
+
+.td-preview .td-pop-top svg {
+   width: 14px;
+   height: 14px;
+}
+
+.td-preview .td-pop-mock .title {
+   height: 12px;
+}
+
+.td-preview .td-pop-tabs {
+   gap: 12px;
+   padding-bottom: 6px;
+}
+
+.td-preview .td-pop-tabs b {
+   height: 6px;
+}
+
+.td-preview .td-pop-body {
+   gap: 8px;
+}
+
+.td-preview .td-pop-body>i {
+   height: 7px;
+}
+
+.td-preview .td-pop-fields {
+   gap: 8px;
+}
+
+.td-preview .td-pop-fields i {
+   height: 26px;
+}
+
+/* The live preview. Side by side with the settings when there is room. */
+.td-preview-pane {
+   display: flex;
+   flex-direction: column;
+   min-width: 0;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg));
+   overflow: hidden;
+}
+
+.td-preview-head {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px 12px;
+   padding: 10px 12px 10px 16px;
+   background: rgb(var(--bg2));
+   border-bottom: 1px solid rgb(var(--border));
+}
+
+.td-preview-tools {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 8px;
+}
+
+.td-compare {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   height: 30px;
+   padding: 0 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg2));
+   font-size: 12px;
+   font-weight: 500;
+   color: rgb(var(--text2));
+   cursor: pointer;
+   user-select: none;
+   touch-action: none;
+   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.td-compare:hover {
+   border-color: rgb(var(--border-strong));
+   color: rgb(var(--text));
+}
+
+.td-compare[aria-pressed="true"] {
+   border-color: rgb(var(--accent) / 0.45);
+   background: rgb(var(--accent) / 0.1);
+   color: rgb(var(--accent));
+}
+
+.td-preview {
+   height: 420px;
+   overflow: hidden;
+   padding: 12px;
+}
+
+/* The real Sheet cut to the columns that show the design (#, Task, Status); no Board arrows or Signals. */
+.td-preview .tm-sheet table {
+   min-width: 0 !important;
+   width: 100% !important;
+   table-layout: auto !important;
+}
+
+.td-preview .tm-sheet tr> :is(th, td) {
+   width: auto !important;
+   min-width: 0 !important;
+   max-width: none !important;
+}
+
+.td-preview .tm-sheet tr> :is(th, td):is(:nth-child(3), :nth-child(n+5)) {
+   display: none;
+}
+
+.td-preview .tm-sheet tr> :is(th, td):nth-child(2) {
+   width: 100% !important;
+   white-space: normal;
+}
+
+.td-preview .tm-sheet td.tw b {
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 2;
+   overflow: hidden;
+}
+
+.td-preview :is(.tm-signal-btn, .tm-signals, .tm-karrows) {
+   display: none;
+}
+
+@container (min-width: 840px) {
+   .td-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 0.85fr);
+   }
+
+   .td-preview-pane {
+      position: sticky;
+      top: 0;
+   }
+
+   .td-preview-pane .td-preview {
+      height: clamp(360px, calc(100vh - 300px), 720px);
+   }
+}
+
+@container (max-width: 520px) {
+   .td-row {
+      flex-direction: column;
+      align-items: flex-start;
+   }
+
+   .td-preview {
+      height: 340px;
+   }
+}
+
+/* A small screen or a narrow pop-up: the side panel becomes a strip of sections on top. */
+@container (max-width: 760px) {
+   .td-shell {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+   }
+
+   .td-side {
+      flex-direction: row;
+      align-items: center;
+      padding: 10px 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-right: 0;
+      border-bottom: 1px solid rgb(var(--border));
+      scrollbar-width: none;
+   }
+
+   .td-side::-webkit-scrollbar {
+      display: none;
+   }
+
+   .td-side-title,
+   .td-side-short,
+   .td-side-live {
+      display: none;
+   }
+
+   .td-side-list {
+      flex-direction: row;
+      gap: 6px;
+   }
+
+   .td-side-item {
+      width: auto;
+      padding: 6px 10px 6px 6px;
+   }
+
+   .td-side-item[aria-selected="true"]::before {
+      left: 10px;
+      right: 10px;
+      top: auto;
+      bottom: -11px;
+      width: auto;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+   }
+
+   .td-side-icon {
+      width: 26px;
+      height: 26px;
+   }
+
+   .td-main {
+      padding: 16px;
+   }
+}
+
+.td-foot {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px 16px;
+   padding: 12px 32px;
+   border-top: 1px solid rgb(var(--border));
+   background: rgb(var(--bg2));
+   flex: none;
+}
+
+.td-foot-actions {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: flex-end;
+   gap: 8px;
+   margin-left: auto;
+}
+
+.td-foot-note {
+   font-size: 12px;
+   color: rgb(var(--text2));
+}
+
+.td-foot-note.strong {
+   font-weight: 500;
+   color: rgb(var(--text));
+}
+
+.td-link {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   font-size: 12px;
+   font-weight: 500;
+   color: rgb(var(--text2));
+   cursor: pointer;
+   transition: color 0.15s;
+}
+
+.td-link:hover:not(:disabled) {
+   color: rgb(var(--text));
+}
+
+.td-link:disabled {
+   cursor: default;
+   opacity: 0.5;
+}
+
+@media (max-width: 980px) {
+   .td-foot {
+      padding: 12px 16px;
+   }
+}
+
+@media (max-width: 640px) {
+   .td-foot-actions {
+      width: 100%;
+   }
+
+   .td-foot-actions .tm-btn {
+      flex: 1;
+   }
+}
+
+/* ---------------------------------------------------------------- Customize, part two: groups, cards, the tab editor, previews */
+.td-side-list {
+   gap: 14px;
+}
+
+.td-side-group {
+   display: flex;
+   flex-direction: column;
+   gap: 3px;
+}
+
+.td-side-group .td-side-title {
+   padding: 0 10px 2px;
+   font-size: 10.5px;
+   font-weight: 600;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+   color: rgb(var(--text2));
+}
+
+.td-side-item {
+   padding: 7px 10px;
+}
+
+.td-side-icon {
+   width: 30px;
+   height: 30px;
+}
+
+.td-main-group {
+   display: inline-block;
+   margin-bottom: 4px;
+   font-size: 10.5px;
+   font-weight: 600;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+   color: rgb(var(--accent));
+}
+
+.td-group>h4 {
+   display: flex;
+   align-items: baseline;
+   justify-content: space-between;
+   gap: 12px;
+}
+
+.td-group>h4 small {
+   font: 400 11px/1.3 var(--font-body);
+   color: rgb(var(--text2));
+   text-align: right;
+}
+
+.td-cards {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+   gap: 10px;
+   padding: 12px;
+}
+
+.td-cards .td-preset {
+   padding: 8px;
+}
+
+/* Pop-up tabs: one row per tab, in order. */
+.td-tabs {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+}
+
+.td-tab {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   padding: 12px 16px;
+}
+
+.td-tab+.td-tab {
+   border-top: 1px solid rgb(var(--border-soft));
+}
+
+.td-tab.off :is(.td-row-text, .td-tab-icon, .td-tab-opts) {
+   opacity: 0.45;
+}
+
+.td-tab-icon {
+   display: grid;
+   place-items: center;
+   width: 30px;
+   height: 30px;
+   flex: none;
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg3));
+   color: rgb(var(--text2));
+}
+
+.td-tab-lock {
+   margin-left: auto;
+   padding: 3px 9px;
+   border-radius: 999px;
+   font-size: 11px;
+   color: rgb(var(--text2));
+   background: rgb(var(--bg3));
+}
+
+.td-icon-btn {
+   display: grid;
+   place-items: center;
+   width: 30px;
+   height: 30px;
+   border-radius: var(--r-sm);
+   color: rgb(var(--text2));
+   cursor: pointer;
+   transition: background-color 0.15s, color 0.15s;
+}
+
+.td-icon-btn:hover:not(:disabled) {
+   background: rgb(var(--bg3));
+   color: rgb(var(--text));
+}
+
+.td-icon-btn:disabled {
+   opacity: 0.35;
+   cursor: default;
+}
+
+.td-icon-btn.danger:hover {
+   color: #E5484D;
+}
+
+.td-addblocks,
+.td-chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   padding: 12px 16px 14px;
+}
+
+.td-addblock,
+.td-chip {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   height: 30px;
+   padding: 0 12px 0 10px;
+   border-radius: 999px;
+   font-size: 12px;
+   font-weight: 500;
+   cursor: pointer;
+   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.td-addblock {
+   border: 1px dashed rgb(var(--border-strong));
+   color: rgb(var(--text));
+   background: rgb(var(--bg2));
+}
+
+.td-addblock:hover {
+   border-style: solid;
+   border-color: rgb(var(--accent));
+   color: rgb(var(--accent));
+}
+
+.td-addblock span {
+   display: inline-grid;
+   color: rgb(var(--text2));
+}
+
+.td-addblock span svg {
+   width: 14px;
+   height: 14px;
+}
+
+.td-chip {
+   border: 1px solid rgb(var(--border));
+   color: rgb(var(--text2));
+   background: rgb(var(--bg2));
+}
+
+.td-chip[aria-pressed="true"] {
+   border-color: rgb(var(--accent) / 0.45);
+   color: rgb(var(--accent));
+   background: rgb(var(--accent) / 0.08);
+}
+
+/* The Page preview: this page in miniature, at 38%. */
+.td-page-preview {
+   width: 900px;
+   height: 1040px;
+   flex: none;
+   zoom: 0.4;
+}
+
+.td-page-preview>.tm-shell {
+   height: 100%;
+   border: 1px solid rgb(var(--border));
+   border-radius: 12px;
+   overflow: hidden;
+}
+
+.td-preview:has(.td-page-preview) {
+   display: flex;
+   justify-content: center;
+}
+
+/* The pop-up mock's parts: lights, details, subtasks and notes, files; tab names over the preview. */
+.td-pop-tabs b {
+   font-size: 0;
+}
+
+.td-pop-lights {
+   display: flex;
+   gap: 4px;
+}
+
+.td-pop-lights u {
+   width: 18%;
+   height: 4px;
+   border-radius: 999px;
+   opacity: 0.7;
+}
+
+.td-pop-split {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 5px;
+}
+
+.td-pop-split.one {
+   grid-template-columns: 1fr;
+}
+
+.td-pop-split i {
+   height: 12px;
+   border-radius: 3px;
+   background: rgb(var(--bg3));
+}
+
+.td-pop-files {
+   height: 6px;
+   border-radius: 2px;
+   background: rgb(var(--bg3));
+}
+
+/* One line like the real tab strip; tabs past the edge fade out. */
+.td-preview .td-pop-tabs {
+   flex-wrap: nowrap;
+   overflow: hidden;
+   -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+   mask-image: linear-gradient(90deg, #000 82%, transparent);
+}
+
+.td-preview .td-pop-tabs b {
+   flex: none;
+   white-space: nowrap;
+}
+
+.td-preview .td-pop-tabs b {
+   width: auto;
+   height: auto;
+   padding: 0 0 6px;
+   font: 500 11px/1 var(--font-body);
+   color: rgb(var(--text2));
+   background: none;
+}
+
+.td-preview .td-pop-tabs b.on {
+   color: rgb(var(--accent));
+   box-shadow: inset 0 -2px 0 rgb(var(--accent));
+}
+
+/* Another page's editor (no tab names): plain bars, the first in the accent. */
+.td-preview .td-pop-tabs b:empty {
+   width: 44px;
+   height: 6px;
+   margin-bottom: 6px;
+   padding: 0;
+   border-radius: 3px;
+   background: rgb(var(--border));
+   box-shadow: none;
+}
+
+.td-preview .td-pop-tabs b.on:empty {
+   background: rgb(var(--accent));
+}
+
+.td-preview .td-pop-lights u {
+   width: 64px;
+   height: 18px;
+}
+
+.td-preview .td-pop-split i {
+   height: 72px;
+}
+
+.td-preview .td-pop-files {
+   height: 28px;
+}
+
+@container (max-width: 760px) {
+   .td-side-list {
+      flex-direction: row;
+      gap: 6px;
+   }
+
+   .td-side-group {
+      display: contents;
+   }
+}
+
+.td-tab .td-row-text {
+   flex: 1 1 220px;
+   min-width: 0;
+}
+
+.td-tab .td-row-label,
+.td-tab .td-row-hint {
+   display: block;
+}
+
+.td-tab .td-row-hint {
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+/* The preview with no empty bands (Fit): beside the settings it fills the width and is as tall as the scaled content
+   (up to this max-height); maximised, the box is exactly the scaled content's size. Nothing scrolls. */
+.td-preview.fit {
+   height: auto !important;
+   display: flex;
+   justify-content: center;
+}
+
+.td-fit {
+   position: relative;
+   flex: none;
+   width: 100%;
+   overflow: hidden;
+   max-height: clamp(336px, calc(100vh - 324px), 696px);
+}
+
+.td-fit-in {
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: max-content;
+   transform-origin: top left;
+}
+
+.td-fit-in:has(.tm-sheet) {
+   width: 640px;
+}
+
+/* Maximised, the Sheet has room for every column. */
+.td-big .td-fit-in:has(.tm-sheet) {
+   width: 1500px;
+}
+
+.td-big .td-preview .tm-sheet tr> :is(th, td):is(:nth-child(3), :nth-child(n+5)) {
+   display: table-cell;
+}
+
+.td-big .td-preview .tm-sheet tr> :is(th, td):nth-child(2) {
+   width: auto !important;
+   min-width: 300px !important;
+}
+
+/* Inside the fit every column, card and row is drawn: no inner scrollbars or cut-offs. */
+.td-fit-in :is(.tm-board, .tm-col, .tm-col-body, .tm-cards, .tm-sheet, .tm-mainsheet) {
+   overflow: visible !important;
+   max-height: none !important;
+}
+
+.td-preview-away {
+   display: grid;
+   place-items: center;
+   align-content: center;
+   gap: 6px;
+   font-size: 12px;
+   color: rgb(var(--text2));
+}
+
+/* Maximised: the same preview over the editor, as large as the screen allows. */
+.td-big {
+   display: flex;
+   flex-direction: column;
+   width: fit-content;
+   min-width: min(560px, 100%);
+   max-width: min(1400px, 100%);
+   max-height: min(92dvh, 100%);
+   overflow: hidden;
+}
+
+.td-big .td-preview {
+   flex: 0 1 auto;
+   height: auto !important;
+   min-height: 0;
+}
+
+.td-big .td-fit {
+   max-height: calc(min(92dvh, 100vh) - 96px);
+}
+
+/* Maximised, the Page preview is a desktop screen (wide), so it fills the wide box instead of a tall card in the middle. */
+.td-big .td-page-preview {
+   width: 1440px;
+   height: 900px;
+}
+
+.td-big .td-preview-head {
+   --accent: 8 130 126;
+}
+
+:root:not([data-theme="light"]) .td-big .td-preview-head {
+   --accent: 12 192 187;
+}
+
+.td-cbedit-row small {
+   font-size: 11px;
+   color: rgb(var(--text3));
+}
+
+/* Blocks written in Customize: the editor... */
+.td-cbs {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   margin: 0 0 12px;
+   padding: 0;
+   list-style: none;
+}
+
+.td-cbedit {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   padding: 12px 14px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg2));
+}
+
+.td-cbedit.off> :not(.td-cbedit-head) {
+   opacity: 0.5;
+}
+
+.td-cbedit-head {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+}
+
+.td-cbedit-head .td-input {
+   flex: 1;
+   min-width: 0;
+   font-weight: 500;
+}
+
+.td-cbedit-row {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 8px 12px;
+}
+
+.td-cbedit-row small {
+   width: 44px;
+   flex: none;
+}
+
+.td-input {
+   width: 100%;
+   min-height: 34px;
+   padding: 7px 10px;
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-sm);
+   background: rgb(var(--bg));
+   color: rgb(var(--text));
+   font-size: 12px;
+   line-height: 1.45;
+   outline: none;
+   resize: vertical;
+}
+
+.td-input:focus {
+   border-color: rgb(var(--accent));
+   box-shadow: 0 0 0 3px rgb(var(--accent) / 0.12);
+}
+
+.td-icon-btn.danger:hover:not(:disabled) {
+   color: #E5484D;
+}
+
+.td-minis {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+}
+
+.td-minis button {
+   display: grid;
+   place-items: center;
+   width: 22px;
+   height: 22px;
+   border-radius: 999px;
+   color: #fff;
+   cursor: pointer;
+   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.td-minis button.none {
+   background: rgb(var(--bg3));
+   color: rgb(var(--text));
+   box-shadow: inset 0 0 0 1px rgb(var(--border-strong));
+}
+
+.td-minis button[aria-checked="true"] {
+   outline: 2px solid rgb(var(--accent));
+   outline-offset: 2px;
+}
+
+/* ...the mock (a coloured bar, its name over the preview)... */
+.td-pop-note {
+   display: block;
+   height: 6px;
+   border-radius: 2px;
+   background: color-mix(in srgb, var(--cb, rgb(var(--accent))) 30%, transparent);
+   border-left: 2px solid var(--cb, rgb(var(--accent)));
+}
+
+.td-preview .td-pop-note {
+   height: auto;
+   min-height: 22px;
+   padding: 4px 8px;
+   font: 500 11px/1.3 var(--font-body);
+   color: rgb(var(--text));
+}
+
+/* ...and the block itself, in every task's pop-up. */
+.td-cb {
+   --cb: rgb(var(--accent));
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+   font-size: 12px;
+   line-height: 1.5;
+   color: rgb(var(--text));
+}
+
+.td-cb.framed {
+   margin-bottom: 14px;
+   padding: 12px 14px;
+   border: 1px solid color-mix(in srgb, var(--cb) 30%, rgb(var(--border)));
+   border-left: 3px solid var(--cb);
+   border-radius: var(--r-sm, 8px);
+   background: color-mix(in srgb, var(--cb) 6%, rgb(var(--bg2)));
+}
+
+.td-cb-title {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   font-weight: 600;
+}
+
+.td-cb-title svg {
+   width: 14px;
+   height: 14px;
+   color: var(--cb);
+}
+
+.td-cb-text {
+   margin: 0;
+   white-space: pre-wrap;
+   color: rgb(var(--text2));
+}
+
+.td-cb-steps {
+   margin: 0;
+   padding-left: 20px;
+   list-style: decimal;
+   color: rgb(var(--text2));
+}
+
+.td-cb-steps li+li {
+   margin-top: 3px;
+}
+
+.td-cb-link {
+   align-self: flex-start;
+   gap: 6px;
+}
+
+/* Files & Sheets as cards (published in Customize). */
+:root[data-td][data-td-files="cards"] .tm-e .tm-fx-list:not(.tm-fx-mini .tm-fx-list) {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+   gap: 10px;
+   border: 0;
+   background: none;
+   overflow: visible;
+}
+
+:root[data-td][data-td-files="cards"] .tm-e .tm-fx-list .tm-fx-row.th {
+   display: none;
+}
+
+:root[data-td][data-td-files="cards"] .tm-e .tm-fx-list .tm-fx-row {
+   grid-template-columns: minmax(0, 1fr) auto auto;
+   grid-auto-rows: auto;
+   align-content: start;
+   gap: 8px;
+   padding: 12px;
+   border: 1px solid rgb(var(--border));
+   border-radius: 10px;
+   background: rgb(var(--bg2));
+}
+
+:root[data-td][data-td-files="cards"] .tm-e .tm-fx-list .tm-fx-row>.tm-fx-name {
+   grid-column: 1 / -1;
+}
+
+/* The pop-up preview on another tab, in the view it is given (PopupMock peek). */
+.td-pm-cap {
+   display: block;
+   font: 500 11px/1.3 var(--font-body);
+   color: rgb(var(--text2));
+}
+
+.td-pm-rows {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+}
+
+.td-pm-rows i {
+   height: 22px;
+   border-radius: 4px;
+   background: rgb(var(--bg3));
+}
+
+.td-pm-rows i.tick {
+   border-left: 14px solid rgb(var(--border-strong) / 0.6);
+}
+
+.td-pm-rows i.file {
+   border-left: 22px solid rgb(var(--accent) / 0.25);
+}
+
+.td-pm-rows i.talk {
+   height: 40px;
+   margin-right: 18%;
+   border-radius: 10px 10px 10px 2px;
+   background: rgb(var(--accent) / 0.12);
+}
+
+.td-pm-rows i.log {
+   height: 10px;
+   width: 70%;
+   background: rgb(var(--border));
+}
+
+.td-pm-cols {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+   gap: 8px;
+}
+
+.td-pm-cols>span {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   min-height: 120px;
+   padding: 6px;
+   border-radius: 6px;
+   background: rgb(var(--bg3) / 0.7);
+}
+
+.td-pm-cols i {
+   height: 26px;
+   border-radius: 4px;
+   background: rgb(var(--bg2));
+   box-shadow: 0 0 0 1px rgb(var(--border));
+}
+
+.td-pm-grid {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 8px;
+}
+
+.td-pm-grid i {
+   height: 54px;
+   border-radius: 6px;
+   background: rgb(var(--bg3));
+   box-shadow: inset 0 -16px 0 rgb(var(--bg2)), 0 0 0 1px rgb(var(--border));
+}
+
+.td-preview .td-pop-note.big {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   padding: 10px 12px;
+}
+
+.td-pop-note.big i {
+   height: 7px;
+   width: 86%;
+   border-radius: 3px;
+   background: rgb(var(--text) / 0.18);
+}
+
+.td-pop-note.big i.step {
+   width: 70%;
+   border-left: 10px solid var(--cb, rgb(var(--accent)));
+}
+
+.td-pm-link {
+   width: 120px;
+   height: 24px;
+   border-radius: 6px;
+   background: var(--cb, rgb(var(--accent)));
+}
+
+.td-pop-inov {
+   display: block;
+   min-height: 6px;
+   border-radius: 2px;
+   border: 1px dashed rgb(var(--border-strong));
+}
+
+.td-preview .td-pop-inov {
+   min-height: 22px;
+   padding: 4px 8px;
+   font: 500 11px/1.3 var(--font-body);
+   color: rgb(var(--text2));
+}
+
+/* A tab row: its name with the show / up / down / remove buttons in fixed columns (remove kept empty when it can't be
+   removed), then one line of options under the name: Place, and the tab's View (Activity: View and Order). */
+.td-tab-head {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   min-width: 0;
+}
+
+.td-tab-acts {
+   display: grid;
+   grid-template-columns: repeat(4, 30px);
+   align-items: center;
+   gap: 4px;
+   flex: none;
+   margin-left: auto;
+}
+
+.td-icon-slot {
+   width: 30px;
+   height: 30px;
+}
+
+.td-tab-opts {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 8px 16px;
+   padding-left: 42px;
+}
+
+.td-tab-opt {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+}
+
+.td-tab-opt small {
+   min-width: 30px;
+   font-size: 11px;
+   color: rgb(var(--text3));
+}
+
+/* Inside its group, like the other groups' rows. */
+.td-cbs {
+   margin: 0;
+   padding: 12px 16px 0;
+}
+
+.td-cbs:last-child {
+   padding-bottom: 14px;
+}
+
+/* Maximised, the pop-up drawing keeps a pop-up's size over the board instead of filling the screen. */
+.td-big .td-preview .td-pop-mock.center {
+   inset: 40px max(24px, calc(50% - 460px));
+}
+
+.td-big .td-preview .td-pop-mock.side {
+   width: min(52%, 620px);
+}
+
+/* Task Template's Customize: beside the title's Status pill, the same size, in its own (ghost) colours. */
+.tm-btn.td-pill {
+   height: 30px;
+   padding: 0 12px;
+   gap: 6px;
+   border-radius: 8px;
+   font-size: 12px;
+}
+
+/* The centred pop-up drawing is as tall as what it shows (no empty bottom), the board behind it in view. */
+.td-preview.fit .td-pop-mock.center {
+   bottom: auto;
+   max-height: calc(100% - 64px);
+}
+
+.td-big .td-preview.fit .td-pop-mock.center {
+   max-height: calc(100% - 80px);
+}
+
+/* ---------------------------------------------------------------- The pop-up preview with a real task in it (PopupSample).
+   The drawing's bars (.td-pop-mock i / b) don't apply inside it; every size and colour is the company's tokens. */
+.td-pop-mock .td-ps-title {
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 2;
+   overflow: hidden;
+   border-radius: 0;
+   background: none;
+   font: var(--head-w) 13px/1.3 var(--font-head);
+   color: rgb(var(--text));
+}
+
+.td-big .td-pop-mock .td-ps-title {
+   font-size: 16px;
+}
+
+.td-ps-crumb {
+   min-width: 0;
+   font-size: 10px;
+   color: rgb(var(--text3));
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-preview .td-pop-body.td-ps {
+   gap: 8px;
+   min-height: 0;
+   overflow: hidden;
+   font: 400 11px/1.35 var(--font-body);
+   color: rgb(var(--text));
+}
+
+.td-big .td-preview .td-pop-body.td-ps {
+   gap: 10px;
+   font-size: 12px;
+}
+
+.td-pop-mock .td-ps :is(i, b) {
+   display: inline;
+   border-radius: 0;
+   background: none;
+}
+
+.td-ps small {
+   font-size: 10px;
+   color: rgb(var(--text3));
+}
+
+/* Example rows (what the template has nowhere) say so. */
+.td-ps .td-ps-eg {
+   display: inline-flex;
+   align-self: flex-start;
+   align-items: center;
+   height: 15px;
+   margin-left: 6px;
+   padding: 0 6px;
+   border-radius: 999px;
+   background: rgb(var(--bg3));
+   color: rgb(var(--text3));
+   font-size: 9px;
+   font-weight: 600;
+   letter-spacing: 0.04em;
+   text-transform: uppercase;
+   vertical-align: middle;
+}
+
+.td-pop-body.td-ps>.td-ps-eg {
+   margin-left: 0;
+}
+
+.td-ps-pill {
+   display: inline-flex;
+   align-items: center;
+   flex: none;
+   max-width: 100%;
+   height: 18px;
+   padding: 0 7px;
+   border-radius: 999px;
+   background: color-mix(in srgb, var(--c) 16%, transparent);
+   color: color-mix(in srgb, var(--c) 75%, rgb(var(--text)));
+   font-size: 10px;
+   font-weight: 600;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-ps-chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 5px;
+}
+
+.td-ps-chip {
+   display: inline-flex;
+   align-items: center;
+   height: 18px;
+   padding: 0 7px;
+   border-radius: 999px;
+   background: rgb(var(--bg3));
+   color: rgb(var(--text2));
+   font-size: 10px;
+}
+
+.td-ps-count {
+   display: inline-flex;
+   align-items: center;
+   gap: 4px;
+   padding: 3px 8px;
+   border-radius: 6px;
+   background: color-mix(in srgb, var(--c) 12%, transparent);
+   font-size: 10px;
+   color: rgb(var(--text2));
+}
+
+.td-pop-mock .td-ps .td-ps-count b {
+   font-weight: 700;
+   color: var(--c);
+}
+
+.td-ps-fields {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+   gap: 6px 10px;
+   padding: 8px 10px;
+   border: 1px solid rgb(var(--border-soft));
+   border-radius: 6px;
+}
+
+.td-big .td-ps-fields {
+   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.td-ps-field {
+   display: flex;
+   flex-direction: column;
+   gap: 2px;
+   min-width: 0;
+}
+
+.td-ps-field>span {
+   min-width: 0;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   font-weight: 500;
+}
+
+.td-ps-prio {
+   color: var(--c);
+   font-weight: 600;
+}
+
+.td-ps-split {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 8px;
+}
+
+.td-ps-split.one {
+   grid-template-columns: 1fr;
+}
+
+.td-ps-box {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+   min-width: 0;
+   padding: 8px 10px;
+   border: 1px solid rgb(var(--border-soft));
+   border-radius: 6px;
+}
+
+.td-ps-note {
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 3;
+   overflow: hidden;
+   white-space: pre-wrap;
+   color: rgb(var(--text2));
+}
+
+.td-ps-list {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   min-width: 0;
+}
+
+.td-ps-row {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   min-width: 0;
+   padding: 4px 6px;
+   border-radius: 5px;
+   background: rgb(var(--bg));
+}
+
+.td-ps-row.sub {
+   margin-left: 14px;
+}
+
+.td-ps-text {
+   flex: 1 1 auto;
+   min-width: 0;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-pop-mock .td-ps .td-ps-tick {
+   display: inline-grid;
+   place-items: center;
+   flex: none;
+   width: 12px;
+   height: 12px;
+   border: 1px solid rgb(var(--border-strong));
+   border-radius: 3px;
+   color: #fff;
+}
+
+.td-pop-mock .td-ps .td-ps-tick.on {
+   border-color: #00B884;
+   background: #00B884;
+}
+
+.td-ps-cols {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+   gap: 6px;
+}
+
+.td-ps-col {
+   display: flex;
+   flex-direction: column;
+   gap: 5px;
+   min-width: 0;
+   padding: 6px;
+   border-radius: 6px;
+   background: rgb(var(--bg3) / 0.7);
+}
+
+.td-ps-colhead {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 4px;
+}
+
+.td-ps-card {
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 2;
+   overflow: hidden;
+   padding: 5px 6px;
+   border-radius: 5px;
+   background: rgb(var(--bg2));
+   box-shadow: 0 0 0 1px rgb(var(--border));
+}
+
+.td-ps-tiles {
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+   gap: 6px;
+}
+
+.td-ps-tile {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   min-width: 0;
+   padding: 8px;
+   border-radius: 6px;
+   background: rgb(var(--bg));
+   box-shadow: 0 0 0 1px rgb(var(--border));
+}
+
+.td-ps-tile .td-ps-text {
+   white-space: nowrap;
+}
+
+.td-ps-ficon {
+   display: inline-grid;
+   place-items: center;
+   flex: none;
+   width: 20px;
+   height: 20px;
+   border-radius: 5px;
+   background: rgb(var(--accent) / 0.12);
+   color: rgb(var(--accent));
+}
+
+.td-ps-act {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   min-width: 0;
+   padding: 4px 6px;
+   border-radius: 5px;
+}
+
+.td-ps-act.talk {
+   background: rgb(var(--accent) / 0.08);
+}
+
+.td-pop-mock .td-ps .td-ps-avatar {
+   display: inline-grid;
+   place-items: center;
+   flex: none;
+   width: 16px;
+   height: 16px;
+   border-radius: 999px;
+   background: rgb(var(--accent));
+   color: #fff;
+   font-size: 9px;
+   font-style: normal;
+   font-weight: 700;
+}
+
+.td-pop-mock .td-ps .td-ps-act b {
+   font-weight: 600;
+}
+
+.td-ps-steps {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+}
+
+.td-ps-steps>span {
+   display: flex;
+   align-items: baseline;
+   gap: 6px;
+   min-width: 0;
+}
+
+.td-pop-mock .td-ps :is(.td-ps-steps, .td-ps-path) b {
+   display: inline-grid;
+   place-items: center;
+   flex: none;
+   width: 15px;
+   height: 15px;
+   border-radius: 999px;
+   background: var(--c, rgb(var(--accent)));
+   color: #fff;
+   font-size: 9px;
+}
+
+.td-ps-path {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 4px 10px;
+}
+
+.td-ps-path>span {
+   display: inline-flex;
+   align-items: center;
+   gap: 5px;
+   max-width: 100%;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.td-ps-path>span.done {
+   color: rgb(var(--text3));
+   text-decoration: line-through;
+}
+
+.td-ps-link {
+   display: inline-flex;
+   align-self: flex-start;
+   align-items: center;
+   gap: 5px;
+   height: 22px;
+   padding: 0 9px;
+   border-radius: 6px;
+   background: var(--c, rgb(var(--accent)));
+   color: #fff;
+   font-weight: 600;
+}
+
+.td-ps-block,
+.td-ps-own {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   padding: 7px 10px;
+   border-left: 3px solid var(--c);
+   border-radius: 6px;
+   background: color-mix(in srgb, var(--c) 8%, rgb(var(--bg2)));
+}
+
+.td-ps-block>small {
+   color: rgb(var(--text));
+   font-weight: 600;
+}
+
+.td-ps-own {
+   gap: 6px;
+   padding: 10px;
+}
+
+/* The pop-up drawing's head (crumb, title, tabs) keeps its size; only the body gives way when space runs out. */
+.td-pop-mock :is(.td-pop-top, .td-ps-title, .td-pop-tabs) {
+   flex: none;
+}
+
+.td-ps :is(.td-ps-row, .td-ps-act, .td-ps-tile)>small {
+   flex: none;
+   white-space: nowrap;
+}

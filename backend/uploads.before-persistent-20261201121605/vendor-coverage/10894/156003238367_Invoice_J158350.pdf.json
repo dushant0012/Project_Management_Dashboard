@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "status": "committed",
+  "generated_at": "2026-10-13T07:03:42.442279+00:00",
+  "source": {
+    "file_id": 853,
+    "vendor": "Juliet",
+    "ticket_id": 10894,
+    "attachment_id": "156003238367",
+    "filename": "Invoice_J158350.pdf",
+    "sha256": "97a748983066f5d1230f6bdf7357d0f5638d3129c4d27fc3ce087300872c475c",
+    "received_at": "2025-02-24T21:33:10Z"
+  },
+  "mapping": {
+    "method": "viktor",
+    "sheet_name": "PDF",
+    "header_row": 8,
+    "data_start_row": 9,
+    "columns": {
+      "style": 1
+    },
+    "size_columns": [],
+    "confidence": 1.0,
+    "warnings": [
+      "Inventory mode was not configured; latest vendor inventory is treated as a snapshot."
+    ],
+    "normalized_headings": [
+      "style"
+    ]
+  },
+  "shopify_settings": {
+    "store": "tdo",
+    "inventory_mode": "snapshot",
+    "inventory_location_id": null,
+    "vendor_names": [
+      "Juliet"
+    ]
+  },
+  "summary": {
+    "source_rows": 6,
+    "records": 5,
+    "changes": 5,
+    "ready_records": 0,
+    "blocked_records": 5,
+    "issue_counts": {
+      "unknown_columns": 5
+    },
+    "work_types": [
+      "unknown"
+    ],
+    "source_kind": "attachment",
+    "conversation_message_count": 0
+  },
+  "records": [
+    {
+      "source_row": "9",
+      "sku": "",
+      "style": "Payment Type Paid Amount Balance\n02/24 : MASTER****-9334 $120.00 $0.00",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "unknown",
+      "reason": "Imported unknown",
+      "fields": [
+        {
+          "field_name": "unknown",
+          "expected_value": "{\"Total 1 Style(s) 1 pcs $115.00\": \"Payment Type Paid Amount Balance\\n02/24 : MASTER****-9334 $120.00 $0.00\", \"\": \"\"}",
+          "issue_code": "unknown_columns",
+          "issue_text": "The file columns do not identify a supported work type",
+          "verification": {
+            "result": "blocked",
+            "observed": {},
+            "error": "The file columns do not identify a supported work type",
+            "current_value": null
+          }
+        }
+      ],
+      "ready_for_shopify": false
+    },
+    {
+      "source_row": "10",
+      "sku": "",
+      "style": "Payment Total / Balance $120.00 $0.00",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "unknown",
+      "reason": "Imported unknown",
+      "fields": [
+        {
+          "field_name": "unknown",
+          "expected_value": "{\"Total 1 Style(s) 1 pcs $115.00\": \"Payment Total / Balance $120.00 $0.00\", \"\": \"\"}",
+          "issue_code": "unknown_columns",
+          "issue_text": "The file columns do not identify a supported work type",
+          "verification": {
+            "result": "blocked",
+            "observed": {},
+            "error": "The file columns do not identify a supported work type",
+            "current_value": null
+          }
+        }
+      ],
+      "ready_for_shopify": false
+    },
+    {
+      "source_row": "12",
+      "sku": "",
+      "style": "[Terms and Conditions] All claims must be made within 7 days of receipt of merchandise. No returns without prior written authorization. No returns will be accepted without an RA number issued\nby JULIET. Payments are due within the period specified on the invoice. In the event of the buyer fails to make timely payments, the buyer agrees to pay any and all costs of collection and suit, and\nattorney's fees and interest at the rate of 3% per month.",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "unknown",
+      "reason": "Imported unknown",
+      "fields": [
+        {
+          "field_name": "unknown",
+          "expected_value": "{\"Total 1 Style(s) 1 pcs $115.00\": \"[Terms and Conditions] All claims must be made within 7 days of receipt of merchandise. No returns without prior written authorization. No returns will be accepted without an RA number issued\\nby JULIET. Payments are due within the period specified on the invoice. In the event of the buyer fails to make timely payments, the buyer agrees to pay any and all costs of collection and suit, and\\nattorney's fees and interest at the rate of 3% per month.\", \"\": \"\"}",
+          "issue_code": "unknown_columns",
+          "issue_text": "The file columns do not identify a supported work type",
+          "verification": {
+            "result": "blocked",
+            "observed": {},
+            "error": "The file columns do not identify a supported work type",
+            "current_value": null
+          }
+        }
+      ],
+      "ready_for_shopify": false
+    },
+    {
+      "source_row": "13",
+      "sku": "",
+      "style": "XS",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "unknown",
+      "reason": "Imported unknown",
+      "fields": [
+        {
+          "field_name": "unknown",
+          "expected_value": "{\"Total 1 Style(s) 1 pcs $115.00\": \"XS\", \"\": \"Total Unit Price Amount\"}",
+          "issue_code": "unknown_columns",
+          "issue_text": "The file columns do not identify a supported work type",
+          "verification": {
+            "result": "blocked",
+            "observed": {},
+            "error": "The file columns do not identify a supported work type",
+            "current_value": null
+          }
+        }
+      ],
+      "ready_for_shopify": false
+    },
+    {
+      "source_row": "14",
+      "sku": "",
+      "style": "0",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "unknown",
+      "reason": "Imported unknown",
+      "fields": [
+        {
+          "field_name": "unknown",
+          "expected_value": "{\"Total 1 Style(s) 1 pcs $115.00\": \"0\", \"\": \"1 $115.00 $115.00\"}",
+          "issue_code": "unknown_columns",
+          "issue_text": "The file columns do not identify a supported work type",
+          "verification": {
+            "result": "blocked",
+            "observed": {},
+            "error": "The file columns do not identify a supported work type",
+            "current_value": null
+          }
+        }
+      ],
+      "ready_for_shopify": false
+    }
+  ],
+  "verification": {
+    "checked": 5,
+    "verified": 0,
+    "mismatch": 0,
+    "missing": 0,
+    "ambiguous": 0,
+    "stale": 0,
+    "blocked": 5,
+    "errors": [],
+    "records_checked": 5,
+    "records_total": 5,
+    "chunks_completed": 1,
+    "chunks_total": 1,
+    "chunk_size": 500
+  },
+  "verified_at": "2026-10-22 11:19:11",
+  "committed_at": "2026-10-22 11:19:11"
+}

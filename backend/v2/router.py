@@ -1,0 +1,360 @@
+"""/api/v2 — one router for every rebuilt page.
+
+GET  /api/v2/pages/{page}                 rows + fields (+ each row's meta and previous-period numbers)
+GET  /api/v2/pages/{page}/series?row=     daily series for one row (pop-up trend)
+GET  /api/v2/pages/{page}/workspace       goal, numbers, plan, audits, skills
+PUT  /api/v2/pages/{page}/workspace       save them (edit permission)
+PUT  /api/v2/pages/{page}/rows/{row}/meta owner, pinned, dismiss / restore a finding
+GET  /api/v2/pages/{page}/look            how the page looks: names, colours, column order
+PATCH /api/v2/pages/{page}/rows/{row}     change a record's own fields (pages that allow it, e.g. Orders steps)
+POST /api/v2/pages/{page}/rows            add records by hand or from a CSV (pages that allow it)
+PUT  /api/v2/pages/{page}/look            save it for everyone (edit permission)
+
+Comments, history and fix tasks for a row live in Task Management, linked by
+the style "Audit: <page>:<row id>" (see frontend/src/v2/tasks).
+
+Access uses the existing permission sections: a page is readable by anyone
+who can open its section in the old dashboard, editable by anyone who can
+edit that section.
+"""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from typing import Any
+
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request
+
+from auth import get_current_user, require_section
+from database import get_db
+from v2 import access, store
+from v2.contract import Source
+from v2.sources import SOURCES
+
+router = APIRouter(prefix="/api/v2", tags=["v2"])
+
+
+async def _source_for(page: str, user: dict, *, need_edit: bool = False) -> Source:
+    source = SOURCES.get(page)
+    if source is None:
+        raise HTTPException(status_code=404, detail=f"Unknown page '{page}'")
+    # New dashboards are shown page by page: admins see all, everyone else only what they were given (Access page).
+    if not access.may(user, page, need_edit):
+        access.log(user, "refused", page, "tried to change it" if need_edit else "tried to open it")
+        raise HTTPException(status_code=403, detail="You don't have access to this page")
+    return source
+
+
+def _require_admin(user: dict) -> None:
+    if user.get("role") != "admin":
+        access.log(user, "refused", "access", "tried to open Access")
+        raise HTTPException(status_code=403, detail="Admins only")
+
+
+# Page data is the same for everyone, so one read serves all users for a short while.
+_page_cache: dict[tuple, tuple[float, dict[str, Any]]] = {}
+_PAGE_TTL = 30.0
+
+
+def _cached_load(source: Source, page: str, **kwargs: Any) -> dict[str, Any]:
+    import time
+
+    key = (page, tuple(sorted((k, str(v)) for k, v in kwargs.items() if k != "user")))
+    hit = _page_cache.get(key)
+    if hit and time.time() - hit[0] < _PAGE_TTL:
+        return hit[1]
+    data = source.load(**kwargs)
+    if len(_page_cache) > 300:
+        _page_cache.clear()
+    _page_cache[key] = (time.time(), data)
+    return data
+
+
+def _changed(page: str, user: dict, what: str, detail: str = "") -> None:
+    """A write: forget the page's cached reads and note who did it."""
+    for k in [k for k in _page_cache if k[0] == page]:
+        _page_cache.pop(k, None)
+    access.log(user, what, page, detail)
+
+
+def _previous_range(start: str, end: str) -> tuple[str, str]:
+    """The same number of days just before the range."""
+    s, e = date.fromisoformat(start), date.fromisoformat(end)
+    days = (e - s).days + 1
+    return (s - timedelta(days=days)).isoformat(), (s - timedelta(days=1)).isoformat()
+
+
+_SERVER_PARAMS = {"q": str, "store_key": str, "status": str, "group": str, "vendor": str, "sort": str, "desc": bool, "offset": int, "limit": int, "window": str, "focus": str, "vendors": str}
+
+
+def _server_params(request: Request) -> dict[str, Any]:
+    """Search / filter / sort / paging for sources that do it on the server (e.g. Products)."""
+    out: dict[str, Any] = {}
+    for key, kind in _SERVER_PARAMS.items():
+        raw = request.query_params.get(key)
+        if raw is None or raw == "":
+            continue
+        if kind is bool:
+            out[key] = raw.lower() in ("1", "true", "yes")
+        elif kind is int:
+            out[key] = max(0, min(int(raw), 1000 if key == "limit" else 10_000_000))
+        else:
+            out[key] = raw[:2000]
+    return out
+
+
+@router.get("/pages/{page}")
+async def get_page(
+    page: str,
+    request: Request,
+    start: str | None = None,
+    end: str | None = None,
+    sample: bool = False,
+    compare: bool = True,
+    user: dict = Depends(get_current_user),
+):
+    source = await _source_for(page, user)
+    # sample=true fills missing numbers with made-up ones for design work; nothing is saved.
+    data = _cached_load(source, page, start=start, end=end, sample=sample, user=user, **_server_params(request))
+
+    # Previous period, so every number can say how it changed.
+    meta = data.get("meta", {})
+    if compare and meta.get("start") and meta.get("end"):
+        p_start, p_end = _previous_range(meta["start"], meta["end"])
+        previous = _cached_load(source, page, start=p_start, end=p_end, sample=sample, user=user)
+        prev_fields = {r["id"]: r["fields"] for r in previous.get("rows", [])}
+        numeric = {f["key"] for f in data.get("fields", []) if f["type"] in ("number", "percent", "currency")}
+        for r in data["rows"]:
+            pf = prev_fields.get(r["id"])
+            if pf:
+                r["prev"] = {k: pf.get(k) for k in numeric}
+        meta["previous"] = {"start": p_start, "end": p_end}
+
+    row_meta = store.all_meta(page)
+    for r in data["rows"]:
+        r["meta"] = row_meta.get(r["id"], {"owner": "", "pinned": False, "dismissed": {}})
+    return data
+
+
+@router.get("/pages/{page}/series")
+async def get_series(
+    page: str,
+    row: str = Query(...),
+    start: str | None = None,
+    end: str | None = None,
+    user: dict = Depends(get_current_user),
+):
+    source = await _source_for(page, user)
+    if source.series is None:
+        raise HTTPException(status_code=404, detail="This page has no trend data")
+    return source.series(row, start=start, end=end, user=user)
+
+
+@router.get("/pages/{page}/workspace")
+async def get_workspace(page: str, user: dict = Depends(get_current_user)):
+    source = await _source_for(page, user)
+    seed = source.workspace(user=user) if source.workspace else None
+    ws = store.get_workspace(page, seed)
+    # A locked tab's content never leaves the server.
+    locked = set(access.hidden_tabs(user, page))
+    return {k: v for k, v in ws.items() if k not in locked} if locked & {"plan", "audits", "skills"} else ws
+
+
+@router.put("/pages/{page}/workspace")
+async def put_workspace(page: str, data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    await _source_for(page, user, need_edit=True)
+    # Someone with a locked tab never received it, so their save must not wipe it.
+    locked = set(access.hidden_tabs(user, page)) & {"plan", "audits", "skills"}
+    if locked:
+        kept = store.get_workspace(page, None)
+        data = {**data, **{k: kept[k] for k in locked if k in kept}}
+    _changed(page, user, "changed the page workspace")
+    return store.save_workspace(page, data, by=user.get("name") or user.get("email") or "")
+
+
+@router.put("/pages/{page}/rows/{row}/meta")
+async def put_row_meta(page: str, row: str, change: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    await _source_for(page, user, need_edit=True)
+    _changed(page, user, "changed a record", f"{row}: {', '.join(change.keys())}")
+    return store.update_meta(page, row, change, user)
+
+
+# The page's look lives beside its workspace, under its own key.
+@router.get("/pages/{page}/look")
+async def get_look(page: str, user: dict = Depends(get_current_user)):
+    await _source_for(page, user)
+    return store.get_workspace(f"{page}:look", None)
+
+
+@router.put("/pages/{page}/look")
+async def put_look(page: str, data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    await _source_for(page, user, need_edit=True)
+    _changed(page, user, "customized the page")
+    return store.save_workspace(f"{page}:look", data, by=user.get("name") or user.get("email") or "")
+
+
+# Pages that own their records (e.g. Orders) can change and add them.
+@router.patch("/pages/{page}/rows/{row}")
+async def patch_row(page: str, row: str, changes: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    source = await _source_for(page, user, need_edit=True)
+    fn = source.extra.get("update")
+    if fn is None:
+        raise HTTPException(status_code=405, detail="This page's records can't be changed here")
+    try:
+        out = fn(row, changes, user=user)
+        _changed(page, user, "changed a record", f"{row}: {', '.join(changes.keys())}")
+        return out
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@router.post("/pages/{page}/rows")
+async def post_rows(page: str, data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    source = await _source_for(page, user, need_edit=True)
+    fn = source.extra.get("create")
+    if fn is None:
+        raise HTTPException(status_code=405, detail="Records can't be added on this page")
+    try:
+        out = fn(data, user=user)
+        if not (data.get("csv_b64") and not data.get("commit")):
+            _changed(page, user, "added records", "statement import" if data.get("csv_b64") else str(data.get("name") or "")[:80])
+        return out
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+# Extra detail for one record, loaded when its pop-up opens (e.g. Wholesale analytics + work log).
+@router.get("/pages/{page}/rows/{row}/detail")
+async def get_row_detail(page: str, row: str, user: dict = Depends(get_current_user)):
+    source = await _source_for(page, user)
+    fn = source.extra.get("detail")
+    if fn is None:
+        raise HTTPException(status_code=404, detail="No detail for this page")
+    try:
+        return fn(row, user=user)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+# Work done: what people and bots reported on this page's tasks (Report tab),
+# summed by person and day, for the "Work done" view beside Board / List / Sheet.
+@router.get("/pages/{page}/work-done")
+async def get_work_done(page: str, days: int = 14, user: dict = Depends(get_current_user)):
+    await _source_for(page, user)
+    days = max(1, min(int(days), 90))
+    since = (date.today() - timedelta(days=days - 1)).isoformat()
+    style = "%" if page == "tasks" else f"audit: {page.lower()}:%"
+    with get_db() as conn:
+        try:
+            rows = conn.execute(
+                """SELECT r.id, r.item_id, r.report_date, r.work_done, r.quantity, r.proof_url, r.blockers, r.actor_name,
+                          i.image_label AS task, i.style
+                   FROM task_management_work_reports r JOIN designer_pipeline_items i ON i.id = r.item_id
+                   WHERE r.report_date >= ? AND LOWER(COALESCE(i.style,'')) LIKE ?
+                   ORDER BY r.report_date DESC, r.id DESC LIMIT 1000""",
+                (since, style),
+            ).fetchall()
+        except Exception:  # table not made yet on a fresh install
+            rows = []
+    # Plus the Work tab entries logged on the page's records.
+    logged = store.work_between(page, since)
+    people: dict[str, dict[str, Any]] = {}
+    combined = [dict(r) for r in rows] + [
+        {"id": -w["id"], "item_id": 0, "report_date": w["occurred_on"], "work_done": w["what"] + (f" · {w['outcome']}" if w["outcome"] else ""),
+         "quantity": w["qty"], "proof_url": None, "blockers": None, "actor_name": w["who"],
+         "task": w["row_title"] or w["row_id"], "style": f"{w['page_key']}:{w['row_id']}"}
+        for w in logged
+    ]
+    combined.sort(key=lambda r: (r["report_date"], r["id"]), reverse=True)
+    for r in combined:
+        p = people.setdefault(r["actor_name"] or "Someone", {"name": r["actor_name"] or "Someone", "total": 0, "reports": 0, "by_day": {}})
+        q = int(r["quantity"] or 0) or 1
+        p["total"] += q
+        p["reports"] += 1
+        p["by_day"][r["report_date"]] = p["by_day"].get(r["report_date"], 0) + q
+    return {
+        "since": since,
+        "days": [(date.today() - timedelta(days=i)).isoformat() for i in range(days - 1, -1, -1)],
+        "people": sorted(people.values(), key=lambda x: -x["total"]),
+        "reports": combined[:200],
+    }
+
+
+
+# The Work tab on every pop-up: what was done on this record, by whom, how, and how many.
+@router.get("/pages/{page}/rows/{row}/work")
+async def get_work(page: str, row: str, user: dict = Depends(get_current_user)):
+    await _source_for(page, user)
+    return {"work": store.list_work(page, row)}
+
+
+@router.post("/pages/{page}/rows/{row}/work")
+async def post_work(page: str, row: str, data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    await _source_for(page, user)
+    try:
+        access.log(user, "logged work", page, row)
+        return store.add_work(page, row, data, user)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
+
+
+@router.delete("/pages/{page}/work/{work_id}")
+async def delete_work(page: str, work_id: int, user: dict = Depends(get_current_user)):
+    await _source_for(page, user)
+    try:
+        store.delete_work(page, work_id, user)
+    except PermissionError as e:
+        raise HTTPException(status_code=403, detail=str(e)) from e
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e)) from e
+    return {"ok": True}
+
+
+
+# ── Access: who sees which dashboard and tab, invites, safety checks ─────
+
+
+@router.get("/me")
+async def get_me(user: dict = Depends(get_current_user)):
+    """What this person may open. Admins get everything."""
+    admin = user.get("role") == "admin"
+    return {"id": user["id"], "name": user.get("name") or "", "role": user.get("role") or "employee", "admin": admin,
+            "pages": {} if admin else access.grants_for(int(user["id"]))}
+
+
+@router.get("/access")
+async def get_access(user: dict = Depends(get_current_user)):
+    _require_admin(user)
+    users = access.people()
+    return {"users": users, "settings": access.settings(), "checks": access.checks(users), "activity": access.recent(80)}
+
+
+@router.put("/access/users/{user_id}")
+async def put_access(user_id: int, data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    _require_admin(user)
+    grants = data.get("grants") or {}
+    access.set_grants(user_id, grants, user)
+    access.log(user, "changed access", detail=f"user {user_id}: " + ", ".join(f"{k}={(g or {}).get('level') or 'none'}" for k, g in grants.items())[:250])
+    return {"ok": True}
+
+
+@router.post("/access/users/{user_id}/active")
+async def post_active(user_id: int, data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    _require_admin(user)
+    access.set_active(user_id, bool(data.get("active")), user)
+    return {"ok": True}
+
+
+@router.post("/access/invite")
+async def post_invite(data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    _require_admin(user)
+    name, email = str(data.get("name") or "").strip(), str(data.get("email") or "").strip().lower()
+    if not name or "@" not in email:
+        raise HTTPException(status_code=400, detail="Give a name and an email")
+    return access.invite(name, email, data.get("grants") or {}, user)
+
+
+@router.put("/access/settings")
+async def put_access_settings(data: dict[str, Any] = Body(...), user: dict = Depends(get_current_user)):
+    _require_admin(user)
+    return access.save_settings(data, user)

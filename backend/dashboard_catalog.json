@@ -1,0 +1,3127 @@
+{
+  "dashboards": [
+    {
+      "id": "settings",
+      "path": "/settings",
+      "label": "Settings",
+      "description": "Settings dashboard",
+      "group": "Admin control panel",
+      "icon": "Settings",
+      "section": null,
+      "access_sections": [],
+      "default_enabled": true,
+      "locked": true,
+      "admin_only": true,
+      "navigation": true,
+      "component": "SettingsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "pick_desk",
+      "path": "/pick-desk",
+      "label": "Pick Desk",
+      "description": "Section board for warehouse, sale, wholesale and vendor pickup lines",
+      "group": "Operations",
+      "icon": "PackageSearch",
+      "section": "order_management",
+      "access_sections": [
+        "order_management"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "PickDeskPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "viktor_logs",
+      "path": "/viktor-logs",
+      "label": "Viktor Logs",
+      "description": "Viktor automation run log and Google Sheet connection",
+      "group": "Admin control panel",
+      "icon": "FileText",
+      "section": "viktor_logs",
+      "access_sections": [
+        "viktor_logs"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ViktorLogsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key": "workflows", "label": "Workflows", "locked": true},
+        {"key": "history", "label": "History"},
+        {"key": "prompt_history", "label": "Prompt History"},
+        {"key": "chat", "label": "Chat"}
+      ],
+      "features": [
+        {"key": "can_feature_viktor_history", "label": "History", "kind": "tab", "access": "view"},
+        {"key": "can_feature_viktor_prompt_history", "label": "Prompt History", "kind": "tab", "access": "view"},
+        {"key": "can_feature_viktor_chat", "label": "Chat", "kind": "tab", "access": "view"},
+        {"key": "can_feature_viktor_workflow_details", "label": "Workflow details and invoice form", "kind": "modal", "access": "view"},
+        {"key": "can_feature_viktor_history_details", "label": "Run details popup", "kind": "modal", "access": "view", "parent_key": "can_feature_viktor_history"},
+        {"key": "can_feature_viktor_prompt_history_details", "label": "Prompt details popup", "kind": "modal", "access": "view", "parent_key": "can_feature_viktor_prompt_history"},
+        {"key": "can_feature_viktor_run", "label": "Run workflows", "kind": "action", "access": "edit"},
+        {"key": "can_feature_viktor_new_task", "label": "Request a new task", "kind": "action", "access": "edit"}
+      ]
+    },
+    {
+      "id": "dropship_checker",
+      "path": "/dropship-checker",
+      "label": "Dropship Checker",
+      "description": "Dropship order checker sheet, line-item detail, and task assignment",
+      "group": "Admin control panel",
+      "icon": "PackageCheck",
+      "section": "dropship_checker",
+      "access_sections": [
+        "dropship_checker"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "DropshipCheckerPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key": "overview", "label": "Overview", "locked": true},
+        {"key": "connection", "label": "Connection Sheet"},
+        {"key": "connections", "label": "Connection"}
+      ],
+      "features": [
+        {"key": "can_feature_dropship_connection", "label": "Connection Sheet", "kind": "tab", "access": "view"},
+        {"key": "can_feature_dropship_connections", "label": "Connection", "kind": "tab", "access": "view"},
+        {"key": "can_feature_dropship_row_details", "label": "Row details popup", "kind": "modal", "access": "view"},
+        {"key": "can_feature_dropship_edit_sheet", "label": "Edit sheet (add rows, edit cells)", "kind": "action", "access": "edit"}
+      ]
+    },
+    {
+      "id": "stylehub",
+      "path": "/stylehub",
+      "label": "Pic Bank",
+      "description": "Pic Bank media catalog, styles, assets, and Canva placement",
+      "group": "Core",
+      "icon": "Palette",
+      "section": "stylehub",
+      "access_sections": [
+        "stylehub"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "StyleHubPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "styles",
+          "label": "Styles",
+          "locked": true
+        },
+        {
+          "key": "history",
+          "label": "Upload History",
+          "locked": false
+        },
+        {
+          "key": "viewer_overview",
+          "label": "Overview",
+          "locked": false
+        },
+        {
+          "key": "viewer_images",
+          "label": "Images",
+          "locked": false
+        },
+        {
+          "key": "viewer_tags",
+          "label": "Tags",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_sh_styles",
+          "label": "Styles",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_sh_history",
+          "label": "Upload History",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_sh_viewer",
+          "label": "Asset viewer",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_create_asset",
+          "label": "Create Asset",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_upload_preview",
+          "label": "Upload Review Full-size Preview",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_create_asset"
+        },
+        {
+          "key": "can_feature_sh_edit_style",
+          "label": "Edit style",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_add_media",
+          "label": "Add Media",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_assign_task",
+          "label": "Assign Work",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_sync_shopify",
+          "label": "Sync Shopify URLs",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_canva",
+          "label": "Canva placement",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_delete",
+          "label": "Delete confirmation",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_tools",
+          "label": "Tools panel",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_upload_progress",
+          "label": "Upload progress",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_download",
+          "label": "Download asset",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_save_style",
+          "label": "Save style",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_upload_media",
+          "label": "Upload & import media",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_delete_assets",
+          "label": "Delete styles & assets",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_delete"
+        },
+        {
+          "key": "can_feature_sh_edit_vendor",
+          "label": "Edit vendor",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_edit_asset_fields",
+          "label": "Edit asset fields and custom columns",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_sync_shopify_run",
+          "label": "Sync selected Shopify URLs",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_sync_shopify"
+        },
+        {
+          "key": "can_feature_sh_sync_vendors",
+          "label": "Refresh Shopify vendors",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_sync_shopify"
+        },
+        {
+          "key": "can_feature_sh_canva_send",
+          "label": "Send assets to Canva",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_asset_tags",
+          "label": "Apply asset tags",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_manage_tags",
+          "label": "Manage tag library",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_styles"
+        },
+        {
+          "key": "can_feature_sh_edit_tag_topics",
+          "label": "Edit tag topics",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sh_viewer_tags"
+        },
+        {
+          "key": "can_feature_sh_arrange",
+          "label": "Arrange tools",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sh_tools"
+        },
+        {
+          "key": "can_feature_sh_assign_submit",
+          "label": "Submit assignment",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sh_assign_task"
+        },
+        {
+          "key": "can_feature_sh_viewer_overview",
+          "label": "Overview",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer"
+        },
+        {
+          "key": "can_feature_sh_viewer_images",
+          "label": "Images",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer"
+        },
+        {
+          "key": "can_feature_sh_viewer_tags",
+          "label": "Tags",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer"
+        },
+        {
+          "key": "can_feature_sh_viewer_image",
+          "label": "Enlarged image",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer_images"
+        },
+        {
+          "key": "can_feature_sh_viewer_canva",
+          "label": "Canva destination picker",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer"
+        },
+        {
+          "key": "can_feature_sh_viewer_tools",
+          "label": "Viewer tools",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer"
+        },
+        {
+          "key": "can_feature_sh_viewer_arrange",
+          "label": "Arrange viewer components",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer"
+        },
+        {
+          "key": "can_feature_sh_viewer_copy_link",
+          "label": "Copy asset link",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sh_viewer_tags"
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "path": "/ads",
+      "label": "Ads",
+      "description": "Ad campaigns, KPIs, funnel data",
+      "group": "Core",
+      "icon": "Monitor",
+      "section": "ads",
+      "access_sections": [
+        "ads"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "AdsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "meta",
+          "label": "Ads",
+          "locked": true
+        },
+        {
+          "key": "live_conversions",
+          "label": "Conversions",
+          "locked": false
+        },
+        {
+          "key": "order_tracking",
+          "label": "Order Tracking",
+          "locked": false
+        },
+        {
+          "key": "connection_sheet",
+          "label": "Connection Sheet",
+          "locked": false
+        },
+        {
+          "key": "connection",
+          "label": "Connections",
+          "locked": false
+        },
+        {
+          "key": "cs_meta",
+          "label": "Meta Ads",
+          "locked": false
+        },
+        {
+          "key": "cs_gallery",
+          "label": "Gallery",
+          "locked": false
+        },
+        {
+          "key": "cs_live_conversions",
+          "label": "Live Conversions",
+          "locked": false
+        },
+        {
+          "key": "cs_order_tracking",
+          "label": "Order Tracking",
+          "locked": false
+        },
+        {
+          "key": "conversions_summary",
+          "label": "Summary",
+          "locked": false
+        },
+        {
+          "key": "conversions_table",
+          "label": "Table",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_ads_meta",
+          "label": "Ads",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_ads_connection_sheet",
+          "label": "Connection Sheet",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_ads_connection",
+          "label": "Connections",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_ads_cs_meta",
+          "label": "Meta Ads",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_ads_connection_sheet"
+        },
+        {
+          "key": "can_feature_ads_cs_gallery",
+          "label": "Gallery",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_ads_connection_sheet"
+        },
+        {
+          "key": "can_feature_ads_cs_live_conversions",
+          "label": "Live Conversions",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_ads_connection_sheet"
+        },
+        {
+          "key": "can_feature_ads_cs_order_tracking",
+          "label": "Order Tracking",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_ads_connection_sheet"
+        },
+        {
+          "key": "can_feature_ads_columns",
+          "label": "Columns",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_ads_meta"
+        },
+        {
+          "key": "can_feature_ads_hierarchy",
+          "label": "Expand campaign / ad set / ad",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_ads_meta"
+        },
+        {
+          "key": "can_feature_ads_preview",
+          "label": "Ad preview",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_ads_hierarchy"
+        },
+        {
+          "key": "can_feature_ads_export_campaigns",
+          "label": "Export campaigns",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_ads_meta"
+        },
+        {
+          "key": "can_feature_ads_export_adsets",
+          "label": "Export ad sets",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_ads_meta"
+        },
+        {
+          "key": "can_feature_ads_export_ads",
+          "label": "Export ads",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_ads_meta"
+        },
+        {
+          "key": "can_feature_ads_refresh",
+          "label": "Refresh Ads data",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_ads_conversions_summary",
+          "label": "Summary",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_ads_conversions_table",
+          "label": "Table",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_ads_conversions_refresh",
+          "label": "Refresh Conversions",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_ads_order_tracking_refresh",
+          "label": "Refresh Order Tracking",
+          "kind": "action",
+          "access": "view"
+        }
+      ]
+    },
+    {
+      "id": "audit",
+      "path": "/audit",
+      "label": "Audit",
+      "description": "Audit checklists (Merchant Center, SEO, Email...) edited by the team",
+      "group": "Core",
+      "icon": "ListChecks",
+      "section": "audit",
+      "access_sections": [
+        "audit"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "AuditPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "merchant_center",
+          "label": "Merchant Center",
+          "locked": true
+        }
+      ],
+      "features": []
+    },
+    {
+      "id": "social_media",
+      "path": "/social-media",
+      "label": "Social Media",
+      "description": "Facebook and Instagram posts, reels, engagement",
+      "group": "Core",
+      "icon": "Share2",
+      "section": "social_media",
+      "access_sections": [
+        "social_media"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "tabs": [
+        {"key": "facebook", "label": "Facebook", "locked": true},
+        {"key": "instagram", "label": "Instagram"},
+        {"key": "media_gallery", "label": "Media Gallery"}
+      ],
+      "features": [
+        {"key": "can_feature_social_media_instagram", "label": "Instagram", "kind": "tab", "access": "view"},
+        {"key": "can_feature_social_media_gallery", "label": "Media Gallery", "kind": "tab", "access": "view"},
+        {"key": "can_feature_social_media_leads", "label": "Leads popup", "kind": "modal", "access": "view"}
+      ],
+      "component": "SocialMediaPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "task_management",
+      "path": "/task-management",
+      "label": "Task Management",
+      "description": "Task boards. View: read only. Edit: add tasks, drag cards, change status, priority and style",
+      "group": "Core",
+      "icon": "Trello",
+      "section": "task_management",
+      "access_sections": [
+        "task_management",
+        "task_tracker",
+        "drive"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "TaskManagementPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "content",
+      "path": "/content",
+      "label": "Content",
+      "description": "Content pipeline, SOP templates, and Connections page",
+      "group": "Core",
+      "icon": "FileText",
+      "section": "content",
+      "access_sections": [
+        "content"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ContentPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key": "overview", "label": "Overview", "locked": true},
+        {"key": "connection_sheet", "label": "Connection Sheet"},
+        {"key": "connection", "label": "Connection"}
+      ],
+      "features": [
+        {"key": "can_feature_content_connection_sheet", "label": "Connection Sheet", "kind": "tab", "access": "view"},
+        {"key": "can_feature_content_connection", "label": "Connection", "kind": "tab", "access": "view"},
+        {"key": "can_feature_content_pageviews", "label": "Pageviews popup", "kind": "modal", "access": "view"},
+        {"key": "can_feature_content_revenue_orders", "label": "Revenue orders popup", "kind": "modal", "access": "view"},
+        {"key": "can_feature_content_image", "label": "Image preview", "kind": "modal", "access": "view"}
+      ]
+    },
+    {
+      "id": "klaviyo",
+      "path": "/klaviyo",
+      "label": "Email / Klaviyo",
+      "description": "Klaviyo email tools and exception reports",
+      "group": "Core",
+      "icon": "Mail",
+      "section": "email",
+      "access_sections": [
+        "email"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "KlaviyoPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Overview",
+          "locked": true
+        },
+        {
+          "key": "klaviyo",
+          "label": "Klaviyo",
+          "locked": false
+        },
+        {
+          "key": "connection_sheet",
+          "label": "Connection Sheet",
+          "locked": false
+        },
+        {
+          "key": "connections",
+          "label": "Connections",
+          "locked": false
+        },
+        {
+          "key": "cs_klaviyo",
+          "label": "Klaviyo",
+          "locked": false
+        },
+        {
+          "key": "cs_tdo",
+          "label": "TDO",
+          "locked": false
+        },
+        {
+          "key": "cs_wdo_kos_im",
+          "label": "WDO / KOS / IM",
+          "locked": false
+        },
+        {
+          "key": "detail_overview",
+          "label": "Overview",
+          "locked": false
+        },
+        {
+          "key": "detail_info",
+          "label": "Info",
+          "locked": false
+        },
+        {
+          "key": "detail_activity",
+          "label": "Activity",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_email_overview",
+          "label": "Overview",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_connection_sheet",
+          "label": "Connection Sheet",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_connections",
+          "label": "Connections",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_cs_klaviyo",
+          "label": "Klaviyo",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_email_connection_sheet"
+        },
+        {
+          "key": "can_feature_email_cs_tdo",
+          "label": "TDO",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_email_connection_sheet"
+        },
+        {
+          "key": "can_feature_email_cs_wdo_kos_im",
+          "label": "WDO / KOS / IM",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_email_connection_sheet"
+        },
+        {
+          "key": "can_feature_email_columns",
+          "label": "Columns",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_refresh",
+          "label": "Refresh totals",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_sync",
+          "label": "Sync API",
+          "kind": "action",
+          "access": "edit"
+        },
+        {
+          "key": "can_feature_email_hierarchy",
+          "label": "Expand grouped messages",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_email_overview"
+        },
+        {
+          "key": "can_feature_email_image",
+          "label": "Campaign image preview",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_email_overview"
+        },
+        {
+          "key": "can_feature_email_metric_chart",
+          "label": "Metric chart",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_email_overview"
+        },
+        {
+          "key": "can_feature_email_details",
+          "label": "Message details",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_email_overview"
+        },
+        {
+          "key": "can_feature_email_sheet_edit",
+          "label": "Edit message log cells and columns",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_email_overview"
+        },
+        {
+          "key": "can_feature_email_sync_store",
+          "label": "Sync store sheet",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_email_overview"
+        },
+        {
+          "key": "can_feature_email_account_refresh",
+          "label": "Refresh account usage",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_plan_gallery",
+          "label": "Plan screenshots gallery",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_plan_image",
+          "label": "Plan screenshot preview",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_email_detail_overview",
+          "label": "Overview",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_email_details"
+        },
+        {
+          "key": "can_feature_email_detail_info",
+          "label": "Info",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_email_details"
+        },
+        {
+          "key": "can_feature_email_detail_activity",
+          "label": "Activity",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_email_details"
+        },
+        {
+          "key": "can_feature_email_detail_image",
+          "label": "Message detail image preview",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_email_details"
+        }
+      ]
+    },
+    {
+      "id": "productivity",
+      "path": "/productivity",
+      "label": "Workfolio",
+      "description": "Team productivity metrics dashboard",
+      "group": "Core",
+      "icon": "BarChart2",
+      "section": "productivity",
+      "access_sections": [
+        "productivity"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ProductivityPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "productivity",
+          "label": "Productivity",
+          "locked": true
+        },
+        {
+          "key": "access",
+          "label": "Access",
+          "locked": false
+        },
+        {
+          "key": "screenshots",
+          "label": "Screenshots",
+          "locked": false
+        },
+        {
+          "key": "overview",
+          "label": "Table",
+          "locked": false
+        },
+        {
+          "key": "sheet_info",
+          "label": "Sheet Info",
+          "locked": false
+        },
+        {
+          "key": "access_core",
+          "label": "Core (admin)",
+          "locked": false
+        },
+        {
+          "key": "access_merchandising",
+          "label": "Merchandising (admin)",
+          "locked": false
+        },
+        {
+          "key": "access_operations",
+          "label": "Operations (admin)",
+          "locked": false
+        },
+        {
+          "key": "access_tools",
+          "label": "Tools (admin)",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_productivity_productivity",
+          "label": "Productivity",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_productivity_access",
+          "label": "Access",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_productivity_screenshots",
+          "label": "Screenshots",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_productivity_overview",
+          "label": "Table",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_productivity_productivity"
+        },
+        {
+          "key": "can_feature_productivity_sheet_info",
+          "label": "Sheet Info",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_productivity_productivity"
+        },
+        {
+          "key": "can_feature_productivity_refresh",
+          "label": "Sync Sheet / Retry",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_productivity_productivity"
+        },
+        {
+          "key": "can_feature_productivity_employee_info",
+          "label": "Employee information",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_productivity_overview"
+        },
+        {
+          "key": "can_feature_productivity_day_breakdown",
+          "label": "Day breakdown",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_productivity_overview"
+        },
+        {
+          "key": "can_feature_productivity_weekly_apps",
+          "label": "Weekly apps and sites",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_productivity_overview"
+        },
+        {
+          "key": "can_feature_productivity_access_core",
+          "label": "Core (admin)",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_productivity_access"
+        },
+        {
+          "key": "can_feature_productivity_access_merchandising",
+          "label": "Merchandising (admin)",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_productivity_access"
+        },
+        {
+          "key": "can_feature_productivity_access_operations",
+          "label": "Operations (admin)",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_productivity_access"
+        },
+        {
+          "key": "can_feature_productivity_access_tools",
+          "label": "Tools (admin)",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_productivity_access"
+        },
+        {
+          "key": "can_feature_productivity_access_people",
+          "label": "Dashboard people (admin)",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_productivity_access"
+        },
+        {
+          "key": "can_feature_productivity_access_team",
+          "label": "Team picker (admin)",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_productivity_access_people"
+        },
+        {
+          "key": "can_feature_productivity_access_edit",
+          "label": "Edit and save access / teams (admin)",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_productivity_access_people"
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "path": "/seo",
+      "label": "SEO",
+      "description": "SEO overview, audits, and collection performance",
+      "group": "Core",
+      "icon": "Search",
+      "section": "seo",
+      "access_sections": [
+        "seo"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "SEOPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key": "organic_audit", "label": "Organic Audit", "locked": true},
+        {"key": "sheet_data", "label": "Sheet Data"},
+        {"key": "connection_sheet", "label": "Connection Sheet"},
+        {"key": "connections", "label": "Connections"}
+      ],
+      "features": [
+        {"key": "can_feature_seo_connection_sheet", "label": "Connection Sheet", "kind": "tab", "access": "view"},
+        {"key": "can_feature_seo_connections", "label": "Connections", "kind": "tab", "access": "view"},
+        {"key": "can_feature_seo_technical_audit", "label": "Organic Audit · Technical Audit", "kind": "tab", "access": "view"},
+        {"key": "can_feature_seo_page_reports", "label": "Organic Audit · Page Reports", "kind": "tab", "access": "view"},
+        {"key": "can_feature_seo_404_errors", "label": "Organic Audit · 404 Errors", "kind": "tab", "access": "view"},
+        {"key": "can_feature_seo_image_preview", "label": "Image preview", "kind": "modal", "access": "view"},
+        {"key": "can_feature_seo_assign_task", "label": "Assign task (work order)", "kind": "action", "access": "view"}
+      ]
+    },
+    {
+      "id": "connections",
+      "path": "/connections",
+      "label": "Connections",
+      "description": "Content pipeline, SOP templates, and Connections page",
+      "group": "Dashboard",
+      "icon": "LayoutDashboard",
+      "section": "content",
+      "access_sections": [
+        "content"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ConnectionsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "collection",
+      "path": "/collection",
+      "label": "Collection",
+      "description": "Shopify collection sync and collection performance",
+      "group": "Merchandising",
+      "icon": "Layers",
+      "section": "collection",
+      "access_sections": [
+        "collection"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "CollectionPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Overview",
+          "locked": true
+        },
+        {
+          "key": "connection_sheet",
+          "label": "Connection Sheet",
+          "locked": false
+        },
+        {
+          "key": "connections",
+          "label": "Connection",
+          "locked": false
+        },
+        {
+          "key": "detail_overview",
+          "label": "Details: Overview",
+          "locked": false
+        },
+        {
+          "key": "detail_work",
+          "label": "Details: Work",
+          "locked": false
+        },
+        {
+          "key": "detail_analytics",
+          "label": "Details: Analytics",
+          "locked": false
+        },
+        {
+          "key": "detail_notes",
+          "label": "Details: Notes",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_collection_overview",
+          "label": "Overview",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_connection_sheet",
+          "label": "Connection Sheet",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_connections",
+          "label": "Connection",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_details",
+          "label": "Collection Details",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_collection_overview"
+        },
+        {
+          "key": "can_feature_collection_detail_overview",
+          "label": "Details: Overview",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_collection_details"
+        },
+        {
+          "key": "can_feature_collection_detail_work",
+          "label": "Details: Work",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_collection_details"
+        },
+        {
+          "key": "can_feature_collection_detail_analytics",
+          "label": "Details: Analytics",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_collection_details"
+        },
+        {
+          "key": "can_feature_collection_detail_notes",
+          "label": "Details: Notes",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_collection_details"
+        },
+        {
+          "key": "can_feature_collection_image",
+          "label": "Enlarge Collection Image",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_collection_overview"
+        },
+        {
+          "key": "can_feature_collection_ga4_chart",
+          "label": "GA4 Chart",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_collection_overview"
+        },
+        {
+          "key": "can_feature_collection_semrush_chart",
+          "label": "Semrush Chart",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_collection_overview"
+        },
+        {
+          "key": "can_feature_collection_sync_shopify",
+          "label": "Sync Shopify",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_sync_ga4",
+          "label": "Sync GA4",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_sync_semrush",
+          "label": "Sync Semrush",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_frontend_sync",
+          "label": "Run Frontend Sync",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_frontend_logs",
+          "label": "Frontend Sync Logs",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_collection_frontend_logs_refresh",
+          "label": "Refresh Frontend Logs",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_collection_frontend_logs"
+        },
+        {
+          "key": "can_feature_collection_analytics_refresh",
+          "label": "Refresh All Analytics",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_collection_detail_analytics"
+        },
+        {
+          "key": "can_feature_collection_notes_edit",
+          "label": "Edit Collection Notes",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_collection_detail_notes"
+        },
+        {
+          "key": "can_feature_collection_work_panel",
+          "label": "Collection Work Panel",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_collection_details"
+        },
+        {
+          "key": "can_feature_collection_work_actions",
+          "label": "Collection Work Actions",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_collection_details"
+        },
+        {
+          "key": "can_feature_collection_assign_task",
+          "label": "Assign Collection Task",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_collection_detail_work"
+        },
+        {
+          "key": "can_feature_collection_access",
+          "label": "Collection Access Picker (admin)",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_collection_details"
+        },
+        {
+          "key": "can_feature_collection_access_edit",
+          "label": "Save Collection Access (admin)",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_collection_access"
+        }
+      ]
+    },
+    {
+      "id": "alt_tag",
+      "path": "/alt-tag",
+      "label": "Alt tag",
+      "description": "Shopify collection sync and collection performance",
+      "group": "Merchandising",
+      "icon": "Image",
+      "section": "collection",
+      "access_sections": [
+        "collection"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "TemplateSheetPage",
+      "export_name": "default",
+      "props": {
+        "sheetKey": "alt_tag",
+        "editSection": "collection",
+        "title": "Alt tag",
+        "description": "Collection image alt tag tracker - live bidirectional sync with Google Sheets",
+        "connectionLabel": "Alt tag Connection",
+        "usedIn": [
+          "Merchandising",
+          "Collection"
+        ],
+        "configEnvLabel": "ALT_TAG_SHEET_URL",
+        "showColumnLetters": false,
+        "paginated": true,
+        "pageSize": 100
+      },
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Sheet Data",
+          "locked": true
+        },
+        {
+          "key": "connection_sheet",
+          "label": "Connection Sheet",
+          "locked": false
+        },
+        {
+          "key": "connection",
+          "label": "Connection",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_alt_tag_overview",
+          "label": "Sheet Data",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_alt_tag_connection_sheet",
+          "label": "Connection Sheet",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_alt_tag_connection",
+          "label": "Connection",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_alt_tag_refresh",
+          "label": "Refresh Sheet",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_alt_tag_live_sync",
+          "label": "Live Auto-Sync",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_alt_tag_columns",
+          "label": "Show / Hide Columns",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_alt_tag_overview"
+        },
+        {
+          "key": "can_feature_alt_tag_image",
+          "label": "Image Preview",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_alt_tag_overview"
+        },
+        {
+          "key": "can_feature_alt_tag_edit_cells",
+          "label": "Edit Sheet Cells",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_alt_tag_overview"
+        },
+        {
+          "key": "can_feature_alt_tag_add_rows",
+          "label": "Add Sheet Rows",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_alt_tag_overview"
+        },
+        {
+          "key": "can_feature_alt_tag_delete_rows",
+          "label": "Delete Sheet Rows",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_alt_tag_overview"
+        },
+        {
+          "key": "can_feature_alt_tag_add_columns",
+          "label": "Add Column",
+          "kind": "modal",
+          "access": "edit",
+          "parent_key": "can_feature_alt_tag_overview"
+        },
+        {
+          "key": "can_feature_alt_tag_edit_columns",
+          "label": "Rename Column",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_alt_tag_overview"
+        },
+        {
+          "key": "can_feature_alt_tag_delete_columns",
+          "label": "Delete Column Confirmation",
+          "kind": "modal",
+          "access": "edit",
+          "parent_key": "can_feature_alt_tag_overview"
+        }
+      ]
+    },
+    {
+      "id": "product_errors",
+      "path": "/product-errors",
+      "label": "Listing Maintenance",
+      "description": "Merchant Center, Ad Nabu, vendor list, OOS, and listing maintenance tabs",
+      "group": "Merchandising",
+      "icon": "ShieldAlert",
+      "section": "product_errors",
+      "access_sections": [
+        "product_errors",
+        "vendor_tracker"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ProductErrorsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key":"vendor_tracker","label":"Vendor List","locked":true},
+        {"key":"incoming","label":"Incoming"},
+        {"key":"missing","label":"Missing"},
+        {"key":"listing_queue","label":"Listing Queue"},
+        {"key":"vendor_coverage","label":"Vendor Coverage"},
+        {"key":"listing","label":"Listing"},
+        {"key":"listing_health","label":"Google Listing Health"},
+        {"key":"oos_items","label":"OOS"},
+        {"key":"connection_sheet","label":"Connection Sheet"},
+        {"key":"connections","label":"Connections"},
+        {"key":"incoming_operator","label":"Incoming · Operator"},
+        {"key":"incoming_manager","label":"Incoming · Manager"},
+        {"key":"incoming_me","label":"Incoming · Me"},
+        {"key":"listing_health_fix","label":"Google Listing Health · What to fix"},
+        {"key":"listing_health_gmc","label":"Google Listing Health · Google status"},
+        {"key":"listing_health_assign","label":"Google Listing Health · Assign"},
+        {"key":"missing_items","label":"Missing · Items"},
+        {"key":"missing_sources","label":"Missing · Verified Sources"},
+        {"key":"listing_overview","label":"Listing · Overview"},
+        {"key":"listing_connections","label":"Listing · Connections"},
+        {"key":"oos_overview","label":"OOS · Overview"},
+        {"key":"oos_details","label":"OOS · All Items"},
+        {"key":"oos_connections","label":"OOS · Connections"}
+      ],
+      "features": [
+        {"key":"can_feature_pe_vendor_tracker","label":"Vendor List","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_incoming","label":"Incoming","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_missing","label":"Missing","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_listing_queue","label":"Listing Queue","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_vendor_coverage","label":"Vendor Coverage","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_listing_health","label":"Google Listing Health","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_connection_sheet","label":"Connection Sheet","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_connections","label":"Connections","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_vendor_details","label":"Vendor details","kind":"modal","access":"view","parent_key":"can_feature_pe_vendor_tracker"},
+        {"key":"can_feature_pe_vendor_followup","label":"Create local vendor follow-up","kind":"action","access":"view","parent_key":"can_feature_pe_vendor_details"},
+        {"key":"can_feature_pe_vendor_visibility","label":"Vendor visibility preferences","kind":"modal","access":"view","parent_key":"can_feature_pe_vendor_tracker"},
+        {"key":"can_feature_pe_vendor_sync","label":"Sync vendor tracker","kind":"action","access":"view","parent_key":"can_feature_pe_vendor_tracker"},
+        {"key":"can_feature_pe_incoming_details","label":"Batch details","kind":"modal","access":"view","parent_key":"can_feature_pe_incoming"},
+        {"key":"can_feature_pe_incoming_create","label":"Create local batch","kind":"action","access":"view","parent_key":"can_feature_pe_incoming"},
+        {"key":"can_feature_pe_incoming_edit","label":"Edit local batch stages and access","kind":"action","access":"view","parent_key":"can_feature_pe_incoming_details"},
+        {"key":"can_feature_pe_incoming_operator","label":"Batch Operator","kind":"tab","access":"view","parent_key":"can_feature_pe_incoming_details"},
+        {"key":"can_feature_pe_incoming_manager","label":"Batch Manager","kind":"tab","access":"view","parent_key":"can_feature_pe_incoming_details"},
+        {"key":"can_feature_pe_incoming_me","label":"Batch Me","kind":"tab","access":"view","parent_key":"can_feature_pe_incoming_details"},
+        {"key":"can_feature_pe_listing_health_details","label":"Listing health details","kind":"modal","access":"view","parent_key":"can_feature_pe_listing_health"},
+        {"key":"can_feature_pe_listing_health_fix","label":"What to fix","kind":"tab","access":"view","parent_key":"can_feature_pe_listing_health_details"},
+        {"key":"can_feature_pe_listing_health_gmc","label":"Google status","kind":"tab","access":"view","parent_key":"can_feature_pe_listing_health_details"},
+        {"key":"can_feature_pe_listing_health_assignment","label":"Issue assignment","kind":"tab","access":"view","parent_key":"can_feature_pe_listing_health_details"},
+        {"key":"can_feature_pe_listing_health_assign","label":"Edit issue assignment","kind":"action","access":"view","parent_key":"can_feature_pe_listing_health_assignment"},
+        {"key":"can_feature_pe_listing_health_refresh","label":"Refresh Google listing health","kind":"action","access":"view","parent_key":"can_feature_pe_listing_health"},
+        {"key":"can_feature_pe_missing_details","label":"Missing item details","kind":"modal","access":"view","parent_key":"can_feature_pe_missing"},
+        {"key":"can_feature_pe_missing_sync","label":"Sync missing items","kind":"action","access":"view","parent_key":"can_feature_pe_missing"},
+        {"key":"can_feature_pe_missing_resolve","label":"Hide and restore missing items","kind":"action","access":"view","parent_key":"can_feature_pe_missing"},
+        {"key":"can_feature_pe_missing_sources","label":"Verified Sources","kind":"tab","access":"view","parent_key":"can_feature_pe_missing"},
+        {"key":"can_feature_pe_missing_export","label":"Export missing items CSV","kind":"action","access":"view","parent_key":"can_feature_pe_missing"},
+        {"key":"can_feature_pe_listing_overview","label":"Listing Overview","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_listing_connections","label":"Listing Connections","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_listing_details","label":"Listing row details and image preview","kind":"modal","access":"view","parent_key":"can_feature_pe_listing_overview"},
+        {"key":"can_feature_pe_listing_refresh","label":"Refresh listing sheet","kind":"action","access":"view","parent_key":"can_feature_pe_listing_overview"},
+        {"key":"can_feature_pe_listing_sync","label":"Sync Shopify listings","kind":"action","access":"view","parent_key":"can_feature_pe_listing_overview"},
+        {"key":"can_feature_pe_oos_overview","label":"OOS Overview","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_oos_details","label":"All OOS Items","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_oos_connections","label":"OOS Connections","kind":"tab","access":"view"},
+        {"key":"can_feature_pe_oos_image","label":"OOS image popup","kind":"modal","access":"view"},
+        {"key":"can_feature_pe_oos_refresh","label":"Refresh OOS sheet","kind":"action","access":"view"}
+      ]
+    },
+    {
+      "id": "products",
+      "path": "/products",
+      "label": "Products",
+      "description": "Product catalog, Shopify push, variants, and product metrics",
+      "group": "Merchandising",
+      "icon": "ShoppingBag",
+      "section": "products",
+      "access_sections": [
+        "products"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ProductsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key": "all", "label": "All", "locked": true},
+        {"key": "price", "label": "Price"},
+        {"key": "custom_label", "label": "Custom Label"},
+        {"key": "sync", "label": "Sync"},
+        {"key": "issues", "label": "Issues"},
+        {"key": "product_sync", "label": "Product Sync"},
+        {"key": "image_health", "label": "Image Health"},
+        {"key": "product_feed_audit", "label": "Product Feed Audit"},
+        {"key": "connection_sheet", "label": "Connection Sheet"},
+        {"key": "connection", "label": "Connection"}
+      ],
+      "features": [
+        {"key": "can_feature_products_all", "label": "All", "kind": "tab", "access": "view"},
+        {"key": "can_feature_products_price", "label": "Price panel", "kind": "tab", "access": "view"},
+        {"key": "can_feature_products_edit_price", "label": "Edit and push prices", "kind": "action", "access": "edit", "parent_key": "can_feature_products_price"},
+        {"key": "can_feature_products_sync", "label": "Sync", "kind": "tab", "access": "view"},
+        {"key": "can_feature_products_product_feed_audit", "label": "Product Feed Audit", "kind": "tab", "access": "view"},
+        {"key": "can_feature_products_product_feed_audit_run", "label": "Run or terminate Product Feed Audit", "kind": "action", "access": "edit", "parent_key": "can_feature_products_product_feed_audit"},
+        {"key": "can_feature_products_connection_sheet", "label": "Connection Sheet", "kind": "tab", "access": "view"},
+        {"key": "can_feature_products_connection", "label": "Connection", "kind": "tab", "access": "view"},
+        {"key": "can_feature_products_internal_tags", "label": "Internal Tags in product editor", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_edit_internal_tags", "label": "Edit internal tags", "kind": "action", "access": "edit", "parent_key": "can_feature_products_internal_tags"},
+        {"key": "can_feature_products_sheet_note", "label": "Sheet Note in product editor", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_edit_sheet_note", "label": "Edit sheet notes, rows and columns", "kind": "action", "access": "edit", "parent_key": "can_feature_products_sheet_note"},
+        {"key": "can_feature_products_return_details", "label": "Returns in product editor", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_variant_tracker", "label": "Variant Tracker in product editor", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_sync_variants", "label": "Sync variants from Shopify", "kind": "action", "access": "edit", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_task_tracker", "label": "Task Tracker in product editor", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_comparison", "label": "Product comparison popup", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_work", "label": "Work panel and task details", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_work_actions", "label": "Create and update tasks in Work / Task Tracker", "kind": "action", "access": "edit", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_image", "label": "Enlarge product image", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_gmc_approval", "label": "GMC approval details", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_push_history", "label": "Shopify push history popup", "kind": "modal", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_sync_push_history", "label": "Sync push history to sheet", "kind": "action", "access": "view", "parent_key": "can_feature_products_push_history"},
+        {"key": "can_feature_products_export", "label": "Export products CSV", "kind": "action", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_live_inventory", "label": "Refresh live inventory", "kind": "action", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_live_labels", "label": "Refresh live Google labels", "kind": "action", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_sync_products", "label": "Refresh products from source", "kind": "action", "access": "view", "parent_key": "can_feature_products_all"},
+        {"key": "can_feature_products_edit_tag_management", "label": "Add and remove saved tag options", "kind": "action", "access": "edit", "parent_key": "can_feature_products_all"}
+      ]
+    },
+    {
+      "id": "returns",
+      "path": "/returns",
+      "label": "Returns",
+      "description": "Redo returns reporting and return reason analysis",
+      "group": "Merchandising",
+      "icon": "RotateCcw",
+      "section": "returns",
+      "access_sections": [
+        "returns"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ReturnsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "returns",
+          "label": "Returns",
+          "locked": true
+        },
+        {
+          "key": "redo_return",
+          "label": "Redo Returns"
+        },
+        {
+          "key": "manual_returns",
+          "label": "Manual Returns"
+        },
+        {
+          "key": "return_analysis",
+          "label": "Return Analysis"
+        },
+        {
+          "key": "returns_health",
+          "label": "Returns Health"
+        },
+        {
+          "key": "connection_sheet",
+          "label": "Connection Sheet"
+        },
+        {
+          "key": "connections",
+          "label": "Connections"
+        },
+        {
+          "key": "connection_returns",
+          "label": "Connection Sheet · Returns"
+        },
+        {
+          "key": "connection_redo",
+          "label": "Connection Sheet · Redo"
+        },
+        {
+          "key": "connection_manual",
+          "label": "Connection Sheet · Manual"
+        },
+        {
+          "key": "connection_analysis",
+          "label": "Connection Sheet · Analysis"
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_returns_returns",
+          "label": "Returns",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_return_analysis",
+          "label": "Return Analysis",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_connection_sheet",
+          "label": "Connection Sheet",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_connections",
+          "label": "Connections",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_sync",
+          "label": "Sync Returns / Redo",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_export",
+          "label": "Export Returns CSV",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_returns_returns"
+        },
+        {
+          "key": "can_feature_returns_manual_edit",
+          "label": "Edit Manual Sheet",
+          "kind": "action",
+          "access": "edit"
+        },
+        {
+          "key": "can_feature_returns_manual_image",
+          "label": "Manual Sheet Image",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_manual_columns",
+          "label": "Manual Sheet Columns",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_manual_refresh",
+          "label": "Refresh Manual Sheet",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_redo_image",
+          "label": "Redo Image",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_redo_columns",
+          "label": "Redo Columns",
+          "kind": "modal",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_redo_export",
+          "label": "Export Redo CSV",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_returns_analysis_details",
+          "label": "Style / Order Details",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_returns_return_analysis"
+        },
+        {
+          "key": "can_feature_returns_analysis_image",
+          "label": "Analysis Image Preview",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_returns_return_analysis"
+        },
+        {
+          "key": "can_feature_returns_analysis_columns",
+          "label": "Analysis Columns",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_returns_return_analysis"
+        },
+        {
+          "key": "can_feature_returns_analysis_export",
+          "label": "Export Analysis CSV",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_returns_return_analysis"
+        },
+        {
+          "key": "can_feature_returns_analysis_refresh",
+          "label": "Refresh Analysis",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_returns_return_analysis"
+        },
+        {
+          "key": "can_feature_returns_analysis_assign",
+          "label": "Assignment Popup",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_returns_analysis_details"
+        }
+      ]
+    },
+    {
+      "id": "ecommerce_discount_sheet",
+      "path": "/ecommerce-management/d/discounts",
+      "label": "Discount Sheet",
+      "description": "Editable discount rules and promotional values",
+      "group": "Ecommerce Management",
+      "icon": "BadgePercent",
+      "section": "ecommerce",
+      "access_sections": [
+        "ecommerce"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "EcommerceManagementPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "ecommerce_size_chart",
+      "path": "/ecommerce-management/d/size_chart",
+      "label": "Size Chart",
+      "description": "Editable customer-facing size chart measurements",
+      "group": "Ecommerce Management",
+      "icon": "Ruler",
+      "section": "ecommerce",
+      "access_sections": [
+        "ecommerce"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "EcommerceManagementPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "ecommerce_management",
+      "path": "/ecommerce-management",
+      "label": "Ecommerce Management",
+      "description": "Redirects to the Ecommerce Management discount sheet",
+      "group": "Ecommerce Management",
+      "icon": "ShoppingBag",
+      "section": "ecommerce",
+      "access_sections": [
+        "ecommerce"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": null,
+      "export_name": "default",
+      "props": {},
+      "redirect": "/ecommerce-management/d/discounts"
+    },
+    {
+      "id": "ecommerce_dashboard",
+      "path": "/ecommerce-management/d/:dashboardKey",
+      "label": "Ecommerce Dashboard",
+      "description": "Custom Ecommerce Management dashboards stored in the database",
+      "group": "Ecommerce Management",
+      "icon": "LayoutDashboard",
+      "section": "ecommerce",
+      "access_sections": [
+        "ecommerce"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": "EcommerceManagementPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "customer_service",
+      "path": "/customer-service",
+      "label": "Customer Service",
+      "description": "Freshdesk tickets, agents, and customer service AI insights",
+      "group": "Operations",
+      "icon": "Headphones",
+      "section": "customer_service",
+      "access_sections": [
+        "customer_service"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": "CustomerServicePage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key": "service", "label": "Summary", "locked": true},
+        {"key": "overview", "label": "Overview"},
+        {"key": "missed_calls", "label": "Missed Calls"},
+        {"key": "chargeback_risk", "label": "Chargeback Risk"},
+        {"key": "connection_sheet", "label": "Connection Sheet"},
+        {"key": "connection", "label": "Connection"}
+      ],
+      "features": [
+        {"key": "can_feature_cs_issues_edit", "label": "Edit Issues & Anomalies sheet", "kind": "action", "access": "edit"},
+        {"key": "can_feature_cs_chargeback_case", "label": "Case details drawer", "kind": "modal", "access": "view"},
+        {"key": "can_feature_cs_chargeback_actions", "label": "Case actions: notes, refunds, assignment, status", "kind": "action", "access": "view", "parent_key": "can_feature_cs_chargeback_case"},
+        {"key": "can_feature_cs_connection_sheet", "label": "Connection Sheet", "kind": "tab", "access": "view"},
+        {"key": "can_feature_cs_connection", "label": "Connection", "kind": "tab", "access": "view"}
+      ]
+    },
+    {
+      "id": "shipping_cost_control",
+      "path": "/shipping-cost-control",
+      "label": "Shipping Cost Control",
+      "description": "Warehouse inventory and stock operations",
+      "group": "Operations",
+      "icon": "Truck",
+      "section": "warehouse",
+      "access_sections": [
+        "warehouse",
+        "product_errors"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ShippingCostControlPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "shipstation_exceptions",
+      "path": "/shipstation-exceptions",
+      "label": "ShipStation",
+      "description": "ShipStation exceptions and shipping issues",
+      "group": "Operations",
+      "icon": "PackageX",
+      "section": "shipstation_exceptions",
+      "access_sections": [
+        "shipstation_exceptions"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ShipStationExceptionsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "onboarding_tracker",
+      "path": "/onboarding-tracker",
+      "label": "Onboarding Tracker",
+      "description": "Staff onboarding, access checklists, and offboarding",
+      "group": "Operations",
+      "icon": "Users",
+      "section": "onboarding_tracker",
+      "access_sections": [
+        "onboarding_tracker"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "OnboardingTrackerPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "preorder_dashboard",
+      "path": "/preorder-dashboard",
+      "label": "Preorder Dashboard",
+      "description": "Preorder tracking dashboard",
+      "group": "Operations",
+      "icon": "Package",
+      "section": "preorder_dashboard",
+      "access_sections": [
+        "preorder_dashboard"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "PreorderDashboardPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "risky_orders",
+      "path": "/risky-orders",
+      "label": "Risky Orders",
+      "description": "Flagged and high-risk order review queue",
+      "group": "Operations",
+      "icon": "ShieldAlert",
+      "section": "risky_orders",
+      "access_sections": [
+        "risky_orders"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "RiskyOrdersPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Sheet Data",
+          "locked": true
+        },
+        {
+          "key": "connection_sheet",
+          "label": "Connection Sheet",
+          "locked": false
+        },
+        {
+          "key": "connection",
+          "label": "Connection",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_risky_overview",
+          "label": "Sheet Data",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_risky_connection_sheet",
+          "label": "Connection Sheet",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_risky_connection",
+          "label": "Connection",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_risky_details",
+          "label": "Order Review",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_risky_overview"
+        },
+        {
+          "key": "can_feature_risky_edit_rows",
+          "label": "Edit Review Workflow",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_risky_overview"
+        },
+        {
+          "key": "can_feature_risky_refresh",
+          "label": "Sync Sheet",
+          "kind": "action",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_risky_work",
+          "label": "Order Work Panel",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_risky_details"
+        },
+        {
+          "key": "can_feature_risky_work_actions",
+          "label": "Order Work Actions",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_risky_work"
+        }
+      ]
+    },
+    {
+      "id": "customer_master",
+      "path": "/customer-master",
+      "label": "W List",
+      "description": "Customer master / W List dashboard",
+      "group": "Operations",
+      "icon": "Users",
+      "section": "w_list",
+      "access_sections": [
+        "w_list"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "CustomerMasterPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {"key": "dashboard", "label": "Overview", "locked": true},
+        {"key": "whiteboard", "label": "First Overview"},
+        {"key": "new_customer_leads", "label": "New Customers Leads"},
+        {"key": "wholesale_oos", "label": "Wholesale OOS"},
+        {"key": "connection_sheet", "label": "Connection Sheet"},
+        {"key": "connections", "label": "Connections"}
+      ],
+      "features": [
+        {"key": "can_feature_wl_first_overview", "label": "First Overview", "kind": "tab", "access": "view"},
+        {"key": "can_feature_wl_leads", "label": "New Customers Leads", "kind": "tab", "access": "view"},
+        {"key": "can_feature_wl_lead_popup", "label": "Lead details popup", "kind": "modal", "access": "view", "parent_key": "can_feature_wl_leads"},
+        {"key": "can_feature_wl_leads_edit", "label": "Add & edit leads", "kind": "action", "access": "edit", "parent_key": "can_feature_wl_leads"},
+        {"key": "can_feature_wl_connection_sheet", "label": "Connection Sheet", "kind": "tab", "access": "view"},
+        {"key": "can_feature_wl_connections", "label": "Connections", "kind": "tab", "access": "view"}
+      ]
+    },
+    {
+      "id": "sop",
+      "path": "/sop",
+      "label": "SOP",
+      "description": "SOP sheets, daily statuses, and employee productivity views",
+      "group": "Operations",
+      "icon": "ListChecks",
+      "section": "sop",
+      "access_sections": [
+        "sop",
+        "tdo_sop"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "SopPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Overview",
+          "locked": true
+        },
+        {
+          "key": "new_overview",
+          "label": "New Overview",
+          "locked": false
+        },
+        {
+          "key": "main",
+          "label": "Main",
+          "locked": false
+        },
+        {
+          "key": "connection_sheet",
+          "label": "Connection Sheet",
+          "locked": false
+        },
+        {
+          "key": "connection",
+          "label": "Connection",
+          "locked": false
+        },
+        {
+          "key": "all_departments",
+          "label": "All Departments",
+          "locked": false
+        },
+        {
+          "key": "listings",
+          "label": "Listings",
+          "locked": false
+        },
+        {
+          "key": "wholesale_cs",
+          "label": "Wholesale Customer Service",
+          "locked": false
+        },
+        {
+          "key": "first_overview",
+          "label": "First Overview",
+          "locked": false
+        },
+        {
+          "key": "custom_tasks",
+          "label": "Custom Task",
+          "locked": false
+        },
+        {
+          "key": "dept_customer_service",
+          "label": "Customer Service",
+          "locked": false
+        },
+        {
+          "key": "dept_ai_team",
+          "label": "AI Team",
+          "locked": false
+        },
+        {
+          "key": "dept_content",
+          "label": "Content",
+          "locked": false
+        },
+        {
+          "key": "dept_finance",
+          "label": "Finance",
+          "locked": false
+        },
+        {
+          "key": "dept_klaviyo",
+          "label": "Klaviyo",
+          "locked": false
+        },
+        {
+          "key": "dept_marketing",
+          "label": "Marketing",
+          "locked": false
+        },
+        {
+          "key": "dept_marketplaces",
+          "label": "Marketplaces",
+          "locked": false
+        },
+        {
+          "key": "dept_operations",
+          "label": "Operations",
+          "locked": false
+        },
+        {
+          "key": "dept_remote",
+          "label": "Remote",
+          "locked": false
+        },
+        {
+          "key": "dept_returns",
+          "label": "Returns",
+          "locked": false
+        },
+        {
+          "key": "dept_reviews",
+          "label": "Reviews",
+          "locked": false
+        },
+        {
+          "key": "dept_shipping",
+          "label": "Shipping",
+          "locked": false
+        },
+        {
+          "key": "dept_social_media",
+          "label": "Social Media",
+          "locked": false
+        },
+        {
+          "key": "dept_w_list",
+          "label": "W List",
+          "locked": false
+        },
+        {
+          "key": "custom_all",
+          "label": "All tasks",
+          "locked": false
+        },
+        {
+          "key": "custom_hourly",
+          "label": "Hourly",
+          "locked": false
+        },
+        {
+          "key": "custom_custom",
+          "label": "Custom",
+          "locked": false
+        },
+        {
+          "key": "custom_repeated",
+          "label": "Repeated",
+          "locked": false
+        },
+        {
+          "key": "custom_multi",
+          "label": "Multi-output",
+          "locked": false
+        },
+        {
+          "key": "detail_overview",
+          "label": "Overview",
+          "locked": false
+        },
+        {
+          "key": "detail_info",
+          "label": "Info",
+          "locked": false
+        },
+        {
+          "key": "detail_workflow",
+          "label": "Workflow",
+          "locked": false
+        },
+        {
+          "key": "detail_activity",
+          "label": "Activity",
+          "locked": false
+        },
+        {
+          "key": "detail_history",
+          "label": "History",
+          "locked": false
+        },
+        {
+          "key": "detail_notes",
+          "label": "Notes",
+          "locked": false
+        }
+      ],
+      "features": [
+        {
+          "key": "can_feature_sop_overview",
+          "label": "Overview",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_sop_new_overview",
+          "label": "New Overview - Retail and wholesale SOPs",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_sop_new_overview_edit",
+          "label": "New Overview - Edit and save library",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sop_new_overview"
+        },
+        {
+          "key": "can_feature_sop_main",
+          "label": "Main - SOP library",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_sop_main_edit",
+          "label": "Main - Edit and save library",
+          "kind": "action",
+          "access": "edit",
+          "parent_key": "can_feature_sop_main"
+        },
+        {
+          "key": "can_feature_sop_connection_sheet",
+          "label": "Connection Sheet",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_sop_connection",
+          "label": "Connection",
+          "kind": "tab",
+          "access": "view"
+        },
+        {
+          "key": "can_feature_sop_all_departments",
+          "label": "All Departments",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_listings",
+          "label": "Listings",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_wholesale_cs",
+          "label": "Wholesale Customer Service",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_first_overview",
+          "label": "First Overview",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_custom_tasks",
+          "label": "Custom Task",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_customer_service",
+          "label": "Customer Service",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_ai_team",
+          "label": "AI Team",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_content",
+          "label": "Content",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_finance",
+          "label": "Finance",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_klaviyo",
+          "label": "Klaviyo",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_marketing",
+          "label": "Marketing",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_marketplaces",
+          "label": "Marketplaces",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_operations",
+          "label": "Operations",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_remote",
+          "label": "Remote",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_returns",
+          "label": "Returns",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_reviews",
+          "label": "Reviews",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_shipping",
+          "label": "Shipping",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_social_media",
+          "label": "Social Media",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_dept_w_list",
+          "label": "W List",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_columns",
+          "label": "Columns",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_details",
+          "label": "Task details",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_refresh",
+          "label": "Refresh",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_create_task",
+          "label": "Create task",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_edit_rows",
+          "label": "Edit task rows",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_update_status",
+          "label": "Update daily status",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_tools",
+          "label": "Tools panel",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_custom_actions",
+          "label": "Update custom tasks",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_custom_delete",
+          "label": "Delete custom task",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_overview"
+        },
+        {
+          "key": "can_feature_sop_arrange",
+          "label": "Arrange tools",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_tools"
+        },
+        {
+          "key": "can_feature_sop_tracker_ai_log",
+          "label": "AI hourly log",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_dept_ai_team"
+        },
+        {
+          "key": "can_feature_sop_custom_all",
+          "label": "All tasks",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_custom_tasks"
+        },
+        {
+          "key": "can_feature_sop_custom_hourly",
+          "label": "Hourly",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_custom_tasks"
+        },
+        {
+          "key": "can_feature_sop_custom_custom",
+          "label": "Custom",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_custom_tasks"
+        },
+        {
+          "key": "can_feature_sop_custom_repeated",
+          "label": "Repeated",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_custom_tasks"
+        },
+        {
+          "key": "can_feature_sop_custom_multi",
+          "label": "Multi-output",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_custom_tasks"
+        },
+        {
+          "key": "can_feature_sop_detail_overview",
+          "label": "Overview",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_info",
+          "label": "Info",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_workflow",
+          "label": "Workflow",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_activity",
+          "label": "Activity",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_history",
+          "label": "History",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_notes",
+          "label": "Notes",
+          "kind": "tab",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_image",
+          "label": "Task image",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_description",
+          "label": "Activity description",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_detail_activity"
+        },
+        {
+          "key": "can_feature_sop_detail_activity_local",
+          "label": "Activity moods & local completion",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_detail_activity"
+        },
+        {
+          "key": "can_feature_sop_detail_tickets",
+          "label": "Activity ticket drilldown",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_detail_activity"
+        },
+        {
+          "key": "can_feature_sop_detail_settings",
+          "label": "Task access settings",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_tools",
+          "label": "Custom tabs & tools",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_edit",
+          "label": "Edit task details",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_detail_approve",
+          "label": "Approve SOP",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_details"
+        },
+        {
+          "key": "can_feature_sop_workflow_actions",
+          "label": "Update workflow",
+          "kind": "action",
+          "access": "view",
+          "parent_key": "can_feature_sop_detail_workflow"
+        },
+        {
+          "key": "can_feature_sop_workflow_reassign",
+          "label": "Reassign workflow task",
+          "kind": "modal",
+          "access": "view",
+          "parent_key": "can_feature_sop_detail_workflow"
+        }
+      ]
+    },
+    {
+      "id": "product_listing",
+      "path": "https://productlisting.dtlamarketing.com/review",
+      "label": "Product Listing",
+      "description": "External Product Listing review tool",
+      "group": "Tool",
+      "icon": "ClipboardList",
+      "section": "product_listing",
+      "access_sections": [
+        "product_listing"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": null,
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "product_scraper",
+      "path": "https://productscraper.dtlamarketing.com/",
+      "label": "Product Scraper",
+      "description": "External Product Scraper tool",
+      "group": "Tool",
+      "icon": "Search",
+      "section": "product_scraper",
+      "access_sections": [
+        "product_scraper"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": null,
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "shopify_generator",
+      "path": "https://vendorsync.dtlamarketing.com/",
+      "label": "Shopify Generator",
+      "description": "External Shopify Generator / vendor sync tool",
+      "group": "Tool",
+      "icon": "Zap",
+      "section": "shopify_generator",
+      "access_sections": [
+        "shopify_generator"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": null,
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "listing",
+      "path": "/listing",
+      "label": "Listing",
+      "description": "Product catalog, Shopify push, variants, and product metrics",
+      "group": "Merchandising",
+      "icon": "ClipboardList",
+      "section": "products",
+      "access_sections": [
+        "products"
+      ],
+      "default_enabled": false,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ListingPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "inventory_update",
+      "path": "/inventory-update",
+      "label": "Inventory Update",
+      "description": "Product catalog, Shopify push, variants, and product metrics",
+      "group": "Merchandising",
+      "icon": "RefreshCw",
+      "section": "products",
+      "access_sections": [
+        "products"
+      ],
+      "default_enabled": false,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": "InventoryUpdatePage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "missed_calls",
+      "path": "/missed-calls",
+      "label": "Missed Calls",
+      "description": "Weekly Ooma call review \u2014 inbound, missed and returned calls",
+      "group": "Operations",
+      "icon": "PhoneMissed",
+      "section": "missed_calls",
+      "access_sections": [
+        "missed_calls"
+      ],
+      "default_enabled": false,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": "MissedCallsPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "chargeback_risk",
+      "path": "/chargeback-risk",
+      "label": "Chargeback Risk",
+      "description": "Chargeback review and ticket actions",
+      "group": "Operations",
+      "icon": "Shield",
+      "section": "chargeback_risk",
+      "access_sections": [
+        "chargeback_risk"
+      ],
+      "default_enabled": false,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": "ChargebackRiskPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "custom_pages_access",
+      "path": "/custom-pages",
+      "label": "Custom Pages",
+      "description": "Access to custom pages and the custom page builder",
+      "group": "Tool",
+      "icon": "TableProperties",
+      "section": "custom_pages",
+      "access_sections": [
+        "custom_pages"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": null,
+      "export_name": "default",
+      "props": {},
+      "redirect": "/products"
+    },
+    {
+      "id": "custom_sheet",
+      "path": "/custom-sheet/:sheetKey",
+      "label": "Custom Sheets",
+      "description": "Custom Sheets dashboard",
+      "group": "Tool",
+      "icon": "FileText",
+      "section": null,
+      "access_sections": [],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": false,
+      "component": "CustomSheetPageWrapper",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "master_template_1",
+      "path": "/master-template-1",
+      "label": "Master Template",
+      "description": "Products workspace with shared product details and order tools",
+      "group": "Merchandising",
+      "icon": "TableProperties",
+      "section": "products",
+      "access_sections": [
+        "products"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "MasterTemplate1Page",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "task_template",
+      "path": "/task-template",
+      "label": "Task Template",
+      "description": "Task Management workspace with reusable task components; its own data, and a Customize design you publish to Task Management",
+      "group": "Merchandising",
+      "icon": "TableProperties",
+      "section": "task_management",
+      "access_sections": [
+        "task_management"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "TaskTemplatePage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "inventory_health",
+      "path": "/inventory/health",
+      "label": "Inventory Health",
+      "description": "Inventory Bot health from the Grok Inventory sheet: what needs fixing and which vendors are behind",
+      "group": "Merchandising",
+      "icon": "PackageCheck",
+      "section": "products",
+      "access_sections": [
+        "products"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "InventoryHealthPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null,
+      "features": [
+        {"key": "can_feature_inventory_health", "label": "Inventory Health panel", "kind": "tab", "access": "view"}
+      ]
+    },
+    {
+      "id": "customer_service_health",
+      "path": "/customers-support/health",
+      "label": "Customer Service Health",
+      "description": "Freshdesk and Quo bot health from the Grok Customer Service sheet: who needs to act, and what is stuck",
+      "group": "Operations",
+      "icon": "Headphones",
+      "section": "customer_service",
+      "access_sections": [
+        "customer_service"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "CustomerServiceHealthPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "order_shipping_health",
+      "path": "/order-shipping-health",
+      "label": "Order Shipping Health",
+      "description": "Shipping bot health from the Grok Shipping Bot sheet: requests that need a person, what the bot is working on, order problems and system fixes",
+      "group": "Operations",
+      "icon": "PackageX",
+      "section": "shipstation_exceptions",
+      "access_sections": [
+        "shipstation_exceptions"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "OrderShippingHealthPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "oos_health",
+      "path": "/oos-health",
+      "label": "Out of Stock Health",
+      "description": "Out-of-stock bot health from the Grok Out of Stock sheet: customers to contact, refunds to approve, swaps and restocks under way",
+      "group": "Operations",
+      "icon": "PackageX",
+      "section": "customer_service",
+      "access_sections": [
+        "customer_service"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "OutOfStockHealthPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
+      "id": "product_listings_health",
+      "path": "/listing-workspace/health",
+      "label": "Product Listings Health",
+      "description": "Listings Bot health from the Grok Product Listings sheet: missing products, quiet vendors and recent listings",
+      "group": "Merchandising",
+      "icon": "ListChecks",
+      "section": "product_errors",
+      "access_sections": [
+        "product_errors"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "ProductListingsHealthPage",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    }
+  ],
+  "capabilities": [
+    {
+      "section": "analytics",
+      "label": "Analytics & SEO Audit",
+      "description": "Content analytics reports and the SEO audit tools",
+      "group": "Core",
+      "icon": "TrendingUp",
+      "owner_sections": [
+        "content",
+        "seo"
+      ]
+    },
+    {
+      "section": "shopify_push",
+      "label": "Shopify Push",
+      "description": "Permission to push product changes live to Shopify from the Products dashboard",
+      "group": "Merchandising",
+      "icon": "Zap",
+      "owner_sections": [
+        "products"
+      ]
+    }
+  ]
+}

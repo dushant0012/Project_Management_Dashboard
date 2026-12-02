@@ -1,0 +1,5217 @@
+{
+  "pipeline": {
+    "totalDrafts": 6,
+    "statusCounts": {
+      "\u2705 Published": 6
+    },
+    "publishedCount": 6,
+    "allPublished": [
+      {
+        "title": "2026 Wedding Fashion Trends: Best Looks for Brides and Guests",
+        "section": "Weddings",
+        "date": "2026-05-15",
+        "url": "https://www.thedressoutlet.com/blogs/weddings/2026-wedding-fashion-trends-best-looks-for-brides-and-guests",
+        "pageviews": 0,
+        "source": "Viktor Pipeline",
+        "author": "Viktor AI",
+        "approvalStatus": "Published"
+      },
+      {
+        "title": "2026 Prom Dress Trends: What Everyone Will Be Wearing",
+        "section": "Prom Guide",
+        "date": "2026-05-15",
+        "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-prom-dress-trends-what-everyone-will-be-wearing",
+        "pageviews": 0,
+        "source": "Viktor Pipeline",
+        "author": "Viktor AI",
+        "approvalStatus": "Published"
+      },
+      {
+        "title": "Best Mother of the Bride Dresses 2026: Trends for Every Size",
+        "section": "Dresses",
+        "date": "2026-05-15",
+        "url": "https://www.thedressoutlet.com/blogs/dresses/best-mother-of-the-bride-dresses-2026-trends-for-every-size",
+        "pageviews": 0,
+        "source": "Viktor Pipeline",
+        "author": "Viktor AI",
+        "approvalStatus": "Published"
+      },
+      {
+        "title": "2026 Long Prom Dress Trends: What's Hot This Year | The Dress Outlet",
+        "section": "Prom Guide",
+        "date": "2026-05-14",
+        "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-long-prom-dress-trends-whats-hot-this-year-the-dress-outlet",
+        "pageviews": 0,
+        "source": "Viktor Pipeline",
+        "author": "Viktor AI",
+        "approvalStatus": "Published"
+      },
+      {
+        "title": "Stylish Mother of the Bride & Wedding Guest Dresses 2026",
+        "section": "Weddings",
+        "date": "2026-05-14",
+        "url": "https://www.thedressoutlet.com/blogs/weddings/stylish-mother-of-the-bride-wedding-guest-dresses-2026",
+        "pageviews": 0,
+        "source": "Viktor Pipeline",
+        "author": "Viktor AI",
+        "approvalStatus": "Published"
+      },
+      {
+        "title": "2026 Mother of the Bride & Wedding Guest Dress Trends",
+        "section": "Weddings",
+        "date": "2026-05-14",
+        "url": "https://www.thedressoutlet.com/blogs/weddings/2026-mother-of-the-bride-wedding-guest-dress-trends",
+        "pageviews": 0,
+        "source": "Viktor Pipeline",
+        "author": "Viktor AI",
+        "approvalStatus": "Published"
+      },
+      {
+        "title": "Trendy Prom Dresses for 15-Year-Olds That Feel Special",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "How to Choose the Perfect Prom Dress for Your Body Shape",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "How to Measure Yourself Correctly for a Prom Dress",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Formal vs Semi-Formal Dress: What\u2019s the Real Difference?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Elegant Formal Party Dresses for Every Body Type",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Semi-Formal Dress Examples for Weddings, Parties & Dinners",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What To Wear to a Formal Wedding as a Female Guest",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What to Wear for a Daytime Semi-Formal Event",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What Does Formal Dressing Really Mean for Women?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What Is Proper Black Tie Attire for Women?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What Color Should You Wear to a Black Tie Event?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Best Fall Formal Dresses for Wedding Guests",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What to Wear to a Semi-Formal Wedding as a Guest",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Are Off-Shoulder Plus Size Mother of the Bride Dresses Appropriate?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What Are the Best Long Sleeve Plus Size Mother of the Bride Dresses?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Why Are A-Line Plus Size Mother of the Bride Dresses the Most Popular?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What Is Appropriate for a Black-Tie Wedding as Mother of the Bride?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "What Should a Plus Size Woman Wear to a Black-Tie Event?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Which Sleeve Styles Are Best for Modest Plus Size Church Dresses?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Should Plus Size Women Choose Wrap Dresses for Formal Events?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "Are Long Sleeve Plus Size Dresses Suitable for Wedding Guests?",
+        "section": "Farzan Blog",
+        "date": "06-05-2026",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": "In Review"
+      },
+      {
+        "title": "High-Potential Blog Topics for The Dress Outlet",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Wedding Guest & Formalwear",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "2026 Wedding Guest Dress Trends Every Stylish Woman Should Know",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Wedding Guest Dresses for Every Dress Code",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "What to Wear to a Black-Tie Wedding in 2026",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Chic Wedding Guest Dresses That Don\u2019t Look Overdressed",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Elegant Formal Dresses for Evening Weddings",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Garden Wedding Guest Dress Ideas for Spring & Summer",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Satin Dresses for Wedding Guests",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Can You Wear Black to a Wedding? Modern Etiquette Explained",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Wedding Guest Dress Colors That Are Trending in 2026",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Fall Wedding Guest Dresses for Women",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Prom & Teen Fashion",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Prom Dress Trends Taking Over 2026",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Trendy Prom Dresses for 15\u201318-Year-Olds",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "How to Choose the Perfect Prom Dress for Your Body Type",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Sparkly Prom Dresses for a Glam Look",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Corset Prom Dresses vs A-Line Prom Dresses",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Trending Prom Dress Colors for 2026",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Long Sleeve Prom Dresses That Look Elegant and Modern",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Mermaid Prom Dresses for Curvy Figures",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Affordable Prom Dresses That Look Designer",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "How to Measure Yourself Correctly for a Prom Dress",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Plus-Size Fashion",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Plus-Size Formal Dresses for Curvy Women",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Plus-Size Black-Tie Dresses That Feel Luxurious",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Most Flattering Formal Dress Styles for Plus-Size Women",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Plus-Size Wedding Guest Dresses for Every Season",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Sleeve Styles for Plus-Size Formal Dresses",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Elegant Plus-Size Mother of the Bride Dresses",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Wrap Dresses vs A-Line Dresses for Plus-Size Women",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Long Sleeve Plus-Size Dresses for Formal Events",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Fabrics for Plus-Size Evening Dresses",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "How to Style Plus-Size Formal Dresses Confidently",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Fashion Trends & Styling",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Dress Trends Dominating Fashion in 2026",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Why Drop-Waist Dresses Are Back in Style",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Cape Dresses: The Most Elegant Trend of 2026",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Off-Shoulder Dresses That Instantly Elevate Your Look",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Dress Styles Inspired by Celebrity Red Carpets",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Minimalist Formal Dresses Inspired by \u201990s Fashion",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "How to Style Metallic Dresses for Formal Events",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Are Floral Formal Dresses Still in Style in 2026?",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Formal Dresses Inspired by Runway Trends",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "The Return of Lace Dresses in Modern Fashion",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "SEO-Focused Evergreen Topics",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Formal vs Semi-Formal: What\u2019s the Difference?",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "What Does Black-Tie Attire Mean for Women?",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "What Is Cocktail Attire for Women?",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "What to Wear to a Semi-Formal Event",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Dresses for Gala Events",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "What to Wear to an Engagement Party",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Dresses for Graduation Ceremonies",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Formal Dress Styles Every Woman Should Know",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "How to Choose the Right Dress for Your Body Shape",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      },
+      {
+        "title": "Best Formal Dress Colors for Every Skin Tone",
+        "section": "Farzan Blog",
+        "date": "",
+        "url": "",
+        "pageviews": 0,
+        "source": "Farzan Pipeline",
+        "author": "Farzan",
+        "approvalStatus": ""
+      }
+    ]
+  },
+  "auditLog": {
+    "totalAudited": 499,
+    "avgScore": 63,
+    "qualityBreakdown": {
+      "Excellent": 4,
+      "Good": 31,
+      "Needs Work": 458,
+      "Poor": 6
+    },
+    "sectionAvgScores": [
+      {
+        "section": "Weddings",
+        "avg": 65,
+        "count": 43
+      },
+      {
+        "section": "Prom Guide",
+        "avg": 64,
+        "count": 109
+      },
+      {
+        "section": "Dresses",
+        "avg": 63,
+        "count": 131
+      },
+      {
+        "section": "Fashion",
+        "avg": 63,
+        "count": 133
+      },
+      {
+        "section": "Occasions",
+        "avg": 62,
+        "count": 24
+      },
+      {
+        "section": "News",
+        "avg": 62,
+        "count": 59
+      }
+    ],
+    "topIssues": [
+      {
+        "issue": "Body too short",
+        "count": 2
+      },
+      {
+        "issue": "No internal links found",
+        "count": 2
+      },
+      {
+        "issue": "Title too long",
+        "count": 1
+      }
+    ],
+    "needFixes": 464
+  },
+  "contentWork": {
+    "personActivity": {
+      "Prabhdeep": {
+        "dates": {
+          "4/27/2026": {
+            "count": 42,
+            "types": [
+              "Blogs",
+              "Reviews",
+              "Product",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "15-Year-Olds",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "Body Shape",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "Measuring",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "4/28/2026": {
+            "count": 60,
+            "types": [
+              "Blogs",
+              "Reviews",
+              "Product",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "4/29/2026": {
+            "count": 68,
+            "types": [
+              "Guest Blog",
+              "Blogs",
+              "Product",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "4/30/2026": {
+            "count": 47,
+            "types": [
+              "Guest Blog",
+              "Blogs",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/1/2026": {
+            "count": 54,
+            "types": [
+              "Guest Blog",
+              "Blogs",
+              "Product",
+              "Homepage Content USA",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Homepage Content USA"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/4/2026": {
+            "count": 73,
+            "types": [
+              "Guest Blog",
+              "Blogs",
+              "Product",
+              "Meta Description",
+              "Reviews"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              }
+            ]
+          },
+          "5/5/2026": {
+            "count": 65,
+            "types": [
+              "Guest Blog",
+              "Blogs",
+              "Reviews",
+              "Product",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Written",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/6/2026": {
+            "count": 39,
+            "types": [
+              "Guest Blog",
+              "Blogs",
+              "Reviews",
+              "Product",
+              "Collection ",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/7/2026": {
+            "count": 30,
+            "types": [
+              "Guest Blog",
+              "Blogs",
+              "Reviews",
+              "Collection ",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Guest Blog"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Wriiten",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/8/2026": {
+            "count": 33,
+            "types": [
+              "Blogs",
+              "Reviews",
+              "Meta Description",
+              "Collection "
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Written and Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Written and Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Written and Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Written and Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Written and Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Written and Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Written and Posted",
+                "type": "Collection "
+              }
+            ]
+          },
+          "5/11/2026": {
+            "count": 33,
+            "types": [
+              "Blogs",
+              "Reviews",
+              "Collection ",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "Written ",
+                "status": "Posted",
+                "type": "Collection "
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/12/2026": {
+            "count": 47,
+            "types": [
+              "Blogs",
+              "Reviews",
+              "Meta Description",
+              "Product"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "Changed",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/13/2026": {
+            "count": 25,
+            "types": [
+              "Blogs",
+              "Reviews",
+              "Product",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/14/2026": {
+            "count": 26,
+            "types": [
+              "Blogs",
+              "Product",
+              "FAQs",
+              "Reviews",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Internal Linking",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "Tagging",
+                "status": "Posted",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "FAQs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "FAQs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              }
+            ]
+          },
+          "5/15/2026": {
+            "count": 22,
+            "types": [
+              "Blogs",
+              "Product",
+              "Reviews",
+              "FAQs",
+              "Meta Description"
+            ],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Blogs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Product"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Reviews"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "FAQs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "FAQs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "FAQs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "FAQs"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              },
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": "Meta Description"
+              }
+            ]
+          }
+        }
+      },
+      "Unassigned": {
+        "dates": {
+          "5/15/2026": {
+            "count": 1,
+            "types": [],
+            "items": [
+              {
+                "keyword": "",
+                "process": "",
+                "status": "",
+                "type": ""
+              }
+            ]
+          }
+        }
+      }
+    },
+    "totalWorkRows": 666,
+    "people": [
+      "Prabhdeep",
+      "Unassigned"
+    ],
+    "allDates": [
+      "4/27/2026",
+      "4/28/2026",
+      "4/29/2026",
+      "4/30/2026",
+      "5/1/2026",
+      "5/11/2026",
+      "5/12/2026",
+      "5/13/2026",
+      "5/14/2026",
+      "5/15/2026",
+      "5/4/2026",
+      "5/5/2026",
+      "5/6/2026",
+      "5/7/2026",
+      "5/8/2026"
+    ]
+  },
+  "vogueSuggestions": [
+    {
+      "title": "You've Saved the Date, Now Shop the Best Wedding Guest Dresses",
+      "url": "https://www.vogue.com/article/best-wedding-guest-dresses",
+      "source": "Vogue",
+      "relevance": "High-traffic Vogue guide \u2014 wedding guest dresses are #1 summer search on TDO",
+      "blogIdea": "The Ultimate Wedding Guest Dress Guide 2026: Styles Vogue Approves"
+    },
+    {
+      "title": "Everyone Will Be Wearing Lace Wedding Dresses in 2026",
+      "url": "https://www.vogue.com/article/lace-wedding-dress-trend-2026",
+      "source": "Vogue",
+      "relevance": "2026 bridal trend article \u2014 TDO carries lace styles that align directly",
+      "blogIdea": "Lace Wedding Dresses 2026: From Runway to Your Big Day"
+    },
+    {
+      "title": "Spotted! Everyone's Dotting Their Dresses With Polka Dots for Spring 2026",
+      "url": "https://www.vogue.com/article/best-polka-dot-dresses",
+      "source": "Vogue",
+      "relevance": "Spring 2026 pattern trend \u2014 connects to TDO bridesmaid and cocktail collections",
+      "blogIdea": "Spring Dress Trends 2026: The Playful Patterns Taking Over Fashion"
+    },
+    {
+      "title": "The Best Wedding Dresses for Every Ceremony",
+      "url": "https://www.vogue.com/article/best-wedding-dresses",
+      "source": "Vogue",
+      "relevance": "Vogue's evergreen bridal guide \u2014 perfect anchor content for TDO wedding category",
+      "blogIdea": "Wedding Dresses for Every Venue: Garden, Church, City Hall & More"
+    },
+    {
+      "title": "Ace Your Tennis Look in 2026 \u2014 Best Tennis Dresses & Skirts",
+      "url": "https://www.vogue.com/article/best-tennis-clothes-for-women",
+      "source": "Vogue",
+      "relevance": "Athleisure crossover \u2014 casual and cocktail dress angle for summer content",
+      "blogIdea": "Sporty-Chic Dress Styles for Summer 2026: Where Comfort Meets Fashion"
+    }
+  ],
+  "trendsSuggestions": [
+    {
+      "topic": "Wedding Guest Dress 2026",
+      "trend": "Rising",
+      "insight": "Cape styles, butter yellow & draped midi dominating. #1 sub-query for summer weddings.",
+      "blogIdea": "The Ultimate Summer Wedding Guest Dress Guide 2026",
+      "source": "Google Trends",
+      "sourceUrl": "https://trends.google.com/trends/explore?q=wedding+guest+dress&geo=US"
+    },
+    {
+      "topic": "Babydoll Dress / Mini Dress",
+      "trend": "Breakout",
+      "insight": "Celebrity endorsements driving a surge in babydoll dress searches in May 2026.",
+      "blogIdea": "Babydoll Dresses for Prom 2026: The Y2K Trend Making a Huge Comeback",
+      "source": "Google Trends",
+      "sourceUrl": "https://trends.google.com/trends/explore?q=babydoll+dress&geo=US"
+    },
+    {
+      "topic": "Butter Yellow Formal Dress",
+      "trend": "Breakout",
+      "insight": "Named breakout color of 2026 wedding/formal season by every major publication.",
+      "blogIdea": "Why Butter Yellow Is the Dress Color of 2026",
+      "source": "Google Trends",
+      "sourceUrl": "https://trends.google.com/trends/explore?q=butter+yellow+dress&geo=US"
+    },
+    {
+      "topic": "Prom Dress 2026 Trends",
+      "trend": "Seasonal Peak",
+      "insight": "Corset bodices and mermaid silhouettes dominate. Searches peaked at index 100 in Apr\u2013May.",
+      "blogIdea": "Corset Prom Dresses 2026: The Trend Every Girl Wants",
+      "source": "Google Trends",
+      "sourceUrl": "https://trends.google.com/trends/explore?q=prom+dress+2026&geo=US"
+    },
+    {
+      "topic": "Mother of the Bride Dress 2026",
+      "trend": "Steady Growth",
+      "insight": "Consistently high during wedding season. Plus-size and petite are top sub-queries.",
+      "blogIdea": "Mother of the Bride Dresses 2026: Elegant Options for Every Body Type",
+      "source": "Google Trends",
+      "sourceUrl": "https://trends.google.com/trends/explore?q=mother+of+the+bride+dress&geo=US"
+    }
+  ],
+  "recommendations": [
+    {
+      "type": "warning",
+      "title": "92% of Blog Posts Need Work",
+      "detail": "458 of 499 audited posts score below 'Good'. Top issues: body too short + no internal links.",
+      "action": "Run 2-week optimization sprint: add 300+ words + 2 internal links to the top 50 most-visited posts."
+    },
+    {
+      "type": "opportunity",
+      "title": "Butter Yellow & Babydoll \u2014 Zero Coverage",
+      "detail": "Both are Vogue-confirmed breakout trends. TDO has no content covering either.",
+      "action": "Publish 2 posts this week: babydoll prom dresses + butter yellow formal options."
+    },
+    {
+      "type": "info",
+      "title": "Only 1 Active Content Employee Tracked",
+      "detail": "All 666 work log entries are from 'Prabhdeep'. Other employees' work isn't being logged.",
+      "action": "Ensure all content team members log work with their name in 'Assigned To' column."
+    },
+    {
+      "type": "opportunity",
+      "title": "77 Farzan Blogs Stuck 'In Review'",
+      "detail": "If approved, it would nearly double the published post count.",
+      "action": "Review and approve or reject Farzan's pending posts to unblock the pipeline."
+    },
+    {
+      "type": "warning",
+      "title": "No GA Traffic Data Yet",
+      "detail": "GA Performance tab is empty \u2014 impossible to know if the blog strategy is working.",
+      "action": "Connect Google Analytics or manually enter pageview data for the top 10 posts."
+    },
+    {
+      "type": "opportunity",
+      "title": "MOB + Wedding Guest = Peak Season Now",
+      "detail": "Mother of the Bride and Wedding Guest searches are at seasonal peaks right now.",
+      "action": "Update existing MOB posts with 2026 color and silhouette trends to boost relevance."
+    }
+  ]
+}

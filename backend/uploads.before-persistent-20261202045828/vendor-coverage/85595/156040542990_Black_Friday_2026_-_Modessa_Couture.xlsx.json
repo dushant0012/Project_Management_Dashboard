@@ -1,0 +1,3436 @@
+{
+  "schema_version": 1,
+  "status": "parsed",
+  "generated_at": "2026-11-19T10:23:50.336850+00:00",
+  "source": {
+    "file_id": 868,
+    "vendor": "Modessa Couture",
+    "ticket_id": 85595,
+    "attachment_id": "156040542990",
+    "filename": "Black_Friday_2026_-_Modessa_Couture.xlsx",
+    "sha256": "d514a456a641690c0cb9f9177b2b4d736504259fba98155a464d367812da6e5c",
+    "received_at": "2026-11-19T09:29:27Z"
+  },
+  "mapping": {
+    "method": "viktor",
+    "sheet_name": "Modessa Couture Black Friday - ",
+    "header_row": 1,
+    "data_start_row": 2,
+    "columns": {
+      "style": 1,
+      "price": 2
+    },
+    "size_columns": [],
+    "confidence": 1.0,
+    "warnings": [
+      "Inventory mode was not configured; latest vendor inventory is treated as a snapshot."
+    ],
+    "normalized_headings": [
+      "style",
+      "price"
+    ]
+  },
+  "shopify_settings": {
+    "store": "tdo",
+    "inventory_mode": "snapshot",
+    "inventory_location_id": null,
+    "vendor_names": [
+      "Modessa Couture"
+    ]
+  },
+  "summary": {
+    "source_rows": 1001,
+    "records": 169,
+    "changes": 169,
+    "ready_records": 169,
+    "blocked_records": 0,
+    "issue_counts": {},
+    "work_types": [
+      "listing_edit"
+    ],
+    "source_kind": "attachment",
+    "conversation_message_count": 0
+  },
+  "records": [
+    {
+      "source_row": "2",
+      "sku": "",
+      "style": "M19001",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "100.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "3",
+      "sku": "",
+      "style": "M19004",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "142.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "4",
+      "sku": "",
+      "style": "M19006",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "250.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "5",
+      "sku": "",
+      "style": "M19014",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "100.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "6",
+      "sku": "",
+      "style": "M19017",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "90.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "7",
+      "sku": "",
+      "style": "M19019",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "115.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "8",
+      "sku": "",
+      "style": "M19023",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "850.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "9",
+      "sku": "",
+      "style": "M19026",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "275.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "10",
+      "sku": "",
+      "style": "M19027",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "245.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "11",
+      "sku": "",
+      "style": "M19029",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "100.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "12",
+      "sku": "",
+      "style": "M19032",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "250.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "13",
+      "sku": "",
+      "style": "M19034",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "225.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "14",
+      "sku": "",
+      "style": "M19041",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "200.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "15",
+      "sku": "",
+      "style": "M19045",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "100.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "16",
+      "sku": "",
+      "style": "M19046",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "60.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "17",
+      "sku": "",
+      "style": "M19047",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "100.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "18",
+      "sku": "",
+      "style": "M19064",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "270.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "19",
+      "sku": "",
+      "style": "M19080",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "275.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "20",
+      "sku": "",
+      "style": "M19083",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "105.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "21",
+      "sku": "",
+      "style": "M19101",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "100.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "22",
+      "sku": "",
+      "style": "M19102",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "60.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "23",
+      "sku": "",
+      "style": "M19103",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "60.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "24",
+      "sku": "",
+      "style": "M19106",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "110.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "25",
+      "sku": "",
+      "style": "M19107",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "127.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "26",
+      "sku": "",
+      "style": "M19110",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "87.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "27",
+      "sku": "",
+      "style": "M19111",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "127.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "28",
+      "sku": "",
+      "style": "M19113",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "128.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "29",
+      "sku": "",
+      "style": "M19114",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "140.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "30",
+      "sku": "",
+      "style": "M19115",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "128.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "31",
+      "sku": "",
+      "style": "M20201",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "250.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "32",
+      "sku": "",
+      "style": "M20202",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "379.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "33",
+      "sku": "",
+      "style": "M20208",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "34",
+      "sku": "",
+      "style": "M20211",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "520.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "35",
+      "sku": "",
+      "style": "M20216",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "549.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "36",
+      "sku": "",
+      "style": "M20223",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "520.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "37",
+      "sku": "",
+      "style": "M20245",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "599.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "38",
+      "sku": "",
+      "style": "M20259",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "350.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "39",
+      "sku": "",
+      "style": "M20263",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "399.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "40",
+      "sku": "",
+      "style": "M20279",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "770.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "41",
+      "sku": "",
+      "style": "M20287",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "650.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "42",
+      "sku": "",
+      "style": "M20302",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "499.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "43",
+      "sku": "",
+      "style": "M20303",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "399.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "44",
+      "sku": "",
+      "style": "M20304",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "399.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "45",
+      "sku": "",
+      "style": "M20308",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "750.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "46",
+      "sku": "",
+      "style": "M20310",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "47",
+      "sku": "",
+      "style": "M20311",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "599.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "48",
+      "sku": "",
+      "style": "M20317",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "799.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "49",
+      "sku": "",
+      "style": "M20318",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "50",
+      "sku": "",
+      "style": "M20326",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "499.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "51",
+      "sku": "",
+      "style": "M20327",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "599.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "52",
+      "sku": "",
+      "style": "M20328",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "599.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "53",
+      "sku": "",
+      "style": "M20329",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "300.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "54",
+      "sku": "",
+      "style": "M20333",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "55",
+      "sku": "",
+      "style": "M20334",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "520.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "56",
+      "sku": "",
+      "style": "M20337",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "899.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "57",
+      "sku": "",
+      "style": "M20340",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "399.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "58",
+      "sku": "",
+      "style": "M20341",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "359.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "59",
+      "sku": "",
+      "style": "M20344",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "749.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "60",
+      "sku": "",
+      "style": "M20346",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "61",
+      "sku": "",
+      "style": "M20347",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "62",
+      "sku": "",
+      "style": "M20348",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "350.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "63",
+      "sku": "",
+      "style": "M20350",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "350.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "64",
+      "sku": "",
+      "style": "M20351",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "850.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "65",
+      "sku": "",
+      "style": "M20354",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "150.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "66",
+      "sku": "",
+      "style": "M20356",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "299.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "67",
+      "sku": "",
+      "style": "M20357",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "68",
+      "sku": "",
+      "style": "M20358",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "200.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "69",
+      "sku": "",
+      "style": "M20362",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "499.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "70",
+      "sku": "",
+      "style": "M20363",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "71",
+      "sku": "",
+      "style": "M20364",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "499.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "72",
+      "sku": "",
+      "style": "M20365",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "399.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "73",
+      "sku": "",
+      "style": "M20366",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "200.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "74",
+      "sku": "",
+      "style": "M22402",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "75",
+      "sku": "",
+      "style": "M22403",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "76",
+      "sku": "",
+      "style": "M22404",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "599.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "77",
+      "sku": "",
+      "style": "M22405",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "78",
+      "sku": "",
+      "style": "M22407",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "79",
+      "sku": "",
+      "style": "M22409",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "799.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "80",
+      "sku": "",
+      "style": "M22411",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "578.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "81",
+      "sku": "",
+      "style": "M22412",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "82",
+      "sku": "",
+      "style": "M23501",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "649.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "83",
+      "sku": "",
+      "style": "M23502",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "84",
+      "sku": "",
+      "style": "M23503",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "85",
+      "sku": "",
+      "style": "M23506",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "849.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "86",
+      "sku": "",
+      "style": "M23507",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "87",
+      "sku": "",
+      "style": "M23509",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "500.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "88",
+      "sku": "",
+      "style": "M23511",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "1199.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "89",
+      "sku": "",
+      "style": "M23512",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "90",
+      "sku": "",
+      "style": "M23513",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "91",
+      "sku": "",
+      "style": "M23514",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "959.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "92",
+      "sku": "",
+      "style": "M23515",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "949.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "93",
+      "sku": "",
+      "style": "M23516",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "94",
+      "sku": "",
+      "style": "M23518",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "799.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "95",
+      "sku": "",
+      "style": "M23520",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "600.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "96",
+      "sku": "",
+      "style": "M23521",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "97",
+      "sku": "",
+      "style": "M23522",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "459.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "98",
+      "sku": "",
+      "style": "M23523",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "399.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "99",
+      "sku": "",
+      "style": "M23525",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "459.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "100",
+      "sku": "",
+      "style": "M23526",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "499.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "101",
+      "sku": "",
+      "style": "M23527",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "250.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "102",
+      "sku": "",
+      "style": "M23528",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "103",
+      "sku": "",
+      "style": "M23529",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "104",
+      "sku": "",
+      "style": "M23530",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "749.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "105",
+      "sku": "",
+      "style": "M23531",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "699.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "106",
+      "sku": "",
+      "style": "M23532",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "899.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "107",
+      "sku": "",
+      "style": "M23533",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "999.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "108",
+      "sku": "",
+      "style": "M23534",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "670.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "109",
+      "sku": "",
+      "style": "M24601",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "980.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "110",
+      "sku": "",
+      "style": "M24604",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "680.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "111",
+      "sku": "",
+      "style": "M24605",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "980.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "112",
+      "sku": "",
+      "style": "M24606",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "113",
+      "sku": "",
+      "style": "M24608",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "390.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "114",
+      "sku": "",
+      "style": "M24610",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "550.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "115",
+      "sku": "",
+      "style": "M24611",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "880.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "116",
+      "sku": "",
+      "style": "M24613",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "820.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "117",
+      "sku": "",
+      "style": "M24614",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "118",
+      "sku": "",
+      "style": "M24615",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "520.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "119",
+      "sku": "",
+      "style": "M24616",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "640.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "120",
+      "sku": "",
+      "style": "M24617",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "950.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "121",
+      "sku": "",
+      "style": "M24619",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "850.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "122",
+      "sku": "",
+      "style": "M24620",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "650.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "123",
+      "sku": "",
+      "style": "M24621",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "580.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "124",
+      "sku": "",
+      "style": "M24623",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "550.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "125",
+      "sku": "",
+      "style": "M24624",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "850.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "126",
+      "sku": "",
+      "style": "M24626",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "900.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "127",
+      "sku": "",
+      "style": "M24629",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "1050.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "128",
+      "sku": "",
+      "style": "M24632",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "750.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "129",
+      "sku": "",
+      "style": "M24633",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "750.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "130",
+      "sku": "",
+      "style": "M24636",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "480.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "131",
+      "sku": "",
+      "style": "M24637",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "132",
+      "sku": "",
+      "style": "M24638",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "340.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "133",
+      "sku": "",
+      "style": "M24639",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "750.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "134",
+      "sku": "",
+      "style": "M24642",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "480.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "135",
+      "sku": "",
+      "style": "M24649",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "136",
+      "sku": "",
+      "style": "M24650",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "137",
+      "sku": "",
+      "style": "M24651",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "980.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "138",
+      "sku": "",
+      "style": "MO26701",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "290.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "139",
+      "sku": "",
+      "style": "MO26702",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "290.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "140",
+      "sku": "",
+      "style": "MO26703",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "290.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "141",
+      "sku": "",
+      "style": "MO26704",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "300.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "142",
+      "sku": "",
+      "style": "MO26705",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "680.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "143",
+      "sku": "",
+      "style": "MO26707",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "750.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "144",
+      "sku": "",
+      "style": "MO26708",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "750.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "145",
+      "sku": "",
+      "style": "MO26709",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "680.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "146",
+      "sku": "",
+      "style": "MO26710",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "700.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "147",
+      "sku": "",
+      "style": "MO26711",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "690.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "148",
+      "sku": "",
+      "style": "MO26712",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "700.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "149",
+      "sku": "",
+      "style": "MO26713",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "750.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "150",
+      "sku": "",
+      "style": "MO26714",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "580.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "151",
+      "sku": "",
+      "style": "MO26715",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "380.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "152",
+      "sku": "",
+      "style": "MO26716",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "380.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "153",
+      "sku": "",
+      "style": "MO26718",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "360.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "154",
+      "sku": "",
+      "style": "MO26719",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "360.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "155",
+      "sku": "",
+      "style": "MO26720",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "480.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "156",
+      "sku": "",
+      "style": "MO26721",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "500.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "157",
+      "sku": "",
+      "style": "MO26722",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "580.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "158",
+      "sku": "",
+      "style": "MO26723",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "580.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "159",
+      "sku": "",
+      "style": "MO26724",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "600.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "160",
+      "sku": "",
+      "style": "MO26725",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "550.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "161",
+      "sku": "",
+      "style": "MO26726",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "450.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "162",
+      "sku": "",
+      "style": "MO26728",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "500.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "163",
+      "sku": "",
+      "style": "MO26729",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "500.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "164",
+      "sku": "",
+      "style": "MO26730",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "380.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "165",
+      "sku": "",
+      "style": "MO26731",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "280.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "166",
+      "sku": "",
+      "style": "MO26732",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "500.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "167",
+      "sku": "",
+      "style": "MO26733",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "400.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "168",
+      "sku": "",
+      "style": "MO26734",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "400.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "169",
+      "sku": "",
+      "style": "MO26735",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "580.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    },
+    {
+      "source_row": "170",
+      "sku": "",
+      "style": "MO26736",
+      "color": "",
+      "size": "",
+      "quantity": "",
+      "action": "",
+      "work_type": "listing_edit",
+      "reason": "Imported listing_edit",
+      "fields": [
+        {
+          "field_name": "price",
+          "expected_value": "490.0",
+          "issue_code": null,
+          "issue_text": null
+        }
+      ],
+      "ready_for_shopify": true
+    }
+  ]
+}

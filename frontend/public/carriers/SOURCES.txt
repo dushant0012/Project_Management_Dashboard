@@ -1,0 +1,9 @@
+Carrier marks are used to identify shipping services. Files are served locally.
+
+UPS: https://www.ups.com/assets/resources/webcontent/images/ups-logo.svg
+DHL: https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg
+USPS: https://www.usps.com/global-elements/images/logo_mobile.svg
+FedEx (single-color brand mark): https://github.com/FortAwesome/Font-Awesome/blob/6.x/svgs/brands/fedex.svg
+FedEx SVG by Font Awesome: https://fontawesome.com/ (CC BY 4.0)
+License: https://creativecommons.org/licenses/by/4.0/
+FedEx SVG modification: purple fill added for legibility on the white logo tile; surrounding SVG canvas cropped.

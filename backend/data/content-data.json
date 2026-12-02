@@ -1,0 +1,456 @@
+{
+  "kpis": {
+    "health_score": 39,
+    "articles_published_week": 9,
+    "articles_in_progress": 18,
+    "articles_in_review": 6,
+    "missed_deadlines": 2,
+    "avg_content_score": 63.6,
+    "total_articles": 503
+  },
+  "top_performing": [
+    {
+      "title": "2026 Mother of the Bride & Wedding Guest Dress Trends",
+      "score": 100,
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-mother-of-the-bride-wedding-guest-dress-trends",
+      "section": "Weddings",
+      "updated": "2026-05-14",
+      "views": 0
+    },
+    {
+      "title": "Stylish Mother of the Bride & Wedding Guest Dresses 2026",
+      "score": 100,
+      "url": "https://www.thedressoutlet.com/blogs/weddings/stylish-mother-of-the-bride-wedding-guest-dresses-2026",
+      "section": "Weddings",
+      "updated": "2026-05-14",
+      "views": 0
+    },
+    {
+      "title": "2026 Long Prom Dress Trends: What's Hot This Year | The Dress Outlet",
+      "score": 100,
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-long-prom-dress-trends-whats-hot-this-year-the-dress-outlet",
+      "section": "Prom Guide",
+      "updated": "2026-05-14",
+      "views": 0
+    },
+    {
+      "title": "Best Mother of the Bride Dresses 2026: Trends for Every Size",
+      "score": 100,
+      "url": "https://www.thedressoutlet.com/blogs/dresses/best-mother-of-the-bride-dresses-2026-trends-for-every-size",
+      "section": "Dresses",
+      "updated": "2026-05-15",
+      "views": 0
+    },
+    {
+      "title": "2026 Wedding Fashion Trends: Best Looks for Brides and Guests",
+      "score": 100,
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-wedding-fashion-trends-best-looks-for-brides-and-guests",
+      "section": "Weddings",
+      "updated": "2026-05-15",
+      "views": 0
+    },
+    {
+      "title": "Cheap Prom Dresses Vs Designer Prom Dresses",
+      "score": 95,
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/cheap-prom-dresses-vs-designer-prom-dresses",
+      "section": "Prom Guide",
+      "updated": "2025-06-10",
+      "views": 0
+    },
+    {
+      "title": "2026 Prom Dress Trends: What Everyone Will Be Wearing",
+      "score": 90,
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-prom-dress-trends-what-everyone-will-be-wearing",
+      "section": "Prom Guide",
+      "updated": "2026-05-15",
+      "views": 0
+    },
+    {
+      "title": "The Ruched Dress Trend",
+      "score": 80,
+      "url": "https://www.thedressoutlet.com/blogs/news/the-ruched-dress-trend",
+      "section": "News",
+      "updated": "2025-07-03",
+      "views": 0
+    }
+  ],
+  "sections": [
+    {
+      "name": "Dresses",
+      "slug": "dresses",
+      "count": 133,
+      "avg_score": 63,
+      "need_fix": 132
+    },
+    {
+      "name": "Fashion",
+      "slug": "fashion",
+      "count": 133,
+      "avg_score": 63,
+      "need_fix": 132
+    },
+    {
+      "name": "Prom Guide",
+      "slug": "prom-guide",
+      "count": 110,
+      "avg_score": 64,
+      "need_fix": 107
+    },
+    {
+      "name": "News",
+      "slug": "news",
+      "count": 59,
+      "avg_score": 62,
+      "need_fix": 58
+    },
+    {
+      "name": "Weddings",
+      "slug": "weddings",
+      "count": 44,
+      "avg_score": 66,
+      "need_fix": 41
+    },
+    {
+      "name": "Occasions",
+      "slug": "occasions",
+      "count": 24,
+      "avg_score": 62,
+      "need_fix": 24
+    }
+  ],
+  "published_pipeline": [
+    {
+      "title": "2026 Mother of the Bride & Wedding Guest Dress Trends",
+      "source": "Vogue",
+      "relevance": 100,
+      "published_at": "2026-05-14",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-mother-of-the-bride-wedding-guest-dress-trends",
+      "tags": [
+        "mother-of-the-bride-2026",
+        "evening-gowns",
+        "wedding-guest-dresses"
+      ],
+      "blog_category": "Weddings"
+    },
+    {
+      "title": "Stylish Mother of the Bride & Wedding Guest Dresses 2026",
+      "source": "Vogue",
+      "relevance": 100,
+      "published_at": "2026-05-14",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/stylish-mother-of-the-bride-wedding-guest-dresses-2026",
+      "tags": [
+        "mother-of-the-bride-2026",
+        "wedding-guest-dresses",
+        "evening-gowns"
+      ],
+      "blog_category": "Weddings"
+    },
+    {
+      "title": "2026 Long Prom Dress Trends: What's Hot This Year | The Dress Outlet",
+      "source": "WhoWhatWear",
+      "relevance": 100,
+      "published_at": "2026-05-14",
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-long-prom-dress-trends-whats-hot-this-year-the-dress-outlet",
+      "tags": [
+        "prom-dress-trends",
+        "long-prom-dresses",
+        "2026-prom-styles"
+      ],
+      "blog_category": "Prom Guide"
+    },
+    {
+      "title": "Best Mother of the Bride Dresses 2026: Trends for Every Size",
+      "source": "Vogue",
+      "relevance": 100,
+      "published_at": "2026-05-15",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/best-mother-of-the-bride-dresses-2026-trends-for-every-size",
+      "tags": [
+        "mother-of-the-bride-2026",
+        "formal-gowns",
+        "plus-size-formal-dresses"
+      ],
+      "blog_category": "Dresses"
+    },
+    {
+      "title": "2026 Wedding Fashion Trends: Best Looks for Brides and Guests",
+      "source": "Vogue",
+      "relevance": 90,
+      "published_at": "2026-05-15",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-wedding-fashion-trends-best-looks-for-brides-and-guests",
+      "tags": [
+        "wedding-trends-2026",
+        "bridal-fashion",
+        "bridesmaid-dresses"
+      ],
+      "blog_category": "Weddings"
+    },
+    {
+      "title": "2026 Prom Dress Trends: What Everyone Will Be Wearing",
+      "source": "WhoWhatWear",
+      "relevance": 100,
+      "published_at": "2026-05-15",
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-prom-dress-trends-what-everyone-will-be-wearing",
+      "tags": [
+        "prom-dress-trends",
+        "2026-prom-styles",
+        "formal-gowns"
+      ],
+      "blog_category": "Prom Guide"
+    },
+    {
+      "title": "New Bridesmaid Dress Styles 2026: Trends & Bespoke Looks",
+      "source": "Brides.com",
+      "relevance": 95,
+      "published_at": "2026-05-16",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/new-bridesmaid-dress-styles-2026-trends-bespoke-looks",
+      "tags": [
+        "bridesmaid-trends-2026",
+        "wedding-fashion",
+        "formal-dresses"
+      ],
+      "blog_category": "Weddings"
+    },
+    {
+      "title": "How to Buy Bridesmaid Dresses Online: A Group Guide",
+      "source": "Brides.com",
+      "relevance": 90,
+      "published_at": "2026-05-16",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/how-to-buy-bridesmaid-dresses-online-a-group-guide",
+      "tags": [
+        "bridesmaid dresses",
+        "wedding planning",
+        "group shopping"
+      ],
+      "blog_category": "Weddings"
+    },
+    {
+      "title": "2026 Bridesmaid Trends: The Ultimate Guide to Style and Value",
+      "source": "Brides.com",
+      "relevance": 95,
+      "published_at": "2026-05-16",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-bridesmaid-trends-the-ultimate-guide-to-style-and-value",
+      "tags": [
+        "bridesmaid-trends-2026",
+        "wedding-guest-style",
+        "formal-dresses"
+      ],
+      "blog_category": "Weddings"
+    }
+  ],
+  "pipeline_in_review": [
+    {
+      "title": "2026 Mother of the Bride & Wedding Guest Dres",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-mother-of-the-bride-wedding-guest-dress-trends",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "Stylish Mother of the Bride & Wedding Guest D",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/stylish-mother-of-the-bride-wedding-guest-dresses-2026",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "2026 Long Prom Dress Trends: What's Hot This ",
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-long-prom-dress-trends-whats-hot-this-year-the-dress-outlet",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "Best Mother of the Bride Dresses 2026: Trends",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/best-mother-of-the-bride-dresses-2026-trends-for-every-size",
+      "date": "2026-05-15",
+      "score": 100
+    }
+  ],
+  "pipeline_ready": [
+    {
+      "title": "2026 Mother of the Bride & Wedding Guest Dres",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-mother-of-the-bride-wedding-guest-dress-trends",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "Stylish Mother of the Bride & Wedding Guest D",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/stylish-mother-of-the-bride-wedding-guest-dresses-2026",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "2026 Long Prom Dress Trends: What's Hot This ",
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-long-prom-dress-trends-whats-hot-this-year-the-dress-outlet",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "Best Mother of the Bride Dresses 2026: Trends",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/best-mother-of-the-bride-dresses-2026-trends-for-every-size",
+      "date": "2026-05-15",
+      "score": 100
+    }
+  ],
+  "pipeline_published": [
+    {
+      "title": "2026 Wedding Fashion Trends: Best Looks for B",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-wedding-fashion-trends-best-looks-for-brides-and-guests",
+      "date": "2026-05-15",
+      "score": 100
+    },
+    {
+      "title": "2026 Prom Dress Trends: What Everyone Will Be",
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-prom-dress-trends-what-everyone-will-be-wearing",
+      "date": "2026-05-15",
+      "score": 90
+    },
+    {
+      "title": "Best Mother of the Bride Dresses 2026: Trends",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/best-mother-of-the-bride-dresses-2026-trends-for-every-size",
+      "date": "2026-05-15",
+      "score": 100
+    },
+    {
+      "title": "Timeless Elegance: Vintage-Inspired Lace and ",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/vintage-inspired-lace-satin-formal-gowns",
+      "date": "2026-05-14",
+      "score": 75
+    },
+    {
+      "title": "The New Black Tie: How to Navigate Cannes-Lev",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/modern-black-tie-cannes-style-guide",
+      "date": "2026-05-14",
+      "score": 75
+    },
+    {
+      "title": "The 'Old Hollywood' Drape: Why Cowl Necklines",
+      "url": "https://www.thedressoutlet.com/blogs/fashion/old-hollywood-cowl-neck-silk-slip-trend-2026",
+      "date": "2026-05-14",
+      "score": 70
+    },
+    {
+      "title": "2026 Long Prom Dress Trends: What's Hot This ",
+      "url": "https://www.thedressoutlet.com/blogs/prom-guide/2026-long-prom-dress-trends-whats-hot-this-year-the-dress-outlet",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "Stylish Mother of the Bride & Wedding Guest D",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/stylish-mother-of-the-bride-wedding-guest-dresses-2026",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "2026 Mother of the Bride & Wedding Guest Dres",
+      "url": "https://www.thedressoutlet.com/blogs/weddings/2026-mother-of-the-bride-wedding-guest-dress-trends",
+      "date": "2026-05-14",
+      "score": 100
+    },
+    {
+      "title": "The \"Midnight in Cannes\" Palette: Beyond Basi",
+      "url": "https://www.thedressoutlet.com/blogs/news/midnight-in-cannes-color-palette",
+      "date": "2026-05-14",
+      "score": 75
+    },
+    {
+      "title": "The 2026 Cannes Beauty & Fashion Report: Recr",
+      "url": "https://www.thedressoutlet.com/blogs/news/2026-cannes-croisette-gala-fashion-looks",
+      "date": "2026-05-13",
+      "score": 70
+    },
+    {
+      "title": "The \"Cannes After-Party\" Look: Short, Sparkly",
+      "url": "https://www.thedressoutlet.com/blogs/news/cannes-after-party-sparkly-dress-look",
+      "date": "2026-05-13",
+      "score": 75
+    },
+    {
+      "title": "Short, Sweet, and Trending: The Ultimate Baby",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/trending-babydoll-dresses-party-season",
+      "date": "2026-05-12",
+      "score": 75
+    },
+    {
+      "title": "How to Channel Met Gala Florals at Your Next ",
+      "url": "https://www.thedressoutlet.com/blogs/fashion/met-gala-floral-formal-event-style",
+      "date": "2026-05-12",
+      "score": 75
+    },
+    {
+      "title": "What Is Appropriate for a Black-Tie Wedding a",
+      "url": "https://www.thedressoutlet.com/blogs/dresses/black-tie-mother-of-the-bride-attire-guide",
+      "date": "2026-05-12",
+      "score": 75
+    }
+  ],
+  "alerts": [
+    {
+      "type": "seo",
+      "msg": "Meta title & description should not exceed 160 characters",
+      "count": 0
+    },
+    {
+      "type": "seo",
+      "msg": "Internal linking is below recommended range",
+      "count": 494
+    },
+    {
+      "type": "seo",
+      "msg": "Missing meta descriptions on many articles",
+      "count": 426
+    },
+    {
+      "type": "content",
+      "msg": "2 articles haven't been updated in 90+ days",
+      "count": 2
+    },
+    {
+      "type": "seo",
+      "msg": "Keyword opportunity detected: \"plus size prom dress\"",
+      "count": 0
+    },
+    {
+      "type": "seo",
+      "msg": "Competitor outranking for 3 target keywords",
+      "count": 0
+    }
+  ],
+  "issue_breakdown": [
+    {
+      "issue": "No internal links found",
+      "count": 494
+    },
+    {
+      "issue": "Body too short",
+      "count": 492
+    },
+    {
+      "issue": "Missing meta summary/excerpt",
+      "count": 426
+    },
+    {
+      "issue": "Too few tags",
+      "count": 311
+    },
+    {
+      "issue": "Title too long",
+      "count": 70
+    },
+    {
+      "issue": "Title too short",
+      "count": 56
+    },
+    {
+      "issue": "AI-tell words found: vibrant",
+      "count": 8
+    },
+    {
+      "issue": "Contains 1 em dash",
+      "count": 3
+    }
+  ],
+  "score_distribution": {
+    "perfect": 5,
+    "good": 4,
+    "needs_work": 428,
+    "poor": 66
+  }
+}

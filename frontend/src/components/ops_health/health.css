@@ -1,0 +1,423 @@
+/*
+ * Bot-health pages in the Audit ("Google health") layout — HealthHub.tsx. Everything else is the
+ * audit's own classes in task_management/template.css (tm-page, tm-hub, tm-hkpis, tm-hcats, tm-qf,
+ * tm-hmain, tm-htable, tm-mtable, tm-kan…); only what the audit has no piece for lives here.
+ * Colours are the audit's status palette; every status also carries an icon or words.
+ */
+
+/* ---------- page box: as the audit inside a workspace; inside Returns and Products it flows with that page ---------- */
+.oh-hub { flex-shrink: 0; }
+.oh-hub.embedded { height: auto; min-height: 0; overflow: visible; background: transparent; }
+.oh-hub.embedded > .tm-top { padding: 0; }
+.oh-hub.embedded > .tm-scroll { overflow: visible; padding: 14px 0 0; }
+/* Returns Health sits in the Returns page's 24px padding: line its pills, tiles and lists up with Google health's (28px in, same rows). */
+.oh-hub.embedded.in-ws { margin: -2px 0 -24px; padding: 0 4px; }
+.oh-hub.embedded.in-ws > .tm-scroll { padding-top: 16px; }
+/* …and fills the screen like the other health pages (fixed-height hub, only the list scrolls), so its panel and
+   board are the same size as theirs: the screen less the Returns page's 24px padding above and below. */
+.oh-hub.embedded.oh-fill { height: calc(100dvh - var(--oh-fill-offset, 34px)); overflow: hidden; }
+.oh-hub.embedded.oh-fill:not(.in-ws) { --oh-fill-offset: 48px; } /* Products page padding */
+.oh-hub.embedded.oh-fill > .tm-scroll { overflow: auto; padding-bottom: 0; }
+.oh-hub.embedded.oh-fill .tm-hmain > .tm-htable, .oh-hub.embedded.oh-fill .tm-hmain > .tm-hbody:not(.oh-boardbody) { max-height: none; }
+/* No fixed-height hub there, so the list scrolls inside its panel and its header stays in view. */
+.oh-hub.embedded .tm-hmain > .tm-htable,
+.oh-hub.embedded .tm-hmain > .tm-hbody:not(.oh-boardbody) { max-height: clamp(420px, 72vh, 860px); overflow: auto; }
+
+/* ---------- header pills ---------- */
+a.oh-lplace { cursor: pointer; transition: border-color 150ms, background-color 150ms; }
+a.oh-lplace:hover { border-color: rgb(15 157 138 / .55); background: rgb(15 157 138 / .14); }
+.oh-sdot { flex: none; width: 7px; height: 7px; border-radius: 999px; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
+.oh-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+
+.oh-warning { display: flex; flex: none; align-items: flex-start; gap: 8px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgb(245 165 36 / 0.35); background: rgb(245 165 36 / 0.08); color: rgb(var(--text)); font-size: 12px; }
+.oh-warning svg { flex: none; margin-top: 1px; color: #F5A524; }
+
+/* ---------- KPI row: the wide tile holds the page's own numbers, 2 or 3 to a row by the room it has ---------- */
+.oh-glance { container-type: inline-size; }
+.oh-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; margin: 0; } /* same tile height as the audit's category bars */
+.oh-nums > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; padding: 1px 0; }
+.oh-nums dt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: rgb(var(--text2)); }
+.oh-nums dt::first-letter { text-transform: uppercase; }
+.oh-nums dd { flex: none; margin: 0; font: 700 13px/1.35 var(--font-head); color: rgb(var(--text)); font-variant-numeric: tabular-nums; }
+@container (min-width: 540px) { .oh-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 22px; } }
+@container (max-width: 250px) { .oh-nums { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- left rail ---------- */
+.oh-bots ul { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.oh-bots li { display: flex; align-items: center; gap: 9px; min-width: 0; font-size: 12px; line-height: 1.4; color: rgb(var(--text2)); }
+.oh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.oh-sect .oh-chips { max-height: 232px; overflow: auto; scrollbar-width: thin; scrollbar-color: rgb(var(--border-strong)) transparent; }
+.oh-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; max-width: 100%; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid rgb(var(--border)); font-size: 11.5px; line-height: 1.35; color: rgb(var(--text2)); overflow-wrap: anywhere; }
+
+/* ---------- Sheet ---------- */
+.oh-hub .tm-htable td.oh-item { min-width: 280px; max-width: 360px; white-space: normal; overflow-wrap: anywhere; font-weight: 600; color: rgb(var(--text)); }
+.oh-hub .tm-htable table { min-width: 960px; } /* fewer columns than the audit sheet: fits a laptop with both panels open */
+.oh-hub .tm-htable table.oh-checks { min-width: 820px; }
+.oh-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.oh-tag { --t: #87909E; display: inline-flex; align-items: center; gap: 3px; height: 22px; max-width: 100%; padding: 0 8px; border-radius: 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; background: rgb(var(--bg3)); color: rgb(var(--text2)); }
+.oh-tag[data-tone="good"] { --t: #17A34A; } .oh-tag[data-tone="warn"] { --t: #F5A524; } .oh-tag[data-tone="bad"] { --t: #E5484D; } .oh-tag[data-tone="info"] { --t: #3B82F6; }
+.oh-tag:is([data-tone="good"], [data-tone="warn"], [data-tone="bad"], [data-tone="info"]) {
+  background: color-mix(in srgb, var(--t) 13%, transparent); color: color-mix(in srgb, var(--t) 62%, rgb(var(--text))); font-weight: 500; }
+.oh-hub .tm-hbox { justify-content: center; } /* a short note sits in the middle of its box, as the audit's long ones read */
+.oh-value { font: 700 13px/1 var(--font-head); color: color-mix(in srgb, var(--c) 82%, rgb(var(--text))); font-variant-numeric: tabular-nums; }
+.oh-checksbody > .oh-extra { margin: 16px 14px 14px; }
+.oh-footnote { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+.oh-hub .tm-hfoot { gap: 16px; align-items: center; }
+.oh-hub .tm-hfoot .tm-link { flex: none; font-size: 12px; }
+
+/* ---------- Grouping ---------- */
+.oh-ghint { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: rgb(var(--text3)); }
+.oh-hub .tm-mtable td.oh-gwhat { max-width: 420px; overflow: hidden; text-overflow: ellipsis; color: rgb(var(--text2)); }
+
+/* ---------- Board: opens first on every health page ----------
+   Roomy and even at every width: the audit board squeezes its columns and card padding with the screen
+   (down to 4px), so here the spacing is fixed, every column is the same height and scrolls its own cards,
+   and the columns share the panel like the audit's board, never narrower than 200px: with less room the board slides sideways (snapping per
+   column) instead of squeezing. */
+.oh-hub .oh-boardbody { display: flex; flex-direction: column; gap: 8px; }
+.oh-hub .tm-audit-board { --oh-board-gap: 12px; display: flex; align-items: stretch; gap: var(--oh-board-gap); overflow-x: auto; overflow-y: hidden; padding-bottom: 4px;
+  scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgb(var(--border-strong)) transparent; }
+.oh-hub .tm-audit-board::-webkit-scrollbar { height: 6px; }
+.oh-hub .tm-audit-board::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(var(--border-strong)); }
+.oh-hub .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 1 1 0; width: auto; min-width: 200px; height: clamp(380px, 70vh, 760px); max-height: none;
+  display: flex; flex-direction: column; scroll-snap-align: start; }
+.oh-hub .oh-boardbody > .tm-audit-board > .tm-kcol { max-width: var(--tm-board-column-width); }
+/* Size the strip from the dashboard's original columns so inherited columns scroll in at the same width. */
+.oh-hub .oh-board-with-audit > .tm-kcol:not(.tm-kcol-min) {
+  flex: 0 0 calc((100% - (var(--oh-board-base-columns) - 1) * var(--oh-board-gap)) / var(--oh-board-base-columns));
+}
+.oh-hub .tm-audit-board > .tm-kaddgroup { flex: none; max-width: 100%; scroll-snap-align: end; }
+.oh-hub .tm-audit-board > .tm-kcol > .tm-kbody { flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(var(--border-strong)) transparent; }
+/* Bare hubs (the Email page's card): every column is about two cards tall and scrolls inside; the Sheet body is capped too. */
+.oh-hub.oh-bare .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: clamp(360px, 52vh, 520px) !important; min-height: 0 !important; }
+.oh-hub.oh-bare .oh-boardbody > .tm-audit-board { flex: none !important; }
+/* The Email page's card has no fixed-height hub around it, so the desktop "only the list scrolls" rules (tm-hubfix, flex: 1; min-height: 0)
+   squeezed the board to a sliver where column one's cards could not be seen. Let the board take its own height and the page scroll. */
+.oh-hub.oh-bare, .oh-hub.oh-bare > .tm-scroll.tm-hubfix { height: auto; overflow: visible; }
+.oh-hub.oh-bare .tm-hubfix .tm-hub, .oh-hub.oh-bare .tm-hubfix .tm-hgrid { flex: none; min-height: 0; grid-template-rows: none; }
+/* Nothing in the chain may shrink below the board (tm-hmain is overflow:hidden, so a flex parent would squeeze it). */
+.oh-hub.oh-bare { flex: none; min-height: max-content; }
+.oh-hub.oh-bare > .tm-scroll { flex: none; min-height: max-content; }
+.oh-hub.oh-bare .tm-hub, .oh-hub.oh-bare .tm-hgrid, .oh-hub.oh-bare .tm-hmain { flex: none; min-height: max-content; }
+.oh-hub.oh-bare .tm-hubfix .tm-hmain > .oh-boardbody { flex: none; min-height: 0; overflow: visible; }
+.oh-hub.oh-bare .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: clamp(460px, 68vh, 720px) !important; }
+.oh-hub.oh-bare .tm-hmain > .tm-htable,
+.oh-hub.oh-bare .tm-hmain > .tm-hbody:not(.oh-boardbody) { max-height: clamp(360px, 60vh, 640px); overflow: auto; }
+/* Desktop: the board fills the panel's height, so the columns end with the panel and nothing else scrolls. */
+@media (min-width: 1025px) and (min-height: 620px) {
+  .oh-hub .tm-hubfix .oh-boardbody > .tm-audit-board { flex: 1; min-height: 0; }
+  .oh-hub .tm-hubfix .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto; min-height: 0; }
+}
+.oh-hub .tm-hmain { container: oh-main / inline-size; }
+@container oh-main (max-width: 600px) {
+  .oh-hub .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 min(86%, 320px); min-width: 0; }
+}
+.oh-hub .tm-audit-board .tm-kh { flex-wrap: nowrap; gap: 8px; padding: 12px 14px 4px; }
+.oh-hub .tm-audit-board .tm-glabel { display: inline-block; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 22px; }
+.oh-hint { margin: 2px 14px 10px; font-size: 11.5px; line-height: 1.45; color: rgb(var(--text3)); }
+.oh-hub .tm-audit-board .tm-kbody { gap: 10px; padding: 2px 10px 12px; }
+.oh-hub .tm-audit-board .tm-kcard { gap: 8px; padding: 12px 14px; border-radius: 10px; }
+.oh-hub .tm-audit-board .tm-kcard > .flex { gap: 6px; }
+.oh-ktag { min-width: 0; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 8px; border-radius: 6px;
+  background: rgb(var(--bg3)); color: rgb(var(--text2)); font-size: 11px; line-height: 18px; }
+.oh-kcard .oh-ktitle { font-size: 12.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.oh-what { font-size: 12px; line-height: 1.5; color: rgb(var(--text2)); overflow-wrap: anywhere; }
+.oh-kcard .oh-what { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } /* the full note is in the pop-up */
+.oh-kcard .tm-kmeta { gap: 10px; }
+.oh-kcard .oh-tags { justify-content: flex-start; gap: 5px; }
+.oh-late { color: #E5484D; } .oh-late svg { color: #E5484D; }
+.oh-kempty { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 2px 0; padding: 6px 8px; border: 1px dashed rgb(var(--border-strong));
+  border-radius: 10px; text-align: center; font-size: 12px; color: color-mix(in srgb, #17A34A 70%, rgb(var(--text))); }
+.oh-kempty.none { color: rgb(var(--text3)); }
+.oh-kempty > svg { flex: none; }
+
+/* ---------- a list with nothing in it ---------- */
+.oh-allclear { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 220px; padding: 40px 16px;
+  text-align: center; font-size: 12px; color: rgb(var(--text2)); }
+.oh-allclear svg { color: #17A34A; }
+.oh-allclear b { font-size: 13px; font-weight: 600; color: rgb(var(--text)); }
+
+/* ---------- loading skeleton (HealthSkeleton): same boxes, no data ---------- */
+.oh-skel .tm-lead-pills { margin-top: 0; }
+.oh-skel .tm-hk { min-height: 84px; }
+.oh-skel-cat { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 10px; }
+.oh-skel-cat > :nth-child(2) { flex: 1; }
+.oh-skel-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+.oh-skel-col { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: var(--r-md); background: rgb(var(--bg3) / .45); }
+@media (max-width: 640px) { .oh-skel-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (prefers-reduced-motion: reduce) { .oh-hub *, .oh-hub *::before { transition: none !important; } }
+
+/* ---------- earlier fixes kept, and board polish ---------- */
+/* Wheel over a column scrolls its cards, then hands the scroll to the page (the trap fixed on 17 Nov must not return). */
+.oh-hub .tm-audit-board > .tm-kcol:not(.tm-kcol-min) > .tm-kbody { overscroll-behavior: auto; }
+/* Flowing boards keep a 380px minimum; bounded desktop columns shrink with their panel above. */
+.oh-hub .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { min-height: 380px; }
+/* Card top row stays on one line: level pill, tag (shortens with …), menu. */
+.oh-hub .tm-audit-board .tm-kcard > .flex { flex-wrap: nowrap; }
+.oh-hub .tm-audit-board .tm-kcard > .flex > .tm-spill { flex: none; }
+.oh-hub .tm-audit-board .oh-ktag { flex: 0 1 auto; max-width: none; }
+/* Quick-filter names never break onto two lines. */
+.oh-hub .tm-qf label { white-space: nowrap; }
+/* Level only (no Flags group): one full-width column, so counts line up at the right edge instead of mid-panel. */
+.oh-hub .tm-qfc.oh-qfc1 { grid-template-columns: minmax(0, 1fr); }
+/* Column counts read bold (tester BUG-101, 17 Nov 2026). */
+.oh-hub .tm-kh .tm-n { font-weight: 700; color: rgb(var(--text)); }
+
+/* ---------- fits whatever room the side panels leave ----------
+   The rows below follow the page box's own width (a container), not the window's: with one or both side
+   panels open the page reflows instead of squeezing, and nothing runs into anything else. */
+.oh-hub { container: ohub / inline-size; }
+/* The fixed tools rail (when shown) sits over the right edge; the title bar keeps its buttons clear of it, as the workspace bar does. */
+body:has(aside[data-panel-host]) .oh-hub:not(.embedded) > .tm-top { margin-right: 3rem; }
+
+/* Title bar: exactly the audit's (template.css): title and pills on the left, search · bell · switch · Refresh in
+   one row on the right (the search is the company's 200px box). Only on a page too narrow for both side by
+   side does the control row move under the title, as one compact group; it wraps only on a phone. */
+.oh-hub .tm-lpill { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@container ohub (max-width: 800px) {
+  .oh-hub .tm-phead { flex-wrap: wrap; align-items: flex-start; row-gap: 12px; }
+  .oh-hub .tm-phead > div:first-child { flex: 1 1 100%; }
+  .oh-hub .tm-phead > .tm-row { flex: 1 1 100%; flex-wrap: wrap; }
+}
+
+/* KPI tiles keep the audit's own grid and sizes (template.css). A tile's name never runs under its corner icon:
+   when the tiles are too narrow for both (one row, both side panels open) the icon steps aside — the coloured
+   number and the name still say it — so names stay whole on one line. */
+.oh-hub .tm-hk:not(.total):not(.wide) .tm-hkl { padding-right: 34px; }
+@media (min-width: 1281px) {
+  @container ohub (max-width: 980px) {
+    .oh-hub .tm-hki { display: none; }
+    .oh-hub .tm-hk:not(.total):not(.wide) .tm-hkl { padding-right: 0; }
+  }
+}
+@container ohub (max-width: 420px) {
+  .oh-hub .tm-hki { display: none; }
+  .oh-hub .tm-hk:not(.total):not(.wide) .tm-hkl { padding-right: 0; overflow-wrap: anywhere; }
+}
+@container ohub (max-width: 619px) { .oh-hub .tm-qfc { grid-template-columns: minmax(0, 1fr); } }
+
+/* Once the rail stacks above the list (≤1024px) it scrolls with the page. template.css keeps it sticky down to 981px,
+   so between 981 and 1024px it slid over the list whenever the page scrolled. */
+@media (max-width: 1024px) { .oh-hub .tm-hleft { position: static; } }
+
+/* Toolbar over the list: wraps onto a second line instead of hiding Reset or a filter off the edge. */
+.oh-hub .tm-htools { flex-wrap: wrap; row-gap: 8px; overflow: visible; }
+
+/* Onboarding Tracker worksheets (same frame): long text cells wrap; a tab with no grouping column lists its columns. */
+.oh-hub .tm-htable td.oh-wcell { white-space: normal; max-width: 360px; min-width: 120px; overflow-wrap: anywhere; color: rgb(var(--text2)); }
+.oh-cols { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: rgb(var(--text2)); }
+.oh-hub .tm-qfc.oh-qstack { grid-template-columns: minmax(0, 1fr); display: grid; gap: 12px; }
+.tm-hcats .oh-sdot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 999px; background: var(--c); }
+/* Onboarding tables follow Master Products: white header row with indigo pill labels, roomier rows, IDs kept short. */
+/* Every header cell is white, including the label-less Actions column (it stayed grey: tester BUG-185). */
+.oh-hub .tm-htable th { background: rgb(var(--bg2)); padding-block: 10px; padding-inline: 16px !important; }
+.oh-hub .tm-htable th:has(> .tc-pill) { height: 46px; }
+.oh-hub .tm-htable td { padding: 12px 16px; }
+.oh-hub .tm-htable tbody tr:hover { background: rgb(var(--hover)); }
+.oh-hub .tm-htable td.oh-idcell { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgb(var(--text3)); font-variant-numeric: tabular-nums; }
+.oh-hub .tm-hkpis > .oh-glance:last-child { grid-column: auto / -1; }
+.oh-yes { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+/* Onboarding: same type scale as Google health and Master Products. */
+.ob-page .tm-h1 { line-height: 28px; }
+/* Keep worksheet summaries beside the available KPIs, including worksheets with only one group. */
+.ob-page .tm-hkpis { display: flex; flex-wrap: wrap; }
+.ob-page .tm-hkpis > .tm-hk { flex: 1 1 140px; max-width: 160px; }
+.ob-page .tm-hkpis > .oh-glance:last-child { flex: 1 1 280px; max-width: 420px; }
+.ob-page .oh-nums:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.ob-page .tm-kcard .tm-ktitle, .ob-page .oh-ktitle { font-size: 12px; font-weight: 500; line-height: 16px; }
+/* Onboarding boards can have 6+ columns (Access states, Roles): keep cards as wide as on the 4-column health boards and scroll sideways. */
+.ob-page .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { min-width: 280px; }
+/* A selected category stays card-sized instead of stretching across the whole board. */
+.oh-hub .tm-audit-board > .tm-kcol:not(.tm-kcol-min):only-child,
+.oh-hub .oh-board-from-one > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 min(100%, 340px); min-width: 0; }
+/* An empty Sheet keeps its header row; the message sits in one full-width row under it. */
+.oh-hub .tm-htable td.oh-sheetempty { padding: 0; border-bottom: 0; white-space: normal; }
+/* Sheet item cell: the name, then the subtask chip and ✎ on the same line beside it (the name wraps, the icons don't move under it). */
+.tm-htable td .oh-itemline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; vertical-align: middle; }
+.tm-htable td .oh-itemline > .oh-itemname { min-width: 0; overflow-wrap: anywhere; }
+.tm-htable td .oh-itemline > :not(.oh-itemname) { flex: none; }
+.tm-htable td .oh-itemactions { gap: 8px; }
+.tm-htable td .oh-itemactions:empty { display: none; }
+/* Product Sync: the item name sits centered under ITEM; its (mostly hidden) chip/✎ float at the cell's right edge instead of pushing it left. */
+.oh-hub[data-health-kind="product-sync"] .tm-htable td.oh-item,
+.oh-hub[data-health-kind="listings"] .tm-htable td.oh-item { position: relative; padding-inline: 48px; }
+.oh-hub[data-health-kind="product-sync"] .tm-htable td.oh-item .oh-itemactions,
+.oh-hub[data-health-kind="listings"] .tm-htable td.oh-item .oh-itemactions { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+/* BUG-231: the ITEM column shrank to ~60px and broke names mid-word ("Burgund/y-6"). `overflow-wrap: anywhere` makes the
+   name's min-content ~1 char and the shrink-to-fit inline-flex line sizes to it, so the auto table gave the column that.
+   Give the cell a real width, let the line fill it, and only break long words when they cannot fit. */
+.oh-hub .tm-htable td.oh-item { width: 280px; overflow-wrap: break-word; text-align: center; }
+.oh-hub .tm-htable td.oh-item .oh-itemline { display: flex; width: 100%; }
+.oh-hub .tm-htable td.oh-item .oh-itemline > .oh-itemname { flex: 0 1 auto; overflow-wrap: break-word; word-break: normal; }
+/* Onboarding sheets: the name is centered under ITEM across the whole cell, its signals/actions centered on a line below, so every row lines up. */
+.ob-page .tm-htable td.oh-item .oh-itemline { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; text-align: center; }
+/* An item's subtasks (health pages, Onboarding people): rows under it, left-aligned and a little in, shorter than an item row. */
+.tm-htable td.oh-subcell { padding: 4px 10px 4px 24px; text-align: left; white-space: normal; }
+
+/* Pick Desk draws its own header (the workspace band is hidden), so give it room above. */
+.oh-hub[data-health-kind="pick-desk"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="pick-desk"] .tm-ebars { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Pick Desk columns are as tall as their own cards, as on the audit board (an empty one stays short); only a full one scrolls. */
+.oh-hub[data-health-kind="pick-desk"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="pick-desk"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) {
+  height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+
+/* Controls shown in the workspace header (controlsInBand): the header's generic input styling must not box the search field twice. */
+.oh-bandmeta { display: contents; }
+.tdo-filter-bar .oh-bandrow .tm-search { height: 34px; padding: 0 10px; }
+.tdo-filter-bar .oh-bandrow .tm-search input { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+  height: auto !important; min-height: 0 !important; padding: 0 !important; width: auto !important; }
+
+/* Product Errors tabs: same board sizing and spacing as Pick Desk. */
+.oh-hub[data-health-kind="incoming-batch"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="incoming-batch"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="incoming-batch"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="missing-items"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="missing-items"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="missing-items"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="listing-queue"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="listing-queue"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="listing-queue"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="vendor-coverage"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="vendor-coverage"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="vendor-coverage"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="product-listing"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="product-listing"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="product-listing"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="vendor-tracker"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="vendor-tracker"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="vendor-tracker"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+
+/* Pages whose columns come from their own statuses: every column keeps one fixed width, however many there are; the board scrolls sideways. */
+.oh-hub[data-health-kind="pick-desk"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="vendor-tracker"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="incoming-batch"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="missing-items"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="listing-queue"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="vendor-coverage"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="product-listing"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="verified-sources"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; }
+.oh-hub[data-health-kind="verified-sources"] .tm-top { padding-top: 24px; }
+.oh-hub[data-health-kind="verified-sources"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="verified-sources"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+
+/* Header fully moved into the workspace band (controlsInBand): no empty title block above the cards. */
+.oh-hub .tm-top.oh-top-empty { display: none; }
+.tdo-filter-bar.tdo-header-controls .oh-bandrow label.tm-search input { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+  height: auto !important; min-height: 0 !important; padding: 0 !important; width: auto !important; outline: 0 !important; }
+
+/* Fixed-height hubs (FIT_KINDS in HealthHub): the page itself never scrolls, only the board / table inside it. */
+.oh-hub[data-fit="1"].embedded.oh-fill > .tm-scroll { overflow: hidden; }
+.oh-hub[data-fit="1"] .tm-hubfix .oh-boardbody { overflow: hidden; }
+
+/* Fixed-height hubs: the tiles start at the very top of the area and the board uses every pixel down to the footer. */
+.oh-hub[data-fit="1"].embedded > .tm-scroll, .oh-hub[data-fit="1"].embedded.in-ws > .tm-scroll { padding-top: 0 !important; padding-bottom: 0 !important; }
+.oh-hub[data-fit="1"].embedded.in-ws { margin-top: 0; }
+/* Pick Desk's header has only the pill row under its title (search sits up top), so without this the tiles touch the pills. */
+.oh-hub[data-fit="1"][data-health-kind="pick-desk"].embedded > .tm-scroll { padding-top: 16px !important; }
+.oh-hub[data-fit="1"] .tm-hfoot { padding-top: 6px; padding-bottom: 6px; }
+
+/* Coloured summary bars: the count sits on the label's row, above its bar, so the tile is shorter. */
+.oh-ebars > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 3px; align-items: baseline; text-align: left; }
+.oh-ebars > div > em { grid-column: 1; grid-row: 1; }
+.oh-ebars > div > small { grid-column: 2; grid-row: 1; }
+.oh-ebars > div > span { grid-column: 1 / -1; grid-row: 2; }
+
+/* Ads Department tabs: same fixed-width, short-until-full columns as the other audit-style pages. */
+.oh-hub[data-health-kind="ads-campaigns"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="ads-campaigns"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="ads-adsets"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="ads-adsets"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="ads-ads"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="ads-ads"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+
+/* Ads tabs: the Ads Department header above already has the title and Refresh; the hub sits right under it. */
+.oh-hub[data-health-kind^="ads-"] .tm-top { padding-top: 0; }
+.oh-hub[data-health-kind^="ads-"] .tm-phead { margin-top: 0; }
+.oh-hub[data-health-kind^="ads-"] .tm-top .tm-lead { margin-top: 0; }
+.ads-overview { margin-top: 0 !important; }
+
+/* Controls drawn into any workspace header (Orders, Marketing…): one search box, never two. */
+.oh-bandrow label.tm-search input { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 0 !important;
+  height: auto !important; min-height: 0 !important; padding: 0 !important; width: auto !important; outline: 0 !important; }
+
+/* The workspace's own Refresh, when this hub's controls sit beside it: the same teal button as the audit pages. */
+[class]:has(> .oh-bandrow) button[class]:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)) {
+  background: linear-gradient(135deg, #14B8A6, #0D9488) !important; border: 0 !important; border-radius: 10px !important; color: #fff !important;
+  height: 36px !important; padding: 0 16px !important; font-weight: 600 !important; letter-spacing: .01em;
+  box-shadow: 0 1px 0 rgb(255 255 255 / .22) inset, 0 6px 16px -8px rgb(13 148 136 / .75) !important;
+}
+[class]:has(> .oh-bandrow) button[class]:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)):hover { background: linear-gradient(135deg, #0F766E, #115E59) !important; }
+
+/* Ads Live Conversions / Order Tracking: same board sizing as the other Ads tabs. */
+.oh-hub[data-health-kind="ads-live-conversions"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="ads-live-conversions"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="ads-order-tracking"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="ads-order-tracking"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+
+/* ShipStation Exceptions: same board sizing as the other audit-style pages. */
+.oh-hub[data-health-kind="shipstation-exceptions"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="shipstation-exceptions"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="shipstation-exceptions"] .tm-top { padding-top: 0; }
+
+/* SEO console views: same board sizing as the other audit-style pages. */
+.oh-hub[data-health-kind="seo-issues"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="seo-issues"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="seo-issues"] .tm-top { padding-top: 0; }
+.oh-hub[data-health-kind="seo-pages"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="seo-pages"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="seo-pages"] .tm-top { padding-top: 0; }
+.oh-hub[data-health-kind="seo-sitemaps"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="seo-sitemaps"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="seo-sitemaps"] .tm-top { padding-top: 0; }
+.oh-hub[data-health-kind="seo-enhancements"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="seo-enhancements"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="seo-enhancements"] .tm-top { padding-top: 0; }
+
+/* Google Listing Health: same board sizing as the other audit-style pages. */
+.oh-hub[data-health-kind="google-listing-health"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: 1 1 0 !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="google-listing-health"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: 100% !important; }
+.oh-hub[data-health-kind="google-listing-health"] .tm-top { padding-top: 0; }
+
+/* Klaviyo overview: same board sizing as the other audit-style pages. */
+/* The charts sit above the board on this page, so the hub is not "screen minus its top" (that left ~150px): it takes its own height and the page scrolls. */
+.oh-hub[data-health-kind="klaviyo-overview"].embedded.oh-fill { height: auto; min-height: 0; overflow: visible; }
+.oh-hub[data-health-kind="klaviyo-overview"] > .tm-scroll.tm-hubfix { flex: none; overflow: visible; min-height: max-content; }
+.oh-hub[data-health-kind="klaviyo-overview"] .tm-hubfix .tm-hub, .oh-hub[data-health-kind="klaviyo-overview"] .tm-hubfix .tm-hgrid { flex: none; min-height: max-content; grid-template-rows: none; }
+.oh-hub[data-health-kind="klaviyo-overview"] .tm-hubfix .tm-hmain { flex: none; min-height: max-content; }
+.oh-hub[data-health-kind="klaviyo-overview"] .tm-hubfix .tm-hmain > .oh-boardbody { flex: none; min-height: 0; overflow: visible; }
+.oh-hub[data-health-kind="klaviyo-overview"] .oh-boardbody > .tm-audit-board { align-items: flex-start !important; flex: none !important; min-height: 0 !important; }
+.oh-hub[data-health-kind="klaviyo-overview"] .oh-boardbody > .tm-audit-board > .tm-kcol:not(.tm-kcol-min) { flex: 0 0 clamp(270px, 24vw, 340px) !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: clamp(380px, 52vh, 560px) !important; min-height: 0 !important; max-height: none !important; }
+.oh-hub[data-health-kind="klaviyo-overview"] .tm-top { padding-top: 0; }
+
+/* Klaviyo: with the charts above, the board still keeps a generous height. */
+.oh-hub[data-health-kind="klaviyo-overview"][data-fit="1"].embedded.oh-fill { min-height: 300px; }
+
+/* Klaviyo: a clear gap between the charts and the board. */
+.oh-hub[data-health-kind="klaviyo-overview"][data-fit="1"].embedded > .tm-scroll { padding-top: 16px !important; }
+
+/* Cards of a sheet-backed page: the sheet's column titles with the row's values. */
+.oh-sheetkv { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 3px 10px; margin: 0; font-size: 11.5px; line-height: 1.4; }
+.oh-sheetkv > div { display: contents; }
+.oh-sheetkv dt { color: rgb(var(--text3)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }
+.oh-sheetkv dd { margin: 0; color: rgb(var(--text)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Editable cells of a sheet-backed page */
+.oh-editcell { display: block; width: 100%; min-height: 24px; padding: 2px 4px; border: 1px solid transparent; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: text; }
+.oh-editcell:hover { border-color: rgb(var(--border)); background: rgb(var(--hover)); }
+.oh-editbox { width: 100%; min-width: 120px; height: 28px; padding: 0 6px; border: 1px solid rgb(var(--accent)); border-radius: 6px; background: rgb(var(--bg2)); color: rgb(var(--text)); font: inherit; outline: none; }
+
+/* Blank lines at the bottom of a sheet-backed Sheet view */
+.oh-newrow td { height: 40px; border-top: 1px dashed rgb(var(--border)); }
+.oh-newcell { width: 100%; min-width: 110px; height: 30px; padding: 0 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: rgb(var(--text)); font: inherit; outline: none; }
+.oh-newcell:hover { border-color: rgb(var(--border)); }
+.oh-newcell:focus { border-color: rgb(var(--accent)); background: rgb(var(--bg2)); }
+
+/* "+ New row in <section>" at the end of a sheet-backed Sheet view's section */
+.oh-addrow { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: rgb(var(--text3)); font: inherit; font-size: 12px; cursor: pointer; }
+.oh-addrow:hover:not(:disabled) { background: rgb(var(--hover)); color: rgb(var(--text)); }
+.oh-addrow:disabled { opacity: .6; cursor: default; }

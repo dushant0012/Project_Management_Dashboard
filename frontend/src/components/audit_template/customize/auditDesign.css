@@ -1,0 +1,405 @@
+/*
+ * The Audit Template's design, drawn on the audit page and every page built from its pieces (HealthHub, the health boards).
+ * Customize sets the same marks on <html> that Task Template's design uses (data-td-*), so the settings the two share
+ * (pills, cards, columns, accent, pop-up layout…) reuse task_template/design/design.css; MasterLookScope adds
+ * data-audit-design next to them, and every rule below needs it, so nothing here can ever apply on a Task Management page.
+ */
+
+/* ---------------------------------------------------------------- The Audit Template's design
+   The same settings, drawn on the audit page and the pages linked to it (the health pages): their root is
+   .tm-e.tm-page.oh-head (no Spaces panel), the Sheet / Board switch and filters sit in .tm-htools, the
+   categories in .tm-hcats. A hub shown inside a workspace page keeps the page's canvas: the workspace shell below takes it. */
+:root[data-td][data-audit-design][data-td-canvas="soft"] .tm-e.tm-page.oh-head:not(.embedded) {
+   background: rgb(var(--col-bg));
+}
+
+:root[data-td][data-audit-design][data-td-canvas="soft"] .tm-e.tm-page.oh-head:not(.embedded)>* {
+   --col-bg: var(--bg2);
+}
+
+:root[data-td][data-audit-design][data-td-canvas="tinted"] .tm-e.tm-page.oh-head:not(.embedded) {
+   background: color-mix(in srgb, rgb(var(--accent)) 5%, rgb(var(--bg)));
+}
+
+:root[data-td][data-audit-design][data-td-canvas="framed"] .tm-e.tm-page.oh-head:not(.embedded) {
+   border: 1px solid rgb(var(--border));
+   border-radius: var(--r-lg);
+   box-shadow: 0 1px 3px rgb(0 0 0 / 0.05), 0 12px 32px -20px rgb(0 0 0 / 0.25);
+}
+
+/* The Sheet / Board switch beside the filters wears the same tab style as the page's own tabs. */
+:root[data-td][data-audit-design][data-td-tabstyle="underline"] .tm-e .tm-htools .tm-seg {
+   gap: 18px;
+   padding: 0;
+   border-radius: 0;
+   background: transparent;
+   box-shadow: inset 0 -1px 0 rgb(var(--border));
+}
+
+:root[data-td][data-audit-design][data-td-tabstyle="underline"] .tm-e .tm-htools .tm-seg button {
+   padding: 0 2px;
+   border-radius: 0;
+}
+
+:root[data-td][data-audit-design][data-td-tabstyle="underline"] .tm-e .tm-htools .tm-seg button.on {
+   background: transparent;
+   color: rgb(var(--text));
+   box-shadow: inset 0 -2px 0 rgb(var(--accent));
+}
+
+:root[data-td][data-audit-design][data-td-tabstyle="pills"] .tm-e .tm-htools .tm-seg {
+   gap: 6px;
+   padding: 0;
+   background: transparent;
+}
+
+:root[data-td][data-audit-design][data-td-tabstyle="pills"] .tm-e .tm-htools .tm-seg button {
+   border-radius: 999px;
+   box-shadow: inset 0 0 0 1px rgb(var(--border));
+}
+
+:root[data-td][data-audit-design][data-td-tabstyle="pills"] .tm-e .tm-htools .tm-seg button.on {
+   background: var(--btn);
+   color: #fff;
+   box-shadow: none;
+}
+
+:root[data-td][data-audit-design][data-td-tabstyle="pills"] .tm-e .tm-htools .tm-seg button.on svg {
+   color: #fff;
+}
+
+/* The category rail is the audit's "panel"; its open category is the "open board". */
+:root[data-td][data-audit-design][data-td-panel="tinted"] .tm-e .tm-hcats {
+   background: color-mix(in srgb, rgb(var(--accent)) 6%, rgb(var(--bg2)));
+}
+
+:root[data-td][data-audit-design][data-td-panel="minimal"] .tm-e .tm-hcats {
+   background: transparent;
+   border-color: transparent;
+}
+
+:root[data-td][data-audit-design][data-td-active="bar"] .tm-e .tm-hcats button.on {
+   background: rgb(var(--hover));
+   color: rgb(var(--text));
+   box-shadow: inset 3px 0 0 rgb(var(--accent));
+}
+
+:root[data-td][data-audit-design][data-td-active="solid"] .tm-e .tm-hcats button.on {
+   background: var(--btn);
+   color: #fff;
+}
+
+:root[data-td][data-audit-design][data-td-active="solid"] .tm-e .tm-hcats button.on :is(em, svg, span) {
+   color: #fff;
+}
+
+:root[data-td][data-audit-design][data-td-active="solid"] .tm-e .tm-hcats button.on em {
+   background: rgb(255 255 255 / 0.22);
+}
+
+/* The filter and sort buttons in the toolbar. */
+:root[data-td][data-audit-design][data-td-toolbar="soft"] .tm-e .tm-htools :is(.tm-btn.ghost, button[aria-haspopup]) {
+   border-color: transparent;
+   background: rgb(var(--bg3));
+}
+
+:root[data-td][data-audit-design][data-td-toolbar="ghost"] .tm-e .tm-htools :is(.tm-btn.ghost, button[aria-haspopup]) {
+   border-color: transparent;
+   background: transparent;
+}
+
+:root[data-td][data-audit-design][data-td-toolbar="ghost"] .tm-e .tm-htools :is(.tm-btn.ghost, button[aria-haspopup]):hover {
+   background: rgb(var(--hover));
+}
+
+/* Audit pop-up Overview (AuditPopup): its summary tiles, details and notes, hidden for everyone. */
+:root[data-td][data-audit-design][data-td-sec-hide~="tiles"] .tm-e .tm-mpanel .tm-atiles,
+:root[data-td][data-audit-design][data-td-sec-hide~="notes"] .tm-e .tm-mpanel .tm-ov-anotes {
+   display: none;
+}
+
+:root[data-td][data-audit-design][data-td-field-hide~="owner"] .tm-e .tm-mpanel [data-pf="owner"],
+:root[data-td][data-audit-design][data-td-field-hide~="last-checked"] .tm-e .tm-mpanel [data-pf="last-checked"],
+:root[data-td][data-audit-design][data-td-field-hide~="next-check"] .tm-e .tm-mpanel [data-pf="next-check"],
+:root[data-td][data-audit-design][data-td-field-hide~="progress"] .tm-e .tm-mpanel [data-pf="progress"],
+:root[data-td][data-audit-design][data-td-field-hide~="last-change"] .tm-e .tm-mpanel [data-pf="last-change"] {
+   display: none;
+}
+
+/* ---------------------------------------------------------------- Audit Template: the settings above, on the audit's own classes
+   Task Template draws its Sheet as .tm-sheet and its status as .tm-status; the audit and the pages linked to it
+   draw them as .tm-htable and .tm-spill, so every setting needs the same rule for them or it changes nothing there. */
+/* Row height, striped rows, column lines (the audit Sheet and the health item tables). */
+:root[data-td][data-audit-design][data-td-rows="compact"] .tm-e .tm-htable td {
+   padding-top: 4px;
+   padding-bottom: 4px;
+}
+
+:root[data-td][data-audit-design][data-td-rows="roomy"] .tm-e .tm-htable td {
+   padding-top: 16px;
+   padding-bottom: 16px;
+}
+
+:root[data-td][data-audit-design]:not([data-td-stripes="off"]) .tm-e .tm-htable tbody tr.tm-row-click:nth-child(even):not(:hover):not(.sel) td {
+   background: rgb(var(--bg3) / 0.35);
+}
+
+:root[data-td][data-audit-design]:not([data-td-lines="off"]) .tm-e .tm-htable :is(td, th):not(:last-child):not(.ck) {
+   border-right: 1px solid rgb(var(--border-soft));
+}
+
+/* Late checks: a red edge on the row (data-late) when "Stand out" is chosen. */
+:root[data-td][data-audit-design][data-td-late="strong"] .tm-e .tm-htable tr.tm-row-click[data-late]>td:first-child {
+   position: relative;
+}
+
+:root[data-td][data-audit-design][data-td-late="strong"] .tm-e .tm-htable tr.tm-row-click[data-late]>td:first-child::before {
+   content: "";
+   position: absolute;
+   inset: 0 auto 0 0;
+   width: 3px;
+   background: #E5484D;
+}
+
+/* Status pills and group chips: solid (default) · soft · outline. */
+:root[data-td][data-audit-design][data-td-pills="soft"] .tm-e .tm-spill {
+   background: color-mix(in srgb, var(--c) 16%, transparent);
+   color: color-mix(in srgb, var(--c) 70%, rgb(var(--text)));
+}
+
+:root[data-td][data-audit-design][data-td-pills="outline"] .tm-e .tm-spill {
+   background: transparent;
+   color: color-mix(in srgb, var(--c) 70%, rgb(var(--text)));
+   box-shadow: inset 0 0 0 1px var(--c);
+}
+
+/* Column width on the health boards, whose own sizing (health.css) would otherwise ignore it. */
+@media (min-width: 641px) {
+   :root[data-td][data-audit-design][data-td-columns="narrow"] .oh-hub .tm-audit-board>.tm-kcol:not(.tm-kcol-min) {
+      flex: 0 0 248px !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+   }
+
+   :root[data-td][data-audit-design][data-td-columns="wide"] .oh-hub .tm-audit-board>.tm-kcol:not(.tm-kcol-min) {
+      flex: 0 0 344px !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+   }
+}
+
+/* The health record pop-up (HealthDetailModal) is not a WorkPopup: the same centre / side / full screen choice. */
+:root[data-td][data-audit-design]:is([data-td-popup="side"], [data-td-popup="full"]) .oh-dm-overlay {
+   padding: 0 !important;
+}
+
+:root[data-td][data-audit-design][data-td-popup="side"] .oh-dm-overlay {
+   justify-content: flex-end;
+}
+
+:root[data-td][data-audit-design][data-td-popup="side"] .oh-dm-panel {
+   width: min(820px, 100%) !important;
+   height: 100% !important;
+   border-radius: 0;
+   border-width: 0 0 0 1px;
+   animation: td-slide 0.2s ease-out;
+}
+
+:root[data-td][data-audit-design][data-td-popup="full"] .oh-dm-panel {
+   width: 100% !important;
+   height: 100% !important;
+   border: 0;
+   border-radius: 0;
+}
+
+/* The main button (New audit check…) is a fixed teal gradient in template.css; on the audit pages and in Customize's preview it follows the accent. */
+:root[data-td][data-audit-design][data-td-accent] :is(.oh-head, .td-preview, .oh-bandrow, .oh-bandmeta) .tm-btn.tm-cta {
+   background: linear-gradient(135deg, color-mix(in srgb, var(--btn) 78%, #fff), var(--btn));
+   box-shadow: 0 1px 0 rgb(255 255 255 / .22) inset, 0 6px 16px -8px color-mix(in srgb, var(--btn) 75%, transparent);
+}
+
+:root[data-td][data-audit-design][data-td-accent] :is(.oh-head, .td-preview, .oh-bandrow, .oh-bandmeta) .tm-btn.tm-cta::after {
+   background: linear-gradient(135deg, color-mix(in srgb, var(--btn) 80%, #000), color-mix(in srgb, var(--btn) 65%, #000));
+}
+
+:root[data-td][data-audit-design][data-td-accent] :is(.oh-head, .td-preview, .oh-bandrow, .oh-bandmeta) .tm-btn.tm-cta:hover {
+   box-shadow: 0 1px 0 rgb(255 255 255 / .22) inset, 0 10px 22px -8px color-mix(in srgb, var(--btn) 70%, transparent);
+}
+
+/* ---------------------------------------------------------------- Customize's preview (AuditLookControl) */
+/* The Page preview's frame: the same 900 x 1040 sheet at 0.4 zoom Task Template uses, around the audit page instead of its shell. */
+:root[data-audit-design] .td-page-preview > .td-page-frame {
+   height: 100%;
+   border: 1px solid rgb(var(--border));
+   border-radius: 12px;
+   overflow: hidden;
+}
+
+/* Fit the Page preview's sheet (416px) plus the pane's padding, which the fixed 420px box cut. */
+:root[data-audit-design] .td-preview:has(> .td-page-preview),
+:root[data-audit-design] .td-preview-pane .td-preview:has(> .td-page-preview) {
+   height: auto !important;
+   min-height: 440px;
+}
+
+/* The Board / Sheet preview grows with its sample and scrolls inside the pane instead of being cut, and is zoomed out so the
+   whole toolbar, both board columns and the Sheet fit at any pane width. */
+:root[data-audit-design] .td-preview:has(> .td-audit-sample),
+:root[data-audit-design] .td-preview-pane .td-preview:has(> .td-audit-sample) {
+   height: auto !important;
+   max-height: clamp(360px, calc(100vh - 300px), 720px);
+   overflow: auto;
+}
+
+:root[data-audit-design] .td-preview > .td-audit-sample {
+   min-width: 0;
+   zoom: 0.62;
+}
+
+/* Column lines are a near-white hairline in the real Sheet: in the zoomed-out preview they must be clear enough to see switched on and off. */
+:root[data-td][data-audit-design]:not([data-td-lines="off"]) .td-preview .tm-sheet :is(td, th) {
+   border-right: 1px solid rgb(var(--border-strong));
+}
+
+:root[data-td][data-audit-design]:not([data-td-lines="off"]) .td-preview .tm-sheet tr.tm-sgroup>td {
+   border-right: 0;
+}
+
+/* ---------------------------------------------------------------- Accent colour
+   Task Template's accent reaches its buttons, selected items and focus rings. The audit pages also draw a few things in a fixed
+   indigo or teal (the table header pills, the page's place pill) and in plain text (the open Sheet / Board tab), so with an accent
+   chosen those follow it too. */
+:root[data-td][data-audit-design][data-td-accent] .tm-e :is(.tm-htable, .tm-sheet, .tm-mtable) th .tc-pill {
+   background-color: color-mix(in srgb, rgb(var(--accent)) 12%, transparent);
+   border-color: color-mix(in srgb, rgb(var(--accent)) 30%, transparent);
+   color: rgb(var(--accent));
+}
+
+:root[data-td][data-audit-design][data-td-accent]:not([data-td-tabstyle="pills"]) .tm-e .tm-seg button.on,
+:root[data-td][data-audit-design][data-td-accent]:not([data-td-tabstyle="pills"]) .tm-e .tm-seg button.on svg {
+   color: rgb(var(--accent));
+}
+
+:root[data-td][data-audit-design][data-td-accent] .tm-e .tm-lpill.place {
+   color: rgb(var(--accent));
+   border-color: color-mix(in srgb, rgb(var(--accent)) 30%, transparent);
+   background: color-mix(in srgb, rgb(var(--accent)) 8%, transparent);
+}
+
+:root[data-td][data-audit-design][data-td-accent] .tm-e input[type="checkbox"] {
+   accent-color: rgb(var(--accent));
+}
+
+/* ---------------------------------------------------------------- Colour & status in the audit Sheet and the health item tables
+   The Sheet has no status pills or category group rows (Task Template's Sheet does), so the same four settings act on what it has:
+   its category and priority chips, a tint from the row's category colour (--g, data-g), and finished checks. */
+/* Group colour: bar (default, the chips as they are) · tint (the row takes its category's colour) · plain (neutral chips, no colour on the row). */
+:root[data-td][data-audit-design][data-td-groups="tint"] .tm-e .tm-htable tbody tr.tm-row-click[data-g]:nth-child(n):not(:hover):not(.sel) td {
+   background: color-mix(in srgb, var(--g) 9%, rgb(var(--bg2)));
+}
+
+:root[data-td][data-audit-design][data-td-groups="plain"] .tm-e .tm-htable .tm-gchip {
+   background: rgb(var(--bg3));
+   color: rgb(var(--text2));
+}
+
+/* Status pills: solid (default) · soft · outline, on the chips a Sheet row has. */
+:root[data-td][data-audit-design][data-td-pills="soft"] .tm-e .tm-htable :is(.tm-ppill, .tm-gchip) {
+   background: color-mix(in srgb, var(--c) 20%, transparent);
+   color: color-mix(in srgb, var(--c) 72%, rgb(var(--text)));
+}
+
+:root[data-td][data-audit-design][data-td-pills="outline"] .tm-e .tm-htable :is(.tm-ppill, .tm-gchip) {
+   background: transparent;
+   color: color-mix(in srgb, var(--c) 72%, rgb(var(--text)));
+   box-shadow: inset 0 0 0 1px var(--c);
+}
+
+/* Done: finished checks fade so open work reads first; hovering brings one back. */
+:root[data-td][data-audit-design][data-td-done="faded"] .tm-e :is(.tm-htable, .tm-sheet) tbody tr.is-done:not(:hover) {
+   opacity: 0.55;
+}
+
+/* Column lines in the audit page's own Sheet (.au-sheet draws none by itself): on by default like Task Template's Sheet, off when switched off. */
+:root[data-td][data-audit-design]:not([data-td-lines="off"]) .tm-e .au-sheet :is(td, th):not(:last-child):not(.tm-sheetact) {
+   border-right: 1px solid rgb(var(--border-soft));
+}
+
+/* ---------------------------------------------------------------- Page look on the workspace shell
+   Most connected pages (Ads, SEO, Klaviyo, Pick Desk, the health pages…) are drawn inside the workspace shell (OrdersPage + WorkspacePanel):
+   its title band, left panel, open panel item and content area are the "page" the Page look settings describe. On the Audit Template
+   itself the page owns its header and canvas, so the shell rules step aside there. */
+:root[data-td][data-audit-design] { --ad-a: 123 104 238; }
+:root[data-td][data-audit-design][data-td-accent="teal"] { --ad-a: 8 130 126; }
+:root[data-td][data-audit-design][data-td-accent="green"] { --ad-a: 0 133 78; }
+:root[data-td][data-audit-design][data-td-accent="blue"] { --ad-a: 51 88 255; }
+:root[data-td][data-audit-design][data-td-accent="orange"] { --ad-a: 172 99 2; }
+:root[data-td][data-audit-design][data-td-accent="rose"] { --ad-a: 223 47 75; }
+:root[data-td][data-audit-design][data-td-accent="slate"] { --ad-a: 100 116 139; }
+
+/* Canvas: plain (default) · soft · tinted · framed. */
+:root[data-td][data-audit-design][data-td-canvas="soft"] [data-workspace-content]:not(:has(.tm-page.oh-head:not(.embedded))) {
+   background: rgb(var(--bg3) / 0.6);
+}
+
+:root[data-td][data-audit-design][data-td-canvas="tinted"] [data-workspace-content]:not(:has(.tm-page.oh-head:not(.embedded))) {
+   background: color-mix(in srgb, rgb(var(--ad-a)) 5%, rgb(var(--bg)));
+}
+
+:root[data-td][data-audit-design][data-td-canvas="framed"] div:has(> [data-workspace-content]:not(:has(.tm-page.oh-head:not(.embedded)))) {
+   background: rgb(var(--bg3) / 0.6);
+}
+
+:root[data-td][data-audit-design][data-td-canvas="framed"] [data-workspace-content]:not(:has(.tm-page.oh-head:not(.embedded))) {
+   margin: 4px 10px 10px 0;
+   background: rgb(var(--bg));
+   border: 1px solid rgb(var(--border));
+   border-radius: 14px;
+   box-shadow: 0 1px 3px rgb(0 0 0 / 0.05), 0 12px 32px -20px rgb(0 0 0 / 0.25);
+}
+
+/* Header: standard · compact (tighter) · divided (a line under the title band). */
+:root[data-td][data-audit-design][data-td-header="compact"] header.tdo-page-header {
+   padding-top: 12px;
+   padding-bottom: 2px;
+}
+
+:root[data-td][data-audit-design][data-td-header="divided"] header.tdo-page-header {
+   padding-bottom: 12px;
+   border-bottom: 1px solid rgb(var(--border));
+}
+
+/* Toolbar: the buttons in the title band (Pinned, Quick filters, Refresh's neighbours…): outline (default) · soft · ghost. */
+:root[data-td][data-audit-design][data-td-toolbar="soft"] header.tdo-page-header :is(.tm-btn.ghost, .tm-ibtn, button[aria-haspopup]):not(.tm-cta) {
+   border-color: transparent;
+   background: rgb(var(--bg3));
+}
+
+:root[data-td][data-audit-design][data-td-toolbar="ghost"] header.tdo-page-header :is(.tm-btn.ghost, .tm-ibtn, button[aria-haspopup]):not(.tm-cta) {
+   border-color: transparent;
+   background: transparent;
+}
+
+/* The left panel (the Spaces panel's counterpart): standard · tinted · minimal; and its open item: soft (default) · bar · solid. */
+:root[data-td][data-audit-design][data-td-panel="tinted"] [data-workspace-panel] .bg-dark-bg2 {
+   background-color: color-mix(in srgb, rgb(var(--ad-a)) 6%, rgb(var(--bg2)));
+}
+
+:root[data-td][data-audit-design][data-td-panel="minimal"] [data-workspace-panel] .bg-dark-bg2 {
+   background-color: transparent;
+}
+
+:root[data-td][data-audit-design][data-td-active="bar"] [data-workspace-panel] .tdo-nav-active {
+   box-shadow: inset 3px 0 0 rgb(var(--ad-a));
+}
+
+:root[data-td][data-audit-design][data-td-active="solid"] [data-workspace-panel] .tdo-nav-active {
+   background: rgb(var(--ad-a));
+   color: #fff;
+}
+
+:root[data-td][data-audit-design][data-td-active="solid"] [data-workspace-panel] .tdo-nav-active :is(button, a, span, svg) {
+   color: #fff;
+}

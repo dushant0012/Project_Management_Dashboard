@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: dashboard-redis
+    restart: unless-stopped
+
+    ports:
+      - "6379:6379"
+
+    volumes:
+      - redis-data:/data
+
+  product-dashboard-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: product-dashboard-api
+    container_name: product-dashboard-api
+    restart: unless-stopped
+
+    depends_on:
+      - redis
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+
+    environment:
+      DB_PATH: /app/data/app.db
+      DATA_DB_PATH: /app/data/data.db
+      INSTOCK_DB_PATH: /app/data/in_stock_3.db
+      REDIS_URL: redis://redis:6379/0
+
+volumes:
+  redis-data:

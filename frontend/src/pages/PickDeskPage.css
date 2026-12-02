@@ -1,0 +1,10 @@
+/* New lines arriving live flash once, like the mockup's import highlight. */
+@keyframes pd-flash {
+  0%, 35% { background-color: rgb(var(--primary) / 0.28); }
+  100% { background-color: transparent; }
+}
+.pd-flash { animation: pd-flash 2.8s ease-out 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-flash { animation: none; background-color: rgb(var(--primary) / 0.12); }
+}

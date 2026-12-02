@@ -1,0 +1,1913 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Disable transitions utility class */
+.disable-transitions,
+.disable-transitions * {
+  transition: none !important;
+}
+
+/* Theme tokens in space-separated RGB so Tailwind's rgb(var(--x)/<alpha-value>)
+   syntax keeps working for opacity modifiers. Dark-only — single set of values. */
+
+:root,
+:root[data-theme="dark"],
+.dark {
+  --background: 11 13 17;
+  --surface: 19 21 27;
+  --surface-secondary: 26 29 37;
+  --surface-hover: 30 35 48;
+  --surface-strong: 6 8 12;
+  --border: 30 33 48;
+  --border-light: 42 45 62;
+  --text-primary: 228 229 235;
+  --text-secondary: 156 163 175;
+  --text-muted: 107 114 128;
+  --primary: 96 165 250;
+  --primary-hover: 59 130 246;
+
+  --success: 34 197 94;
+  /* #22c55e */
+  --warning: 251 191 36;
+  /* #fbbf24 */
+  --danger: 248 113 113;
+  /* #f87171 */
+  --info: 96 165 250;
+  /* #60a5fa */
+
+  --card: var(--surface);
+  --card-hover: var(--surface-secondary);
+  --input: var(--surface-secondary);
+  --input-border: var(--border-light);
+  --modal: var(--surface);
+  --drawer: var(--surface);
+  --popover: var(--surface);
+  --dropdown: var(--surface);
+  --tooltip: var(--surface-strong);
+  --sidebar: var(--surface);
+  --header: var(--surface);
+  --footer: var(--surface);
+  --table-hover: var(--surface-hover);
+  --table-header: var(--surface);
+  --chart-grid: var(--border);
+  --chart-axis: var(--text-muted);
+  --chart-tooltip: var(--tooltip);
+  --overlay: 0 0 0;
+
+  --bg: var(--background);
+  --bg2: var(--surface);
+  --bg3: var(--surface-secondary);
+  --border2: var(--border-light);
+  --text: var(--text-primary);
+  --text2: var(--text-secondary);
+  --text3: var(--text-muted);
+  --accent: var(--primary);
+
+  --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"],
+.light {
+  --background: 248 249 250;
+  --surface: 255 255 255;
+  --surface-secondary: 241 245 249;
+  --surface-hover: 241 245 249;
+  --surface-strong: 255 255 255;
+  --border: 226 232 240;
+  --border-light: 203 213 225;
+  --text-primary: 15 23 42;
+  --text-secondary: 71 85 105;
+  --text-muted: 100 116 139;
+  --primary: 79 70 229;
+  --primary-hover: 67 56 202;
+
+  --success: 16 185 129;
+  /* #10b981 */
+  --warning: 245 158 11;
+  /* #f59e0b */
+  --danger: 239 68 68;
+  /* #ef4444 */
+  --info: 59 130 246;
+  /* #3b82f6 */
+
+  --card: var(--surface);
+  --card-hover: var(--surface-secondary);
+  --input: var(--surface);
+  --input-border: var(--border-light);
+  --modal: var(--surface);
+  --drawer: var(--surface);
+  --popover: var(--surface);
+  --dropdown: var(--surface);
+  --tooltip: var(--surface);
+  --sidebar: var(--surface);
+  --header: var(--surface);
+  --footer: var(--surface);
+  --table-hover: var(--surface-hover);
+  --table-header: var(--background);
+  --chart-grid: var(--border);
+  --chart-axis: var(--text-muted);
+  --chart-tooltip: var(--tooltip);
+  --overlay: 15 23 42;
+
+  --bg: var(--background);
+  --bg2: var(--surface);
+  --bg3: var(--surface-secondary);
+  --border2: var(--border-light);
+  --text: var(--text-primary);
+  --text2: var(--text-secondary);
+  --text3: var(--text-muted);
+  --accent: var(--primary);
+
+  --shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.08);
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: rgb(var(--background));
+  color: rgb(var(--text-primary));
+  min-height: 100vh;
+}
+
+/* Targeted smooth transition on interactive surfaces */
+body,
+nav,
+header,
+main,
+.card,
+.btn-primary,
+.btn-secondary,
+.input-field,
+[role="dialog"] {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth, native scroll everywhere — a manual scroll or a programmatic
+   `scrollIntoView`/anchor jump both ease instead of snapping. Reduced-motion
+   already overrides this back to `auto` above. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar — thin and self-coloured *everywhere* a container scrolls, not
+   only wherever something opted into the old `.theme-scrollbar` utility
+   class. A modal, a pushed card's body, a popup tab — any of them could
+   still fall back to the browser's own full-width, flat-grey scrollbar
+   whenever the element they scroll in wasn't one of the few carrying that
+   class, which is exactly the "grey lines" look this replaces. `::-webkit-*`
+   covers Chrome/Edge/Safari; `scrollbar-width`/`scrollbar-color` cover
+   Firefox — between the two, no engine is left showing its native chrome. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--border2)) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border2));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--text3));
+}
+
+/* Custom utility classes */
+@layer components {
+  .card {
+    background-color: rgb(var(--card));
+    border: 1px solid rgb(var(--border));
+    @apply rounded-xl p-4;
+    box-shadow: var(--shadow);
+  }
+
+  .btn-primary {
+    background-color: rgb(var(--primary));
+    color: rgb(255 255 255);
+    @apply text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors;
+  }
+
+  .auth-action-button {
+    color: rgb(255 255 255) !important;
+  }
+
+  .btn-primary:hover {
+    background-color: rgb(var(--primary-hover));
+  }
+
+  .btn-secondary {
+    background-color: rgb(var(--surface-secondary));
+    color: rgb(var(--text-secondary));
+    border: 1px solid rgb(var(--border));
+    @apply text-xs font-medium px-3 py-1.5 rounded-lg transition-colors;
+  }
+
+  .btn-secondary:hover {
+    background-color: rgb(var(--surface-hover));
+  }
+
+  .badge-ok {
+    @apply bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 text-[10px] font-bold px-2 py-0.5 rounded-md;
+  }
+
+  .badge-warn {
+    @apply bg-amber-400/20 text-amber-300 border border-amber-300/50 text-[10px] font-bold px-2 py-0.5 rounded-md;
+  }
+
+  .badge-err {
+    @apply bg-red-500/20 text-red-300 border border-red-400/50 text-[10px] font-bold px-2 py-0.5 rounded-md;
+  }
+
+  .badge-pend {
+    @apply bg-slate-500/20 text-slate-300 border border-slate-400/50 text-[10px] font-bold px-2 py-0.5 rounded-md;
+  }
+
+  .input-field {
+    background-color: rgb(var(--input));
+    border: 1px solid rgb(var(--input-border));
+    color: rgb(var(--text-primary));
+    @apply rounded-lg px-3 py-1.5 text-xs outline-none transition-colors;
+  }
+
+  .input-field:focus {
+    border-color: rgb(var(--primary));
+  }
+
+  /* Table footer paging: the same bar and buttons as ProductTablePagination, for pagers that keep their own paging logic. */
+  .tdo-pager {
+    border-top: 1px solid rgb(var(--border));
+    background-color: rgb(var(--bg2));
+    color: rgb(var(--text3));
+    @apply flex shrink-0 flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[10px];
+  }
+
+  .tdo-pager-btn {
+    border: 1px solid rgb(var(--border));
+    background-color: rgb(var(--bg3));
+    color: rgb(var(--text3));
+    @apply inline-flex h-8 min-w-8 cursor-pointer items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 text-[10px] font-bold transition-colors;
+  }
+
+  .tdo-pager-btn:hover:not(:disabled) {
+    color: rgb(var(--text));
+  }
+
+  .tdo-pager-btn:disabled {
+    @apply cursor-not-allowed opacity-30;
+  }
+
+  .tdo-pager-btn[aria-current="page"] {
+    @apply border-indigo-500/40 bg-indigo-500/20 text-indigo-400;
+  }
+}
+
+@layer utilities {
+  .theme-overlay {
+    background-color: rgb(var(--overlay) / 0.62);
+  }
+
+  .theme-scrollbar {
+    scrollbar-color: rgb(var(--border-light)) transparent;
+  }
+}
+
+/* Dynamic calendar picker indicator depending on light/dark mode */
+html.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+  cursor: pointer;
+}
+
+html.light input[type="date"] {
+  color-scheme: light;
+}
+
+html.light input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: none;
+  cursor: pointer;
+}
+
+/* Custom keyframe animation for the chatbot widget */
+@keyframes chatbot-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-chatbot {
+  animation: chatbot-appear 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes expand-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-expand-down {
+  animation: expand-down 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* The row-level assign menu. Short, and from where it was opened, so it reads
+   as the cell expanding rather than a panel appearing from nowhere. */
+@keyframes tdo-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tdo-menu-in {
+  animation: tdo-menu-in 0.13s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdo-menu-in {
+    animation: none;
+  }
+}
+
+/* Slide-in animation for drawer */
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-in-right {
+    animation: none;
+  }
+}
+
+/* ── the customer dialog ───────────────────────────────────────
+   Fade the scrim, and let the panel rise a few pixels while it scales up from
+   just under full size. Short and eased-out so it reads as "this arrived"
+   rather than as an animation being performed at you. Both respect
+   prefers-reduced-motion below. */
+@keyframes tdo-dialog-scrim {
+
+  /* The blur is animated with the fade, not switched on at full strength: a
+     backdrop-filter that appears instantly reads as the page glitching rather
+     than as the dialog settling over it. */
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0) saturate(1);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tdo-dialog-panel {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* The scrim paints its OWN background rather than relying on a Tailwind slate
+   utility. The legacy light-mode compatibility block further down rewrites
+   `.bg-slate-900/60` to an OPAQUE surface colour, which turned the dim into a
+   flat light panel and left the page reading as if nothing had been covered.
+   Declared here, it is immune to that rewrite and dims correctly in both
+   themes. */
+/* A light dim (29 Sep): the page behind stays readable and the dialog reads as
+   layered over it rather than replacing it. Blur kept to a whisper for the same
+   reason; shared by the W List customer popup and the PDP images dialog. */
+.tdo-dialog-scrim {
+  animation: tdo-dialog-scrim 0.16s ease-out;
+  background-color: rgba(15, 23, 42, 0.32) !important;
+  backdrop-filter: blur(2px) saturate(1.05) !important;
+}
+
+.dark .tdo-dialog-scrim {
+  background-color: rgba(2, 6, 23, 0.5) !important;
+}
+
+.tdo-dialog-panel {
+  animation: tdo-dialog-panel 0.20s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Keep photo captions and controls white. The light-mode selector must outrank
+   the generic `.light .text-white` compatibility rule further down. */
+.tdo-pdp-image-overlay :is(.text-white, svg),
+.light .tdo-pdp-image-overlay :is(.text-white, svg) {
+  color: #fff !important;
+}
+
+/* Preserve the dark photo overlays as well as their white text: the generic
+   light-mode background rule would otherwise make white icons disappear. */
+.light .tdo-pdp-image-overlay .bg-black\/80 {
+  background-color: rgb(0 0 0 / 0.8) !important;
+}
+
+.light .tdo-pdp-image-overlay .hover\:bg-black:hover {
+  background-color: #000 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tdo-dialog-scrim,
+  .tdo-dialog-panel {
+    animation: none;
+  }
+}
+
+/* Light mode overrides for text color classes to increase contrast and readability */
+.light .text-indigo-50,
+.light .text-indigo-100,
+.light .text-indigo-200,
+.light .text-indigo-300,
+.light .text-indigo-400 {
+  color: #312e81 !important;
+}
+
+.light .text-indigo-500 {
+  color: #1e1b4b !important;
+}
+
+.light .text-emerald-50,
+.light .text-emerald-100,
+.light .text-emerald-200,
+.light .text-emerald-300,
+.light .text-emerald-400 {
+  color: #065f46 !important;
+}
+
+.light .text-emerald-500 {
+  color: #022c22 !important;
+}
+
+.light .text-green-50,
+.light .text-green-100,
+.light .text-green-200,
+.light .text-green-300,
+.light .text-green-400 {
+  color: #14532d !important;
+}
+
+.light .text-green-500 {
+  color: #052e16 !important;
+}
+
+.light .text-red-50,
+.light .text-red-100,
+.light .text-red-200,
+.light .text-red-300,
+.light .text-red-400 {
+  color: #991b1b !important;
+}
+
+.light .text-red-500 {
+  color: #7f1d1d !important;
+}
+
+.light .text-rose-50,
+.light .text-rose-100,
+.light .text-rose-200,
+.light .text-rose-300,
+.light .text-rose-400 {
+  color: #9f1239 !important;
+}
+
+.light .text-rose-500 {
+  color: #881337 !important;
+}
+
+.light .text-amber-50,
+.light .text-amber-100,
+.light .text-amber-200,
+.light .text-amber-300,
+.light .text-amber-400 {
+  color: #78350f !important;
+}
+
+.light .text-amber-500 {
+  color: #451a03 !important;
+}
+
+.light .text-yellow-50,
+.light .text-yellow-100,
+.light .text-yellow-200,
+.light .text-yellow-300,
+.light .text-yellow-400 {
+  color: #713f12 !important;
+}
+
+.light .text-yellow-500 {
+  color: #713f12 !important;
+}
+
+.light .text-orange-50,
+.light .text-orange-100,
+.light .text-orange-200,
+.light .text-orange-300,
+.light .text-orange-400 {
+  color: #9a3412 !important;
+}
+
+.light .text-orange-500 {
+  color: #7c2d12 !important;
+}
+
+.light .text-blue-50,
+.light .text-blue-100,
+.light .text-blue-200,
+.light .text-blue-300,
+.light .text-blue-400 {
+  color: #1e3a8a !important;
+}
+
+.light .text-blue-500 {
+  color: #172554 !important;
+}
+
+.light .text-sky-50,
+.light .text-sky-100,
+.light .text-sky-200,
+.light .text-sky-300,
+.light .text-sky-400 {
+  color: #075985 !important;
+}
+
+.light .text-sky-500 {
+  color: #075985 !important;
+}
+
+.light .text-cyan-50,
+.light .text-cyan-100,
+.light .text-cyan-200,
+.light .text-cyan-300,
+.light .text-cyan-400 {
+  color: #155e75 !important;
+}
+
+.light .text-cyan-500 {
+  color: #155e75 !important;
+}
+
+.light .text-teal-50,
+.light .text-teal-100,
+.light .text-teal-200,
+.light .text-teal-300,
+.light .text-teal-400 {
+  color: #115e59 !important;
+}
+
+.light .text-teal-500 {
+  color: #115e59 !important;
+}
+
+.light .text-violet-50,
+.light .text-violet-100,
+.light .text-violet-200,
+.light .text-violet-300,
+.light .text-violet-400 {
+  color: #4c1d95 !important;
+}
+
+.light .text-violet-500 {
+  color: #4c1d95 !important;
+}
+
+.light .text-purple-50,
+.light .text-purple-100,
+.light .text-purple-200,
+.light .text-purple-300,
+.light .text-purple-400 {
+  color: #581c87 !important;
+}
+
+.light .text-purple-500 {
+  color: #6b21a8 !important;
+}
+
+.light .text-fuchsia-50,
+.light .text-fuchsia-100,
+.light .text-fuchsia-200,
+.light .text-fuchsia-300,
+.light .text-fuchsia-400 {
+  color: #86198f !important;
+}
+
+.light .text-fuchsia-500 {
+  color: #86198f !important;
+}
+
+.light .text-pink-50,
+.light .text-pink-100,
+.light .text-pink-200,
+.light .text-pink-300,
+.light .text-pink-400 {
+  color: #9d174d !important;
+}
+
+.light .text-pink-500 {
+  color: #9d174d !important;
+}
+
+/* TdoSopPage Light mode overrides */
+.light .text-indigo-200\/90 {
+  color: #1e1b4b !important;
+}
+
+.light .text-indigo-50 {
+  color: #1e1b4b !important;
+}
+
+/* Manual AUTO/MANUAL badge keeps white text on the accent background in light mode */
+.light .bg-dark-accent.text-white {
+  color: #fff !important;
+}
+
+.light .bg-indigo-500\/10 {
+  background-color: #e0e7ff !important;
+}
+
+.light .bg-indigo-500\/15 {
+  background-color: #c7d2fe !important;
+}
+
+.light .bg-indigo-500\/20 {
+  background-color: #c7d2fe !important;
+}
+
+.light .bg-indigo-500\/25 {
+  background-color: #a5b4fc !important;
+}
+
+.light .bg-indigo-500\/30 {
+  background-color: #a5b4fc !important;
+}
+
+.light .border-indigo-500\/20,
+.light .border-indigo-500\/25,
+.light .border-indigo-500\/30 {
+  border-color: #818cf8 !important;
+}
+
+.light .bg-emerald-500\/10,
+.light .bg-green-500\/10 {
+  background-color: #d1fae5 !important;
+}
+
+.light .bg-emerald-500\/15,
+.light .bg-green-500\/15 {
+  background-color: #a7f3d0 !important;
+}
+
+.light .bg-emerald-500\/20,
+.light .bg-green-500\/20 {
+  background-color: #6ee7b7 !important;
+}
+
+.light .border-emerald-500\/20,
+.light .border-emerald-500\/25,
+.light .border-emerald-500\/30,
+.light .border-green-500\/20,
+.light .border-green-500\/25,
+.light .border-green-500\/30 {
+  border-color: #34d399 !important;
+}
+
+.light .bg-red-500\/10,
+.light .bg-rose-500\/10 {
+  background-color: #fee2e2 !important;
+}
+
+.light .bg-red-500\/15,
+.light .bg-rose-500\/15 {
+  background-color: #fecaca !important;
+}
+
+.light .bg-red-500\/20,
+.light .bg-rose-500\/20 {
+  background-color: #fca5a5 !important;
+}
+
+.light .border-red-500\/20,
+.light .border-red-500\/25,
+.light .border-red-500\/30,
+.light .border-rose-500\/20,
+.light .border-rose-500\/25,
+.light .border-rose-500\/30 {
+  border-color: #f87171 !important;
+}
+
+.light .bg-amber-500\/10,
+.light .bg-orange-500\/10 {
+  background-color: #fef3c7 !important;
+}
+
+.light .bg-amber-500\/15,
+.light .bg-orange-500\/15 {
+  background-color: #fde68a !important;
+}
+
+.light .bg-amber-500\/20,
+.light .bg-orange-500\/20 {
+  background-color: #fcd34d !important;
+}
+
+.light .border-amber-500\/20,
+.light .border-amber-500\/25,
+.light .border-amber-500\/30,
+.light .border-orange-500\/20,
+.light .border-orange-500\/25,
+.light .border-orange-500\/30 {
+  border-color: #f59e0b !important;
+}
+
+.light :is(.bg-indigo-500\/10,
+  .bg-indigo-500\/15,
+  .bg-indigo-500\/20,
+  .bg-indigo-500\/25,
+  .bg-indigo-500\/30,
+  .bg-emerald-500\/10,
+  .bg-emerald-500\/15,
+  .bg-emerald-500\/20,
+  .bg-green-500\/10,
+  .bg-green-500\/15,
+  .bg-green-500\/20,
+  .bg-red-500\/10,
+  .bg-red-500\/15,
+  .bg-red-500\/20,
+  .bg-rose-500\/10,
+  .bg-rose-500\/15,
+  .bg-rose-500\/20,
+  .bg-amber-500\/10,
+  .bg-amber-500\/15,
+  .bg-amber-500\/20,
+  .bg-orange-500\/10,
+  .bg-orange-500\/15,
+  .bg-orange-500\/20) {
+  font-weight: 600 !important;
+}
+
+.light :is(span, button, a, div):is(.text-indigo-50,
+  .text-indigo-100,
+  .text-indigo-200,
+  .text-indigo-300,
+  .text-indigo-400,
+  .text-emerald-50,
+  .text-emerald-100,
+  .text-emerald-200,
+  .text-emerald-300,
+  .text-emerald-400,
+  .text-green-50,
+  .text-green-100,
+  .text-green-200,
+  .text-green-300,
+  .text-green-400,
+  .text-red-50,
+  .text-red-100,
+  .text-red-200,
+  .text-red-300,
+  .text-red-400,
+  .text-rose-50,
+  .text-rose-100,
+  .text-rose-200,
+  .text-rose-300,
+  .text-rose-400,
+  .text-amber-50,
+  .text-amber-100,
+  .text-amber-200,
+  .text-amber-300,
+  .text-amber-400,
+  .text-orange-50,
+  .text-orange-100,
+  .text-orange-200,
+  .text-orange-300,
+  .text-orange-400):is(.rounded,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-full) {
+  font-weight: 600 !important;
+}
+
+.light .bg-green-900\/50 {
+  background-color: #f0fdf4 !important;
+}
+
+.light .border-green-800 {
+  border-color: #bbf7d0 !important;
+}
+
+.light .text-green-400 {
+  color: #16a34a !important;
+}
+
+.light .bg-blue-900\/50 {
+  background-color: #eff6ff !important;
+}
+
+.light .border-blue-800 {
+  border-color: #bfdbfe !important;
+}
+
+.light .text-blue-400 {
+  color: #2563eb !important;
+}
+
+.light .bg-purple-900\/50 {
+  background-color: #faf5ff !important;
+}
+
+.light .border-purple-800 {
+  border-color: #e9d5ff !important;
+}
+
+.light .text-purple-400 {
+  color: #9333ea !important;
+}
+
+.light .bg-amber-900\/50 {
+  background-color: #fefce8 !important;
+}
+
+.light .border-amber-800 {
+  border-color: #fef08a !important;
+}
+
+.light .text-amber-400 {
+  color: #ca8a04 !important;
+}
+
+.light .bg-emerald-900\/40 {
+  background-color: #f0fdf4 !important;
+}
+
+.light .border-emerald-800 {
+  border-color: #bbf7d0 !important;
+}
+
+.light .text-emerald-400 {
+  color: #16a34a !important;
+}
+
+.light .bg-amber-900\/40 {
+  background-color: #fef2f2 !important;
+}
+
+.light .border-amber-800 {
+  border-color: #fca5a5 !important;
+}
+
+.light .text-amber-400 {
+  color: #dc2626 !important;
+}
+
+.light .bg-indigo-900\/40 {
+  background-color: #e0e7ff !important;
+}
+
+.light .border-indigo-800 {
+  border-color: #c7d2fe !important;
+}
+
+.light .text-indigo-300 {
+  color: #4f46e5 !important;
+}
+
+/* Customer Service Dashboard specific frequency badge overrides */
+.light .bg-green-900\/40 {
+  background-color: #f0fdf4 !important;
+}
+
+.light .bg-blue-900\/40 {
+  background-color: #eff6ff !important;
+}
+
+.light .bg-purple-900\/40 {
+  background-color: #faf5ff !important;
+}
+
+/* Tag & Status badge light mode overrides */
+.light .bg-rose-900\/40 {
+  background-color: #fff1f2 !important;
+}
+
+.light .border-rose-800 {
+  border-color: #fecdd3 !important;
+}
+
+.light .text-rose-400 {
+  color: #e11d48 !important;
+}
+
+.light .bg-purple-900\/40 {
+  background-color: #faf5ff !important;
+}
+
+.light .border-purple-800 {
+  border-color: #e9d5ff !important;
+}
+
+.light .text-purple-400 {
+  color: #9333ea !important;
+}
+
+.light .bg-blue-900\/40 {
+  background-color: #eff6ff !important;
+}
+
+.light .border-blue-800 {
+  border-color: #bfdbfe !important;
+}
+
+.light .text-blue-400 {
+  color: #2563eb !important;
+}
+
+.light .bg-cyan-900\/40 {
+  background-color: #ecfeff !important;
+}
+
+.light .border-cyan-800 {
+  border-color: #a5f3fc !important;
+}
+
+.light .text-cyan-400 {
+  color: #0891b2 !important;
+}
+
+.light .customer-task-icon {
+  color: #047857 !important;
+}
+
+/* Full-screen fixed overlays are modal backdrops: rewriting their translucent dark fill to the opaque surface turned the dim into a blank white sheet over the page (tester BUG-188). */
+/* Legacy dark utility compatibility.
+   Components should prefer semantic tokens, but these rules keep older
+   template/modal code from staying dark in light mode. Brand/accent colors are
+   intentionally left alone. */
+.light :is(.bg-slate-950,
+  .bg-slate-950\/95,
+  .bg-slate-950\/90,
+  .bg-slate-950\/80,
+  .bg-slate-950\/70,
+  .bg-slate-950\/60,
+  .bg-slate-950\/50,
+  .bg-gray-950,
+  .bg-gray-950\/95,
+  .bg-gray-950\/90,
+  .bg-gray-950\/80,
+  .bg-gray-950\/70,
+  .bg-gray-950\/60,
+  .bg-zinc-950,
+  .bg-zinc-950\/95,
+  .bg-zinc-950\/90,
+  .bg-neutral-950,
+  .bg-black,
+  .bg-black\/95,
+  .bg-black\/90,
+  .bg-black\/80,
+  .bg-black\/70,
+  .bg-black\/60,
+  .bg-black\/50,
+  .bg-\[\#0b0d11\],
+  .bg-\[\#0f172a\],
+  .bg-\[\#111827\],
+  .bg-\[\#13151b\],
+  .bg-\[\#181a1f\],
+  .bg-\[\#1e222a\],
+  .bg-\[\#21252b\],
+  .bg-\[\#282c34\]):not(:where(.tdo-dialog-scrim, .fixed.inset-0, .fixed.inset-y-0)) {
+  background-color: rgb(var(--surface)) !important;
+}
+
+.light :is(.bg-slate-900,
+  .bg-slate-900\/95,
+  .bg-slate-900\/90,
+  .bg-slate-900\/80,
+  .bg-slate-900\/70,
+  .bg-slate-900\/60,
+  .bg-slate-900\/50,
+  .bg-gray-900,
+  .bg-gray-900\/90,
+  .bg-gray-900\/80,
+  .bg-zinc-900,
+  .bg-zinc-900\/90,
+  .bg-neutral-900,
+  .bg-\[\#1a1d25\],
+  .bg-\[\#1e293b\]):not(:where(.tdo-dialog-scrim, .fixed.inset-0, .fixed.inset-y-0)) {
+  background-color: rgb(var(--surface-secondary)) !important;
+}
+
+.light :is(.text-white,
+  .text-slate-50,
+  .text-slate-100,
+  .text-slate-200,
+  .text-gray-50,
+  .text-gray-100,
+  .text-gray-200,
+  .text-zinc-50,
+  .text-zinc-100,
+  .text-neutral-50,
+  .text-\[\#abb2bf\],
+  .text-\[\#e4e5eb\]) {
+  color: rgb(var(--text-primary)) !important;
+}
+
+.light :is(.text-slate-300,
+  .text-slate-400,
+  .text-gray-300,
+  .text-gray-400,
+  .text-zinc-300,
+  .text-zinc-400,
+  .text-neutral-300,
+  .text-neutral-400,
+  .text-\[\#9ca3af\],
+  .text-\[\#94a3b8\],
+  .text-\[\#5c6370\]) {
+  color: rgb(var(--text-secondary)) !important;
+}
+
+.light :is(.text-slate-500,
+  .text-gray-500,
+  .text-zinc-500,
+  .text-neutral-500,
+  .text-\[\#6b7280\],
+  .text-\[\#64748b\]) {
+  color: rgb(var(--text-muted)) !important;
+}
+
+.light :is(.border-white\/5,
+  .border-white\/10,
+  .border-white\/15,
+  .border-white\/20,
+  .border-slate-800,
+  .border-slate-800\/80,
+  .border-slate-800\/60,
+  .border-slate-700,
+  .border-gray-800,
+  .border-zinc-800,
+  .border-\[\#181a1f\],
+  .border-\[\#282c34\],
+  .border-\[\#3e4451\],
+  .border-\[\#3e4451\]\/40,
+  .border-\[\#3e4451\]\/50) {
+  border-color: rgb(var(--border)) !important;
+}
+
+.light :is(.shadow-black\/10, .shadow-black\/20, .shadow-black\/30, .shadow-black\/40, .shadow-black\/50) {
+  --tw-shadow-color: rgb(15 23 42 / 0.08) !important;
+}
+
+/* In light mode, colored UI fills should carry white foreground text.
+   Theme surfaces like bg-card/bg-surface/bg-white are intentionally excluded. */
+.light :is(.bg-red-500,
+  .bg-red-600,
+  .bg-red-700,
+  .bg-rose-500,
+  .bg-rose-600,
+  .bg-rose-700,
+  .bg-orange-500,
+  .bg-orange-600,
+  .bg-orange-700,
+  .bg-amber-500,
+  .bg-amber-600,
+  .bg-amber-700,
+  .bg-yellow-500,
+  .bg-yellow-600,
+  .bg-yellow-700,
+  .bg-green-500,
+  .bg-green-600,
+  .bg-green-700,
+  .bg-emerald-500,
+  .bg-emerald-600,
+  .bg-emerald-700,
+  .bg-teal-500,
+  .bg-teal-600,
+  .bg-teal-700,
+  .bg-cyan-500,
+  .bg-cyan-600,
+  .bg-cyan-700,
+  .bg-sky-500,
+  .bg-sky-600,
+  .bg-sky-700,
+  .bg-blue-500,
+  .bg-blue-600,
+  .bg-blue-700,
+  .bg-indigo-500,
+  .bg-indigo-600,
+  .bg-indigo-700,
+  .bg-violet-500,
+  .bg-violet-600,
+  .bg-violet-700,
+  .bg-purple-500,
+  .bg-purple-600,
+  .bg-purple-700,
+  .bg-fuchsia-500,
+  .bg-fuchsia-600,
+  .bg-fuchsia-700,
+  .bg-pink-500,
+  .bg-pink-600,
+  .bg-pink-700,
+  .bg-primary,
+  .bg-primary-hover) {
+  color: rgb(255 255 255) !important;
+}
+
+.light :is(.bg-red-500,
+  .bg-red-600,
+  .bg-red-700,
+  .bg-rose-500,
+  .bg-rose-600,
+  .bg-rose-700,
+  .bg-orange-500,
+  .bg-orange-600,
+  .bg-orange-700,
+  .bg-amber-500,
+  .bg-amber-600,
+  .bg-amber-700,
+  .bg-yellow-500,
+  .bg-yellow-600,
+  .bg-yellow-700,
+  .bg-green-500,
+  .bg-green-600,
+  .bg-green-700,
+  .bg-emerald-500,
+  .bg-emerald-600,
+  .bg-emerald-700,
+  .bg-teal-500,
+  .bg-teal-600,
+  .bg-teal-700,
+  .bg-cyan-500,
+  .bg-cyan-600,
+  .bg-cyan-700,
+  .bg-sky-500,
+  .bg-sky-600,
+  .bg-sky-700,
+  .bg-blue-500,
+  .bg-blue-600,
+  .bg-blue-700,
+  .bg-indigo-500,
+  .bg-indigo-600,
+  .bg-indigo-700,
+  .bg-violet-500,
+  .bg-violet-600,
+  .bg-violet-700,
+  .bg-purple-500,
+  .bg-purple-600,
+  .bg-purple-700,
+  .bg-fuchsia-500,
+  .bg-fuchsia-600,
+  .bg-fuchsia-700,
+  .bg-pink-500,
+  .bg-pink-600,
+  .bg-pink-700,
+  .bg-primary,
+  .bg-primary-hover) :is(span, p, div, strong, small, svg) {
+  color: inherit !important;
+}
+
+/* Light mode should not turn text white on hover. Dark mode keeps these
+   interactions through Tailwind's dark: variants. */
+.light .hover\:text-white:hover,
+.light .group:hover .group-hover\:text-white {
+  color: inherit !important;
+}
+
+
+
+
+body.style-pipeline-option3-modal-open .tdo-sidebar-collapse-toggle,
+body.tdo-dialog-open .tdo-sidebar-collapse-toggle,
+body:has(.preview-lightbox-active) .tdo-sidebar-collapse-toggle,
+body:has(.product-style-popup) .tdo-sidebar-collapse-toggle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Return Analysis keeps the wide sheet inside its own scroll viewport. */
+.return-analysis-page .tdo-loading-content { min-width: 0; }
+.return-analysis-page .return-analysis-toolbar .orders-filters { margin-bottom: 0; }
+.return-analysis-page table tbody tr { height: 54px; transition: background-color 140ms ease; }
+
+/* ── W List › Overview: horizontal scroll ────────────────────────────────────
+   Namespaced to the Overview sheet so nothing else on the app inherits it.
+
+   The global rule above gives every scroller a 6px thumb, which is right for a
+   vertical rail you glance at but too thin for a track you DRAG a 1520px table
+   along. Here the horizontal bar gets real height and a rounded, hoverable
+   thumb; the vertical bar is deliberately left at the global size.
+
+   `overscroll-behavior-x: contain` is the fix for the scroll that "sticks":
+   without it, reaching either end chains the gesture to the page/history and
+   the table stops dead mid-flick.
+
+   The Overview rows scroll inside this container, with sticky header cells
+   and a separate pagination footer. */
+.wlist-xscroll {
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--border2)) transparent;
+}
+
+.wlist-xscroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.wlist-xscroll::-webkit-scrollbar-track {
+  background: rgb(var(--bg3) / 0.4);
+  border-radius: 6px;
+}
+
+.wlist-xscroll::-webkit-scrollbar-thumb {
+  background: rgb(var(--border2));
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 6px;
+}
+
+.wlist-xscroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(var(--text3));
+  background-clip: content-box;
+}
+
+/* Respect a reader who has asked the OS for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .wlist-xscroll {
+    scroll-behavior: auto;
+  }
+}
+
+/* Keep the row Notes composer comfortable while its saved-note list scrolls independently. */
+[data-notes-tab="true"] [data-tool-kind="notes"] {
+  min-height: min(280px, 100%);
+}
+
+/* Side panel flyouts and search: same entrance as Task Management's panel. */
+.tdo-flyout-in {
+  animation: tdo-flyout-in 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes tdo-flyout-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tdo-flyout-in {
+    animation: none;
+  }
+}
+
+/* Page content is an isolated layer, so a modal opened inside it sat under the workspace
+   panel (z-50) and page header (z-40). Lift the layer while a modal is open.
+   The persistent Tools rail is not a modal; lifting it also puts page controls over navigation. */
+.tdo-loading-boundary:has(.tm-modal, .fixed.inset-y-0:not([data-panel-host])) {
+  z-index: 55;
+}
+
+/* Selecting a tab: the box glides to the new row (lib/navBoxSlide.ts) and the icon pops. */
+@keyframes tdo-nav-pop {
+  0% {
+    transform: scale(.92);
+  }
+
+  55% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Neutral glass, so the box reads the same over any icon colour in both themes. */
+.tdo-nav-active,
+.tdo-nav-ghost {
+  background: linear-gradient(135deg, rgb(var(--text) / .1), rgb(var(--text) / .045));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 0 0 1px rgb(var(--text) / .08), 0 2px 6px rgb(0 0 0 / .08);
+}
+
+:root[data-theme="dark"] .tdo-nav-active,
+:root[data-theme="dark"] .tdo-nav-ghost {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), inset 0 0 0 1px rgb(var(--text) / .08), 0 2px 6px rgb(0 0 0 / .3);
+}
+
+.tdo-nav-active svg,
+.tdo-nav-active-rail svg {
+  animation: tdo-nav-pop 420ms cubic-bezier(.22, 1, .36, 1);
+}
+
+:root .tdo-nav-active.tdo-nav-moving,
+:root[data-theme="dark"] .tdo-nav-active.tdo-nav-moving {
+  background: none;
+  box-shadow: none;
+}
+
+.tdo-nav-ghost {
+  position: fixed;
+  transform-origin: top left;
+  will-change: transform;
+  z-index: 61;
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tdo-nav-active svg,
+  .tdo-nav-active-rail svg {
+    animation: none;
+  }
+}
+
+/* Explicit column colors override built-in value tones without recoloring menus. */
+.custom-column-text [data-cell-value],
+.custom-column-text [data-cell-value] :is(span, a, button, svg, input, textarea),
+.custom-column-text > span:not(.absolute),
+.custom-column-text > span:not(.absolute) :is(span, svg),
+.custom-column-text > div > button,
+.custom-column-text > div > button :is(span, svg),
+.custom-column-text > input,
+.custom-column-text > button {
+  color: var(--column-text-color) !important;
+}
+.custom-column-pill :is(span, a):not(:empty):not(:has(button, input, img, video)):not(button *):not([role="button"] *):not([role="button"]) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+}
+
+.custom-column-background [data-cell-value] input,
+.custom-column-background .custom-column-pill {
+  background-color: var(--column-pill-color) !important;
+  border-color: var(--column-pill-color) !important;
+}
+
+/* ColorableTable: Products-style headers, centred data and column colours for any plain table. */
+.tc-table th.tc-head { text-align: center !important; white-space: nowrap; }
+/* Team & Automation / SOP search draws its own clear button; hide the browser's second one (BUG-306). */
+#team-automation-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+/* Identity columns (Workfolio Employee) keep their header on the same left edge as the rows (BUG-305). */
+.tc-table th.tc-head.tc-head-left { text-align: left !important; }
+/* A sticky header must sit above pinned body cells (z-index 30). */
+.tc-table thead:has(> tr > th.sticky) { z-index: 40; }
+.tc-table th.tc-plain { font-size: 0 !important; }
+.tc-table table.tc-auto { table-layout: auto !important; }
+.tc-table table.tc-auto th.tc-head { min-width: max-content; }
+.tc-table th.tc-head > :not(.absolute):not(.sr-only) { margin-inline: auto; }
+.tc-table th.tc-head > .flex, .tc-table th.tc-head > [class*="inline-flex"] { justify-content: center !important; }
+.tc-seg { display: inline-flex; flex-shrink: 0; align-items: center; align-self: stretch; margin-right: 6px; padding-right: 6px; border-right: 1px solid color-mix(in srgb, currentColor 30%, transparent); opacity: 0.7; cursor: pointer; transition: opacity 150ms, color 150ms; }
+.tc-seg[aria-disabled="true"] { opacity: 0.3; pointer-events: none; }
+.tc-seg:hover, .tc-seg:focus-visible { opacity: 1; color: rgb(79 70 229); outline: none; }
+.tc-seg:focus-visible { box-shadow: 0 0 0 2px rgb(99 102 241); border-radius: 2px; }
+.tc-pill { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; border-radius: 6px; border-width: 1px; border-style: solid; padding: 4px 10px; font-size: 10px; font-weight: 600; line-height: 14px; text-transform: uppercase; letter-spacing: 0.025em; }
+thead .tc-pill { overflow: hidden; }
+/* Every column-header pill is one height, whether or not it carries drag / sort buttons. */
+thead .tc-pill:not(.tc-pill .tc-pill) { height: 25px; box-sizing: border-box; }
+thead .tc-pill > span:not(.tc-seg, [data-column-move-grip], [data-color-slot]) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+thead .tc-pill > svg { flex-shrink: 0; }
+[data-theme="dark"] .tc-pill { color: rgb(224 231 255 / 0.85); }
+.table-value-pill, .tc-table td.tc-fill .tc-value { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; max-width: 100%; min-height: 20px; border-width: 1px; border-style: solid; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 600; line-height: 14px; vertical-align: middle; }
+/* The light-theme compatibility rule must not darken text on solid neutral badges. */
+.light .table-value-pill:is(.bg-slate-600, .bg-gray-600) { color: #fff !important; }
+.tc-table td { text-align: center !important; vertical-align: middle !important; }
+.tc-table td > :is(div, label, a, button).flex, .tc-table td > :is(div, label, a, button)[class*="inline-flex"] { justify-content: center !important; margin-inline: auto; }
+/* Outside Ads, identity cells (avatar/image then name/email) share a left edge (User Management, Workfolio). */
+.tc-table:not(.ads-performance-table) td > :is(div, label, a, button).flex:is(:has(> .text-left), :has(> :is(img, [class*="avatar"], [class*="rounded-full"]):first-child + :is(div, span, p))) {
+  justify-content: flex-start !important; text-align: left;
+}
+/* Ads identity columns share a left edge; the other columns remain centred. */
+.ads-metrics-table :is(th, td) { text-align: center !important; vertical-align: middle !important; }
+.ads-metrics-table :is(th, td)[data-align="name"] { text-align: left !important; padding-inline: 12px !important; }
+.ads-metrics-table th.tc-plain { letter-spacing: 0; }
+.ads-metrics-table th.tc-head[data-align="name"] > :not(.absolute):not(.sr-only) { margin-inline: 0; }
+.ads-metrics-table th.tc-head[data-align="name"] > :is(.flex, [class*="inline-flex"]),
+.ads-metrics-table td[data-align="name"] > :is(div, label, a, button):is(.flex, [class*="inline-flex"]) { justify-content: flex-start !important; margin-inline: 0; }
+.ads-metrics-table td[data-align="name"] :is(button, .flex) { text-align: left; justify-content: flex-start; }
+.ads-metrics-table td[data-align="name"] > .flex > .flex-1 { flex: 1 1 0%; }
+/* Selective Ads accents share the Products table chrome; saved column colors still take precedence. */
+.ads-metrics-table .ads-status-pill { min-width: 84px; min-height: 24px; padding: 3px 8px; }
+.ads-metrics-table .ads-roas-pill { min-width: 64px; min-height: 24px; padding: 3px 8px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ads-metrics-table .ads-entity-title { font-size: 12px; font-weight: 700; line-height: 18px; }
+.ads-metrics-table .ads-signal-pill { font-size: 9px; line-height: 12px; min-height: 20px; padding: 3px 6px; }
+.ads-metrics-table tbody tr > td { transition: background-color 150ms ease; }
+.ads-metrics-table tbody tr:is(:hover, :focus-within) > td { background-color: color-mix(in srgb, rgb(var(--primary)) 5%, rgb(var(--bg2))); }
+.ads-metrics-table tbody tr[aria-selected="true"] > td { background-color: color-mix(in srgb, rgb(var(--primary)) 8%, rgb(var(--bg2))); }
+.ads-metrics-table tbody tr[aria-selected="true"] > td:first-child { box-shadow: inset 3px 0 0 rgb(var(--primary)); }
+.tc-table td.tc-text .tc-value, .tc-table td.tc-text .tc-value :is(span, a):not(button *):not([role="button"] *):not([role="button"]) { color: var(--tc-text) !important; }
+.tc-table td.tc-fill .tc-value { background-color: var(--tc-fill) !important; border-color: var(--tc-fill) !important; }
+/* Custom row components may supply plain cells without a value element. */
+.tc-table td.tc-text:not(:has(> *)) { color: var(--tc-text) !important; }
+.tc-table td.tc-fill:not(:has(> *)) { background-color: color-mix(in srgb, var(--tc-fill) 25%, transparent); }
+/* Same hairline divider between the title and its sort arrow: palette | TITLE | sort */
+thead th:has(.tc-seg) svg:is(.lucide-arrow-up-down, .lucide-arrow-up, .lucide-arrow-down, .lucide-arrow-down-up, .lucide-chevrons-up-down, .lucide-arrow-up-narrow-wide, .lucide-arrow-down-wide-narrow) {
+  box-sizing: content-box; flex-shrink: 0; margin-left: 2px; padding-left: 6px; border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+/* One spacing standard between header pills: 24px (12px each side). */
+thead th:has(.tc-seg) { padding-left: 12px !important; padding-right: 12px !important; }
+
+/* Company filter bar: controls inside look exactly like the Products filter bar. Styles controls only, never layout or table cells. */
+.tdo-filter-bar :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="file"]), select):not(table *, [role="dialog"] *, .bg-transparent) {
+  height: 36px !important; min-height: 36px; border-radius: 8px !important; border: 1px solid rgb(var(--input-border)) !important;
+  background-color: rgb(var(--input)) !important; color: rgb(var(--text-primary)) !important; font-size: 12px !important;
+  padding-right: 12px; box-shadow: none !important;
+}
+.tdo-filter-bar :is(input, select):not(table *, [role="dialog"] *, .bg-transparent, [class*="pl-"]) { padding-left: 12px !important; }
+.tdo-filter-bar :is(input, select):not(table *, .bg-transparent):focus { border-color: rgb(var(--primary)) !important; outline: none; }
+.tdo-filter-bar select:not(table *) { font-size: 11px !important; cursor: pointer; }
+.tdo-filter-bar input:not(table *)::placeholder { color: rgb(var(--text-muted)); opacity: 0.8; }
+
+/* Every top-bar control is one height (30px, the same as the Live Inventory / Sync Labels buttons), 8px radius, 12px text. Skips menus, segmented groups and deliberately small chips. */
+.tdo-filter-bar button:not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, [role="group"] *, [role="tablist"] *, .absolute, .absolute *, .fixed *, [class*="h-5"], [class*="h-6"], [class*="h-7"], .tdo-days > button) {
+  height: 30px !important; min-height: 0 !important; border-radius: 8px !important; font-size: 12px !important; white-space: nowrap;
+}
+/* Refresh / sync always sits at the far right, where Products keeps it. */
+.tdo-filter-bar button:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)) { order: 99; }
+/* ...and it is the primary action, as on Products. */
+.tdo-filter-bar button:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)):not(table *, [role="dialog"] *, [role="menu"] *, .absolute *) {
+  background-color: rgb(var(--primary)) !important; border: 0 !important; color: #fff !important; font-weight: 600 !important; height: 30px !important; padding: 0 12px !important; gap: 6px; display: inline-flex; align-items: center;
+}
+.tdo-filter-bar button:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)):not(table *, [role="dialog"] *, [role="menu"] *, .absolute *):hover { background-color: rgb(var(--primary-hover)) !important; }
+.tdo-filter-bar button:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)) > :is(svg, span) { color: inherit !important; }
+
+/* Filter rows inside any workspace tab: search boxes and dropdowns sized like the Products filter row (36px, 8px radius, 12px). */
+:is([data-workspace-content], .tdo-query-controls) :is(input[type="search"], input[placeholder^="Search" i], input[placeholder^="Filter" i], [data-dropdown-trigger], .product-select, select):not(table *, [role="dialog"] *, [role="grid"] *, [role="listbox"] *, form *, .tm-e *, .product-select *, .bg-transparent) {
+  height: 36px !important; min-height: 36px; border-radius: 8px !important; font-size: 12px !important; box-shadow: none !important;
+  border: 1px solid rgb(var(--input-border)) !important; background-color: rgb(var(--input)) !important; color: rgb(var(--text-primary)) !important;
+  box-sizing: border-box; padding-block: 0;
+}
+/* Plain wrapper rows inside the top bar dissolve, so every tab's controls line up right-aligned in one row with Refresh last. */
+.tdo-filter-bar > div[class*="flex"]:not([class*="relative"], [class*="border"], [class*="bg-"], [class*="absolute"], [class*="hidden"], [role]),
+.tdo-filter-bar > div > div[class*="flex"]:not([class*="relative"], [class*="border"], [class*="bg-"], [class*="absolute"], [class*="hidden"], [role]) { display: contents; }
+.tdo-filter-bar > button, .tdo-filter-bar button:not(table *, [role="dialog"] *, [role="menu"] *, .absolute *) { flex-direction: row !important; }
+
+/* The right-hand tools rail is fixed over the page edge; keep the top bar's controls clear of it. */
+body:has(aside[data-panel-host]) .tdo-page-header { margin-right: 3rem; }
+/* A tab drawn in template E (Audit, the bot-health pages) has its own page colour; the title band above it takes the
+   same colour, so no grey strip sits between the title and the page (template.css .tm-e --bg, dark and light). */
+.tdo-page-header:has(~ [data-workspace-content] .tm-e.tm-page) { background-color: rgb(30 31 33); }
+:root[data-theme="light"] .tdo-page-header:has(~ [data-workspace-content] .tm-e.tm-page) { background-color: #fff; }
+
+/* Type weight: nothing inside a workspace tab is heavier than the Products bold (700). */
+[data-workspace-content] :is(.font-black, .font-extrabold, strong, b), .tdo-page-header :is(.font-black, .font-extrabold, strong, b) { font-weight: 700 !important; }
+/* Links and <summary> toggles styled as buttons get the same top-bar size. */
+.tdo-filter-bar :is(a, summary):is(.btn-primary, .btn-secondary) { display: inline-flex; align-items: center; gap: 6px; height: 30px !important; border-radius: 8px !important; font-size: 12px !important; white-space: nowrap; }
+
+/* One show/hide control for every Columns menu: a checkbox drawn as the same on/off switch the Action queue menu uses. */
+.tdo-switch { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 28px; height: 16px; margin-block: 0; border-radius: 9999px; border: 1px solid rgb(var(--border)); background-color: rgb(var(--bg3)); cursor: pointer; transition: background-color 150ms, border-color 150ms; }
+.tdo-switch::after { content: ""; position: absolute; top: 1px; left: 1px; width: 12px; height: 12px; border-radius: 9999px; background-color: rgb(var(--text3)); transition: transform 150ms, background-color 150ms; }
+.tdo-switch:checked { border-color: rgb(16 185 129 / 0.5); background-color: rgb(16 185 129 / 0.25); }
+.tdo-switch:checked::after { transform: translateX(12px); background-color: rgb(16 185 129); }
+.tdo-switch:disabled { cursor: default; opacity: 0.5; }
+.tdo-switch:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 1px; }
+
+/* Columns menus: a deleted column leaves the list (it shows under "Deleted columns"),
+   and every row is full width so the toggle + trash line up at the right edge. */
+:is(label, div):has(> [data-column-deleted="moved"]) { display: none !important; }
+label:has(> .tdo-switch.order-last) { width: 100%; }
+
+/* Days filter (7d · 14d · 30d …): one look everywhere, the Wholesale one — a single 36px bordered box with small chips. */
+.tdo-days { display: inline-flex; flex-shrink: 0; align-items: center; gap: 2px; height: 36px; padding: 0 4px; border-radius: 8px; border: 1px solid rgb(var(--border)); background-color: rgb(var(--bg2)); }
+.tdo-days > button, .tdo-filter-bar .tdo-days > button { height: auto !important; min-height: 0 !important; padding: 4px 6px !important; border: 0 !important; border-radius: 6px !important; box-shadow: none !important; font-size: 11px !important; font-weight: 600 !important; line-height: 1.2; cursor: pointer; transition: color 150ms, background-color 150ms; }
+/* Low specificity on purpose: a page's own active-chip colours still win over the idle look. */
+:where(.tdo-days) > button { background-color: transparent; color: rgb(var(--text3)); }
+:where(.tdo-days) > button:hover { color: rgb(var(--text2)); }
+.tdo-days > button[aria-pressed="true"] { background-color: rgb(99 102 241 / 0.1) !important; color: rgb(67 56 202) !important; }
+:is(.dark, [data-theme="dark"]) .tdo-days > button[aria-pressed="true"] { background-color: rgb(99 102 241 / 0.2) !important; color: rgb(199 210 254) !important; }
+.tdo-filter-bar .tdo-days { height: 30px; }
+/* Icon-only top-bar buttons (calendar) stay square at the 30px height. */
+.tdo-filter-bar button.w-9:not(table *, [role="dialog"] *, .absolute *) { width: 30px !important; }
+.tdo-filter-bar .tdo-days > button { padding: 3px 6px !important; font-size: 12px !important; }
+/* One text size in the top bar: everything matches Export CSV (12px), counters like Pinned 0/2 included. */
+.tdo-filter-bar button:not(table *, [role="dialog"] *, [role="menu"] *, .absolute *) :is([class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"], .text-xs) { font-size: 12px !important; }
+.tdo-days-label { padding: 0 4px; font-size: 11px; font-weight: 600; color: rgb(var(--text3)); }
+.tdo-days-divider { width: 1px; height: 16px; margin: 0 2px; background-color: rgb(var(--border)); }
+
+/* "Updated …" time sits just left of Refresh, plain small text like Products. */
+/* "Updated …" time: a light pill at the start of the top-bar controls, the spot Products uses (before Add column, near Refresh). */
+.tdo-updated { order: -1; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; height: 30px; padding: 0 12px !important; border-radius: 8px !important; border: 1px solid rgb(var(--border)) !important; background-color: rgb(var(--bg3)) !important; white-space: nowrap; font-size: 12px !important; font-weight: 500 !important; line-height: 1; color: rgb(var(--text2)) !important; }
+.tdo-updated * { font: inherit !important; color: inherit !important; }
+/* The spacer between a template page's meta and its controls would push the pill far left. */
+.tdo-filter-bar span.flex-1[aria-hidden="true"] { display: none; }
+
+/* Ads follows the space left by the live navigation rails. */
+.ads-workspace { width: 100%; min-width: 0; }
+.ads-page { padding: clamp(12px, 2%, 24px); }
+.ads-workspace .tdo-page-header { padding-inline: clamp(12px, 2%, 24px); padding-top: clamp(12px, 2%, 24px); }
+.ads-workspace .tdo-page-header > div:first-child > div:first-child { padding-left: 0; }
+.ads-workspace .tdo-filter-bar { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-inline: contain; padding-block: 3px; }
+.ads-workspace .tdo-filter-bar > *, .ads-workspace .tdo-filter-bar > div > * { flex-shrink: 0; }
+body:has(aside[data-panel-host]) .ads-workspace [data-workspace-content] { margin-inline-end: 3rem; }
+.ads-overview { container: ads-overview / inline-size; min-width: 0; }
+.ads-overview .ads-summary-scroll { max-width: 100%; overscroll-behavior-inline: contain; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+.ads-overview .ads-summary-scroll::-webkit-scrollbar { display: none; }
+.ads-overview .ads-summary-scroll:focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; border-radius: 12px; }
+.ads-overview .ads-summary-row { grid-auto-columns: 100%; }
+.ads-overview .ads-summary-card { scroll-snap-align: start; }
+@container ads-overview (min-width: 600px) {
+  .ads-overview .ads-summary-row { grid-auto-columns: calc((100% - 16px) / 3); }
+}
+@container ads-overview (min-width: 900px) {
+  .ads-overview .ads-summary-row { grid-auto-columns: calc((100% - 32px) / 5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ads-overview .ads-summary-scroll { scroll-behavior: auto; }
+}
+.ads-overview .ads-report-layout { grid-template-columns: minmax(0, 1fr); }
+.ads-overview .ads-report-scroll { overscroll-behavior-inline: contain; }
+.ads-overview .ads-breakdowns { grid-template-columns: minmax(0, 1fr); }
+@container ads-overview (min-width: 1200px) {
+  .ads-overview .ads-report-layout--details { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+@container ads-overview (min-width: 900px) {
+  .ads-overview .ads-breakdowns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container ads-overview (max-width: 599px) {
+  .ads-overview .ads-panel { padding: 12px; }
+  .ads-overview .ads-report-filters, .ads-overview .ads-report-search, .ads-overview .ads-report-search input { width: 100%; }
+  .ads-workspace .ads-overview .ads-report-search { width: 100% !important; }
+  .ads-overview .ads-report-scroll { max-height: none; }
+  .ads-overview .ads-status-filter, .ads-overview .ads-status-filter button { flex: 1; }
+  .ads-overview .ads-performance-table td[data-align="name"] { min-width: 180px; max-width: 220px; }
+  .ads-overview .ads-breakdown-row { flex-wrap: wrap; gap: 4px; }
+  .ads-overview .ads-breakdown-label { flex-basis: 100%; max-width: 100%; }
+  .ads-overview .ads-breakdown-metrics { width: 100%; flex-shrink: 1; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+}
+@container ads-overview (max-width: 399px) {
+  .ads-overview .ads-performance-table td[data-align="name"],
+  .ads-overview .ads-performance-table thead th:first-child { position: static; }
+}
+@media (pointer: coarse) {
+  .ads-workspace .tdo-filter-bar button, .ads-workspace .tdo-filter-bar .tdo-days > button,
+  .ads-workspace .tdo-filter-bar button:has(> svg.lucide-refresh-cw) { min-width: 44px; min-height: 44px !important; height: 44px !important; }
+  .ads-workspace .tdo-page-header > div:first-child > div:first-child > button { min-width: 44px; min-height: 44px; }
+  .ads-workspace .tdo-filter-bar .tdo-days { height: 50px; }
+  .ads-workspace .tdo-filter-bar input[type="date"] { min-height: 44px; font-size: 16px; }
+  .ads-overview :is(.ads-level-tabs, .ads-status-filter, .ads-report-scope, .ads-details-panel) button,
+  .ads-overview .ads-performance-table td[data-align="name"] button { min-width: 44px; min-height: 44px; }
+  .ads-overview .ads-report-pagination :is(button, [role="button"]) { min-width: 44px; min-height: 44px; }
+  .ads-overview .ads-report-pagination .product-select { height: 46px !important; }
+  .ads-workspace .ads-overview .ads-report-search input { min-height: 44px; height: 44px !important; font-size: 16px !important; }
+}
+
+/* Subtitle under a page title: a very light pill (Wholesale chip style), never loose grey text. */
+.tdo-subpill, h1 + :is(p, div)[class*="text-dark-text3"]:not(:has(*:not(span, svg, b, strong))) {
+  display: inline-flex !important; width: fit-content; max-width: 100%; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: 6px; border: 1px solid color-mix(in srgb, rgb(var(--border)) 70%, transparent);
+  background-color: color-mix(in srgb, rgb(var(--bg3)) 55%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+  font-size: 10px !important; font-weight: 600; line-height: 1.4; color: rgb(var(--text2)) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+:is(.dark, [data-theme="dark"]) :is(.tdo-subpill, h1 + :is(p, div)[class*="text-dark-text3"]) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04); }
+.tdo-subpill > svg { flex-shrink: 0; color: rgb(var(--text3)); }
+h1 + :is(p, div)[class*="text-dark-text3"] { margin-top: 6px !important; }
+
+/* Tables with pinned columns use separate borders (collapsed borders don't travel with sticky cells), so row lines live on the cells. */
+table[data-fixed-columns] > tbody > tr > td { border-bottom: 1px solid rgb(var(--border)); }
+table[data-fixed-columns] > thead > tr > th { border-bottom: 2px solid rgb(var(--border2)); }
+
+/* Size search wrappers without shrinking filter rows that also contain other controls. */
+main :is(div, label, span):has(> input:is([type="search"], [placeholder^="Search" i])):not(:has(> :not(input, svg)), table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *, aside *, nav *, form *) {
+  width: var(--page-search-width, 320px) !important; max-width: 100%; min-width: 0; flex: 0 0 auto !important;
+}
+main :is(div, label, span):has(> input:is([type="search"], [placeholder^="Search" i])):not(:has(> :not(input, svg)), table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *, aside *, nav *, form *) > input {
+  width: 100% !important; height: 36px !important; border-radius: 8px !important; font-size: 12px !important;
+}
+
+/* Column titles stay on one line inside their pill. */
+.tc-table thead th :is(.tc-pill, [class*="rounded"]) { white-space: nowrap; }
+thead th .line-clamp-2 { display: block !important; -webkit-line-clamp: unset !important; white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
+thead th:has(.line-clamp-2) { padding-inline: 4px !important; }
+thead th:has(.line-clamp-2) button:not(.absolute) { white-space: nowrap !important; max-width: 100%; }
+
+/* Shared table header controls: one outer pill, including move/swap and palette.
+   The pill stays as wide as its label so a long name is not clipped into a different shape. */
+thead th .shared-column-header-pill { min-width: max-content; max-width: none; overflow: visible; flex-wrap: nowrap; }
+.shared-column-header-pill .tc-pill,
+.shared-column-header-pill [data-column-header-label] span[class*="ring-inset"] {
+  /* !important: the light theme forces .bg-indigo-500/* with !important, which drew a box inside sorted headers. */
+  border: 0; border-radius: 0; padding: 0; height: auto; min-height: 0; background: none !important; box-shadow: none;
+  --tw-ring-shadow: 0 0 #0000; --tw-ring-offset-shadow: 0 0 #0000;
+}
+thead th .shared-column-header-pill [data-column-header-label] { min-width: max-content; overflow: visible; text-overflow: clip; }
+.shared-column-header-pill :is([data-column-move-grip], .tc-seg, svg) { flex-shrink: 0; }
+/* Preflight resets text-transform on buttons; custom-column titles are buttons, so keep them UPPERCASE like the rest. */
+.shared-column-header-pill button { text-transform: inherit; }
+
+/* Orders uses the same compact, left-aligned filter rows as Products. */
+.orders-filters .orders-filter-row { width: 100%; justify-content: flex-start; gap: 8px; }
+.orders-filters .orders-filter-row > div:has(> input),
+.orders-filters .orders-filter-row > label:has(> input:not([type=checkbox])) { width: 200px; min-width: 160px; max-width: 200px; flex: 0 1 200px; }
+.orders-filters input:not([type=checkbox]), .orders-filters select { height: 36px; font-size: 12px; }
+.orders-filters input:not([type=checkbox]) { width: 100%; }
+.orders-filters .ml-auto { margin-left: 0; }
+.orders-actions:empty, .orders-filters:empty { display: none; }
+
+/* Size query dropdowns by their labels, independently of the search input. */
+.orders-filters [data-order-filter], .orders-filters .product-select { font-size: 12px; }
+.orders-filters .orders-filter-row > div:has(> .product-select) { min-width: 0; width: max-content; max-width: 100%; }
+
+/* Match Products' Clear all action across built-in and custom Orders panels. */
+.orders-workspace button[data-clear-filters] {
+  color: #f87171 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  font-size: 10px;
+  font-weight: 400;
+}
+.light .orders-workspace button[data-clear-filters] { color: #991b1b !important; }
+.orders-workspace button[data-clear-filters]:hover:not(:disabled) {
+  background: rgb(239 68 68 / .1) !important;
+}
+.orders-workspace button[data-clear-filters]:disabled { opacity: .65; }
+.orders-workspace button[data-clear-filters] svg { color: inherit; }
+
+/* Page header alignment shared by workspaces, standalone pages and template headers.
+   Keep this scoped to the title/toolbar band: table filters and popup bodies retain their layout. */
+.tdo-header-row, .tm-e .tm-phead {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; min-width: 0;
+}
+.tdo-header-controls, .tm-e .tm-phead > .tm-row {
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; margin-left: auto;
+}
+.tdo-header-controls:empty { display: none; }
+.tdo-header-row > .tdo-header-controls { flex: 1 1 auto; }
+/* The heading and its review align to the same 30px toolbar baseline. */
+.panel-title-row { min-height: 30px; align-items: center; gap: 12px; }
+.panel-title-row > h1 { margin-block: 0; }
+.tm-e .tm-phead > .tm-row :is(.tm-btn, .tm-ibtn, .tm-search, .tm-seg) {
+  height: 30px; min-height: 30px; border-radius: 8px; font-size: 12px;
+}
+.tm-e .tm-phead > .tm-row .tm-ibtn { width: 30px; }
+.tm-e .tm-phead > .tm-row .tm-btn { padding-inline: 12px; }
+.tm-e .tm-phead > .tm-row .tm-seg > button { height: 24px; min-height: 0; padding-block: 0; font-size: 12px; }
+@media (max-width: 640px) {
+  .tdo-header-row > .tdo-header-controls, .tm-e .tm-phead > .tm-row {
+    flex-basis: 100%; justify-content: flex-end;
+  }
+}
+
+/* ===== Master Template design =====
+   Set once on Master Template (Design button); MasterLookScope puts these attributes on <body>
+   only while a Master-linked page is open. Each rule is inactive until its option is chosen. */
+
+/* Header colour: pills and plain headers. */
+body[data-ml-header] thead .tc-pill:not(.shared-column-header-pill .tc-pill) {
+  background-color: color-mix(in srgb, var(--ml-header) 14%, transparent) !important;
+  border-color: color-mix(in srgb, var(--ml-header) 40%, transparent) !important;
+  color: var(--ml-header) !important;
+}
+[data-theme="dark"] body[data-ml-header] thead .tc-pill:not(.shared-column-header-pill .tc-pill) { color: color-mix(in srgb, var(--ml-header) 55%, white) !important; }
+body[data-ml-header] thead .tc-pill :is(button, span, svg, .tc-pill) { color: inherit !important; }
+body[data-ml-header] table thead th:not(:has(.tc-pill)) { color: var(--ml-header) !important; }
+body[data-ml-header] table thead th:not(:has(.tc-pill)) :is(button, span, svg) { color: inherit !important; }
+
+/* Header text size and case. */
+body[data-ml-header-size="sm"] table thead th, body[data-ml-header-size="sm"] table thead th :is(.tc-pill, button, span) { font-size: 9px !important; }
+body[data-ml-header-size="lg"] table thead th, body[data-ml-header-size="lg"] table thead th :is(.tc-pill, button, span) { font-size: 12px !important; }
+body[data-ml-header-case="normal"] table thead th, body[data-ml-header-case="normal"] table thead th :is(.tc-pill, button, span) { text-transform: none !important; letter-spacing: normal !important; }
+
+/* Row text size. */
+body[data-ml-font="sm"] table tbody td { font-size: 11px !important; }
+body[data-ml-font="lg"] table tbody td { font-size: 14px !important; }
+body[data-ml-font] table tbody td :is(span, a, button, div, p):not(:has(svg:only-child)) { font-size: inherit !important; }
+
+/* Row height. */
+body[data-ml-row="compact"] table tbody tr { height: 40px !important; }
+body[data-ml-row="compact"] table tbody td { padding-top: 3px !important; padding-bottom: 3px !important; }
+body[data-ml-row="comfortable"] table tbody tr { height: 72px !important; }
+body[data-ml-row="comfortable"] table tbody td { padding-top: 12px !important; padding-bottom: 12px !important; }
+
+/* Striped rows and grid lines. */
+body[data-ml-stripes] table tbody tr:nth-child(even) > td { background-color: color-mix(in srgb, rgb(var(--text-primary)) 3.5%, transparent); }
+body[data-ml-grid] table tbody td, body[data-ml-grid] table thead th { border-right: 1px solid rgb(var(--border) / 0.6); }
+body[data-ml-grid] table tbody td { border-bottom: 1px solid rgb(var(--border) / 0.6) !important; }
+
+/* Filters: search boxes, selects and dropdowns above the tables (never inside tables, dialogs or menus). */
+body[data-ml-filter-h] main :is(.input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"]):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .fixed *) { min-height: 0 !important; }
+body[data-ml-filter-h="sm"] main :is(.input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"]):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .fixed *) { height: 30px !important; }
+body[data-ml-filter-h="lg"] main :is(.input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"]):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .fixed *) { height: 44px !important; }
+body[data-ml-filter-h="sm"] main .tdo-filter-bar button:not(table *, [role="dialog"] *, [role="menu"] *, .absolute *, .fixed *) { height: 26px !important; }
+body[data-ml-filter-h="lg"] main .tdo-filter-bar button:not(table *, [role="dialog"] *, [role="menu"] *, .absolute *, .fixed *) { height: 38px !important; }
+body[data-ml-filter-text="sm"] main :is(.input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"], .tdo-filter-bar button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .fixed *) { font-size: 10px !important; }
+body[data-ml-filter-text="lg"] main :is(.input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"], .tdo-filter-bar button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .fixed *) { font-size: 14px !important; }
+body[data-ml-filter-text] main :is(button[aria-haspopup="listbox"], .tdo-filter-bar button):not(table *, [role="dialog"] *, .fixed *) :is(span, div) { font-size: inherit !important; }
+
+/* Main button colour (Refresh / primary action). */
+body[data-ml-button] main .tdo-filter-bar button:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)):not(table *, [role="dialog"] *, [role="menu"] *, .absolute *),
+body[data-ml-button] main :is(.btn-primary, .bg-indigo-600):not(table *, [role="dialog"] *, .fixed *) { background-color: var(--ml-button) !important; border-color: var(--ml-button) !important; }
+
+/* Look (Master / Audit Template) for the audit-style pages' own controls. */
+body[data-ml-button] .tm-btn.tm-cta { background: var(--ml-button) !important; }
+body[data-ml-button] .tm-btn.tm-cta::after { background: color-mix(in srgb, var(--ml-button) 82%, black) !important; }
+body[data-ml-filter-h="sm"] .tm-e .tm-search { height: 28px !important; }
+body[data-ml-filter-h="lg"] .tm-e .tm-search { height: 42px !important; }
+body[data-ml-filter-text="sm"] .tm-e .tm-search input, body[data-ml-filter-text="sm"] .tm-e .tm-htools button { font-size: 10px !important; }
+body[data-ml-filter-text="lg"] .tm-e .tm-search input, body[data-ml-filter-text="lg"] .tm-e .tm-htools button { font-size: 14px !important; }
+
+/* Look (Master / Audit Template) for boards: cards, column titles and the board's lines follow the same settings as tables. */
+body[data-ml-font="sm"] .tm-kan .tm-kcard :is(.tm-ktitle, .oh-what, .tm-kmeta) { font-size: 11px !important; }
+body[data-ml-font="lg"] .tm-kan .tm-kcard :is(.tm-ktitle, .oh-what, .tm-kmeta) { font-size: 14px !important; }
+body[data-ml-row="compact"] .tm-kan .tm-kcard { padding: 8px 10px !important; gap: 6px !important; }
+body[data-ml-row="comfortable"] .tm-kan .tm-kcard { padding: 18px 16px !important; gap: 14px !important; }
+body[data-ml-grid] .tm-kan .tm-kcard { border-color: rgb(var(--border-strong, var(--border))) !important; }
+body[data-ml-header-size="sm"] .tm-kan .tm-kh .tm-glabel { font-size: 9px !important; }
+body[data-ml-header-size="lg"] .tm-kan .tm-kh .tm-glabel { font-size: 12px !important; }
+body[data-ml-header-case="normal"] .tm-kan .tm-kh .tm-glabel { text-transform: none !important; letter-spacing: 0 !important; }
+/* Header style: filled or text-only pills (the tinted pill is the default). */
+body[data-master-look][data-ml-header-style="solid"] thead .tc-pill:not(.shared-column-header-pill .tc-pill) {
+  background-color: var(--ml-header, #6366f1) !important;
+  border-color: var(--ml-header, #6366f1) !important;
+  color: #fff !important;
+}
+body[data-master-look][data-ml-header-style="plain"] thead .tc-pill:not(.shared-column-header-pill .tc-pill) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+body[data-ml-header-style="solid"] thead .tc-pill:not(.shared-column-header-pill .tc-pill) :is(button, span, svg, .tc-pill) { color: inherit !important; }
+
+/* Bot Management draws its report table, search box and buttons with its own classes, so the Master design is mapped onto them here. */
+body[data-ml-header] .bot-management .bm-data-grid thead .bm-column-heading {
+  padding: 2px 8px; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--ml-header) 40%, transparent);
+  background-color: color-mix(in srgb, var(--ml-header) 14%, transparent);
+}
+body[data-ml-header-style="solid"] .bot-management .bm-data-grid thead .bm-column-heading {
+  padding: 2px 8px; border-radius: 6px;
+  border: 1px solid var(--ml-header, #6366f1);
+  background-color: var(--ml-header, #6366f1);
+  color: #fff !important;
+}
+body[data-ml-header-style="plain"] .bot-management .bm-data-grid thead .bm-column-heading { border-color: transparent; background-color: transparent; }
+body[data-ml-row="compact"] .bot-management .bm-data-grid td { height: 40px !important; }
+body[data-ml-row="compact"] .bot-management .bm-cell-content { -webkit-line-clamp: 1; }
+body[data-ml-row="comfortable"] .bot-management .bm-data-grid td { height: 84px !important; }
+body[data-ml-filter-h="sm"] .bot-management :is(.bm-search, .bm-button, .bm-pagination select) { height: 30px !important; }
+body[data-ml-filter-h="lg"] .bot-management :is(.bm-search, .bm-button, .bm-pagination select) { height: 44px !important; }
+body[data-ml-filter-text="sm"] .bot-management :is(.bm-search input, .bm-button, .bm-pagination select) { font-size: 10px !important; }
+body[data-ml-filter-text="lg"] .bot-management :is(.bm-search input, .bm-button, .bm-pagination select) { font-size: 14px !important; }
+body[data-ml-corners="square"] .bot-management :is(.bm-search, .bm-button, .bm-pagination select) { border-radius: 3px !important; }
+body[data-ml-corners="pill"] .bot-management :is(.bm-search, .bm-button, .bm-pagination select) { border-radius: 9999px !important; }
+
+/* Master pop-up layout (Customize › Master pop-up): where a record's pop-up opens on Master pages.
+   It reaches pop-ups on the shared frame (a fixed overlay whose dialog starts with the shared pop-up header);
+   Customize itself and small dialogs keep theirs. Side and full screen have no resize edges. */
+body:is([data-ml-popup="side"], [data-ml-popup="full"]) .fixed:has(> [role="dialog"] > .dashboard-popup-header) { padding: 0 !important; }
+body[data-ml-popup="side"] .fixed:has(> [role="dialog"] > .dashboard-popup-header) { justify-content: flex-end !important; }
+body[data-ml-popup="side"] .fixed:has(> [role="dialog"] > .dashboard-popup-header) > [aria-hidden].absolute { background-color: rgb(0 0 0 / 0.16) !important; backdrop-filter: none !important; }
+body[data-ml-popup="side"] .fixed:has(> [role="dialog"] > .dashboard-popup-header) > [role="dialog"] { width: min(860px, 100%) !important; height: 100% !important; max-height: 100% !important; border-width: 0 0 0 1px !important; border-radius: 0 !important; box-shadow: -24px 0 48px -24px rgb(0 0 0 / 0.35) !important; animation: ml-pop-slide 0.2s ease-out; }
+body[data-ml-popup="full"] .fixed:has(> [role="dialog"] > .dashboard-popup-header) > [role="dialog"] { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; border: 0 !important; border-radius: 0 !important; }
+body:is([data-ml-popup="side"], [data-ml-popup="full"]) .fixed:has(> [role="dialog"] > .dashboard-popup-header) > [role="dialog"] > span[aria-hidden] { display: none !important; }
+/* The Products page's own record pop-up is built differently (no dialog role); the same three layouts for it. */
+body:is([data-ml-popup="side"], [data-ml-popup="full"]) .product-style-popup:has(> .tdo-dialog-panel .dashboard-popup-header) { padding: 0 !important; }
+body[data-ml-popup="side"] .product-style-popup:has(> .tdo-dialog-panel .dashboard-popup-header) { justify-content: flex-end !important; }
+body[data-ml-popup="side"] .product-style-popup > .tdo-dialog-panel:has(.dashboard-popup-header) { width: min(860px, 100%) !important; height: 100% !important; max-height: 100% !important; animation: ml-pop-slide 0.2s ease-out; }
+body[data-ml-popup="full"] .product-style-popup > .tdo-dialog-panel:has(.dashboard-popup-header) { width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; }
+body:is([data-ml-popup="side"], [data-ml-popup="full"]) .product-style-popup > .tdo-dialog-panel:has(.dashboard-popup-header) > .rounded-2xl { border-radius: 0 !important; border-width: 0 0 0 1px !important; }
+body:is([data-ml-popup="side"], [data-ml-popup="full"]) .product-style-popup > .tdo-dialog-panel:has(.dashboard-popup-header) > [aria-hidden].absolute { display: none !important; }
+@keyframes ml-pop-slide { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { body[data-ml-popup] .fixed > [role="dialog"] { animation: none !important; } }
+
+/* Stripe shade, row hover and lined-up numbers. */
+body[data-ml-stripes="strong"] table tbody tr:nth-child(even) > td { background-color: color-mix(in srgb, rgb(var(--text-primary)) 8%, transparent); }
+body[data-ml-stripes="tint"] table tbody tr:nth-child(even) > td { background-color: color-mix(in srgb, var(--ml-header, #6366f1) 7%, transparent); }
+body[data-ml-hover] table tbody tr:hover > td { background-color: color-mix(in srgb, var(--ml-header, #6366f1) 11%, transparent); }
+body[data-ml-tabular] table tbody td { font-variant-numeric: tabular-nums; }
+
+/* Corner shape of filters and buttons above the tables. */
+body[data-ml-corners="square"] main :is(.input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"], .tdo-filter-bar button, .btn-primary):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { border-radius: 3px !important; }
+body[data-ml-corners="pill"] main :is(.input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"], .tdo-filter-bar button, .btn-primary):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { border-radius: 9999px !important; }
+
+/* Main button style: tinted or outlined instead of filled. */
+body[data-ml-button-style="soft"] main .tdo-filter-bar button:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)):not(table *, [role="dialog"] *, [role="menu"] *, .absolute *),
+body[data-ml-button-style="soft"] main :is(button, a):is(.btn-primary, .bg-indigo-600):not(table *, [role="dialog"] *, .fixed *) {
+  background-color: color-mix(in srgb, var(--ml-button, #4f46e5) 14%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--ml-button, #4f46e5) 30%, transparent) !important;
+  color: var(--ml-button, #4f46e5) !important;
+  box-shadow: none !important;
+}
+body[data-ml-button-style="outline"] main .tdo-filter-bar button:has(> svg:is(.lucide-refresh-cw, .lucide-refresh-ccw)):not(table *, [role="dialog"] *, [role="menu"] *, .absolute *),
+body[data-ml-button-style="outline"] main :is(button, a):is(.btn-primary, .bg-indigo-600):not(table *, [role="dialog"] *, .fixed *) {
+  background-color: transparent !important;
+  border: 1px solid var(--ml-button, #4f46e5) !important;
+  color: var(--ml-button, #4f46e5) !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] body:is([data-ml-button-style="soft"], [data-ml-button-style="outline"]) main :is(button, a):is(.btn-primary, .bg-indigo-600):not(table *, [role="dialog"] *, .fixed *) { color: color-mix(in srgb, var(--ml-button, #6366f1) 60%, white) !important; }
+body:is([data-ml-button-style="soft"], [data-ml-button-style="outline"]) main :is(button, a):is(.btn-primary, .bg-indigo-600):not(table *, [role="dialog"] *, .fixed *) :is(span, svg) { color: inherit !important; }
+
+/* Fonts (Customize › Fonts): the tables and the filters above them; pop-ups and code-style text keep their own.
+   The headers follow the table font unless they have one of their own. */
+body[data-ml-family] main :is(table, .tdo-filter-bar, .input-field, select, input[type="search"], input[type="text"], button[aria-haspopup="listbox"], .btn-primary, .tm-kan):not([role="dialog"] *, [role="menu"] *, .fixed *) { font-family: var(--ml-font) !important; }
+body[data-ml-header-family] main :is(table thead th, table thead th :is(.tc-pill, button, span), .tm-kan .tm-kh .tm-glabel):not([role="dialog"] *, .fixed *) { font-family: var(--ml-header-font) !important; }
+
+/* Extra large text, text weight and header letter spacing. */
+body[data-ml-header-size="xl"] table thead th, body[data-ml-header-size="xl"] table thead th :is(.tc-pill, button, span) { font-size: 14px !important; }
+body[data-ml-header-size="xl"] .tm-kan .tm-kh .tm-glabel { font-size: 14px !important; }
+body[data-ml-font="xl"] table tbody td { font-size: 16px !important; }
+body[data-ml-font="xl"] .tm-kan .tm-kcard :is(.tm-ktitle, .oh-what, .tm-kmeta) { font-size: 16px !important; }
+body[data-ml-header-weight="400"] { --ml-header-weight: 400; } body[data-ml-header-weight="500"] { --ml-header-weight: 500; }
+body[data-ml-header-weight="600"] { --ml-header-weight: 600; } body[data-ml-header-weight="700"] { --ml-header-weight: 700; }
+body[data-ml-header-weight] :is(table thead th, table thead th :is(.tc-pill, button, span), .tm-kan .tm-kh .tm-glabel) { font-weight: var(--ml-header-weight) !important; }
+body[data-ml-row-weight="400"] { --ml-row-weight: 400; } body[data-ml-row-weight="500"] { --ml-row-weight: 500; } body[data-ml-row-weight="600"] { --ml-row-weight: 600; }
+/* Only the cell itself: text a page made bold on purpose (a name, a total) stays bold. */
+body[data-ml-row-weight] table tbody td { font-weight: var(--ml-row-weight) !important; }
+body[data-master-look][data-ml-header-spacing="tight"] :is(table thead th, table thead th :is(.tc-pill, button, span), .tm-kan .tm-kh .tm-glabel) { letter-spacing: 0 !important; }
+body[data-master-look][data-ml-header-spacing="wide"] :is(table thead th, table thead th :is(.tc-pill, button, span), .tm-kan .tm-kh .tm-glabel) { letter-spacing: 0.1em !important; }
+
+/* Text colours. The header words take their own colour over any header style; in the rows only the plain
+   text is recoloured, so status tags and links keep theirs. Lightened on the dark theme so it still reads. */
+body[data-master-look][data-ml-header-text] thead .tc-pill:not(.shared-column-header-pill .tc-pill),
+body[data-master-look][data-ml-header-text] table thead th:not(:has(.tc-pill)),
+body[data-master-look][data-ml-header-text] .bot-management .bm-data-grid thead .bm-column-heading { color: var(--ml-header-text) !important; }
+body[data-ml-header-text] thead :is(.tc-pill, th:not(:has(.tc-pill))) :is(button, span, svg, .tc-pill) { color: inherit !important; }
+body[data-ml-row-text] table tbody td, body[data-ml-row-text] table tbody td :is(.text-dark-text, .text-dark-text2) { color: var(--ml-row-text) !important; }
+[data-theme="dark"] body[data-ml-row-text] table tbody td, [data-theme="dark"] body[data-ml-row-text] table tbody td :is(.text-dark-text, .text-dark-text2) { color: color-mix(in srgb, var(--ml-row-text) 55%, white) !important; }
+
+/* A column's own colour (the palette in its header, the Columns menu, or Add column > Choose color) colours the
+   column's values, as the palette of a built-in column does. The header keeps the colour every header has
+   (Customize > Column headers); there is never a wash over the whole column. :not(#_) only raises the priority
+   above the Master design's row-text colour, which a column's own colour overrides. */
+td[data-col-color]:not(#_), td[data-col-color]:not(#_) :is(.text-dark-text, .text-dark-text2, input, select, label) { color: var(--pc-col) !important; }
+[data-theme="dark"] td[data-col-color]:not(#_), [data-theme="dark"] td[data-col-color]:not(#_) :is(.text-dark-text, .text-dark-text2, input, select, label) { color: color-mix(in srgb, var(--pc-col) 60%, white) !important; }
+/* An added column's header: the label is the sort button, with the same divider before its arrow as the built-in headers. */
+thead .pc-sort-btn { display: inline-flex; min-width: 0; align-items: center; gap: 4px; border-radius: 4px; text-transform: inherit; letter-spacing: inherit; font: inherit; color: inherit; cursor: pointer; }
+thead .pc-sort-btn:focus-visible { outline: 2px solid rgb(99 102 241); outline-offset: 1px; }

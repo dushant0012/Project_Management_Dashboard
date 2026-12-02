@@ -1,0 +1,487 @@
+{
+  "sample_note": "Sample data for one style. Factory, people, prices and quantities are changed.",
+  "styles": {
+    "1397": {
+      "style": "1397",
+      "name": "Off-shoulder satin gown, beaded waist",
+      "category": "Mother of the bride",
+      "factory": "Factory A",
+      "agent": "China agent",
+      "sister": "1396",
+      "cost": "$3X",
+      "wholesale": "$7X",
+      "retail": "$1XX",
+      "lead_weeks": 7,
+      "sea_weeks": 5,
+      "offer": {
+        "date": "2026-07-08",
+        "photo": "factory-offer.jpg",
+        "note": "Factory A has this off-shoulder satin gown with a beaded waist. They can do any color from their satin card. Asking price $3X.",
+        "zh": "工厂有这款一字肩缎面礼服，腰部钉珠。可做色卡上任何颜色。",
+        "decision": "go"
+      },
+      "colors": [
+        {
+          "c": "Mauve",
+          "photo": "1397-mauve-1.jpg",
+          "state": "selling"
+        },
+        {
+          "c": "Metallic Gray",
+          "photo": "1397-metallicgrey-1.jpg",
+          "state": "ordered",
+          "note": "Same as 1396 gray"
+        },
+        {
+          "c": "Black",
+          "photo": "1397-black-1.jpg",
+          "state": "ordered"
+        },
+        {
+          "c": "Navy",
+          "photo": "1397-navy-1.jpg",
+          "state": "ordered"
+        },
+        {
+          "c": "Burgundy",
+          "photo": "factory-burgundy.jpg",
+          "state": "idea"
+        }
+      ],
+      "photos": [
+        {
+          "p": "factory-offer.jpg",
+          "c": "Agent's first photo",
+          "kind": "factory"
+        },
+        {
+          "p": "factory-burgundy.jpg",
+          "c": "Burgundy sample (redesign)",
+          "kind": "factory"
+        },
+        {
+          "p": "redesign-combo.jpg",
+          "c": "Redesign idea: this top + draped skirt",
+          "kind": "ai"
+        },
+        {
+          "p": "1397-mauve-1.jpg",
+          "c": "Mauve · store photo",
+          "kind": "store"
+        },
+        {
+          "p": "1397-mauve-2.jpg",
+          "c": "Mauve · store photo",
+          "kind": "store"
+        },
+        {
+          "p": "1397-metallicgrey-1.jpg",
+          "c": "Metallic Gray · store photo",
+          "kind": "store"
+        },
+        {
+          "p": "1397-black-1.jpg",
+          "c": "Black · store photo",
+          "kind": "store"
+        },
+        {
+          "p": "1397-navy-1.jpg",
+          "c": "Navy · store photo",
+          "kind": "store"
+        },
+        {
+          "p": "1397-plus-1.jpg",
+          "c": "Plus size · store photo",
+          "kind": "store"
+        }
+      ],
+      "develop": [
+        {
+          "id": "d1",
+          "kind": "swatch",
+          "title": "Satin color card for Mauve",
+          "who": "China agent",
+          "date": "2026-07-11",
+          "done": true
+        },
+        {
+          "id": "d2",
+          "kind": "change",
+          "title": "Lower the peplum 2 cm and close the back slit",
+          "who": "You",
+          "date": "2026-07-12",
+          "done": true
+        },
+        {
+          "id": "d3",
+          "kind": "sample",
+          "title": "Mauve sample approved",
+          "who": "Factory",
+          "date": "2026-07-29",
+          "done": true,
+          "photo": "factory-offer.jpg"
+        },
+        {
+          "id": "d4",
+          "kind": "ai",
+          "title": "AI redesign: this top with a draped tea-length skirt",
+          "who": "AI",
+          "date": "2026-09-30",
+          "done": true,
+          "photo": "redesign-combo.jpg"
+        },
+        {
+          "id": "d5",
+          "kind": "sample",
+          "title": "Burgundy redesign sample made: decide yes or no",
+          "who": "You",
+          "date": "2026-10-20",
+          "done": false,
+          "photo": "factory-burgundy.jpg"
+        },
+        {
+          "id": "d6",
+          "kind": "swatch",
+          "title": "Beading swatches for Metallic Gray, Black, Navy",
+          "who": "China agent",
+          "date": "2026-11-14",
+          "done": false
+        }
+      ],
+      "orders": [
+        {
+          "id": "o1",
+          "label": "First order",
+          "kind": "first",
+          "po": "PO-A-0412",
+          "date": "2026-08-05",
+          "sizes": [
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "16"
+          ],
+          "lines": [
+            [
+              "Mauve",
+              [
+                6,
+                8,
+                10,
+                12,
+                10,
+                8,
+                6
+              ]
+            ]
+          ],
+          "deposit": {
+            "pct": 30,
+            "paid": "2026-08-06"
+          },
+          "balance": {
+            "paid": "2026-09-22"
+          },
+          "production": {
+            "deadline": "2026-09-20",
+            "finished": "2026-09-18",
+            "china_photos": "2026-08-28"
+          },
+          "presell": [
+            {
+              "buyer": "Buyer A (boutique, TX)",
+              "qty": 8,
+              "status": "Shipped"
+            },
+            {
+              "buyer": "Buyer B (bridal shop, FL)",
+              "qty": 6,
+              "status": "Shipped"
+            },
+            {
+              "buyer": "Buyer C (Faire)",
+              "qty": 4,
+              "status": "Shipped"
+            }
+          ],
+          "shipping": {
+            "method": "Sea",
+            "boxes": 6,
+            "shipped": "2026-09-24",
+            "eta": "2026-10-29",
+            "arrived": "2026-10-30"
+          },
+          "listing": {
+            "presale": "2026-09-02",
+            "stores": [
+              [
+                "TDO",
+                "Live"
+              ],
+              [
+                "WDO",
+                "Live"
+              ],
+              [
+                "Faire",
+                "Live"
+              ],
+              [
+                "KOS",
+                "Not listed"
+              ]
+            ]
+          },
+          "selling": {
+            "received": 60,
+            "wholesale": 18,
+            "sold": 29,
+            "stock": 13,
+            "days": 31
+          }
+        },
+        {
+          "id": "o2",
+          "label": "Reorder · new colors",
+          "kind": "reorder",
+          "po": "PO-A-0533",
+          "date": "2026-11-12",
+          "sizes": [
+            "4",
+            "6",
+            "8",
+            "10",
+            "12",
+            "14",
+            "16"
+          ],
+          "lines": [
+            [
+              "Metallic Gray",
+              [
+                4,
+                8,
+                8,
+                6,
+                4,
+                4,
+                2
+              ]
+            ],
+            [
+              "Black",
+              [
+                4,
+                8,
+                8,
+                8,
+                6,
+                4,
+                2
+              ]
+            ],
+            [
+              "Navy",
+              [
+                6,
+                10,
+                12,
+                12,
+                10,
+                6,
+                4
+              ]
+            ]
+          ],
+          "deposit": {
+            "pct": 30,
+            "paid": ""
+          },
+          "balance": {
+            "paid": ""
+          },
+          "production": {
+            "deadline": "",
+            "finished": "",
+            "china_photos": ""
+          },
+          "presell": [],
+          "shipping": {
+            "method": "Sea",
+            "boxes": 0,
+            "shipped": "",
+            "eta": "",
+            "arrived": ""
+          },
+          "listing": {
+            "presale": "",
+            "stores": [
+              [
+                "TDO",
+                "Not listed"
+              ],
+              [
+                "WDO",
+                "Not listed"
+              ],
+              [
+                "Faire",
+                "Not listed"
+              ],
+              [
+                "KOS",
+                "Not listed"
+              ]
+            ]
+          },
+          "selling": {
+            "received": 0,
+            "wholesale": 0,
+            "sold": 0,
+            "stock": 0,
+            "days": 0
+          },
+          "hold": "Factory waits for our OK on the beading swatches before bulk production."
+        }
+      ],
+      "todos": [
+        {
+          "id": "t1",
+          "text": "Send beading swatches for the 3 new colors",
+          "who": "China agent",
+          "level": "develop",
+          "done": false
+        },
+        {
+          "id": "t2",
+          "text": "Approve the swatches, then pay the reorder deposit",
+          "who": "You",
+          "level": "order",
+          "done": false
+        },
+        {
+          "id": "t3",
+          "text": "Decide on the burgundy redesign sample",
+          "who": "You",
+          "level": "develop",
+          "done": false
+        },
+        {
+          "id": "t4",
+          "text": "First order: balance paid",
+          "who": "You",
+          "level": "order",
+          "done": true
+        }
+      ],
+      "notes": [
+        {
+          "who": "China agent",
+          "date": "2026-07-08",
+          "text": "Factory A has this one. Photo attached. Asking $3X.",
+          "zh": "工厂有这款，附图。报价 $3X。",
+          "level": "offer"
+        },
+        {
+          "who": "You",
+          "date": "2026-07-12",
+          "text": "Lower the peplum 2 cm, close the back slit. Send a mauve sample.",
+          "zh": "腰部荷叶边下移2厘米，后开衩缝合。请寄浅紫色样衣。",
+          "level": "develop"
+        },
+        {
+          "who": "You",
+          "date": "2026-09-30",
+          "text": "AI mock: keep this top, add the draped skirt. Can they sample it in burgundy?",
+          "zh": "保留上身，换成垂褶裙。能做酒红色样衣吗？",
+          "level": "develop"
+        },
+        {
+          "who": "China agent",
+          "date": "2026-10-20",
+          "text": "Burgundy sample is done, same price.",
+          "zh": "酒红色样衣已做好，价格不变。",
+          "level": "develop"
+        },
+        {
+          "who": "You",
+          "date": "2026-11-12",
+          "text": "Reorder in Metallic Gray (same as 1396), Black and Navy. Send beading swatches before bulk.",
+          "zh": "返单：金属灰（同1396）、黑色、藏青。大货前请先寄珠版确认。",
+          "level": "order"
+        }
+      ]
+    }
+  },
+  "skills": [
+    {
+      "title": "Message the agent",
+      "summary": "Writes to the China agent in English and Chinese and logs the answer on the style.",
+      "ask": "Ask the agent about <style>",
+      "steps": [
+        "Write the message in plain English",
+        "Add the Chinese under it",
+        "Send after approval",
+        "Put the reply and photos on the style's notes"
+      ],
+      "rules": [
+        "Never agree a price or quantity without approval"
+      ],
+      "stores": [],
+      "skillStatus": "draft",
+      "priority": 1,
+      "lastRun": ""
+    },
+    {
+      "title": "AI redesign",
+      "summary": "Makes model photos of a design change so buyers can react before a sample is paid for.",
+      "ask": "Redesign <style>: <change>",
+      "steps": [
+        "Make 3 AI photos of the change from the factory photos",
+        "Show them to wholesale buyers for pre-orders",
+        "Draft the change list for the agent"
+      ],
+      "rules": [],
+      "stores": [],
+      "skillStatus": "draft",
+      "priority": 2,
+      "lastRun": ""
+    },
+    {
+      "title": "Reorder a good seller",
+      "summary": "Watches sell-through; when a color will sell out before a reorder could land, drafts the PO.",
+      "ask": "Check reorders",
+      "steps": [
+        "Compare days of stock left with the factory + sea lead time",
+        "Split the quantity by size from what sold",
+        "Add it to an open PO if one is unpaid, else draft a new PO",
+        "Wait for approval, then message the agent"
+      ],
+      "rules": [
+        "Deposits are always paid by a person"
+      ],
+      "stores": [],
+      "skillStatus": "draft",
+      "priority": 3,
+      "lastRun": ""
+    },
+    {
+      "title": "Chase the factory date",
+      "summary": "Asks for a ready date when production has none, and warns when a deadline passes.",
+      "ask": "Chase production dates",
+      "steps": [
+        "List orders in production with no deadline or a missed one",
+        "Message the agent",
+        "Update the date on the order"
+      ],
+      "rules": [],
+      "stores": [],
+      "skillStatus": "draft",
+      "priority": 4,
+      "lastRun": ""
+    }
+  ]
+}

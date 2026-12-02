@@ -1,0 +1,606 @@
+{
+ "_about": "Snapshot of the Email Communication board's plan, audits and skills (artifact PHQMEbuRauUvJukosmUZjZ), moved into the dashboard 2026-11-30.",
+ "team": {
+  "bot": "Email bot (technical manager)",
+  "lead": "Shweta (design)",
+  "owner": "Farzan",
+  "direction": "Email bot runs the technical side of all email; Shweta does design; Farzan says Yes to sends, new flows and money. Now: Black Friday sends, then fix the TDO cart flow, then the IA move before Nov 30."
+ },
+ "goal": "Email brings in more of every store's sales, with no double or broken emails. First: Black Friday, and IA's list moved before Nov 30.",
+ "numbers": [
+  {
+   "label": "Email share of TDO sales",
+   "note": "Klaviyo-attributed, Nov 7–16",
+   "now": "0–12%",
+   "target": "15%+"
+  },
+  {
+   "label": "TDO campaigns a week",
+   "note": "Nov 1–17",
+   "now": "~1",
+   "target": "2–3"
+  },
+  {
+   "label": "TDO Klaviyo profiles",
+   "note": "Nov 1",
+   "now": "29,336",
+   "target": "under 30,000"
+  },
+  {
+   "label": "Spam complaint rate",
+   "note": "Klaviyo, Nov",
+   "now": "0.025%",
+   "target": "under 0.1%"
+  }
+ ],
+ "stop": [
+  {
+   "t": "Building the same TDO email in both Klaviyo and Shopify",
+   "why": "TDO campaigns go out from Klaviyo only. Shopify sends only the order and shipping emails."
+  },
+  {
+   "t": "Checking every price and link by hand",
+   "why": "I run the pre-send check on every draft and list what's wrong here."
+  },
+  {
+   "t": "Picking dresses by hand for flow emails",
+   "why": "Use live product blocks, so sold-out dresses drop out on their own."
+  },
+  {
+   "t": "Fixing flow settings and triggers",
+   "why": "That's my technical job. Shweta keeps to design."
+  },
+  {
+   "t": "Posting updates in several places",
+   "why": "One Daily report here. I check every line."
+  }
+ ],
+ "plan": [
+  {
+   "id": "p19",
+   "t": "Take over: email for all 5 stores + Faire and FashionGo",
+   "what": "I run emails for TDO, UK, KOS, WDO and IA, plus the Faire and FashionGo email tools.",
+   "why": "Company goal: the business runs without Farzan. Today I only fully run TDO and IA.",
+   "how": [
+    "KOS, WDO, UK: I read and draft in Shopify Messaging today (Farzan Chrome). I need my own bot staff login with Messaging edit.",
+    "Faire (WDO + IA): I need a user with Marketing/Campaigns rights.",
+    "FashionGo: I need a sub-user with promotion and buyer-message rights.",
+    "Klaviyo: my own bot user on TDO, so I stop using Farzan login.",
+    "Then I add each store to the Monday report and checks, and mark this green."
+   ],
+   "human": "Farzan: add the bot login (farzanelyasofva@gmail.com) to Shopify Messaging on KOS, WDO, UK, Faire, FashionGo and TDO Klaviyo. Steps are in the Access tab.",
+   "area": "Me No Here Map",
+   "status": "doing",
+   "priority": 1,
+   "pct": "Goal"
+  },
+  {
+   "id": "p1",
+   "t": "Big move: Black Friday emails ready to send",
+   "what": "Make the TDO Black Friday and Holiday drafts correct and ready for Farzan's Yes.",
+   "why": "Black Friday is Nov 27, the biggest sales week. The drafts still have wrong links and old dates.",
+   "how": [
+    "I check every link, price and dress in the 3 TDO drafts.",
+    "I fix the links and the send date in the drafts.",
+    "Shweta fixes anything in the design.",
+    "I ask Farzan for a Yes to send."
+   ],
+   "human": "Farzan: Yes to send. Shweta: design fixes.",
+   "area": "Campaigns › stocked winners",
+   "status": "doing",
+   "priority": 1,
+   "pct": 5
+  },
+  {
+   "id": "p2",
+   "t": "Take over: only email people who signed up",
+   "what": "Take the 2 non-subscriber groups (3,414 + 888 people) out of every TDO campaign.",
+   "why": "Emailing people without their OK breaks the rules and pushes our emails into spam.",
+   "how": [
+    "I list every campaign that uses the 2 groups.",
+    "I show the new audience size here.",
+    "After Farzan's Yes, I remove them from the next sends."
+   ],
+   "human": "Farzan: Yes (it changes who gets our emails).",
+   "area": "New subscribers › list quality",
+   "status": "todo",
+   "priority": 1,
+   "pct": 3
+  },
+  {
+   "id": "p3",
+   "t": "Big move: fix the TDO cart flow, our top flow",
+   "what": "Make the Klaviyo Abandoned Cart flow send again.",
+   "why": "It is live but sent 0 emails, because its start event is dead. Cart emails are usually our top flow.",
+   "how": [
+    "I find the working cart event in Klaviyo.",
+    "I build a copy of the flow on that event, switched off.",
+    "I test it with a test cart.",
+    "Farzan says Yes, then I switch it on."
+   ],
+   "human": "Farzan: Yes to switch it on.",
+   "area": "Flows › cart and checkout",
+   "status": "todo",
+   "priority": 1,
+   "pct": 14
+  },
+  {
+   "id": "p4",
+   "t": "Big move: move IA's list to Shopify before Nov 30",
+   "what": "Copy IA's real subscribers from Klaviyo to Shopify, then close IA Klaviyo.",
+   "why": "IA Klaviyo renews Nov 30 for $325 a month. About 1,700 subscribers are missing in Shopify.",
+   "how": [
+    "I match the Klaviyo and Shopify lists.",
+    "I take out bot sign-ups.",
+    "I add the missing people to Shopify and test one IA send.",
+    "Then Farzan cancels IA Klaviyo."
+   ],
+   "human": "Farzan: cancel the IA Klaviyo plan (billing). Developer: merge IA's 2 SPF records.",
+   "area": "Cost saving, not in the sheet",
+   "status": "doing",
+   "priority": 1,
+   "pct": "—"
+  },
+  {
+   "id": "p5",
+   "t": "Take over: weekly TDO campaigns ($ & under, new arrivals)",
+   "what": "Send 2 to 3 TDO campaigns a week from our 2 saved skills.",
+   "why": "TDO sent only 2 campaigns in 17 days, and email brings only 0 to 12% of sales.",
+   "how": [
+    "I build each email as a draft from the skill.",
+    "Shweta checks the design.",
+    "I run the pre-send check (prices, links, name with no 'Draft').",
+    "Farzan says Yes for each send."
+   ],
+   "human": "Shweta: design. Farzan: Yes per send, and pick the send day.",
+   "area": "Campaigns",
+   "status": "todo",
+   "priority": 1,
+   "pct": 9
+  },
+  {
+   "id": "p6",
+   "t": "Take over: weekly check of live flows (links, sold-out dresses)",
+   "what": "Fix the broken GRADUATION link, the sold-out dresses and the old social links in live flow emails.",
+   "why": "People click a dead link or a dress they can't buy, and we lose the sale.",
+   "how": [
+    "I fix the broken link in browse email 4.",
+    "I swap fixed dresses for live product blocks.",
+    "I update the Instagram and TikTok links in 13 emails.",
+    "I check the unsubscribe link in the sunset emails."
+   ],
+   "human": "Farzan: Yes, since these are live emails.",
+   "area": "Supports every flow",
+   "status": "todo",
+   "priority": 2,
+   "pct": "Flows 40"
+  },
+  {
+   "id": "p7",
+   "t": "Big move: winback and price-drop flows",
+   "what": "Turn on the TDO Winback and Price Drop flows. Both are built and checked.",
+   "why": "They bring back old buyers and people who looked at a dress. This is money we don't get today.",
+   "how": [
+    "Both drafts were fixed and checked on Nov 20.",
+    "After Farzan's Yes, I switch them on.",
+    "I check the first sends after 1 week."
+   ],
+   "human": "Farzan: Yes to switch each one on.",
+   "area": "Flows › winback + browse",
+   "status": "todo",
+   "priority": 2,
+   "pct": 14
+  },
+  {
+   "id": "p8",
+   "t": "Big move: one welcome flow per store + find the sales drop",
+   "what": "Keep one welcome flow for each store and fix the ones that don't sell.",
+   "why": "TDO's welcome fell from $3,357 to $395. KOS's old welcome sent 522 emails and got 0 orders.",
+   "how": [
+    "I compare the 2 TDO welcome flows.",
+    "I check the KOS and WDO welcome flows and the KOS error flows.",
+    "I show here which one to keep.",
+    "Farzan says Yes to switch the extra ones off."
+   ],
+   "human": "Farzan: Yes to turn flows on or off.",
+   "area": "Flows › welcome",
+   "status": "todo",
+   "priority": 2,
+   "pct": 12
+  },
+  {
+   "id": "p9",
+   "t": "Take over: same link tags on every email",
+   "what": "Turn on Klaviyo link tags (utm_source=klaviyo) and check the attribution setting.",
+   "why": "Today Shopify credits email with only 1.5% of orders. Many email sales show up as Direct.",
+   "how": [
+    "I write the exact settings here.",
+    "After Farzan's Yes, I turn on link tags for TDO and IA.",
+    "I check one link in a test email."
+   ],
+   "human": "Farzan: Yes (Klaviyo account setting).",
+   "area": "Tracking, not in the sheet",
+   "status": "todo",
+   "priority": 2,
+   "pct": "—"
+  },
+  {
+   "id": "p10",
+   "t": "Take over: inbox health and the 30,000 profile cap",
+   "what": "Keep TDO Klaviyo under 30,000 profiles and turn on Smart Sending and SMS quiet hours.",
+   "why": "Going over the limit costs more each month. Too many emails per person sends us to spam.",
+   "how": [
+    "I check the profile count every Monday.",
+    "I fix the sunset flow so it keeps people who still open.",
+    "I list the flows with Smart Sending off."
+   ],
+   "human": "Farzan: Yes for setting changes and for removing profiles.",
+   "area": "New subscribers › list quality",
+   "status": "todo",
+   "priority": 2,
+   "pct": 3
+  },
+  {
+   "id": "p11",
+   "t": "Big move: stop double emails and old flows (done)",
+   "what": "Turn off the duplicate reminders and the old flows in TDO, UK, IA, WDO and KOS.",
+   "why": "Customers were getting the same email twice.",
+   "how": [
+    "Shweta and I did it on Nov 12 to 20.",
+    "I checked each fix live."
+   ],
+   "area": "Done",
+   "status": "done",
+   "priority": 3,
+   "pct": "—"
+  },
+  {
+   "id": "p12",
+   "t": "Big move: back-in-stock alerts",
+   "what": "Let shoppers sign up on a sold-out size and email them when it is back.",
+   "why": "People already want that dress. This is one of the highest-converting emails.",
+   "how": [
+    "I check which back-in-stock signup TDO has now.",
+    "I build the alert flow as a draft, off.",
+    "I test it with one size.",
+    "Farzan says Yes, then I switch it on."
+   ],
+   "human": "Farzan: Yes to switch it on. Developer: signup button if missing.",
+   "area": "Flows + New subscribers › back-in-stock",
+   "status": "todo",
+   "priority": 2,
+   "pct": 14
+  },
+  {
+   "id": "p13",
+   "t": "Big move: emails by occasion (wedding, mother of the bride, prom)",
+   "what": "Send emails built around one occasion, with dresses for it.",
+   "why": "Our buyers shop for an event. An email for their event sells better than a general sale.",
+   "how": [
+    "I pick the next 3 occasions from the season calendar.",
+    "I pick in-stock best sellers for each.",
+    "Shweta designs, I build the draft.",
+    "Farzan says Yes to send."
+   ],
+   "human": "Shweta: design. Farzan: Yes per send.",
+   "area": "Campaigns › by occasion",
+   "status": "todo",
+   "priority": 2,
+   "pct": 9
+  },
+  {
+   "id": "p14",
+   "t": "Big move: new and past buyers get different emails",
+   "what": "Split campaigns: people who never bought get a first-order reason, past buyers get new styles.",
+   "why": "One email for everyone is too general. Past buyers don't need a welcome offer.",
+   "how": [
+    "I build 2 segments in Klaviyo: never bought, bought before.",
+    "I show the sizes here.",
+    "The next campaign goes out in 2 versions."
+   ],
+   "human": "Farzan: Yes on any new discount for first orders.",
+   "area": "Campaigns › new vs past buyers",
+   "status": "todo",
+   "priority": 2,
+   "pct": 8
+  },
+  {
+   "id": "p15",
+   "t": "Big move: signup popup that matches the page + source tag",
+   "what": "Show a popup that fits the page (prom page = prom popup) and tag where each signup came from.",
+   "why": "More signups, and we learn which pages bring buyers.",
+   "how": [
+    "I check which popups run on each store today.",
+    "I draft 2 to 3 page-matched popups.",
+    "Each signup gets a source tag.",
+    "Farzan says Yes to publish."
+   ],
+   "human": "Farzan: Yes to publish (it's live on the site). Shweta: design.",
+   "area": "New subscribers › signup that matches the page",
+   "status": "todo",
+   "priority": 2,
+   "pct": 7
+  },
+  {
+   "id": "p16",
+   "t": "Take over: test that buyers stop getting cart reminders",
+   "what": "Check that someone who buys stops getting cart and checkout reminders.",
+   "why": "Reminders after a purchase annoy buyers and look broken.",
+   "how": [
+    "I place a test cart, then a test order.",
+    "I check the reminders stop.",
+    "I fix the flow filter if they don't."
+   ],
+   "human": "Farzan: Yes if a live flow needs changing.",
+   "area": "Flows › cart and checkout",
+   "status": "todo",
+   "priority": 2,
+   "pct": "in 14"
+  },
+  {
+   "id": "p17",
+   "t": "Big move: after-purchase review and photo email",
+   "what": "After delivery, ask buyers for a review or a photo in their dress.",
+   "why": "Reviews and real photos make the next shopper trust us.",
+   "how": [
+    "I check what TDO sends after an order today.",
+    "I draft one review email, off.",
+    "Shweta designs it.",
+    "Farzan says Yes to switch it on."
+   ],
+   "human": "Farzan: Yes to switch it on. Shweta: design.",
+   "area": "Flows › post-purchase",
+   "status": "todo",
+   "priority": 3,
+   "pct": 6
+  },
+  {
+   "id": "p18",
+   "t": "Big move: SMS for cart and back-in-stock, after a check",
+   "what": "Find out which stores send texts now, then plan texts only for cart and back-in-stock.",
+   "why": "Texts cost money and need a clear yes from the customer, so we start with the 2 that pay back most.",
+   "how": [
+    "I check Klaviyo SMS and Shopify Messaging for each store.",
+    "I write the plan with the cost per month.",
+    "No text goes out without Farzan's OK."
+   ],
+   "human": "Farzan: OK before any text is sent (costs money).",
+   "area": "SMS",
+   "status": "todo",
+   "priority": 3,
+   "pct": 15
+  }
+ ],
+ "audits": [
+  {
+   "id": "au1",
+   "name": "Live flow check",
+   "checks": "Every live flow email: links, sold-out dresses, prices",
+   "where": "TDO Klaviyo + Shopify Messaging, all stores",
+   "find": "Flow sales lost to broken links and sold-out dresses",
+   "needs": "Klaviyo + Shopify (have TDO/IA; KOS/WDO/UK via Farzan Chrome)",
+   "freq": "weekly",
+   "status": "active",
+   "lastRun": "2026-11-23",
+   "priority": 1
+  },
+  {
+   "id": "au2",
+   "name": "Pre-send campaign check",
+   "checks": "Prices, stock, links, audience, consent, name of every campaign before send",
+   "where": "All stores",
+   "find": "Wrong prices or dead links reaching customers",
+   "needs": "Klaviyo + Shopify (have)",
+   "freq": "Before each send",
+   "status": "active",
+   "priority": 1
+  },
+  {
+   "id": "au3",
+   "name": "Consent check",
+   "checks": "Who gets campaigns: only real subscribers",
+   "where": "TDO Klaviyo + Shopify, all stores",
+   "find": "Spam complaints and blocked sends from non-subscribers",
+   "needs": "Klaviyo + Shopify (have)",
+   "freq": "monthly",
+   "status": "active",
+   "priority": 1
+  },
+  {
+   "id": "au4",
+   "name": "Inbox health",
+   "checks": "Spam rate, bounces, SPF/DKIM/DMARC per domain",
+   "where": "All 5 domains",
+   "find": "Emails going to spam on one store",
+   "needs": "Domain DNS read-only (need)",
+   "freq": "weekly",
+   "status": "needs",
+   "priority": 1
+  },
+  {
+   "id": "au5",
+   "name": "TDO Klaviyo profile cap",
+   "checks": "Active profiles vs the 30,000 plan limit",
+   "where": "TDO Klaviyo",
+   "find": "A higher Klaviyo bill",
+   "needs": "Klaviyo (have)",
+   "freq": "weekly",
+   "status": "active",
+   "priority": 2,
+   "lastResult": [
+    "29,336 active profiles (Nov 7)"
+   ]
+  },
+  {
+   "id": "au6",
+   "name": "Double emails",
+   "checks": "Klaviyo and Shopify sending the same person the same email",
+   "where": "TDO + IA",
+   "find": "Annoyed buyers, more unsubscribes",
+   "needs": "Klaviyo + Shopify (have)",
+   "freq": "monthly",
+   "status": "active",
+   "priority": 2
+  },
+  {
+   "id": "au7",
+   "name": "Competitor email watch",
+   "checks": "Rivals' offers, send days, subject lines, flows",
+   "where": "Retail + wholesale competitors",
+   "find": "Offers or timing we are missing",
+   "needs": "Test inbox (need). First run uses a lot of credit: ask Farzan first",
+   "freq": "weekly",
+   "status": "needs",
+   "priority": 2
+  },
+  {
+   "id": "au8",
+   "name": "Signup popups",
+   "checks": "Each store's popup, offer and source tag",
+   "where": "All 5 stores",
+   "find": "Lost subscribers on high-traffic pages",
+   "needs": "Shopify (have)",
+   "freq": "monthly",
+   "status": "planned",
+   "priority": 2
+  },
+  {
+   "id": "au9",
+   "name": "Faire + FashionGo emails",
+   "checks": "Wholesale buyer emails and promos",
+   "where": "Faire (WDO, IA), FashionGo",
+   "find": "Wholesale reorders we never ask for",
+   "needs": "Faire + FashionGo users (need)",
+   "freq": "monthly",
+   "status": "needs",
+   "priority": 3
+  }
+ ],
+ "skills": [
+  {
+   "title": "New arrival email",
+   "summary": "Builds a new arrival email from the newest dresses, the way we agree it should look.",
+   "why": "Once we perfect it together, you just say the words below and it's made the same way every time.",
+   "ask": "Run New arrival email for TDO, send Sunday",
+   "steps": [
+    "Pull the newest in-stock dresses for that store (last 7–14 days, skip ≤3 left)",
+    "Clone the store's last approved template (never a new look)",
+    "Rows of 2 dresses, designer + bold price, trust bar, right store footer",
+    "Subscribers only, no 'DRAFT' in the name",
+    "Run the pre-send check (price, stock, link of every dress)",
+    "Save as draft, post the preview on the Email board for Shweta's Yes"
+   ],
+   "rules": [
+    "To agree with Shweta: how many dresses, send day/time, subject style",
+    "KOS New Arrivals (Nov 11) got 3% clicks but 0 orders, so it needs a stronger hook first"
+   ],
+   "stores": [
+    "TDO",
+    "UK",
+    "KOS",
+    "WDO",
+    "IA"
+   ],
+   "skillStatus": "draft",
+   "priority": 2
+  },
+  {
+   "title": "$ & under email",
+   "summary": "Builds the weekly '$39 & under' style email from a store's price collection.",
+   "why": "IA '$39 & Under' (Nov 9) made $5,418 from one send, our best result.",
+   "ask": "Run $ & under email for IA at $39, send Tuesday",
+   "steps": [
+    "Pick the store's price collection ($29 / $39), 8–12 in-stock dresses",
+    "Clone the store's last approved template",
+    "Editable offer banner, rows of 2 dresses, designer + bold price, 'Shop all' button, trust bar",
+    "IA: add sign-in banner + WhatsApp help",
+    "Subscribers only, Smart Sending on, no 'DRAFT' in the name",
+    "Run the pre-send check, save as draft, post preview for Shweta's Yes"
+   ],
+   "rules": [
+    "To agree: best price point per store, send day and time"
+   ],
+   "stores": [
+    "TDO",
+    "IA",
+    "WDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 1
+  },
+  {
+   "title": "Monday email report",
+   "summary": "Every Monday: flow and campaign sales per store vs last week, top 3 and bottom 3, one action each.",
+   "why": "One short weekly number check so problems (a flow with 0 sends, a week with no campaign) show up fast.",
+   "ask": "Run Monday email report",
+   "steps": [
+    "Read TDO (and IA until Nov 30) Klaviyo flows + campaigns, last 7 days",
+    "Read Shopify Messaging for KOS, WDO, IA, TDO, last 7 days",
+    "Compare with last week",
+    "Flag: live flow with 0 sends, flow sales down >30%, clicks <0.5%, no campaign sent",
+    "Post a short table + top 3 / bottom 3 on the Email board"
+   ],
+   "rules": [
+    "Read-only, changes nothing",
+    "Uses medium credit (many pages), so ask before each run"
+   ],
+   "stores": [
+    "TDO",
+    "KOS",
+    "WDO",
+    "IA"
+   ],
+   "skillStatus": "draft",
+   "priority": 2
+  },
+  {
+   "title": "IA $39 & Under email",
+   "summary": "Rebuilds Immediate Apparel's '$39 & Under' email: 8 in-stock dresses from the $39 collection, IA template, Engaged 180d audience, as a draft for Shweta's Yes.",
+   "why": "IA $39 & Under (Nov 9) is the best result per person on file. Kept separate from the general '$ & under' card.",
+   "ask": "Run the $39 & Under email",
+   "steps": [
+    "Pull in-stock dresses from immediateapparel.com/collections/39-and-under with live price and stock",
+    "Pick 8, rows of 2, matched backgrounds; prefer Adrianna Papell, Alex Evenings, London Times, Julia Jordan, Maggy London, SL Fashions; no KOS in the grid",
+    "Update the draft from the IA Master Template (drag-and-drop): designer-name menu, bold $39 banner, SHOP $39 DRESSES, trust banners, sign-in banner",
+    "Audience IA Engaged 180d, Smart Sending on, no 'DRAFT' in the name",
+    "Check every price, variant link, brand filter link, stock, desktop and mobile",
+    "Post the Klaviyo editor link for Shweta's Yes; schedule only after it"
+   ],
+   "rules": [
+    "IA trust banners say Fast Shipping, not Free Shipping",
+    "Every dress $39 or under and matching live Shopify; swap styles with 1–3 left",
+    "Never create discount codes",
+    "If IA Klaviyo is closed, build the same email in IA Shopify Messaging"
+   ],
+   "stores": [
+    "IA"
+   ],
+   "skillStatus": "draft",
+   "priority": 2
+  },
+  {
+   "title": "Klaviyo exception board",
+   "summary": "Weekly read-only check of TDO Klaviyo flows, campaigns, lists and SMS: flags exceptions by severity and rebuilds the 16-tab board sheet.",
+   "why": "Finds dead flows, high bounces and revenue drops before they cost sales.",
+   "ask": "Refresh the Klaviyo exception board",
+   "steps": [
+    "Load data (cache under 12 hours, or a fresh read-only pull)",
+    "Read flows, lists, segments, email and SMS campaigns",
+    "Performance for last 30 days, prior 30 days and last 7 days",
+    "Flag exceptions: core flow off or 0 sends = Critical; bounce over 2% = High (Critical if far over or on a core flow); abnormal spam, unsubscribe or SMS failures; revenue or list drops; consent gaps; sends to non-subscribers",
+    "Rebuild the 16 tabs on the board sheet, including What Changed",
+    "Post counts, top critical actions and the board link; offer fixes and wait for Shweta"
+   ],
+   "rules": [
+    "Read-only for Klaviyo; any fix needs Shweta's Yes and never happens in this run",
+    "Never invent numbers; show 'unavailable'",
+    "Revenue figures stay on the board sheet, not on this page"
+   ],
+   "stores": [
+    "TDO"
+   ],
+   "skillStatus": "draft",
+   "priority": 2
+  }
+ ]
+}
