@@ -193,12 +193,17 @@ jobs:
             PREVIOUS_COMMIT="$(git rev-parse HEAD)"
             echo "$PREVIOUS_COMMIT"
 
-            echo "Fetching latest code..."
-            git fetch origin
+            # Production is built from the repository this workflow lives in.
+            # The server checkout's own `origin` still points at the older
+            # repository, so fetching `origin` rebuilt that code and nothing
+            # pushed here ever went live. Fetch this repository by URL instead
+            # and leave the server's remotes untouched.
+            echo "Fetching latest code from ${{ github.repository }}..."
+            git fetch "https://github.com/${{ github.repository }}.git" main
 
             echo "Switching to main..."
             git checkout main
-            git reset --hard origin/main
+            git reset --hard FETCH_HEAD
 
             NEW_COMMIT="$(git rev-parse HEAD)"
 
