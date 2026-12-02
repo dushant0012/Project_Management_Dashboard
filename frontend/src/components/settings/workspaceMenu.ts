@@ -15,7 +15,7 @@ import { customPagePath, customPageSection, type CustomPageNavigationItem } from
 const GENERIC_TEMPLATE_PATHS = new Set(["/audit-template", "/master-template-1", "/task-template"]);
 const ADMIN_ONLY_PAGES = [
   { id: "admin-only:bot_management", group: "Bot Management", label: "Bot Management", icon: "Bot", description: "Manage the TDO bots" },
-  { id: "admin-only:ai_usages", group: "AI Limit", label: "AI Limit", icon: "BarChart3", description: "AI usage and cost tracking" },
+  { id: "admin-only:ai_usages", group: "AI Limit", label: "AI Usages", icon: "BarChart3", description: "AI usage and cost tracking" },
 ];
 
 export function settingsWorkspaceMenu(dashboards: DashboardMenuItem[], templates: readonly CustomPageNavigationItem[] = []) {

@@ -312,7 +312,7 @@ const PILL_BASE = "settings-chip settings-chip-filled";
 const ACCESS_GROUP_ORDER = ["Admin control panel", "AI Limit", "Bot Management", "Core", "Merchandising", "Generic Template", "Operations", "Dashboard", "Tool"];
 /* Admin-only pages the sidebar always lists; they have no grantable permission. */
 const ADMIN_ONLY_SIDEBAR_PAGES = [
-  { group: "AI Limit", label: "AI Limit", icon: "BarChart3", description: "AI usage and cost tracking" },
+  { group: "AI Limit", label: "AI Usages", icon: "BarChart3", description: "AI usage and cost tracking" },
   { group: "Bot Management", label: "Bot Management", icon: "Bot", description: "Manage the TDO bots" },
 ];
 const GENERIC_TEMPLATE_PATHS = new Set(["/audit-template", "/master-template-1", "/task-template"]);

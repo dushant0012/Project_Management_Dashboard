@@ -422,7 +422,7 @@ export default function Layout({ auth, children }: Props) {
       result.push({ section: "Generic Template", items: templates });
     }
     result.push({ section: "Bot Management", items: [{ to: "/bot-management", label: "Bot Management", icon: dashboardIcon("Bot"), enabled: true, admin_only: true }] });
-    result.push({ section: "AI Usages", items: [{ to: "/ai-usages", label: "AI Limit", icon: dashboardIcon("BarChart3"), enabled: true, admin_only: true }] });
+    result.push({ section: "AI Usages", items: [{ to: "/ai-usages", label: "AI Usages", icon: dashboardIcon("BarChart3"), enabled: true, admin_only: true }] });
     // Sections are alphabetical (owner, 25 Nov 2026).
     return result.sort((a, b) => a.section.localeCompare(b.section, undefined, { sensitivity: "base" }));
   }, [dashboards, ordersTabs, inventorySectionTabs, listingSectionTabs, templateSectionTabs, customersSupportSectionTabs, wholesaleSectionTabs, marketingSectionTabs, teamAutomationSectionTabs, adminSectionTabs, auth.user?.role, auth.canView]);

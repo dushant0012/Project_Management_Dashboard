@@ -122,7 +122,7 @@ export default function AIUsagesPage() {
   </div>;
  };
  return <div className="ai-workspace">
-  <FlyoutNavigation label="AI Limit" defaultPinned rail={open=>orderedTabs.map(t=>{const tone=railTone(`/ai-usages/${t.key}`),Icon=t.icon;return <button key={t.key} title={t.label} aria-label={t.label} onClick={()=>{go(t.key);open()}} className={`mb-1 flex h-10 w-full items-center justify-center rounded-md ${tone.pill} ${(view===t.key||(t.key==="accounts"&&accountsActive))?NAV_ROW_ACTIVE:NAV_ROW_IDLE}`}><Icon size={18} className={tone.icon}/></button>})}>
+  <FlyoutNavigation label="AI Usages" defaultPinned rail={open=>orderedTabs.map(t=>{const tone=railTone(`/ai-usages/${t.key}`),Icon=t.icon;return <button key={t.key} title={t.label} aria-label={t.label} onClick={()=>{go(t.key);open()}} className={`mb-1 flex h-10 w-full items-center justify-center rounded-md ${tone.pill} ${(view===t.key||(t.key==="accounts"&&accountsActive))?NAV_ROW_ACTIVE:NAV_ROW_IDLE}`}><Icon size={18} className={tone.icon}/></button>})}>
    <label className="mb-2 flex min-h-9 shrink-0 items-center gap-2 rounded-md border border-dark-border bg-dark-bg3/30 px-2.5 py-1.5 text-dark-text3">
     <Search size={12} className="shrink-0"/><input aria-label="Search AI Limit navigation" placeholder="Search..." value={navSearch} onChange={event=>setNavSearch(event.target.value)} className="min-w-0 w-full bg-transparent text-xs text-dark-text outline-none"/>
     {navSearch&&<button type="button" aria-label="Clear navigation search" onClick={()=>setNavSearch("")} className="shrink-0 rounded p-1 hover:bg-dark-bg3"><X size={12}/></button>}
