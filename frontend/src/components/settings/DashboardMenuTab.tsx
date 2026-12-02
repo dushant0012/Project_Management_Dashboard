@@ -21,11 +21,11 @@ const SECTION_TONES: Readonly<Record<string, "emerald" | "blue" | "violet" | "or
   "admin control panel": "violet",
   "generic template": "blue",
   "bot management": "violet",
-  "ai usages": "violet",
+  "ai limit": "violet",
 };
 
 /* Same order as the sidebar. */
-const GROUP_ORDER = ["Admin control panel", "AI Usages", "Bot Management", "Core", "Dashboard", "Ecommerce Management", "Generic Template", "Merchandising", "Operations", "Tool"];
+const GROUP_ORDER = ["Admin control panel", "AI Limit", "Bot Management", "Core", "Dashboard", "Ecommerce Management", "Generic Template", "Merchandising", "Operations", "Tool"];
 
 const ITEM_TONES = ["emerald", "blue", "violet", "orange", "rose", "amber"] as const;
 const WORKSPACE_TONES: Readonly<Record<string, typeof ITEM_TONES[number]>> = {

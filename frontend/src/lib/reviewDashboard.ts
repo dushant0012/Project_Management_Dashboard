@@ -11,7 +11,7 @@ const WORKSPACE_REVIEW_IDS: Record<string, string> = {
 export function resolveReviewDashboard(pathname: string, dashboards: readonly ReviewDashboard[]) {
   // These admin pages are registered directly by App rather than the dashboard menu.
   const adminPage = pathname === "/bot-management" ? { id: "bot_management", label: "Bot management" }
-    : pathname === "/ai-usages" || pathname.startsWith("/ai-usages/") ? { id: "ai_usages", label: "AI usages" } : null;
+    : pathname === "/ai-usages" || pathname.startsWith("/ai-usages/") ? { id: "ai_usages", label: "AI Limit" } : null;
   if (adminPage) return { ...adminPage, pathname };
   const keyAfter = (prefix: string) => pathname.startsWith(prefix)
     ? decodeURIComponent(pathname.slice(prefix.length)) : null;
