@@ -87,26 +87,26 @@ jobs:
 
             # Keep-alive connections and background sync threads survive SIGTERM,
             # and some of them are outside the service cgroup. `systemctl restart`
-            # then starts a process that cannot bind :8000, so /api/health stays
+            # then starts a process that cannot bind :8001, so /api/health stays
             # connection-refused for the whole health window.
             #
             # Stop the unit, kill whatever is still listening, and only then start.
             restart_backend() {
-              mkdir -p /etc/systemd/system/product-management.service.d
+              mkdir -p /etc/systemd/system/product-management-farzan.service.d
               printf '%s\n' \
                 '[Service]' \
                 'TimeoutStopSec=15' \
                 'KillMode=control-group' \
-                > /etc/systemd/system/product-management.service.d/stop-timeout.conf
+                > /etc/systemd/system/product-management-farzan.service.d/stop-timeout.conf
               systemctl daemon-reload
 
-              echo "Stopping product-management..."
-              systemctl stop product-management.service || true
+              echo "Stopping product-management-farzan..."
+              systemctl stop product-management-farzan.service || true
 
               local pids
-              pids="$(ss -lptn 'sport = :8000' 2>/dev/null | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true)"
+              pids="$(ss -lptn 'sport = :8001' 2>/dev/null | grep -oE 'pid=[0-9]+' | cut -d= -f2 | sort -u || true)"
               if [ -n "$pids" ]; then
-                echo "Killing processes still listening on port 8000: $pids"
+                echo "Killing processes still listening on port 8001: $pids"
                 kill -TERM $pids 2>/dev/null || true
                 sleep 2
                 kill -KILL $pids 2>/dev/null || true
@@ -121,7 +121,7 @@ jobs:
                 pid="${pid#/proc/}"
                 cwd="$(readlink "/proc/$pid/cwd" 2>/dev/null || true)"
                 case "$cwd" in
-                  /root/Product_Management/backend|/root/Product_Management/backend/*) ;;
+                  /root/Product_Management_Farzan/backend|/root/Product_Management_Farzan/backend/*) ;;
                   *) continue ;;
                 esac
                 comm="$(cat "/proc/$pid/comm" 2>/dev/null || true)"
@@ -135,55 +135,55 @@ jobs:
 
               local i
               for i in 1 2 3 4 5 6 7 8 9 10; do
-                if ! ss -lptn 'sport = :8000' 2>/dev/null | grep -q ':8000'; then
-                  echo "Port 8000 is free"
+                if ! ss -lptn 'sport = :8001' 2>/dev/null | grep -q ':8001'; then
+                  echo "Port 8001 is free"
                   break
                 fi
                 if [ "$i" -eq 10 ]; then
-                  echo "Port 8000 is still in use:"
-                  ss -lptn 'sport = :8000' || true
+                  echo "Port 8001 is still in use:"
+                  ss -lptn 'sport = :8001' || true
                   return 1
                 fi
                 sleep 1
               done
 
-              systemctl reset-failed product-management.service || true
-              systemctl start product-management.service
+              systemctl reset-failed product-management-farzan.service || true
+              systemctl start product-management-farzan.service
             }
 
-            # Uvicorn binds :8000 only after the app's startup function finishes.
+            # Uvicorn binds :8001 only after the app's startup function finishes.
             # Until then curl gets connection refused even though systemd already
             # reports the service active. A cold start on this VPS can take
             # longer than a minute.
             wait_for_backend() {
               local attempt latest state
               for attempt in $(seq 1 60); do
-                if curl --fail --silent --max-time 3 http://127.0.0.1:8000/api/health > /dev/null; then
+                if curl --fail --silent --max-time 3 http://127.0.0.1:8001/api/health > /dev/null; then
                   echo "Backend HTTP check passed!"
                   return 0
                 fi
 
-                state="$(systemctl is-active product-management.service 2>/dev/null || true)"
+                state="$(systemctl is-active product-management-farzan.service 2>/dev/null || true)"
                 if [ "$state" != "active" ] && [ "$state" != "activating" ]; then
-                  echo "product-management is $state before it opened port 8000."
-                  systemctl status product-management.service --no-pager || true
-                  journalctl -u product-management.service -n 80 --no-pager || true
+                  echo "product-management-farzan is $state before it opened port 8001."
+                  systemctl status product-management-farzan.service --no-pager || true
+                  journalctl -u product-management-farzan.service -n 80 --no-pager || true
                   return 1
                 fi
 
-                latest="$(journalctl -u product-management.service -n 1 --no-pager -o cat 2>/dev/null || true)"
+                latest="$(journalctl -u product-management-farzan.service -n 1 --no-pager -o cat 2>/dev/null || true)"
                 echo "Backend still starting (${attempt}/60). ${latest}"
                 sleep 5
               done
 
-              echo "Backend never accepted connections on port 8000."
-              systemctl status product-management.service --no-pager || true
-              journalctl -u product-management.service -n 80 --no-pager || true
-              ss -lptn 'sport = :8000' || true
+              echo "Backend never accepted connections on port 8001."
+              systemctl status product-management-farzan.service --no-pager || true
+              journalctl -u product-management-farzan.service -n 80 --no-pager || true
+              ss -lptn 'sport = :8001' || true
               return 1
             }
 
-            cd /root/Product_Management
+            cd /root/Product_Management_Farzan
 
             echo "========================================"
             echo "Starting production deployment"
@@ -271,7 +271,7 @@ jobs:
               echo "$PREVIOUS_COMMIT"
               echo "========================================"
 
-              cd /root/Product_Management
+              cd /root/Product_Management_Farzan
 
               git reset --hard "$PREVIOUS_COMMIT"
 
