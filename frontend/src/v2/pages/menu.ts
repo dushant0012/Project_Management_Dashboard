@@ -29,5 +29,7 @@ export const V2_MENU: V2MenuItem[] = [
   { slug: "customer-service", title: "Customer Service", tabs: TEMPLATE_TABS },
   { slug: "seo", title: "SEO", tabs: TEMPLATE_TABS },
   { slug: "email-marketing", title: "Email Marketing", tabs: TEMPLATE_TABS },
+  { slug: "ads", title: "Ads", tabs: TEMPLATE_TABS },
+  { slug: "dev", title: "Dev", tabs: TEMPLATE_TABS },
   { slug: "access", title: "Access & Safety", tabs: [], adminOnly: true },
 ];

@@ -15,6 +15,8 @@ import { TaskTemplate } from "../templates/task/TaskTemplate";
 import { wholesale } from "./wholesale";
 import { bookkeepingConfig } from "./bookkeeping";
 import { sales } from "./sales";
+import { ads } from "./ads";
+import { devAudit } from "./devAudit";
 
 // Pages with their own screen load only when opened.
 const PickDeskBoard = lazy(() => import("../pick-desk/PickDeskBoard").then((m) => ({ default: m.PickDeskBoard })));
@@ -47,5 +49,7 @@ export const V2_PAGES: V2PageEntry[] = [
   { slug: "customer-service", title: "Customer Service", section: "customer_service", render: (canEdit) => <AuditTemplate config={customerService} canEdit={canEdit} /> },
   { slug: "seo", title: "SEO", section: "seo", render: (canEdit) => <AuditTemplate config={seo} canEdit={canEdit} /> },
   { slug: "email-marketing", title: "Email Marketing", section: "email", render: (canEdit) => <AuditTemplate config={emailMarketing} canEdit={canEdit} /> },
+  { slug: "ads", title: "Ads", section: "ads", render: (canEdit) => <AuditTemplate config={ads} canEdit={canEdit} /> },
+  { slug: "dev", title: "Dev", section: "task_management", render: (canEdit) => <AuditTemplate config={devAudit} canEdit={canEdit} /> },
   { slug: "access", title: "Access & Safety", section: "admin", render: () => <AccessPage /> },
 ];
