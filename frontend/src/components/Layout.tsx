@@ -1398,7 +1398,7 @@ export default function Layout({ auth, children }: Props) {
         {/* Nav sections */}
         <div className={`flex-1 ${sidebarCollapsed ? "px-1.5" : "px-2"}`}>
           {/* Rebuilt pages (docs/rebuild/PLAN.md) — shown until they replace the old ones. */}
-          {v2Access.menu.length > 0 && (
+          {(v2Access.menu.length > 0 || dashboards.some(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView))) && (
             <div className="rounded-lg">
               {!sidebarCollapsed && (
                 <div className="mt-4 mb-1 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
@@ -1406,10 +1406,13 @@ export default function Layout({ auth, children }: Props) {
                   <span>New dashboard</span>
                 </div>
               )}
-              {v2Access.menu.map(p => (
+              {[
+                ...dashboards.filter(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView)).map(item => ({ slug: item.id, title: item.label, to: item.path })),
+                ...v2Access.menu.map(p => ({ ...p, to: `/v2/${p.slug}` })),
+              ].map(p => (
                 <NavLink
                   key={p.slug}
-                  to={`/v2/${p.slug}`}
+                  to={p.to}
                   title={p.title}
                   className={({ isActive }) => sidebarCollapsed
                     ? `group relative my-1 flex items-center justify-center rounded-md p-2.5 text-xs ${isActive ? NAV_RAIL_ACTIVE : NAV_ROW_IDLE}`
@@ -1594,6 +1597,7 @@ export default function Layout({ auth, children }: Props) {
               .map(id => navItemById.get(id))
               .filter((i): i is NavItem =>
                 !!i &&
+                i.to !== "/master-template-v2" &&
                 !pinnedSidebarItems.includes(i.to)
               );
 
