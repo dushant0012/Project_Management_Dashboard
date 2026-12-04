@@ -247,3 +247,11 @@ backend/sheets_token*.json
 # ── Server data copies that must not live in git ──
 backend/uploads.before-persistent-*/
 backend/backups/
+
+# ── Repo hygiene: working data and vendored projects stay out of git ──
+/*.xlsx
+/*.csv
+/output/
+/stylehub-canva-bridge/
+/dump.rdb
+/response.json

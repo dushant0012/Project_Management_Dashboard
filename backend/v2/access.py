@@ -23,6 +23,8 @@ from database import get_db, get_user_db
 
 LEVELS = ("view", "edit")
 MONEY_PAGES = ("bookkeeping", "sales")
+# Pages only one person may see, admins included. Granting them to anyone else is refused.
+OWNER_ONLY_PAGES = {"bookkeeping": "felyasof@thedressoutlet.com"}
 _ready = False
 _grants_cache: dict[int, tuple[float, dict[str, dict[str, Any]]]] = {}
 _failed: dict[str, list[float]] = {}
@@ -75,7 +77,19 @@ def grants_for(user_id: int) -> dict[str, dict[str, Any]]:
     return out
 
 
+def owner_blocked(user: dict, page: str) -> bool:
+    """True when the page belongs to one named person and this isn't them. Beats admin."""
+    owner = OWNER_ONLY_PAGES.get(page)
+    return bool(owner) and str(user.get("email") or "").strip().lower() != owner
+
+
+def blocked_pages(user: dict) -> list[str]:
+    return [p for p in OWNER_ONLY_PAGES if owner_blocked(user, p)]
+
+
 def may(user: dict, page: str, need_edit: bool = False) -> bool:
+    if owner_blocked(user, page):
+        return False
     if user.get("role") == "admin":
         return True
     g = grants_for(int(user["id"])).get(page)
@@ -95,7 +109,7 @@ def set_grants(user_id: int, grants: dict[str, Any], by: dict) -> None:
     with get_db(write=True) as conn:
         for page, g in grants.items():
             level = (g or {}).get("level")
-            if level not in LEVELS:
+            if level not in LEVELS or page in OWNER_ONLY_PAGES:
                 conn.execute("DELETE FROM v2_access WHERE user_id = ? AND page = ?", (user_id, page))
                 continue
             tabs = json.dumps([str(t)[:60] for t in (g.get("hidden_tabs") or [])][:30])

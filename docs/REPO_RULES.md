@@ -7,7 +7,7 @@ Keep the repo small so four people can work in it without stepping on each other
 **Does not belong here:**
 - Secrets of any kind: `.env`, service-account files, OAuth client files, tokens, private keys. They live only on the server. If one is ever committed, rotate it, do not just delete it.
 - Databases and their backups (`*.db`, `backend/backups/`) and server upload copies (`backend/uploads.*`).
-- Working spreadsheets and exports (`*.xlsx`, `*.csv`, one-off `*_export.py` / `redo.py` style scripts). Put reusable scripts in `backend/scripts/`; keep data in Google Sheets or on the server. (Some already in the repo are still waiting to be removed.)
+- Working spreadsheets and exports (`*.xlsx`, `*.csv`, one-off `*_export.py` / `redo.py` style scripts). Put reusable scripts in `backend/scripts/`; keep data in Google Sheets or on the server. One-off scripts that are kept live in `scripts/adhoc/`.
 - Vendored third-party projects (for example `stylehub-canva-bridge`). Give them their own repo.
 
 **Workflow**
