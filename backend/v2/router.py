@@ -29,6 +29,7 @@ from auth import get_current_user, require_section
 from database import get_db
 from v2 import access, store
 from v2.contract import Source
+from v2.master_template import MasterLook
 from v2.sources import SOURCES
 
 router = APIRouter(prefix="/api/v2", tags=["v2"])
@@ -215,6 +216,17 @@ async def put_row_meta(page: str, row: str, change: dict[str, Any] = Body(...), 
     return store.update_meta(page, row, change, user)
 
 
+# V2 Master settings never write to the legacy Master Template preferences.
+@router.get("/master-template/look")
+async def get_master_look(user: dict = Depends(get_current_user)):
+    return store.get_workspace("master-template-v2:look", None)
+
+
+@router.put("/master-template/look")
+async def put_master_look(data: MasterLook, user: dict = Depends(require_section("products", need_edit=True))):
+    return store.save_workspace("master-template-v2:look", data.settings(), by=user.get("name") or user.get("email") or "")
+
+
 # The page's look lives beside its workspace, under its own key.
 @router.get("/pages/{page}/look")
 async def get_look(page: str, user: dict = Depends(get_current_user)):
@@ -355,7 +367,7 @@ async def get_me(user: dict = Depends(get_current_user)):
     """What this person may open. Admins get everything."""
     admin = user.get("role") == "admin"
     return {"id": user["id"], "name": user.get("name") or "", "role": user.get("role") or "employee", "admin": admin,
-            "pages": {} if admin else access.grants_for(int(user["id"]))}
+            "pages": {} if admin else access.grants_for(int(user["id"])), "blocked": access.blocked_pages(user)}
 
 
 @router.get("/access")

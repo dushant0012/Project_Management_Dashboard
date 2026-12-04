@@ -11,7 +11,7 @@ import {
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ChevronRight, ExternalLink, X } from "lucide-react";
 import { createPortal } from "react-dom";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { FieldDef, FieldValue, PageLook, TreeRow } from "../types";
 import { colorPill, headerStyleFor } from "./look";
 import { Delta } from "./Delta";
@@ -49,6 +49,7 @@ interface Props {
   onSortingChange?: (s: SortingState) => void;
   /** Names, colours, column order and density the team chose in Customize. */
   look?: PageLook;
+  pinnedColumns?: string[];
   /** Called with the rows in the order they are shown (for the pop-up's previous/next). */
   onOrderChange?: (rows: TreeRow[]) => void;
   empty?: ReactNode;
@@ -80,7 +81,7 @@ function Cell({ field, value, colors }: { field: FieldDef; value: FieldValue; co
 }
 
 /** The one table every v2 template uses. */
-export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name", columnVisibility, totals, initialSort = [], activeRowId, onRowClick, expandAll, onOrderChange, showChange, look, sorting: serverSorting, onSortingChange, editable, renderers, empty }: Props) {
+export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name", columnVisibility, totals, initialSort = [], activeRowId, onRowClick, expandAll, onOrderChange, showChange, look, sorting: serverSorting, onSortingChange, editable, renderers, empty, pinnedColumns }: Props) {
   const [sorting, setSorting] = useState<SortingState>(initialSort);
   const [zoom, setZoom] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<ExpandedState>({});
@@ -181,8 +182,18 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
   const columnOrder = useMemo(() => {
     const ids = columns.map((c) => c.id as string);
     const chosen = (look?.order ?? []).filter((id) => ids.includes(id) && id !== "name");
-    return ["name", ...chosen, ...ids.filter((id) => id !== "name" && !chosen.includes(id))];
-  }, [columns, look?.order]);
+    const base = ["name", ...chosen, ...ids.filter((id) => id !== "name" && !chosen.includes(id))];
+    const pins = (pinnedColumns ?? ["name"]).filter(id => ids.includes(id));
+    return [...pins, ...base.filter(id => !pins.includes(id))];
+  }, [columns, look?.order, pinnedColumns]);
+  const visiblePins = (pinnedColumns ?? ["name"]).filter(id => columnOrder.includes(id) && columnVisibility[id] !== false).slice(0, 2);
+  const pinStyle = (id: string) => {
+    const at = visiblePins.indexOf(id);
+    if (at < 0) return undefined;
+    const width = id === "name" ? 260 : 180;
+    const left = visiblePins.slice(0, at).reduce((sum, key) => sum + (key === "name" ? 260 : 180), 0);
+    return { position: "sticky" as const, left, width, minWidth: width, maxWidth: width, zIndex: 2 };
+  };
   const cellY = look?.rowHeight === "compact" ? "py-1" : look?.rowHeight === "roomy" ? "py-3.5" : "py-2";
 
   const table = useReactTable({
@@ -233,13 +244,14 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
                 return (
                   <th
                     key={h.id}
+                      data-v2-pinned={visiblePins.includes(h.column.id) || undefined}
                     title={field?.description || undefined}
-                    style={headerStyleFor(colLook?.color, look?.headerStyle)}
+                    style={{ ...headerStyleFor(colLook?.color, look?.headerStyle), ...pinStyle(h.column.id), zIndex: visiblePins.includes(h.column.id) ? 20 : 10 }}
                     className={`sticky top-0 z-10 whitespace-nowrap border-b border-dark-border bg-dark-bg2 px-3 py-2.5 text-[11px] font-semibold tracking-wide text-dark-text3 ${look?.headerCase === "normal" ? "" : "uppercase"} ${
                       right ? "text-right" : "text-left"
-                    } ${i === 0 ? "left-0 z-20 min-w-[260px]" : ""}`}
+                    } ${h.column.id === "name" ? "min-w-[260px]" : ""}`}
                   >
-                    {h.column.getCanSort() ? (
+                    <span className="v2-header-pill" style={colLook?.color ? { "--ml-header": colLook.color } as CSSProperties : undefined}>{h.column.getCanSort() ? (
                       <button type="button" onClick={h.column.getToggleSortingHandler()} className={`inline-flex items-center gap-1 hover:text-dark-text ${sorted ? "text-dark-text" : ""}`}>
                         {flexRender(h.column.columnDef.header, h.getContext())}
                         {sorted === "asc" && <ArrowUp size={12} />}
@@ -247,7 +259,7 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
                       </button>
                     ) : (
                       flexRender(h.column.columnDef.header, h.getContext())
-                    )}
+                    )}</span>
                   </th>
                 );
               })}
@@ -267,6 +279,7 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
             return (
               <tr
                 key={row.id}
+                data-v2-active={active || undefined}
                 onClick={() => onRowClick?.(row.original)}
                 className={`group cursor-pointer ${active ? "bg-dark-accent/10" : row.depth > 0 ? "bg-dark-bg/40 hover:bg-dark-bg3/70" : "hover:bg-dark-bg3/70"}`}
               >
@@ -276,8 +289,10 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
                   return (
                     <td
                       key={cell.id}
+                      data-v2-pinned={visiblePins.includes(cell.column.id) || undefined}
+                      style={pinStyle(cell.column.id)}
                       className={`border-b border-dark-border/70 px-3 ${cellY} text-dark-text2 ${right ? "text-right tabular-nums" : ""} ${
-                        i === 0 ? `sticky left-0 z-[1] max-w-[340px] ${active ? "bg-dark-accent/10" : "bg-dark-bg2 group-hover:bg-dark-bg3"}` : "whitespace-nowrap"
+                        visiblePins.includes(cell.column.id) ? `sticky z-[1] overflow-hidden ${active ? "bg-dark-accent/10" : "bg-dark-bg2 group-hover:bg-dark-bg3"}` : "whitespace-nowrap"
                       }`}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -296,9 +311,10 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
                 return (
                   <td
                     key={col.id}
+                    style={pinStyle(col.id)}
                     className={`sticky bottom-0 border-t border-dark-border bg-dark-bg3 px-3 py-2.5 text-[13px] font-semibold text-dark-text ${
                       field && isNumeric(field.type) ? "text-right tabular-nums" : ""
-                    } ${i === 0 ? "left-0 z-20" : "z-10"}`}
+                    } ${visiblePins.includes(col.id) ? "z-20" : "z-10"}`}
                   >
                     {i === 0 ? "Total" : field && totals[field.key] !== undefined ? formatValue(field.type, totals[field.key]) : ""}
                   </td>

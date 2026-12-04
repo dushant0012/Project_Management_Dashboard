@@ -466,7 +466,25 @@ export type MasterDesignProps = {
 
 const SUBJECT = "Master pages";
 
-function MasterCustomize({ live, updatedAt, pins, onClose }: { live: MasterLook; updatedAt?: string; pins?: MasterPins; onClose: () => void }) {
+export type MasterCustomizeAdapter = {
+  title: string;
+  subject: string;
+  linkedCount: number;
+  onPublish: (look: MasterLook) => Promise<unknown>;
+  onDraft: (look: MasterLook | null) => void;
+  popupTabs: { id: string; label: string; desc: string }[];
+};
+
+export function MasterCustomize({ live, updatedAt, pins, onClose, adapter }: { live: MasterLook; updatedAt?: string; pins?: MasterPins; onClose: () => void; adapter?: MasterCustomizeAdapter }) {
+  const SUBJECT = adapter?.subject ?? "Master pages";
+  const templateTitle = adapter?.title ?? "Master Template";
+  const onDraft = adapter?.onDraft ?? setMasterDraft;
+  const popupDefinitions = adapter?.popupTabs ?? MASTER_POPUP_TABS;
+  const popupTabLabel = (id: string) => popupDefinitions.find(item => item.id === id)?.label ?? id;
+  const masterPopupTabs = (saved: MasterPopupTab[] = []): MasterPopupTab[] => {
+    const known = saved.filter(tab => popupDefinitions.some(item => item.id === tab.id));
+    return [...known, ...popupDefinitions.filter(item => !known.some(tab => tab.id === item.id)).map(item => ({ id: item.id, place: "tab" as const, hidden: false }))];
+  };
   // Pinned columns belong to the open table; the section shows only where the table can pin.
   const sections = SECTIONS.filter(item => item.key !== "pins" || pins);
   const [draft, setDraft] = useState<MasterLook>(live);
@@ -481,8 +499,8 @@ function MasterCustomize({ live, updatedAt, pins, onClose }: { live: MasterLook;
   // The preview draws the draft's fonts even on a page the look is switched off for.
   useEffect(() => loadGoogleFonts([draft.fontFamily, draft.headerFont, live.fontFamily, live.headerFont].filter((name): name is string => Boolean(name))), [draft.fontFamily, draft.headerFont, live.fontFamily, live.headerFont]);
   // The Master page behind shows the draft as it changes (the saved look while Compare is held).
-  useEffect(() => { setMasterDraft(comparing ? null : draft); }, [draft, comparing]);
-  useEffect(() => () => setMasterDraft(null), []);
+  useEffect(() => { onDraft(comparing ? live : draft); }, [draft, comparing, live, onDraft]);
+  useEffect(() => () => onDraft(null), [onDraft]);
 
   const changes = describeChanges(live, draft);
   const dirty = designKey(live) !== designKey(draft);
@@ -495,7 +513,7 @@ function MasterCustomize({ live, updatedAt, pins, onClose }: { live: MasterLook;
   const close = () => (step === "discard" ? setStep("edit") : dirty ? setStep("discard") : onClose());
   const publish = async () => {
     setBusy(true); setError("");
-    try { await saveMasterShared("master.look", draft); onClose(); }
+    try { await (adapter ? adapter.onPublish(draft) : saveMasterShared("master.look", draft)); onClose(); }
     catch (reason) { setError(reason instanceof Error ? reason.message : "Couldn't publish. Please try again."); setStep("edit"); }
     finally { setBusy(false); }
   };
@@ -519,7 +537,7 @@ function MasterCustomize({ live, updatedAt, pins, onClose }: { live: MasterLook;
   const current = sections.find(item => item.key === section) || sections[0];
   const choice = (key: ChoiceKey) => <Segmented label={CHOICES[key].label} value={(draft[key] as string | undefined) ?? CHOICES[key].fallback} options={CHOICES[key].options} onChange={value => set({ [key]: value } as Partial<MasterLook>)} />;
   const toggle = (key: keyof typeof SWITCHES) => <Toggle label={SWITCHES[key]} checked={Boolean(draft[key])} onChange={value => set({ [key]: value })} />;
-  const linkedCount = MASTER_LINKED_PAGES.length - (draft.excludedPages?.length || 0);
+  const linkedCount = (adapter?.linkedCount ?? MASTER_LINKED_PAGES.length) - (draft.excludedPages?.length || 0);
   const shown = comparing ? live : draft;
 
   // Closing with unpublished changes asks first, in a banner across the top of the pop-up (not in the footer, where it was easy to miss).
@@ -552,11 +570,11 @@ function MasterCustomize({ live, updatedAt, pins, onClose }: { live: MasterLook;
     </>}
   </div>;
 
-  return <WorkPopup ariaLabel="Customize Master Template" onClose={close} sizeStorageKey="tdo.master_template.customizeSize.v1"
-    review={{ kind: "customize", label: "Customize" }} tabs={[]} activeTab={section} onTab={key => open(key as Section)} tabsHidden
-    crumbs={<><span>Master Template</span><span aria-hidden>›</span><span>Customize</span></>}
+  return <WorkPopup ariaLabel={`Customize ${templateTitle}`} onClose={close} sizeStorageKey={adapter ? "tdo.master_template_v2.customizeSize.v1" : "tdo.master_template.customizeSize.v1"}
+    review={{ kind: adapter ? "customize-v2" : "customize", label: "Customize" }} tabs={[]} activeTab={section} onTab={key => open(key as Section)} tabsHidden
+    crumbs={<><span>{templateTitle}</span><span aria-hidden>›</span><span>Customize</span></>}
     kind={<span className="tm-pillbtn"><Paintbrush size={13} aria-hidden />Design</span>}
-    title={<h2 className="tm-ttl">Customize Master Template</h2>}
+    title={<h2 className="tm-ttl">Customize {templateTitle}</h2>}
     footer={footer}>
     <div className="td-frame">
       {discardBanner}
@@ -705,7 +723,7 @@ function MasterCustomize({ live, updatedAt, pins, onClose }: { live: MasterLook;
                           </div>
                         </li>
                         {tabs.map((tab, index) => {
-                          const info = MASTER_POPUP_TABS.find(item => item.id === tab.id);
+                          const info = popupDefinitions.find(item => item.id === tab.id);
                           if (!info) return null;
                           return <li key={tab.id} className={`td-tab${tab.hidden ? " off" : ""}`}>
                             {/* The same row as Task Template's: name and buttons on one line, the Place choice under it. */}

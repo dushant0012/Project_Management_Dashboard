@@ -3144,7 +3144,7 @@ export default function SettingsPage({ auth }: Props) {
           };
           for (const item of accessMenu) {
             const generic = GENERIC_TEMPLATE_PATHS.has(pathById.get(item.dashboardId || "") || "");
-            const group = generic ? "Generic Template" : (item.group || "Other");
+            const group = pathById.get(item.dashboardId || "") === "/master-template-v2" ? "New dashboard" : generic ? "Generic Template" : (item.group || "Other");
             const pages: AccessPage[] = [];
             // Sub-folders (Tool Tab, Reference data) keep their name, like the sidebar.
             const collect = (list: SettingsMenuItem[], folder?: string) => list.forEach(child =>

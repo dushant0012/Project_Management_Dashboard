@@ -35,6 +35,14 @@ export const v2Api = createApi({
       query: (page) => `pages/${page}/workspace`,
       providesTags: (_r, _e, page) => [{ type: "Workspace", id: page }],
     }),
+    getMasterLook: build.query<PageLook, void>({
+      query: () => "master-template/look",
+      providesTags: [{ type: "Look", id: "master-template-v2" }],
+    }),
+    saveMasterLook: build.mutation<PageLook, PageLook>({
+      query: (data) => ({ url: "master-template/look", method: "PUT", body: data }),
+      invalidatesTags: [{ type: "Look", id: "master-template-v2" }],
+    }),
     getLook: build.query<PageLook, string>({
       query: (page) => `pages/${page}/look`,
       providesTags: (_r, _e, page) => [{ type: "Look", id: page }],
@@ -133,7 +141,7 @@ export const v2Api = createApi({
   }),
 });
 
-export const { useSyncPageMutation, useLazyGetSyncStatusQuery, useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
+export const { useSyncPageMutation, useLazyGetSyncStatusQuery, useGetMasterLookQuery, useSaveMasterLookMutation, useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
 
 export interface WorkEntry {
   id: number;
@@ -156,7 +164,7 @@ export interface WorkDone {
 };
 
 export interface Grant { level: "view" | "edit"; hidden_tabs: string[] }
-export interface V2Me { id: number; name: string; role: string; admin: boolean; pages: Record<string, Grant> }
+export interface V2Me { id: number; name: string; role: string; admin: boolean; pages: Record<string, Grant>; blocked?: string[] }
 export interface AccessUser { id: number; name: string; email: string; role: string; active: boolean; last_seen: string; created_at: string; must_change_password: boolean; grants: Record<string, Grant> }
 export interface SafetyCheck { key: string; tone: "bad" | "warn" | "good"; title: string; text: string; fix: string; who: { id: number; name: string }[]; action: string }
 export interface AccessData {

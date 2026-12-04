@@ -1,0 +1,24 @@
+# Example systemd unit for the background worker. COPY it to the server and edit the paths and user
+# to match your existing product-management-farzan.service. It is not installed by deploy.yml.
+#
+#   sudo cp product-management-worker.service.example /etc/systemd/system/product-management-worker.service
+#   sudo systemctl daemon-reload
+#   (see docs/BACKGROUND_WORKER.md for the order to switch things on)
+[Unit]
+Description=TDO OS background worker (scheduled syncs, no web pages)
+After=network.target
+
+[Service]
+# Same user, folder and environment file as the web service.
+User=CHANGE_ME
+WorkingDirectory=/CHANGE/ME/backend
+EnvironmentFile=-/CHANGE/ME/backend/.env
+Environment=BACKGROUND_JOBS=worker
+ExecStart=/CHANGE/ME/backend/venv/bin/python worker.py
+Restart=on-failure
+RestartSec=10
+# Give running syncs time to stop cleanly.
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target
