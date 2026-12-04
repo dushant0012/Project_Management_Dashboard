@@ -52,10 +52,10 @@ def _seed() -> dict[str, Any]:
     return {
         "dashboards": [
             _d("seo", "SEO", FARZAN, "seo", "Every audit on the page, with real numbers."),
-            _d("ads", "Ads", FARZAN, "", "All live campaigns."),
+            _d("ads", "Ads", FARZAN, "ads", "All live campaigns."),
             _d("social", "Social", FARZAN, "", "On the sheet with nothing written beside it."),
             _d("email", "Email", FARZAN, "email-marketing", "All live campaigns from every store. No store or campaign left out."),
-            _d("dev", "Dev", FARZAN, "", "All developer audits."),
+            _d("dev", "Dev", FARZAN, "dev", "All developer audits."),
             _d("product", "Product", FARZAN, "products", "All of it."),
             _d("cs", "Customer Service", FARZAN, "customer-service", "All numbers, Freshdesk for one, plus what is on Frank's sheet. Say which numbers came in."),
             _d("listings", "Listings", FARZAN, "", "All numbers from Frank's sheet and videos. Say which numbers came in."),
@@ -75,8 +75,16 @@ def _seed() -> dict[str, Any]:
     }
 
 
+# Lines saved before their page existed still have no page; point them at it.
+_BUILT_SINCE = {"ads": "ads", "dev": "dev"}
+
+
 def _data() -> dict[str, Any]:
-    return store.get_workspace(KEY, _seed())
+    data = store.get_workspace(KEY, _seed())
+    for d in data.get("dashboards", []):
+        if not d.get("page") and d["id"] in _BUILT_SINCE:
+            d["page"] = _BUILT_SINCE[d["id"]]
+    return data
 
 
 def _save(data: dict[str, Any], user: dict | None) -> None:
@@ -132,12 +140,13 @@ def _read(page: str, user: dict | None) -> tuple[str, int | None, str]:
     meta = out.get("meta") or {}
     n = int(meta.get("total") or len(out.get("rows") or []))
     sample_note = str(meta.get("sample_note") or "")
-    is_sample = meta.get("is_sample", bool(sample_note))
+    # A page with a sample switch always carries the note; only "sample" says the switch is on.
+    is_sample = bool(meta.get("sample")) if meta.get("supports_sample") else meta.get("is_sample", bool(sample_note))
     if is_sample:
         return "sample", n, sample_note or "Some of its numbers are made up."
     if not n:
-        return "empty", 0, "The page has no records on this computer."
-    return "live", n, ""
+        return "empty", 0, str(meta.get("notice") or "The page has no records on this computer.")
+    return "live", n, str(meta.get("notice") or "")  # e.g. Ads showing its last good read
 
 
 FIELDS = [
@@ -214,6 +223,7 @@ def _self_check() -> None:
     assert _state({"page": ""}, None)[0] == "not_built"
     assert _state({"page": "tasks"}, None)[0] == "tool"
     assert _state({"page": "never-read"}, None)[0] == "reading"
+    assert all(d["page"] for d in _data()["dashboards"] if d["id"] in _BUILT_SINCE)
     print("ok")
 
 

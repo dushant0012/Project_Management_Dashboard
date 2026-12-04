@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronsDownUp, ChevronsUpDown, FlaskConical, LayoutDashboard, ListChecks, Palette, RefreshCw, ShieldCheck, Sparkles, Store, Target } from "lucide-react";
+import { ChevronDown, ChevronsDownUp, ChevronsUpDown, CircleAlert, FlaskConical, LayoutDashboard, ListChecks, Palette, RefreshCw, ShieldCheck, Sparkles, Store, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useGetLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation } from "../../api/v2Api";
@@ -327,6 +327,13 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
           <span>
             <b>Sample numbers.</b> {typeof data.meta.sample_note === "string" ? data.meta.sample_note : "Missing figures (orders, conversion, unique opens, unsubscribes) are made up so you can try the page."} Turn off “Sample numbers” for real data.
           </span>
+        </div>
+      )}
+
+      {typeof data?.meta.notice === "string" && data.meta.notice && (
+        <div className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] text-dark-text">
+          <CircleAlert size={15} className="mt-0.5 shrink-0 text-amber-600" />
+          <span className="min-w-0 break-words">{data.meta.notice}</span>
         </div>
       )}
 
