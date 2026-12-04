@@ -153,8 +153,9 @@ def settings() -> dict[str, Any]:
     from v2 import store
 
     s = store.get_workspace("access:settings", None)
-    # V2_SIGNUPS in .env sets the default ("closed" = invited people only); the Access page can change it.
-    default = "closed" if os.environ.get("V2_SIGNUPS", "").strip().lower() == "closed" else "open"
+    # Sign-ups are CLOSED unless someone opens them on purpose: V2_SIGNUPS=open in .env sets the
+    # default to open; the Access page can change it either way. (The very first account is always allowed.)
+    default = "open" if os.environ.get("V2_SIGNUPS", "").strip().lower() == "open" else "closed"
     return {"signup": s.get("signup", default)}
 
 
@@ -173,7 +174,8 @@ def signup_closed() -> bool:
     try:
         return settings()["signup"] == "closed"
     except Exception:
-        return False
+        # If the setting cannot be read, stay closed (the first account is exempt in the route).
+        return True
 
 
 # ── people + safety checks ───────────────────────────────────────────────
