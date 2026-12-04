@@ -35,6 +35,14 @@ export const v2Api = createApi({
       query: (page) => `pages/${page}/workspace`,
       providesTags: (_r, _e, page) => [{ type: "Workspace", id: page }],
     }),
+    getMasterLook: build.query<PageLook, void>({
+      query: () => "master-template/look",
+      providesTags: [{ type: "Look", id: "master-template-v2" }],
+    }),
+    saveMasterLook: build.mutation<PageLook, PageLook>({
+      query: (data) => ({ url: "master-template/look", method: "PUT", body: data }),
+      invalidatesTags: [{ type: "Look", id: "master-template-v2" }],
+    }),
     getLook: build.query<PageLook, string>({
       query: (page) => `pages/${page}/look`,
       providesTags: (_r, _e, page) => [{ type: "Look", id: page }],
@@ -126,7 +134,7 @@ export const v2Api = createApi({
   }),
 });
 
-export const { useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
+export const { useGetMasterLookQuery, useSaveMasterLookMutation, useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
 
 export interface WorkEntry {
   id: number;

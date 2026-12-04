@@ -13,6 +13,7 @@ import { RESIZE_HANDLES, useResizableDialog } from "../../components/customer-ma
 import { useProductTaskTabs } from "../../components/custom-pages/useProductTaskTabs";
 import { ProductPopupHeader, ProductPopupTabs } from "../../components/products/ProductPopupHeader";
 import { PageOverlay } from "../../components/ui/PageOverlay";
+import type { MasterLook } from "../../lib/masterShared";
 import type { DateRange, FieldDef, TreeRow } from "../types";
 
 /** Everything a pop-up tab gets to work with. */
@@ -43,6 +44,7 @@ export interface PopupTab {
 export const TASK_TAB = { subtasks: "product-task-steps", checklist: "product-task-checklist", files: "product-task-files", activity: "product-task-activity" } as const;
 
 interface Props {
+  design?: MasterLook;
   ctx: Omit<PopupContext, "openRow" | "openTab"> | null;
   tabs: PopupTab[];
   /** Rows in the order the table shows them, for previous/next. */
@@ -70,7 +72,7 @@ export function Popup(props: Props) {
   return <RecordDialog {...props} ctx={props.ctx} />;
 }
 
-function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf, taskStyle, requestedTab, onOpen, onClose }: Props & { ctx: NonNullable<Props["ctx"]> }) {
+function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf, taskStyle, requestedTab, onOpen, onClose, design }: Props & { ctx: NonNullable<Props["ctx"]> }) {
   const { row } = ctx;
   const dialog = useResizableDialog(true, "tdo.v2.recordDialogSize.v1");
   const [tabKey, setTabKey] = useState<string>("");
@@ -87,10 +89,20 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
 
   const full: PopupContext = { ...ctx, openRow: onOpen, openTab: setTabKey };
   const pageTabs = tabs.filter((t) => !t.when || t.when(row));
-  const allTabs = [
+  const sourceTabs = [
     ...pageTabs.map((t) => ({ id: t.key, label: t.label, icon: t.icon, badge: t.badge?.(full), content: () => t.render(full) })),
     ...(taskStyle ? taskTabs.map((t) => ({ id: t.id, label: t.label, icon: t.icon, badge: t.badge, content: () => t.content(setTabKey) })) : []),
   ];
+  const layout = design?.popupTabs ?? [];
+  const setting = (id: string) => layout.find(item => item.id === id);
+  const sortedTabs = sourceTabs.filter(t => t.id === "overview" || !setting(t.id)?.hidden).sort((a, b) => {
+    if (a.id === "overview") return -1;
+    if (b.id === "overview") return 1;
+    const index = (id: string) => { const i = layout.findIndex(item => item.id === id); return i < 0 ? layout.length : i; };
+    return index(a.id) - index(b.id);
+  });
+  const embeddedTabs = sortedTabs.filter(t => t.id !== "overview" && setting(t.id)?.place === "overview");
+  const allTabs = sortedTabs.filter(t => t.id === "overview" || setting(t.id)?.place !== "overview");
   const active = allTabs.find((t) => t.id === tabKey) ?? allTabs[0];
 
   const index = sequence.findIndex((r) => r.id === row.id);
@@ -119,17 +131,17 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
 
   return (
     <PageOverlay>
-      <div className="theme-overlay fixed inset-y-0 z-[10040] flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-lg backdrop-saturate-150 dark:bg-slate-950/65 sm:p-6" onMouseDown={onClose}>
+      <div className={`theme-overlay fixed inset-y-0 z-[10040] flex ${design?.popup === "side" ? "justify-end" : "justify-center"} items-center bg-slate-900/45 ${design?.popup && design.popup !== "center" ? "p-0" : "p-4 sm:p-6"} backdrop-blur-lg backdrop-saturate-150 dark:bg-slate-950/65`} onMouseDown={onClose}>
         <div
           ref={dialog.ref}
           role="dialog"
           aria-modal="true"
           aria-label={row.title}
           className={`relative flex min-h-0 min-w-0 max-h-full max-w-none flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-dark-border dark:bg-dark-bg2 ${dialog.resizing ? "" : "transition-[width,height] duration-150 ease-out"}`}
-          style={{ width: dialog.size.w, height: dialog.size.h, maxWidth: "100%", maxHeight: "100%" }}
+          style={{ width: design?.popup === "full" ? "100%" : design?.popup === "side" ? "min(860px, 100%)" : dialog.size.w, height: design?.popup && design.popup !== "center" ? "100%" : dialog.size.h, borderRadius: design?.popup && design.popup !== "center" ? 0 : undefined, maxWidth: "100%", maxHeight: "100%" }}
           onMouseDown={(e) => e.stopPropagation()}
         >
-          {RESIZE_HANDLES.map((h) => (
+          {(!design?.popup || design.popup === "center") && RESIZE_HANDLES.map((h) => (
             <div key={h.dir} onPointerDown={(e) => dialog.start(e, h.dir)} className={`absolute z-30 ${h.className}`} aria-hidden />
           ))}
           <ProductPopupHeader
@@ -176,7 +188,7 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
             }
           />
           <ProductPopupTabs tabs={allTabs.map(({ id, label, icon, badge }) => ({ id, label, icon, badge }))} active={active?.id ?? ""} onChange={setTabKey} ariaLabel="Record sections" />
-          <main className="min-h-0 flex-1 overflow-y-auto bg-white p-5 dark:bg-dark-bg/35">{active?.content()}</main>
+          <main className="min-h-0 flex-1 overflow-y-auto bg-white p-5 dark:bg-dark-bg/35">{active?.content()}{active?.id === "overview" && embeddedTabs.map(tab => <section key={tab.id} className="mt-6 border-t border-dark-border pt-4" data-master-overview-tab={tab.id}><h3 className="mb-3 text-sm font-semibold">{tab.label}</h3>{tab.content()}</section>)}</main>
         </div>
       </div>
     </PageOverlay>
