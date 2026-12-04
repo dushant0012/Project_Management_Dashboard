@@ -64,6 +64,8 @@ def _cached_load(source: Source, page: str, **kwargs: Any) -> dict[str, Any]:
     if hit and time.time() - hit[0] < _PAGE_TTL:
         return hit[1]
     data = source.load(**kwargs)
+    if (data.get("meta") or {}).get("partial"):  # still being read (Board): don't keep an unfinished answer
+        return data
     if len(_page_cache) > 300:
         _page_cache.clear()
     _page_cache[key] = (time.time(), data)
