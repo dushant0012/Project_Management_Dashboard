@@ -120,13 +120,20 @@ export const v2Api = createApi({
       query: (body) => ({ url: "access/settings", method: "PUT", body }),
       invalidatesTags: ["Access"],
     }),
+    /** Sync now: ask the server to pull fresh data from the page's live sources. */
+    syncPage: build.mutation<{ started: boolean }, { page: string; start?: string; end?: string }>({
+      query: ({ page, start, end }) => ({ url: `pages/${page}/sync`, method: "POST", params: { start, end } }),
+    }),
+    getSyncStatus: build.query<{ syncing: boolean }, string>({
+      query: (page) => `pages/${page}/sync`,
+    }),
     getSeries: build.query<SeriesData, { page: string; row: string; start?: string; end?: string }>({
       query: ({ page, row, start, end }) => ({ url: `pages/${page}/series`, params: { row, start, end } }),
     }),
   }),
 });
 
-export const { useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
+export const { useSyncPageMutation, useLazyGetSyncStatusQuery, useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
 
 export interface WorkEntry {
   id: number;

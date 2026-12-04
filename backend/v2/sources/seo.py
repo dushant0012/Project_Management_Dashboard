@@ -19,6 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from v2 import live
 from v2.contract import Field, Source, row
 
 PAGE = "seo"
@@ -140,6 +141,43 @@ _PAGES = ["prom-dresses", "formal-dresses", "cocktail-dresses", "mother-of-the-b
           "red-prom-dresses", "sequin-dresses", "bridesmaid-dresses"]
 
 
+def _indexed(urls: list[str]) -> dict[str, str]:
+    """Is each page in Google, from the daily URL Inspection sweep (Google allows ~2,000 live inspections a day)."""
+    import sqlite3
+    from pathlib import Path
+
+    db = Path(__file__).resolve().parents[2] / "seo_console.db"
+    out: dict[str, str] = {}
+    try:
+        conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=5)
+        for i in range(0, len(urls), 500):
+            chunk = urls[i:i + 500]
+            for u, v in conn.execute(f"SELECT url, verdict FROM inspections WHERE url IN ({','.join('?' * len(chunk))})", chunk):
+                out[u] = "Yes" if v == "PASS" else "No"
+        conn.close()
+    except Exception:
+        pass
+    return out
+
+
+def _page_findings(pg: dict[str, Any], indexed: str) -> list[dict[str, Any]]:
+    out = []
+    n = pg.get("title_len")
+    if n and (n > 65 or n < 25):
+        out.append({"key": "title-length", "label": "Title length", "severity": "attention",
+                    "message": f"The page title is {n} characters; Google shows about 60.", "source": "Search Console",
+                    "fix": ["Rewrite the SEO title to 50-60 characters with the main keyword first.", "Compare clicks 4 weeks after the change."]})
+    if indexed == "No":
+        out.append({"key": "not-indexed", "label": "Not in Google", "severity": "problem",
+                    "message": "The last URL inspection says this page is not indexed.", "source": "Search Console",
+                    "fix": ["Open the page in URL Inspection and read the reason.", "Fix it, then request indexing."]})
+    if pg["impressions"] >= 1000 and pg["ctr"] < 1.0:
+        out.append({"key": "low-ctr", "label": "Seen a lot, rarely clicked", "severity": "attention",
+                    "message": f"{pg['impressions']:,} impressions but only {pg['ctr']}% clicked.", "source": "Search Console",
+                    "fix": ["Rewrite the title and description to match what people searched.", "Check the position: under 10 is the first page."]})
+    return out
+
+
 def _sample_pages() -> list[dict[str, Any]]:
     out = []
     for i, slug in enumerate(_PAGES):
@@ -155,7 +193,7 @@ def _sample_pages() -> list[dict[str, Any]]:
     return out
 
 
-def load(sample: bool = False, **_: Any) -> dict[str, Any]:
+def load(sample: bool = False, start: str | None = None, end: str | None = None, **_: Any) -> dict[str, Any]:
     b = _board()
     rows = []
     for it in b["items"]:
@@ -178,6 +216,18 @@ def load(sample: bool = False, **_: Any) -> dict[str, Any]:
                 "title_len": pg["title_len"], "lcp": pg["lcp"], "indexed": pg["indexed"],
             }, group="pages", title=f"/collections/{pg['slug']}", subtitle="Collection page"))
 
+    live_pages, live_info = ([], {}) if sample else live.gsc_top_pages(start, end)
+    if live_pages:
+        idx = _indexed([x["url"] for x in live_pages])
+        for pg in live_pages:
+            path = pg["url"].split("//", 1)[-1].split("/", 1)[-1]
+            rows.append(row(f"page:{pg['store']}:{pg['url']}", {
+                "name": "/" + path, "area": "Top pages", "store": pg["store"], "priority": None, "state": None,
+                "clicks": pg["clicks"], "impressions": pg["impressions"], "ctr": pg["ctr"], "position": pg["position"],
+                "title_len": pg["title_len"], "lcp": pg.get("lcp"), "indexed": idx.get(pg["url"], ""),
+            }, group="pages", title="/" + path, subtitle=f"{pg['store']} · Google Search Console, last 28 days",
+                findings=_page_findings(pg, idx.get(pg["url"], ""))))
+
     ws = workspace()
     open_issues = [it for it in b["items"] if it["kind"] == "issue" and it["status"] != "good"]
     return {
@@ -189,13 +239,14 @@ def load(sample: bool = False, **_: Any) -> dict[str, Any]:
                 {"key": "pages", "label": "Top pages"},
                 {"key": "access", "label": "Access the bot needs"},
                 {"key": "ideas", "label": "Ideas to approve"},
-            ] if sample else [
+            ] if sample or live_pages else [
                 {"key": "issues", "label": "What's wrong"},
                 {"key": "access", "label": "Access the bot needs"},
                 {"key": "ideas", "label": "Ideas to approve"},
             ],
             "stores": STORES,
-            "unavailable": [] if sample else LIVE_ONLY,
+            "unavailable": [] if sample else ([] if live_info.get("speed_key") else ["lcp"]) if live_pages else LIVE_ONLY,
+            "live": live_info,
             "supports_sample": True,
             "sample": sample,
             "sample_note": "Top pages and their clicks, click rate, position, title length and speed are made up to show how the live page audit will look. Board findings are real.",

@@ -19,7 +19,7 @@ import time
 from typing import Any
 
 from config import settings
-from v2 import store
+from v2 import live, store
 from v2.sources import product_speed
 from v2.contract import Field, Source, row
 
@@ -88,6 +88,56 @@ def _status(v: Any) -> str:
     return "" if s in ("", "none", "null") else s
 
 
+_SHOPIFY = {"tdo": "TDO", "wdo": "WDO", "kos": "KOS", "im": "IA"}
+live_info: dict[str, Any] = {}
+
+
+def _apply_live(records: list[dict[str, Any]]) -> None:
+    """Status, price and compare-at straight from Shopify for products changed in the last days."""
+    by_id: dict[tuple[str, str], dict[str, Any]] = {}
+    for rec in records:
+        for k, s in rec["stores"].items():
+            if k in _SHOPIFY and s["id"]:
+                by_id[(k, s["id"])] = s
+    from concurrent.futures import ThreadPoolExecutor
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = dict(zip(_SHOPIFY, pool.map(lambda n: live.shopify_products_changed(n), _SHOPIFY.values())))
+    for k in _SHOPIFY:
+        changed, info = results[k]
+        live_info[k] = info
+        for pid, new in changed.items():
+            s = by_id.get((k, pid))
+            if not s:
+                continue
+            if new["status"]:
+                s["status"] = new["status"]
+            if new["price"] is not None:
+                s["price"] = new["price"]
+            s["compare_at"] = new["compare_at"]
+    # Stock: the sum of each store's live stock; a style keeps its stored number unless every store it's in answered.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        stock = dict(zip(_SHOPIFY, pool.map(lambda n: live.shopify_stock(n), _SHOPIFY.values())))
+    for k, (_st, info) in stock.items():
+        live_info[f"{k}_stock"] = info
+    for rec in records:
+        ids = [(k, s["id"]) for k, s in rec["stores"].items() if k in _SHOPIFY and s["id"]]
+        if ids and all(stock[k][1].get("live") and i in stock[k][0] for k, i in ids):
+            rec["stored_inventory"] = rec["inventory"]
+            rec["inventory"] = sum(stock[k][0][i] for k, i in ids)
+    # Units sold in the last 30 days: live from Shopify for styles sold only through stores that report it (IA can't yet).
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        names = [n for n in _SHOPIFY if n != "im"]
+        units = dict(zip(names, pool.map(lambda n: live.shopify_units_sold(_SHOPIFY[n]), names)))
+    for k, (_u, info) in units.items():
+        live_info[f"{k}_units"] = info
+    if all(i.get("live") for _u, i in units.values()):
+        for rec in records:
+            ids = [(k, s["id"]) for k, s in rec["stores"].items() if k in _SHOPIFY and s["id"]]
+            if ids and all(k in units for k, _ in ids):
+                rec["sold"][30] = max(0, sum(units[k][0].get(i, 0) for k, i in ids))  # net of returns can dip below 0
+
+
 def _catalogue() -> list[dict[str, Any]]:
     """All styles, one merged record each (cached briefly)."""
     with _lock:
@@ -117,6 +167,7 @@ def _catalogue() -> list[dict[str, Any]]:
             if cur is None or score(r) > score(cur):
                 best[style] = r
         records = [_record(r, brand.get(str(r["style"]).strip(), "")) for r in best.values()]
+        _apply_live(records)
         # How fast each style sells for its age and its views (see product_speed.py).
         is_live = lambda x: any(_live(st) for st in x["stores"].values())  # noqa: E731
         n = product_speed.norms(records, is_live)

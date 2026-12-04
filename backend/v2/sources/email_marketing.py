@@ -13,6 +13,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from database import get_db
+from v2 import live
 from v2.contract import Field, Source, row
 from v2.sources import email_board
 
@@ -144,6 +145,26 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
         }
         last_sync = conn.execute("SELECT MAX(imported_at), MAX(date) FROM klaviyo_message_performance").fetchone()
 
+    # Fresh from Klaviyo: its numbers for the dates replace the stored ones; messages we hadn't stored yet are added.
+    messages = [dict(m) for m in messages]
+    live_msgs, live_info = ({}, {}) if sample else live.klaviyo_messages(start, end)
+    if live_msgs:
+        stored = {m["mkey"]: m for m in messages}
+        for mid, lv in live_msgs.items():
+            if not lv["delivered"]:
+                continue
+            m = stored.get(mid)
+            if m is None:
+                m = {"mkey": mid, "store": lv.get("store"), "message_type": lv["type"], "attribute_name": lv["attribute_name"], "message_name": lv["message_name"],
+                     "subject": lv["subject"], "status": lv["status"], "preview_image": ""}
+                messages.append(m)
+            m.update({k: lv[k] for k in COUNTS})
+            for k in ("attribute_name", "message_name", "subject", "status"):
+                m[k] = m.get(k) or lv[k]
+            m["store"] = lv.get("store") or m.get("store")
+            if lv.get("sent") and mid not in send_days:
+                send_days[mid] = lv["sent"]
+
     rows: list[dict[str, Any]] = []
     flows: dict[str, dict[str, Any]] = defaultdict(lambda: {k: 0 for k in COUNTS} | {"emails": 0, "active": False})
 
@@ -157,7 +178,8 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
             "subject": m["subject"] or "",
             "status": status,
             "sent_date": send_days.get(m["mkey"]),
-            "preview_image": m["preview_image"] or "",
+            "preview_image": m.get("preview_image") or "",
+            **({"store": m["store"]} if m.get("store") else {}),
         }
         if is_flow:
             flow = _flow_name(m["attribute_name"], m["message_name"])
@@ -190,7 +212,7 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
             group="flows", subtitle=f"{emails} email{'s' if emails != 1 else ''}",
         ))
 
-    unavailable = [] if has_orders or sample else ["orders", "conversion_rate"]
+    unavailable = [] if has_orders or sample or live_msgs else ["orders", "conversion_rate"]
     for r in rows:
         for k in unavailable:
             r["fields"][k] = None
@@ -207,6 +229,7 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
             "start": start,
             "end": end,
             "last_synced_at": last_sync[0],
+            "live": live_info,
             "latest_data_date": last_sync[1],
             "groups": [
                 {"key": "campaigns", "label": "Campaigns"},
