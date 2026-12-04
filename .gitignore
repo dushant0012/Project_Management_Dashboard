@@ -46,6 +46,7 @@ hubstaff_data/
 !/docs/order-management.md
 !/docs/workfolio-reliability.md
 !/docs/REPO_RULES.md
+!/docs/BACKGROUND_WORKER.md
 
 
 /app.db
@@ -255,3 +256,6 @@ backend/backups/
 /stylehub-canva-bridge/
 /dump.rdb
 /response.json
+
+# Background worker lock file (created by backend/worker.py on the server)
+backend/worker.lock
