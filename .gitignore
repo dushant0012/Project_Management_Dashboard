@@ -218,3 +218,19 @@ backend/client_secret_drive.json
 *credentials*.json
 *token*.json
 *client_secret*.json
+
+# Local work log and agent instruction files (never pushed)
+/worklog/
+CLAUDE.local.md
+GEMINI.md
+/.agent/
+# Test and scratch output
+/test-results/
+/playwright-report/
+**/.pdp_process_test_*
+**/.panel-columns-*
+/tsc_out*.txt
+*.rdb
+*.trace.zip
+/uv.log
+/vite.log
