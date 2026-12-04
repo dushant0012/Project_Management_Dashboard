@@ -561,8 +561,8 @@ def _vendors_for_skus(skus: set[str]) -> dict[str, str]:
     return result
 
 
-def sync_shipstation_orders(actor: str) -> dict[str, Any]:
-    """Import today's ShipStation lines; Monday also includes Friday through Sunday."""
+def fetch_shipstation_lines() -> tuple[list[dict[str, Any]], date]:
+    """Today's ShipStation lines, classified, read-only (nothing is saved). Monday includes Friday to Sunday."""
     if not _clean(settings.SHIPSTATION_API_KEY):
         raise DispatchImportError("SHIPSTATION_API_KEY is not configured")
     local_now = datetime.now(ZoneInfo("America/Los_Angeles"))
@@ -617,6 +617,12 @@ def sync_shipstation_orders(actor: str) -> dict[str, Any]:
                 "vendor": vendor, "queue": queue, "flags": flags,
                 "source_row": {"shipment_id": shipment_id, "shipment_status": _clean(shipment.get("shipment_status"))},
             })
+    return lines, start_date
+
+
+def sync_shipstation_orders(actor: str) -> dict[str, Any]:
+    """Import today's ShipStation lines; Monday also includes Friday through Sunday."""
+    lines, start_date = fetch_shipstation_lines()
     if not lines:
         raise DispatchImportError("ShipStation returned no order lines for the current business window")
     content_hash = hashlib.sha256(json.dumps(lines, sort_keys=True, default=str).encode()).hexdigest()
@@ -1547,8 +1553,8 @@ def _picklist_sections(picklist: list[list[Any]]) -> list[dict[str, Any]]:
         sku_col = find({_header(alias) for alias in HEADER_ALIASES["sku"]})
         channel_col = find({_header(alias) for alias in HEADER_ALIASES["store"]})
         order_col = find({_header(alias) for alias in HEADER_ALIASES["order_number"]})
-        missing = [name for name, column in (("SKU", sku_col), ("Channel", channel_col),
-                                              ("Order #", order_col)) if column is None]
+        # A section without its own Channel column (e.g. MAX RETAIL) is read with the section name as its channel.
+        missing = [name for name, column in (("SKU", sku_col), ("Order #", order_col)) if column is None]
         if missing:
             raise DispatchImportError(
                 f"Pick List section '{label}' is missing required column(s): {', '.join(missing)}"
@@ -1720,7 +1726,8 @@ def _operational_order_lines(pickups: list[list[Any]], picklist: list[list[Any]]
                       for key in field_keys]
             line = _sheet_order_line(
                 "Pick List", section["key"], row_number, values[section["sku"]],
-                values[section["channel"]], values[section["order_number"]], notes, notes, extra,
+                values[section["channel"]] if section["channel"] is not None else section["label"],
+                values[section["order_number"]], notes, notes, extra,
                 section=section["label"], section_order=section["order"], fields=fields,
             )
             if line:
@@ -2215,6 +2222,87 @@ def dispatch_page_sheet_id(page_id: str) -> str:
     if parsed.scheme != "https" or parsed.netloc.lower() != "docs.google.com" or not match:
         raise DispatchImportError("Enter a valid HTTPS Google Sheets workbook URL")
     return match.group(1)
+
+
+def fetch_operational_sheet(spreadsheet_id: str = "") -> dict[str, Any]:
+    """Read the Orders workbook (Pickups, Pick List, RISKEY, RF Hold Orders, Closeouts) and return it parsed.
+    Read-only: nothing is written to the sheet or to the database. The Vendors credential columns are never read."""
+    sheet_id = _clean(spreadsheet_id or settings.DISPATCH_BOARD_SHEET_ID)
+    if not sheet_id:
+        raise DispatchImportError("DISPATCH_BOARD_SHEET_ID is not configured")
+    try:
+        pickup_values = _read_operational_sheet(sheet_id, "'Pickups'!A1:L")
+        picklist_values = _read_operational_sheet(sheet_id, "'Pick List'!A1:ZZ")
+        risky_values = _read_operational_sheet(sheet_id, "'RISKEY'!A1:K")
+        rf_values = _read_operational_sheet(sheet_id, "'RF Hold Orders'!A17:L")
+    except Exception as exc:
+        raise DispatchImportError(f"Google Sheet sync failed: {exc}") from exc
+    try:
+        closeout_values = _read_operational_sheet(sheet_id, "'Closeouts'!A1:E")
+    except Exception:
+        closeout_values = []
+
+    pickup_values, _closeout_writes = _apply_closeout_matches(pickup_values, closeout_values)  # in memory only
+    pickup_labels = _pickup_labels(pickup_values)
+    order_lines = _operational_order_lines(pickup_values, picklist_values)
+    _enrich_shopify_order_lines(order_lines)
+    review_status_options = _risk_review_status_options(sheet_id)
+    rf_review_status_options = _risk_review_status_options(sheet_id, "'RF Hold Orders'!J18:J501")
+
+    cases: dict[str, dict[str, Any]] = {}
+    for row, riskey_fields in _sheet_rows_with_fields(risky_values):
+        order = row.get("order", "")
+        if not order:
+            continue
+        cases[order.casefold()] = {
+            "order_number": order, "date_flagged": row.get("date flagged", ""),
+            "customer": row.get("customer", ""), "risk_level": row.get("risk level", ""),
+            "reason": row.get("why it was flagged", ""), "warning_signs": row.get("warning signs", ""),
+            "review_action": row.get("what we should review", ""),
+            "order_value": _sheet_number(row.get("order value", "")),
+            "review_status": row.get("review status", ""), "reviewer_notes": row.get("reviewer notes", ""),
+            "resolution_date": row.get("resolution date", ""), "rf_status": "", "follow_up": "",
+            "sheet_row_number": int(row.get("_sheet_row_number", "0") or 0),
+            "sources": ["RISKEY"], "riskey_fields": riskey_fields, "rf_hold_fields": [],
+        }
+    for row, rf_hold_fields in _sheet_rows_with_fields(rf_values):
+        order = row.get("order", "")
+        if not order:
+            continue
+        key = order.casefold()
+        case = cases.get(key)
+        if not case:
+            case = {
+                "order_number": order, "date_flagged": row.get("date", ""),
+                "customer": "", "risk_level": "", "reason": "", "warning_signs": "",
+                "review_action": "", "order_value": 0, "review_status": "", "reviewer_notes": "",
+                "resolution_date": "", "rf_status": "", "follow_up": "", "sheet_row_number": 0,
+                "sources": [], "riskey_fields": [], "rf_hold_fields": [],
+            }
+            cases[key] = case
+        case["sources"].append("RF Hold Orders")
+        case["rf_status"] = row.get("final status", "") or row.get("status", "")
+        reviewer = row.get("rf", "")
+        if not case["reviewer_notes"] and reviewer:
+            case["reviewer_notes"] = reviewer
+            for field in case["riskey_fields"]:
+                if field["key"] == "column_j" and not field["value"]:
+                    field["value"] = reviewer
+        case["follow_up"] = " | ".join(filter(None, [row.get("initial email", ""), row.get("initial call", ""),
+                                                       row.get("2nd follow up", ""), row.get("3rd follow up", "")]))
+        case["rf_hold_fields"] = rf_hold_fields
+
+    closeouts: dict[tuple[str, str], tuple[str, str, str, float, float]] = {}
+    for row in _sheet_rows(closeout_values):
+        sku = row.get("sku", "")
+        if sku:
+            color = row.get("color", "")
+            closeouts[(sku.casefold(), color.casefold())] = (
+                sku, row.get("style number", ""), color, _sheet_number(row.get("retail price", "")),
+                _sheet_number(row.get("closeout price do not touch", "")),
+            )
+    return {"order_lines": order_lines, "cases": list(cases.values()), "closeouts": list(closeouts.values()),
+            "pickup_labels": pickup_labels, "sheet_id": sheet_id}
 
 
 def sync_operational_sheet(actor: str, spreadsheet_id: str = "") -> dict[str, int]:

@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from v2 import store
+from v2 import live, store
 from v2.contract import Field, Source, row
 
 PAGE = "sales"
@@ -94,6 +94,11 @@ def _ranges(start: str | None, end: str | None) -> dict[str, tuple[str, str]]:
 
 
 def _query_for(full: bool, rg: dict[str, tuple[str, str]]) -> tuple[str, dict[str, list[str]]]:
+    parts, cols = _query_parts(full, rg)
+    return "query { " + " ".join(parts) + " }", cols
+
+
+def _query_parts(full: bool, rg: dict[str, tuple[str, str]]) -> tuple[list[str], dict[str, list[str]]]:
     since = {k: f"SINCE {a} UNTIL {b}" for k, (a, b) in rg.items()}
     parts, cols = [], {}
     for alias in ("cur", "prev", "ly"):
@@ -111,7 +116,7 @@ def _query_for(full: bool, rg: dict[str, tuple[str, str]]) -> tuple[str, dict[st
     if full:
         parts.append("wk: " + _ql(f"FROM sales SHOW gross_sales, returns, orders GROUP BY week {since['wk']} ORDER BY week ASC"))
         cols["wk"] = ["week", "gross_sales", "returns", "orders"]
-    return "query { " + " ".join(parts) + " }", cols
+    return parts, cols
 
 
 def _num(v: Any) -> Any:
@@ -133,9 +138,25 @@ def _live(rg: dict[str, tuple[str, str]]) -> dict[str, Any] | None:
         return None
     out: dict[str, Any] = {"read_at": date.today().isoformat(), "stores": {}, "not_connected": [], "live": True}
     def read(name: str) -> tuple[str, Any, str]:
-        q, cols = _query_for(name in RETAIL, rg)
+        parts, cols = _query_parts(name in RETAIL, rg)
         try:
-            data = call_tool("shopify_live_query", {"store": name, "query": q})["data"]
+            # Shopify rejects the whole request when it's too costly or rate-limited, so ask in small batches
+            # (long date ranges are the costly ones) and wait and retry a batch that's turned away.
+            data: dict[str, Any] = {}
+            from datetime import date as _d
+
+            long_range = (_d.fromisoformat(rg["cur"][1]) - _d.fromisoformat(rg["cur"][0])).days > 120
+            size = 6 if long_range else len(parts)  # normal ranges go in one request
+            for i in range(0, len(parts), size):
+                q = "query { " + " ".join(parts[i:i + size]) + " }"
+                for attempt in range(5):
+                    try:
+                        data.update(call_tool("shopify_live_query", {"store": name, "query": q})["data"])
+                        break
+                    except Exception as e:
+                        if "rate limit" not in str(e).lower() or attempt == 4:
+                            raise
+                        time.sleep(3 * (attempt + 1))
             st = {}
             for alias, names in cols.items():
                 rows = ((data.get(alias) or {}).get("tableData") or {}).get("rows") or []
@@ -165,6 +186,14 @@ def _snapshot(start: str | None = None, end: str | None = None) -> dict[str, Any
     if hit and now - hit[0] < 3600:
         return hit[1]
     data = _live(rg)
+    dbkey = "sales:" + key
+    if data is not None and len(data["stores"]) >= 3:
+        live._save(dbkey, (data, {"live": True}))  # keep the last good read of these dates, so a rate limit later doesn't empty the page
+    elif data is None or "TDO" not in data["stores"]:
+        kept = live._load(dbkey)
+        if kept and kept[0]:
+            data = dict(kept[0])
+            data["not_connected"] = (data.get("not_connected") or []) + [{"store": "Saved copy", "why": f"Shopify didn't answer just now; showing the read of {data.get('read_at')}."}]
     saved: dict[str, Any] = {}
     try:
         saved = json.loads((_DATA / "sales_snapshot.json").read_text())
@@ -393,6 +422,10 @@ def _store_rows(name: str, d: dict[str, Any]) -> tuple[list[dict[str, Any]], dic
 def load(q: str = "", store_key: str = "", status: str = "", group: str = "", sort: str = "_default", desc: bool = True,
          offset: int = 0, limit: int = 300, focus: str = "", start: str | None = None, end: str | None = None, **_: Any) -> dict[str, Any]:
     snap = _snapshot(start, end)
+    # Faire straight from its API (FashionGo has no connection yet and stays listed as not connected).
+    faire, faire_info = live.faire_sales_store(_ranges(start, end))
+    if faire:
+        snap = {**snap, "stores": {**snap.get("stores", {}), "Faire": faire}, "not_connected": [x for x in snap.get("not_connected", []) if x["store"] != "Faire"]}
     meta_all = store.all_meta(PAGE)
     all_rows: list[dict[str, Any]] = []
     stories: dict[str, Any] = {}
