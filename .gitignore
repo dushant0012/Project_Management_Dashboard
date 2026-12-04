@@ -45,6 +45,8 @@ hubstaff_data/
 !/docs/task-management-mcp.md
 !/docs/order-management.md
 !/docs/workfolio-reliability.md
+!/docs/REPO_RULES.md
+!/docs/BACKGROUND_WORKER.md
 
 
 /app.db
@@ -218,3 +220,42 @@ backend/client_secret_drive.json
 *credentials*.json
 *token*.json
 *client_secret*.json
+
+# Local work log and agent instruction files (never pushed)
+/worklog/
+CLAUDE.local.md
+GEMINI.md
+/.agent/
+# Test and scratch output
+/test-results/
+/playwright-report/
+**/.pdp_process_test_*
+**/.panel-columns-*
+/tsc_out*.txt
+*.rdb
+*.trace.zip
+/uv.log
+/vite.log
+
+# ── Secrets and keys (never commit; keep only on the server) ──
+backend/service-account*.json
+backend/*service-account*.json
+backend/*oauth_client*.json
+backend/sheets_token*.json
+*.pem
+*.p12
+
+# ── Server data copies that must not live in git ──
+backend/uploads.before-persistent-*/
+backend/backups/
+
+# ── Repo hygiene: working data and vendored projects stay out of git ──
+/*.xlsx
+/*.csv
+/output/
+/stylehub-canva-bridge/
+/dump.rdb
+/response.json
+
+# Background worker lock file (created by backend/worker.py on the server)
+backend/worker.lock

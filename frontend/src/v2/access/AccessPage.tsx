@@ -10,7 +10,8 @@ import { useGetAccessQuery, useInviteMutation, useSaveAccessSettingsMutation, us
 import { V2_MENU } from "../pages/menu";
 import { PageHeader } from "../ui/PageHeader";
 
-const PAGES = V2_MENU.filter((m) => !m.adminOnly);
+// Bookkeeping is owner-only (backend/v2/access.py OWNER_ONLY_PAGES), so it can't be granted here.
+const PAGES = V2_MENU.filter((m) => !m.adminOnly && m.slug !== "bookkeeping");
 const TONE = { bad: "border-red-500/40 bg-red-500/5", warn: "border-amber-500/40 bg-amber-500/5", good: "border-dark-border bg-dark-bg2" } as const;
 const when = (s: string) => (s ? new Date(s.includes("T") ? s : `${s.replace(" ", "T")}Z`).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "never");
 

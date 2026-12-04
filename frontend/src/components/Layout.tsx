@@ -24,7 +24,14 @@ import {
   Plus, Trash2, X, RefreshCw, Lock, Globe, Pin
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Sparkles } from "lucide-react";
+import { Sparkles, LayoutDashboard, Building2, ListTodo, TrendingUp, Shirt, Store, Factory, ShoppingBag, BookOpen, PackageCheck, Package, Headphones, Search as SearchIcon, Mail, ShieldCheck } from "lucide-react";
+
+/* One icon per new dashboard, so the rows can be told apart at a glance. */
+const V2_ICONS: Record<string, typeof Sparkles> = {
+  company: Building2, tasks: ListTodo, sales: TrendingUp, products: Shirt, wholesale: Store,
+  "factory-orders": Factory, buying: ShoppingBag, bookkeeping: BookOpen, "pick-desk": PackageCheck,
+  orders: Package, "customer-service": Headphones, seo: SearchIcon, "email-marketing": Mail, access: ShieldCheck,
+};
 import { useV2Access } from "../v2/access/useV2Access";
 import { api } from "../lib/api";
 import type { NotificationOut } from "../types/workOrders";
@@ -1402,14 +1409,17 @@ export default function Layout({ auth, children }: Props) {
             <div className="rounded-lg">
               {!sidebarCollapsed && (
                 <div className="mt-4 mb-1 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
-                  <Sparkles size={11} />
+                  <LayoutDashboard size={11} />
                   <span>New dashboard</span>
                 </div>
               )}
               {[
                 ...dashboards.filter(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView)).map(item => ({ slug: item.id, title: item.label, to: item.path })),
                 ...v2Access.menu.map(p => ({ ...p, to: `/v2/${p.slug}` })),
-              ].map(p => (
+              ].map(p => {
+                const Icon = V2_ICONS[p.slug] ?? Sparkles;
+                const tone = railTone(p.to);
+                return (
                 <NavLink
                   key={p.slug}
                   to={p.to}
@@ -1418,12 +1428,13 @@ export default function Layout({ auth, children }: Props) {
                     ? `group relative my-1 flex items-center justify-center rounded-md p-2.5 text-xs ${isActive ? NAV_RAIL_ACTIVE : NAV_ROW_IDLE}`
                     : `group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs leading-5 transition-colors duration-150 ${isActive ? NAV_ROW_ACTIVE : NAV_ROW_IDLE}`}
                 >
-                  <span className={sidebarCollapsed ? "contents" : "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-500/15"}>
-                    <Sparkles size={sidebarCollapsed ? 18 : 14} className="shrink-0 text-indigo-500" />
+                  <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
+                    <Icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
                   </span>
                   {!sidebarCollapsed && <span className="truncate">{p.title}</span>}
                 </NavLink>
-              ))}
+                );
+              })}
             </div>
           )}
           {!isAdmin && pinnedSidebarDisplayItems.length === 0 && <div className="mt-3" />}

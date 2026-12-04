@@ -19,11 +19,13 @@ from pathlib import Path
 
 from config import settings
 from database import init_db, sync_env_tokens_to_db
+from background_mode import mode as _bg_mode, spawn_job, spawn_warmer, start_job, start_warmer_thread
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
+    print(f"[BG] BACKGROUND_JOBS={_bg_mode()} (all = pages + jobs, web = pages only, worker = jobs only)")
     # Ã¢â€â‚¬Ã¢â€â‚¬ Increase thread pool so sync route handlers aren't starved by
     # background sync threads (Freshdesk, OOS, Klaviyo, etc.) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     import asyncio as _asyncio
@@ -185,7 +187,7 @@ async def lifespan(app: FastAPI):
                 print(f"[Redis] Scheduled FLUSHDB failed: {_e}")
             await _asyncio.sleep(2 * 3600)
 
-    redis_flush_task = _asyncio.create_task(_redis_flush_loop())
+    redis_flush_task = spawn_warmer(_redis_flush_loop())
     print("[Redis] Scheduled FLUSHDB every 2 hours")
     # Ã¢â€â‚¬Ã¢â€â‚¬ Shopify inventory cache warm (OOS + zero-traffic product lists) Ã¢â€â‚¬Ã¢â€â‚¬
     # Runs 60s after startup in a background thread so it doesn't block
@@ -206,7 +208,7 @@ async def lifespan(app: FastAPI):
                 print(f"[TDO] Shopify cache warm failed: {_e}")
             await _asyncio.sleep(3600)   # repeat every hour
 
-    _asyncio.create_task(_shopify_cache_warm_loop())
+    spawn_warmer(_shopify_cache_warm_loop())
     print("[TDO] Shopify inventory cache warm scheduled (60s delay, then hourly)")
 
     # ── Auto-sync Push History to Google Sheet every 2 hours ──
@@ -226,7 +228,7 @@ async def lifespan(app: FastAPI):
                 print(f"[PushHistory Sheet AutoSync] Error: {_e}")
             await _asyncio.sleep(2 * 3600)
 
-    _asyncio.create_task(_auto_push_history_sheet_sync_loop())
+    spawn_job(_auto_push_history_sheet_sync_loop())
 
     # ── Audit: pull the connected Google Sheet into app.db every 4 hours ──
     async def _audit_sheet_sync_loop():
@@ -244,7 +246,7 @@ async def lifespan(app: FastAPI):
                 print(f"[Audit Sheet AutoSync] Skipped: {_e}")
             await _asyncio.sleep(4 * 3600)
 
-    _asyncio.create_task(_audit_sheet_sync_loop())
+    spawn_job(_audit_sheet_sync_loop())
     print("[TDO] Auto Push History Google Sheet Sync scheduled (every 2 hours)")
 
     async def _product_semrush_csv_startup_import():
@@ -266,7 +268,7 @@ async def lifespan(app: FastAPI):
         except Exception as e:
             print(f"[ProductSemrush] Startup CSV import failed: {e}")
 
-    _asyncio.create_task(_product_semrush_csv_startup_import())
+    spawn_job(_product_semrush_csv_startup_import())
     print(f"[ProductSemrush] Startup CSV import scheduled from {settings.SEMRUSH_PRODUCT_CSV_PATH}")
     # Ã¢â€â‚¬Ã¢â€â‚¬ Freshdesk auto-sync (every FRESHDESK_SYNC_INTERVAL seconds) Ã¢â€â‚¬Ã¢â€â‚¬
     import asyncio
@@ -286,14 +288,14 @@ async def lifespan(app: FastAPI):
                 except Exception as e:
                     print(f"[Freshdesk] Auto-sync failed: {e}")
                 await asyncio.sleep(settings.FRESHDESK_SYNC_INTERVAL)
-        freshdesk_task = asyncio.create_task(_freshdesk_loop())
+        freshdesk_task = spawn_job(_freshdesk_loop())
         print(f"[TDO] Freshdesk auto-sync scheduled every {settings.FRESHDESK_SYNC_INTERVAL}s")
     else:
         print("[TDO] Freshdesk auto-sync disabled (FRESHDESK_DOMAIN/API_KEY not set)")
 
     try:
         from services.workfolio_screenshot_scheduler import start_workfolio_screenshot_scheduler
-        start_workfolio_screenshot_scheduler()
+        start_job(start_workfolio_screenshot_scheduler, 'workfolio screenshot scheduler')
         print(
             "[TDO] Workfolio screenshot monitoring scheduled "
             f"(poll={settings.WORKFOLIO_SCREENSHOT_INTERVAL}s, "
@@ -420,6 +422,9 @@ async def lifespan(app: FastAPI):
                 _warm_products_db, 'date', run_date=datetime.now() + timedelta(seconds=5),
                 id="products_index_warmup", replace_existing=True, misfire_grace_time=3600,
             )
+            if _bg_mode() == "web":
+                # The scheduler is not started in web mode, but this warm-up is for the web process's first request.
+                threading.Thread(target=_warm_products_db, name="products-index-warm", daemon=True).start()
         except Exception as ie:
             print(f"[TDO] Failed to schedule Products warm-up: {ie}")
 
@@ -596,7 +601,7 @@ async def lifespan(app: FastAPI):
             print("[GMC] Database snapshot sync registered (every 12 hours, with overdue startup recovery)")
         except Exception as e:
             print(f"[GMC] Database snapshot scheduler failed: {e}")
-        app.state.scheduler.start()
+        start_job(app.state.scheduler.start, 'APScheduler (deadline reminders, snapshots, marketplace/inventory/GMC jobs)')
         print("[TDO] Schedulers started (Deadline: 08:00 UTC daily | Snapshots: 18:30 UTC Friday)")
     except Exception as e:
         print(f"[TDO] APScheduler not available ({e}) - deadline reminders disabled")
@@ -610,20 +615,20 @@ async def lifespan(app: FastAPI):
             sop_sheet._tab_gids()
         except Exception as exc:
             print(f"[TDO] SOP cache warm-up skipped: {exc}")
-    threading.Thread(target=_warm_sop_cache, daemon=True).start()
+    start_warmer_thread(threading.Thread(target=_warm_sop_cache, daemon=True))
 
     # Ã¢â€â‚¬Ã¢â€â‚¬ Content sheet poller Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
     try:
         from services.content_sync_scheduler import start_content_sync_scheduler
-        start_content_sync_scheduler()
+        start_job(start_content_sync_scheduler, 'content sync scheduler')
     except Exception as e:
         print(f"[TDO] Content sync scheduler failed to start ({e})")
 
     try:
         from services.custom_page_connections import start_custom_page_connection_scheduler
-        start_custom_page_connection_scheduler()
+        start_job(start_custom_page_connection_scheduler, 'custom page connection scheduler')
         from services.shipping_scheduler import start_shipping_scheduler
-        start_shipping_scheduler()
+        start_job(start_shipping_scheduler, 'shipping scheduler')
     except Exception as e:
         print(f"[TDO] Custom page connection scheduler failed to start ({e})")
 
@@ -664,7 +669,7 @@ async def lifespan(app: FastAPI):
             except Exception as e:
                 print(f"[BlogSync] Auto-sync failed: {e}")
             await asyncio.sleep(BLOG_SYNC_INTERVAL)
-    blog_sync_task = asyncio.create_task(_blog_sync_loop())
+    blog_sync_task = spawn_job(_blog_sync_loop())
     print(f"[TDO] Blog analytics auto-sync scheduled (initial in 15s, then every {BLOG_SYNC_INTERVAL//3600}h)")
 
     # Ã¢â€â‚¬Ã¢â€â‚¬ ShipStation OOS sync (APScheduler, runs at 2am daily) Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
@@ -699,7 +704,7 @@ async def lifespan(app: FastAPI):
         async def _oos_startup_delayed():
             await asyncio.sleep(90)
             await _oos_sync_job()
-        asyncio.create_task(_oos_startup_delayed())
+        spawn_job(_oos_startup_delayed())
         print("[TDO] ShipStation OOS sync scheduled at 2:00 UTC daily + startup (delayed 90s)")
     except Exception as e:
         print(f"[TDO] ShipStation OOS sync scheduler failed ({e})")
@@ -728,7 +733,7 @@ async def lifespan(app: FastAPI):
             # Wait 24 hours
             await asyncio.sleep(24 * 3600)
             
-    daily_sync_task = asyncio.create_task(_daily_sync_loop())
+    daily_sync_task = spawn_job(_daily_sync_loop())
     print("[TDO] Daily auto-sync scheduled every 24 hours")
 
     # Ã¢â€â‚¬Ã¢â€â‚¬ CS Audit: Shopify refund sync + fraud detection (every 4h) Ã¢â€â‚¬Ã¢â€â‚¬
@@ -756,7 +761,7 @@ async def lifespan(app: FastAPI):
             except Exception as e:
                 print(f"[CSAudit] Fraud detection failed: {e}")
             await asyncio.sleep(settings.CS_REFUND_SYNC_INTERVAL)
-    cs_audit_task = asyncio.create_task(_cs_audit_loop())
+    cs_audit_task = spawn_job(_cs_audit_loop())
     print(f"[TDO] CS Audit sync scheduled every {settings.CS_REFUND_SYNC_INTERVAL}s")
 
     # Ã¢â€â‚¬Ã¢â€â‚¬ Auto sync 1: Product dashboard (data.db Ã¢â€ â€™ product_cache) every 6 hours Ã¢â€â‚¬Ã¢â€â‚¬
@@ -777,7 +782,7 @@ async def lifespan(app: FastAPI):
                 print(f"[ProductSync] Auto-sync failed: {e}")
             await asyncio.sleep(6 * 3600)  # run every 6 hours
 
-    product_sync_task = asyncio.create_task(_product_sync_loop())
+    product_sync_task = spawn_job(_product_sync_loop())
     print("[TDO] Product auto-sync scheduled every 6 hours (first run in 240s)")
 
     # Auto sync: Live Shopify inventory for default Products vendor every 6 hours.
@@ -798,7 +803,7 @@ async def lifespan(app: FastAPI):
                 print(f"[LiveInventory] Auto-refresh failed: {e}")
             await asyncio.sleep(6 * 3600)
 
-    live_inventory_task = asyncio.create_task(_live_inventory_loop())
+    live_inventory_task = spawn_job(_live_inventory_loop())
     print("[TDO] Live inventory auto-refresh scheduled every 6 hours (first run in 300s)")
 
     async def _inventory_stock_loop():
@@ -811,7 +816,7 @@ async def lifespan(app: FastAPI):
                 print(f"[InventoryStock] Scheduler error: {type(exc).__name__}")
             await asyncio.sleep(60)
 
-    inventory_stock_task = asyncio.create_task(_inventory_stock_loop())
+    inventory_stock_task = spawn_job(_inventory_stock_loop())
     print(f"[TDO] Full warehouse stock sync scheduled every {settings.INVENTORY_STOCK_SYNC_HOURS} hours")
 
     async def _receiving_variant_backfill_loop():
@@ -827,7 +832,7 @@ async def lifespan(app: FastAPI):
                 print(f"[InventoryReceiving] Variant backfill failed: {type(exc).__name__}: {exc}")
             await asyncio.sleep(24 * 3600)
 
-    receiving_variant_backfill_task = asyncio.create_task(_receiving_variant_backfill_loop())
+    receiving_variant_backfill_task = spawn_job(_receiving_variant_backfill_loop())
     print("[TDO] Receiving variant backfill scheduled 10 minutes after startup and every 24 hours")
     shopify_catalog_task = None
     async def _shopify_catalog_loop():
@@ -853,7 +858,7 @@ async def lifespan(app: FastAPI):
                 print(f"[ShopifyCatalog] TDO reconciliation failed: {e}")
             await asyncio.sleep(6 * 3600)
 
-    shopify_catalog_task = asyncio.create_task(_shopify_catalog_loop())
+    shopify_catalog_task = spawn_job(_shopify_catalog_loop())
     print("[TDO] Shopify catalog reconciliation scheduled every 6 hours (first run in 360s)")
 
     # Ã¢â€â‚¬Ã¢â€â‚¬ Auto sync 2: Vendor audit data (Shopify Ã¢â€ â€™ vendor_audit_data) nightly 3am Ã¢â€â‚¬Ã¢â€â‚¬
@@ -880,7 +885,7 @@ async def lifespan(app: FastAPI):
                 except Exception as e:
                     print(f"[VendorAudit] Nightly sync failed: {e}")
 
-        vendor_audit_task = asyncio.create_task(_vendor_audit_loop())
+        vendor_audit_task = spawn_job(_vendor_audit_loop())
         print("[TDO] Vendor audit auto-sync scheduled nightly at 3:00 UTC")
     except Exception as e:
         print(f"[TDO] Vendor audit scheduler failed: {e}")
@@ -905,7 +910,7 @@ async def lifespan(app: FastAPI):
                 except Exception as e:
                     print(f"[OrderRevenue] Sync failed: {e}")
 
-        order_revenue_task = asyncio.create_task(_order_revenue_loop())
+        order_revenue_task = spawn_job(_order_revenue_loop())
         print("[TDO] Order revenue sync scheduled daily at 4:00 UTC")
     except Exception as e:
         print(f"[TDO] Order revenue scheduler failed: {e}")
@@ -931,7 +936,7 @@ async def lifespan(app: FastAPI):
                 except Exception as e:
                     print(f"[VisionAudit] Nightly sync failed: {e}")
 
-        vision_audit_task = asyncio.create_task(_vision_audit_loop())
+        vision_audit_task = spawn_job(_vision_audit_loop())
         print("[TDO] AI Vision audit auto-sync scheduled daily at 5:00 UTC")
     except Exception as e:
         print(f"[TDO] AI Vision audit scheduler failed: {e}")
@@ -951,7 +956,7 @@ async def lifespan(app: FastAPI):
                 from services.merchandising.returns_connectors import poll_seconds
                 await asyncio.sleep(poll_seconds())
 
-        redo_returns_task = asyncio.create_task(_redo_returns_loop())
+        redo_returns_task = spawn_job(_redo_returns_loop())
         print("[TDO] Returns recovery polling scheduled (first run in 120s)")
     except Exception as e:
         print(f"[TDO] Redo returns scheduler failed: {e}")
@@ -972,7 +977,7 @@ async def lifespan(app: FastAPI):
                     print(f"[ListingHealthSync] Background sync failed: {e}")
                 await asyncio.sleep(15 * 60)
 
-        listing_health_task = asyncio.create_task(_listing_health_sync_loop())
+        listing_health_task = spawn_job(_listing_health_sync_loop())
         print("[TDO] Listing health auto-sync scheduled every 15 minutes (first run in 30s)")
 
     except Exception as e:
@@ -1006,7 +1011,7 @@ async def lifespan(app: FastAPI):
                         print(f"[Directory] Sheet sync failed: {exc}")
                     await asyncio.sleep(faire_hours * 3600)
 
-            faire_details_task = asyncio.create_task(_faire_details_sync_loop())
+            faire_details_task = spawn_job(_faire_details_sync_loop())
             print(f"[TDO] Customer directory sync scheduled every {faire_hours}h (first run in 45s) for {len(__import__('services.customer_directory', fromlist=['SOURCES']).SOURCES)} stores")
         else:
             print("[TDO] Customer directory auto-sync disabled (DIRECTORY_REFRESH_HOURS=0)")
@@ -1033,7 +1038,7 @@ async def lifespan(app: FastAPI):
                         print(f"[StyleStock] Index build failed: {exc}")
                     await asyncio.sleep(stock_hours * 3600)
 
-            style_stock_task = asyncio.create_task(_style_stock_loop())
+            style_stock_task = spawn_job(_style_stock_loop())
             print(f"[TDO] Style stock index scheduled every {stock_hours}h (first run now)")
         else:
             # The read path still rebuilds anything older than MAX_AGE_SECONDS,
@@ -1065,7 +1070,7 @@ async def lifespan(app: FastAPI):
                     )
                 await _asyncio.sleep(REFRESH_SECONDS)
 
-        inventory_history_task = _asyncio.create_task(_inventory_history_loop())
+        inventory_history_task = spawn_job(_inventory_history_loop())
     except Exception as exc:
         import logging
         logging.getLogger(__name__).warning(
@@ -1084,7 +1089,7 @@ async def lifespan(app: FastAPI):
                 logging.getLogger(__name__).exception("Custom task sheet synchronization failed")
             await _asyncio.sleep(20)
 
-    custom_task_sync = _asyncio.create_task(_custom_task_sync_loop())
+    custom_task_sync = spawn_job(_custom_task_sync_loop())
     print("[TDO] Backend ready [OK]")
     def _warm_sop_first_open():
         # A browser that has never opened SOP still has to wait on Google unless
@@ -1103,9 +1108,9 @@ async def lifespan(app: FastAPI):
         except Exception as exc:
             print(f"[TDO] SOP week warm failed: {exc}")
 
-    threading.Thread(target=_warm_sop_first_open, name="sop-first-open-warm", daemon=True).start()
+    start_warmer_thread(threading.Thread(target=_warm_sop_first_open, name="sop-first-open-warm", daemon=True))
     from services.custom_page_oos import warm_oos_cache_forever
-    threading.Thread(target=warm_oos_cache_forever, name="oos-cache-warm", daemon=True).start()
+    start_warmer_thread(threading.Thread(target=warm_oos_cache_forever, name="oos-cache-warm", daemon=True))
 
     yield
     custom_task_sync.cancel()
