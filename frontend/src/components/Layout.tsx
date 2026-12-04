@@ -1336,6 +1336,10 @@ export default function Layout({ auth, children }: Props) {
   const standaloneTemplate = navigationCustomPages.find(page => customPagePath(page) === loc.pathname);
 
   /* Everything this person may open, as section > panel > tab > sub-tab. */
+  const newDashboardPanels = [
+    ...dashboards.filter(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView)).map(item => ({ slug: item.id, title: item.label, to: item.path })),
+    ...v2Access.menu.map(p => ({ ...p, to: `/v2/${p.slug}` })),
+  ];
   const navSearchItems = (): NavSearchItem[] => {
     const workspaceTabs: Record<string, WorkspaceTab[]> = {
       "/orders": [...ordersTabs, ...templateSectionTabs.orders],
@@ -1347,10 +1351,13 @@ export default function Layout({ auth, children }: Props) {
       [CUSTOMERS_SUPPORT_PATH]: customersSupportSectionTabs,
       [WHOLESALE_PATH]: wholesaleSectionTabs,
     };
-    const results: NavSearchItem[] = [];
+    const results: NavSearchItem[] = newDashboardPanels.map(panel => ({
+      id: panel.to, label: panel.title, crumbs: ["New dashboard"], to: panel.to,
+      icon: V2_ICONS[panel.slug] ?? Sparkles,
+    }));
     for (const group of navItems) for (const item of group.items) {
       if (!item.enabled || (item.admin_only && !isAdmin) || !canSeeSection(item.sec)) continue;
-      results.push({ id: item.to, label: item.label, crumbs: [group.section], to: item.to, icon: item.icon });
+      if (!results.some(result => result.id === item.to)) results.push({ id: item.to, label: item.label, crumbs: [group.section], to: item.to, icon: item.icon });
       if (!workspaceTabs[item.to]) for (const sub of subtabsFor(item.to)) results.push({ id: `${item.to}?${sub.key}`, label: sub.label, crumbs: [group.section, item.label], to: `${item.to}?tab=${encodeURIComponent(sub.key)}`, icon: item.icon });
       for (const tab of workspaceTabs[item.to] ?? []) {
         results.push({ id: `${item.to}>${tab.path}`, label: tab.label, crumbs: [group.section, item.label], to: tab.path, icon: item.icon });
@@ -1405,7 +1412,7 @@ export default function Layout({ auth, children }: Props) {
         {/* Nav sections */}
         <div className={`flex-1 ${sidebarCollapsed ? "px-1.5" : "px-2"}`}>
           {/* Rebuilt pages (docs/rebuild/PLAN.md) — shown until they replace the old ones. */}
-          {(v2Access.menu.length > 0 || dashboards.some(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView))) && (
+          {newDashboardPanels.length > 0 && (
             <div className="rounded-lg">
               {!sidebarCollapsed && (
                 <div className="mt-4 mb-1 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
@@ -1413,10 +1420,7 @@ export default function Layout({ auth, children }: Props) {
                   <span>New dashboard</span>
                 </div>
               )}
-              {[
-                ...dashboards.filter(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView)).map(item => ({ slug: item.id, title: item.label, to: item.path })),
-                ...v2Access.menu.map(p => ({ ...p, to: `/v2/${p.slug}` })),
-              ].map(p => {
+              {newDashboardPanels.map(p => {
                 const Icon = V2_ICONS[p.slug] ?? Sparkles;
                 const tone = railTone(p.to);
                 return (

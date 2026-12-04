@@ -2978,6 +2978,26 @@
       "redirect": null
     },
     {
+      "id": "master_template_v2",
+      "path": "/master-template-v2",
+      "label": "Master Template V2",
+      "description": "Shared layout for New Dashboard Master panels",
+      "group": "New dashboard",
+      "icon": "TableProperties",
+      "section": "products",
+      "access_sections": [
+        "products"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "MasterTemplateV2Page",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
       "id": "task_template",
       "path": "/task-template",
       "label": "Task Template",
