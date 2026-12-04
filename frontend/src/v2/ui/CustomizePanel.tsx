@@ -26,6 +26,7 @@ export interface CustomName {
 }
 
 interface Props {
+  sharedTemplate?: boolean;
   look: PageLook;
   columns: CustomColumn[];
   sections: CustomName[];
@@ -41,7 +42,7 @@ interface Props {
 
 type Tab = "page" | "columns" | "names" | "access";
 
-export function CustomizePanel({ look, columns: baseColumns, sections, groups, statuses, defaultTitle, defaultDescription, people = [], onSave, onClose }: Props) {
+export function CustomizePanel({ look, columns: baseColumns, sections, groups, statuses, defaultTitle, defaultDescription, people = [], onSave, onClose, sharedTemplate = false }: Props) {
   const [draft, setDraft] = useState<PageLook>(() => ({ ...look }));
   const [tab, setTab] = useState<Tab>("page");
   const [openValues, setOpenValues] = useState<string | null>(null);
@@ -59,7 +60,9 @@ export function CustomizePanel({ look, columns: baseColumns, sections, groups, s
     if (!label) return;
     const key = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || `col_${Date.now()}`;
     const taken = new Set((draft.addedColumns ?? []).map((c) => c.key));
-    const unique = taken.has(key) ? `${key}_${taken.size + 1}` : key;
+    const baseKey = sharedTemplate ? `master_${key}` : key;
+    let unique = baseKey;
+    for (let suffix = 2; taken.has(unique); suffix++) unique = `${baseKey}_${suffix}`;
     const col: AddedColumn = { key: unique, label, type: newCol.type, ...(newCol.type === "choice" ? { options: newCol.options.split(",").map((o) => o.trim()).filter(Boolean) } : {}) };
     setDraft({ ...draft, addedColumns: [...(draft.addedColumns ?? []), col], order: [...ordered, ADDED + unique] });
     setNewCol({ label: "", type: "text", options: "" });
@@ -118,12 +121,12 @@ export function CustomizePanel({ look, columns: baseColumns, sections, groups, s
 
   return createPortal(
     <div className="fixed inset-0 z-[10050] flex justify-end bg-black/30" onMouseDown={onClose}>
-      <aside className="flex h-full w-[min(560px,96vw)] flex-col border-l border-dark-border bg-dark-bg2 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label="Customize this page">
+      <aside className="flex h-full w-[min(560px,96vw)] flex-col border-l border-dark-border bg-dark-bg2 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label={sharedTemplate ? "Customize Master Template V2" : "Customize this page"}>
         <header className="flex items-center gap-2 border-b border-dark-border px-5 py-4">
           <Palette size={18} className="text-indigo-500" />
           <div className="flex-1">
-            <h2 className="text-base font-semibold text-dark-text">Customize this page</h2>
-            <p className="text-[12px] text-dark-text3">Changes are saved for everyone who opens it.</p>
+            <h2 className="text-base font-semibold text-dark-text">{sharedTemplate ? "Customize Master Template V2" : "Customize this page"}</h2>
+            <p className="text-[12px] text-dark-text3">{sharedTemplate ? "Changes apply to all five linked New Dashboard panels." : "Changes are saved for everyone who opens it."}</p>
           </div>
           <button type="button" onClick={onClose} className="rounded p-1.5 text-dark-text3 hover:bg-dark-bg3 hover:text-dark-text" aria-label="Close">
             <X size={18} />
@@ -140,14 +143,14 @@ export function CustomizePanel({ look, columns: baseColumns, sections, groups, s
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
           {tab === "page" && (
             <>
-              <label className="block">
+              {!sharedTemplate && <><label className="block">
                 <span className={label}>Page name</span>
                 <input value={draft.title ?? ""} onChange={(e) => setDraft({ ...draft, title: e.target.value })} placeholder={defaultTitle} className="input-field h-9 w-full text-sm" />
               </label>
               <label className="block">
                 <span className={label}>Description under the name</span>
                 <textarea value={draft.description ?? ""} onChange={(e) => setDraft({ ...draft, description: e.target.value })} placeholder={defaultDescription} rows={2} className="input-field w-full text-sm" />
-              </label>
+              </label></>}
               <div>
                 <span className={label}>Main colour · buttons, tabs, highlights</span>
                 <ColorPicker value={draft.accent} onChange={(v) => setDraft({ ...draft, accent: v })} />
