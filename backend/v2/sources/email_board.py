@@ -117,7 +117,7 @@ def enrich(rows: list[dict[str, Any]], unavailable: list[str]) -> list[dict[str,
     used: set[str] = set()
 
     for r in rows:
-        r["fields"]["store"] = KLAVIYO_STORE
+        r["fields"]["store"] = r["fields"].get("store") or KLAVIYO_STORE
         kind = str(r["fields"].get("type") or "")
         review = _metric_review(r["fields"], kind, total_revenue)
         if not r["parent_id"]:

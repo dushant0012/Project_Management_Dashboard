@@ -106,6 +106,42 @@ def _server_params(request: Request) -> dict[str, Any]:
     return out
 
 
+@router.post("/pages/{page}/sync")
+async def sync_page(page: str, start: str | None = None, end: str | None = None, user: dict = Depends(get_current_user)):
+    """Sync now: pull fresh data from the page's live sources. Returns at once; poll GET .../sync for when it's done."""
+    import threading
+
+    from v2 import live
+
+    source = await _source_for(page, user)
+    if page not in live.PAGE_FEEDS:
+        raise HTTPException(status_code=400, detail="This page has no live sources")
+    live.invalidate(page)
+    for k in [k for k in _page_cache if k[0] == page]:
+        _page_cache.pop(k, None)
+
+    def kick() -> None:
+        try:
+            source.load(start=start, end=end, sample=False, user=user)  # re-asks every feed, which refreshes the stale ones
+        except Exception:
+            pass
+        finally:
+            live._manual.discard(page)
+
+    live._manual.add(page)
+    threading.Thread(target=kick, daemon=True, name=f"sync-{page}").start()
+    access.log(user, "sync", page, "asked for fresh data")
+    return {"started": True}
+
+
+@router.get("/pages/{page}/sync")
+async def sync_status(page: str, user: dict = Depends(get_current_user)):
+    from v2 import live
+
+    await _source_for(page, user)
+    return {"syncing": live.syncing(page)}
+
+
 @router.get("/pages/{page}")
 async def get_page(
     page: str,

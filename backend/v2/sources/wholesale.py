@@ -17,6 +17,7 @@ from typing import Any
 
 from database import get_db
 from v2 import store
+from v2 import live
 from v2.contract import Field, Source, row
 
 PAGE = "wholesale"
@@ -63,6 +64,40 @@ def _recent(d: str | None, days: int) -> bool:
     return bool(x and (date.today() - x).days <= days)
 
 
+LIVE_STORES = {"WDO": "WDO", "KOS": "KOS", "IA": "IA"}
+
+
+def _fresh_orders(rows: list[Any]) -> dict[str, dict[str, Any]]:
+    """Per Shopify customer id: orders placed since that store's stored numbers, live."""
+    since: dict[str, str] = {}
+    for r in rows:
+        if r["store"] in LIVE_STORES and r["metrics_as_of"]:
+            since[r["store"]] = max(since.get(r["store"], ""), str(r["metrics_as_of"]))
+    out: dict[str, dict[str, Any]] = {}
+    for st, at in since.items():
+        orders, _info = live.shopify_orders_since(LIVE_STORES[st], at.replace("+00:00", "Z"))
+        for o in orders:
+            if not o["customer_gid"]:
+                continue
+            c = out.setdefault(o["customer_gid"], {"n": 0, "sum": 0.0, "last": ""})
+            c["n"] += 1
+            c["sum"] += o["total"]
+            c["last"] = max(c["last"], o["created_at"])
+    # Faire buyers: orders placed after the newest stored Faire order (the buyer id is "faire:" + Faire's retailer id).
+    last_faire = max((str(r["last_order_date"] or "") for r in rows if r["store"] == "FAIRE"), default="")
+    if last_faire:
+        from datetime import date as _d, timedelta as _td
+
+        since_f = (_d.fromisoformat(last_faire[:10]) + _td(days=1)).isoformat()
+        for o in live.faire_orders(since_f)[0]:
+            if o["retailer_id"]:
+                c = out.setdefault("faire:" + o["retailer_id"], {"n": 0, "sum": 0.0, "last": ""})
+                c["n"] += 1
+                c["sum"] += o["gross"]
+                c["last"] = max(c["last"], o["created_at"])
+    return out
+
+
 def _records() -> list[dict[str, Any]]:
     today = date.today()
     since_lead = (today - timedelta(days=60)).isoformat()
@@ -77,7 +112,8 @@ def _records() -> list[dict[str, Any]]:
                  COALESCE(NULLIF(TRIM(customer_country_override),''), customer_country) AS country,
                  communication_preference, communication_notes, customer_links, manager_notes, agent_notes,
                  total_spend_365d, aov, lifetime_spend, lifetime_orders_count, frequency,
-                 last_order_date, first_order_date, registered_at, shopify_revenue_daily, shopify_top_orders
+                 last_order_date, first_order_date, registered_at, shopify_revenue_daily, shopify_top_orders,
+                 source_customer_id, metrics_as_of
                FROM customer_master
                WHERE store IN ('WDO','KOS','IA','FAIRE')
                  AND (COALESCE(lifetime_spend,0) > 0 OR COALESCE(total_spend_365d,0) > 0 OR COALESCE(lifetime_orders_count,0) > 0
@@ -88,8 +124,19 @@ def _records() -> list[dict[str, Any]]:
             r["customer_id"]: (r["n"], r["last"])
             for r in conn.execute("SELECT customer_id, COUNT(*) n, MAX(substr(occurred_at,1,10)) last FROM customer_reach_outs WHERE customer_id IS NOT NULL GROUP BY customer_id")
         }
+    # Fresh from Shopify: orders placed after each store's stored numbers were taken add to those buyers.
+    fresh = _fresh_orders(rows)
     out = []
     for r in rows:
+        r = dict(r)
+        add = fresh.get(r["source_customer_id"])
+        if add:
+            r["lifetime_orders_count"] = int(r["lifetime_orders_count"] or r["frequency"] or 0) + add["n"]
+            r["lifetime_spend"] = (r["lifetime_spend"] or 0) + add["sum"]
+            r["total_spend_365d"] = (r["total_spend_365d"] or 0) + add["sum"]
+            r["last_order_date"] = max(str(r["last_order_date"] or ""), add["last"][:10])
+            r["first_order_date"] = r["first_order_date"] or add["last"][:10]
+            r["aov"] = r["lifetime_spend"] / r["lifetime_orders_count"] if r["lifetime_orders_count"] else r["aov"]
         last = _d(r["last_order_date"])
         first = _d(r["first_order_date"])
         orders = int(r["lifetime_orders_count"] or r["frequency"] or 0)

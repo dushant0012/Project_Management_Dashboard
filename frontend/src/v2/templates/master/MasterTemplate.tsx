@@ -33,6 +33,7 @@ import type { MasterLook } from "../../../lib/masterShared";
 import { mergeMasterLook } from "./sharedLook";
 import { useGetMasterLookQuery, useSaveMasterLookMutation } from "../../api/v2Api";
 import { PageHeader } from "../../ui/PageHeader";
+import { LIVE_PAGES, SyncButton } from "../../ui/SyncButton";
 import { VerdictPill } from "../../ui/Review";
 import { SectionTabs, type Section } from "../../ui/SectionTabs";
 import { StatCards } from "../../ui/StatCards";
@@ -367,6 +368,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
                 Customize
               </button>
             )}
+            {LIVE_PAGES.includes(config.key) && <SyncButton page={config.key} start={range?.start} end={range?.end} onProgress={() => refetch()} />}
             <button type="button" onClick={() => { void refetch(); if (masterEditor) void refetchMaster(); }} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2">
               <RefreshCw size={15} className={`text-dark-text3 ${isFetching ? "animate-spin" : ""}`} />
               Refresh

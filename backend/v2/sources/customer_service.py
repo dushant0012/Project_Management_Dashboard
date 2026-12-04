@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from database import get_db
+from v2 import live
 from v2.contract import Field, Source, row
 
 PAGE = "customer-service"
@@ -166,6 +167,21 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
             "FROM freshdesk_tickets WHERE status IN (2, 3) ORDER BY created_at")]
         returns = [dict(r) for r in db.execute(
             "SELECT sku, reason, created_at FROM redo_return_reasons WHERE created_at >= ? AND created_at < ?", (start, end_x))]
+
+    # Fresh from Redo: returns changed since the newest stored one (empty until Redo has newer ones).
+    newest = max((r["created_at"] or "" for r in returns), default="")[:10]
+    if newest:
+        seen = {(r["sku"], (r["created_at"] or "")[:19]) for r in returns}
+        for r in live.redo_returns(newest)[0]:
+            if start <= r["created_at"] < end_x and (r["sku"], r["created_at"][:19]) not in seen:
+                returns.append({"sku": r["sku"], "reason": r["reason"], "created_at": r["created_at"]})
+
+    # Fresh from Freshdesk: tickets changed since the newest stored one replace/extend the stored rows.
+    fresh, live_info = live.freshdesk_changes()
+    if fresh:
+        tickets = live.merge_by_id(tickets, [t for t in fresh if start <= (t.get("created_at") or "") < end_x])
+        open_t = sorted(live.merge_by_id([t for t in open_t if True], [t for t in fresh if t.get("status") in (2, 3)]), key=lambda t: t["created_at"])
+        open_t = [t for t in open_t if not any(f["id"] == t["id"] and f.get("status") not in (2, 3) for f in fresh)]
 
     now = datetime.now(timezone.utc)
     rows: list[dict[str, Any]] = []
@@ -323,7 +339,7 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
         "fields": [f.to_dict() for f in FIELDS],
         "rows": rows,
         "meta": {
-            "start": start, "end": end, "latest_data_date": latest.isoformat(),
+            "start": start, "end": end, "latest_data_date": latest.isoformat(), "live": live_info, "redo_live": live.redo_returns(newest or "2000-01-01")[1] if newest else None,
             "groups": [
                 {"key": "waiting", "label": "Waiting now"},
                 {"key": "topics", "label": "What they write about"},

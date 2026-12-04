@@ -25,7 +25,7 @@ from typing import Any
 from uuid import uuid4
 
 from database import get_db
-from v2 import store
+from v2 import live, store
 from v2.contract import Field, Source, row
 
 PAGE = "orders"
@@ -155,13 +155,65 @@ def _parse_sku(sku: str) -> tuple[str, str, str]:
     return s, "", ""
 
 
+def _as_row(f: dict[str, Any]) -> dict[str, Any]:
+    """A live ShipStation line in the shape of a saved dispatch line."""
+    now = datetime.now(timezone.utc).isoformat()
+    return {"id": f["id"], "source_key": f["source_key"], "order_number": f["order_number"], "order_date": f["order_date"] or "",
+            "store": f["store"], "customer_name": f["customer_name"], "customer_email": f["customer_email"], "item_name": f["item_name"],
+            "sku": f["sku"], "quantity": f["quantity"], "price_cents": f["price_cents"], "vendor": f["vendor"], "queue": f["queue"],
+            "flags_json": json.dumps(f["flags"]), "work_status": "New", "confirmation_number": "", "notes": "",
+            "source_row_json": json.dumps(f["source_row"]), "created_at": now, "updated_at": now}
+
+
+def _sheet_rows(sheet: dict[str, Any], db: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """The Orders sheet as saved-line / saved-case rows. Anything someone has worked on in this dashboard keeps its saved values."""
+    now = datetime.now(timezone.utc).isoformat()
+    try:
+        edited = {r[0] for r in db.execute("SELECT key FROM v2_orders_edits")}
+    except Exception:
+        edited = set()
+    saved = {r["id"]: dict(r) for r in db.execute("SELECT * FROM dispatch_order_lines")} if edited else {}
+    saved_cases = {r["order_number"]: dict(r) for r in db.execute("SELECT * FROM dispatch_risk_cases")} if edited else {}
+    lines = []
+    for f in sheet["order_lines"]:
+        row = {"id": f["id"], "source_key": f["source_key"], "order_number": f["order_number"], "order_date": f["order_date"] or "",
+               "store": f["store"], "customer_name": f.get("customer_name", ""), "customer_email": f.get("customer_email", ""),
+               "item_name": f.get("item_name", ""), "sku": f["sku"], "quantity": f["quantity"], "price_cents": f["price_cents"],
+               "vendor": f["vendor"], "queue": f["queue"], "flags_json": json.dumps(f["flags"]), "work_status": f.get("work_status") or "New",
+               "confirmation_number": f.get("confirmation_number") or "", "notes": f.get("notes") or "",
+               "source_row_json": json.dumps(f["source_row"]), "created_at": now, "updated_at": now}
+        if f"line:{f['id']}" in edited and f["id"] in saved:
+            for k in ("work_status", "confirmation_number", "notes", "updated_at"):
+                row[k] = saved[f["id"]][k]
+        lines.append(row)
+    cases = []
+    for c in sheet["cases"]:
+        row = {**c, "updated_at": now}
+        if f"rf:{c['order_number']}" in edited and c["order_number"] in saved_cases:
+            for k in ("review_status", "reviewer_notes", "resolution_date", "updated_at"):
+                row[k] = saved_cases[c["order_number"]][k]
+        cases.append(row)
+    return lines, cases
+
+
 def _lines() -> list[dict[str, Any]]:
+    sheet, _sheet_info = live.orders_sheet()
     with get_db() as db:
         try:
-            lines = [dict(r) for r in db.execute("SELECT * FROM dispatch_order_lines")]
-            risks = [dict(r) for r in db.execute("SELECT * FROM dispatch_risk_cases")]
+            if sheet:
+                # The team's Orders sheet is the source of truth (as on the old Dispatch Board); nothing here is written back to it.
+                lines, risks = _sheet_rows(sheet, db)
+                known = set()
+            else:
+                lines = [dict(r) for r in db.execute("SELECT * FROM dispatch_order_lines")]
+                risks = [dict(r) for r in db.execute("SELECT * FROM dispatch_risk_cases")]
+                known = {r[0] for r in db.execute("SELECT source_key FROM dispatch_order_lines")}
         except Exception:  # tables not created yet on this computer
             return []
+    if not sheet:
+        # No sheet: today's lines straight from ShipStation show as new (saved the moment someone works on one).
+        fresh, _info = live.shipstation_lines()
+        lines += [_as_row(f) for f in fresh if f["source_key"] not in known]
     out = []
     for ln in lines:
         flags = json.loads(ln.get("flags_json") or "[]")
@@ -460,6 +512,57 @@ def _fields(rec: dict[str, Any], age: int | None) -> dict[str, Any]:
 
 # ── Write (local database only) ─────────────────────────────────────────
 
+def _mark_edited(db: Any, key: str, now: str) -> None:
+    """Remember that someone changed this line or case here, so the sheet's own values don't overwrite it."""
+    db.execute("CREATE TABLE IF NOT EXISTS v2_orders_edits (key TEXT PRIMARY KEY, at TEXT NOT NULL)")
+    db.execute("INSERT INTO v2_orders_edits(key, at) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET at=excluded.at", (key, now))
+
+
+def _save_live_case(db: Any, order: str) -> None:
+    """A risk case that so far only exists in the sheet is saved when someone first works on it."""
+    if db.execute("SELECT 1 FROM dispatch_risk_cases WHERE order_number=?", (order,)).fetchone():
+        return
+    sheet = live.orders_sheet()[0]
+    c = next((x for x in (sheet["cases"] if sheet else []) if x["order_number"] == order), None)
+    if not c:
+        return
+    db.execute(
+        """INSERT INTO dispatch_risk_cases
+           (order_number,date_flagged,customer,risk_level,reason,warning_signs,review_action,order_value,review_status,reviewer_notes,
+            resolution_date,rf_status,follow_up,sheet_row_number,sources_json,riskey_fields_json,rf_hold_fields_json,updated_at)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (c["order_number"], c["date_flagged"], c["customer"], c["risk_level"], c["reason"], c["warning_signs"], c["review_action"],
+         c["order_value"], c["review_status"], c["reviewer_notes"], c["resolution_date"], c["rf_status"], c["follow_up"],
+         c.get("sheet_row_number", 0), json.dumps(sorted(set(c["sources"]))), json.dumps(c["riskey_fields"]), json.dumps(c["rf_hold_fields"]),
+         datetime.now(timezone.utc).isoformat()))
+
+
+def _save_live_line(db: Any, key: str) -> Any:
+    """A line that so far only exists live in ShipStation gets saved when someone first works on it."""
+    sheet = live.orders_sheet()[0]
+    f = next((x for x in (sheet["order_lines"] if sheet else live.shipstation_lines()[0]) if x["id"] == key), None)
+    if not f:
+        return None
+    r = _as_row(f)
+    if sheet:
+        r["work_status"], r["confirmation_number"], r["notes"] = f.get("work_status") or "New", f.get("confirmation_number") or "", f.get("notes") or ""
+    if not db.execute("SELECT 1 FROM dispatch_import_batches WHERE id='v2_live'").fetchone():
+        db.execute("INSERT INTO dispatch_import_batches VALUES(?,?,?,?,?,?,?,?,?)",
+                   ("v2_live", "v2_live", "ShipStation live", "committed", 0, 0, 0, "v2", r["created_at"]))
+    db.execute(
+        """INSERT INTO dispatch_order_lines
+           (id,source_key,import_id,order_number,item_id,order_date,store,customer_name,customer_email,item_name,sku,quantity,
+            price_cents,vendor,queue,flags_json,source_row_json,created_at,updated_at)
+           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(source_key) DO NOTHING""",
+        (r["id"], r["source_key"], "v2_live", r["order_number"], f.get("item_id") or "", r["order_date"], r["store"], r["customer_name"],
+         r["customer_email"], r["item_name"], r["sku"], r["quantity"], r["price_cents"], r["vendor"], r["queue"], r["flags_json"],
+         r["source_row_json"], r["created_at"], r["updated_at"]))
+    db.execute("UPDATE dispatch_order_lines SET work_status=?, confirmation_number=?, notes=? WHERE id=? AND import_id='v2_live'",
+               (r["work_status"], r["confirmation_number"], r["notes"], key))
+    return db.execute("SELECT * FROM dispatch_order_lines WHERE id=?", (key,)).fetchone()
+
+
 def update(row_id: str, changes: dict[str, Any], user: dict | None = None) -> dict[str, Any]:
     """Move a line to another step, or change its conf # or notes."""
     actor = f"user:{(user or {}).get('id', '')}"
@@ -469,6 +572,8 @@ def update(row_id: str, changes: dict[str, Any], user: dict | None = None) -> di
     with get_db(write=True) as db:
         if kind == "line":
             cur = db.execute("SELECT * FROM dispatch_order_lines WHERE id=?", (key,)).fetchone()
+            if not cur:
+                cur = _save_live_line(db, key)
             if not cur:
                 raise ValueError("Line not found")
             sets: dict[str, Any] = {}
@@ -483,6 +588,7 @@ def update(row_id: str, changes: dict[str, Any], user: dict | None = None) -> di
             if "notes" in changes:
                 sets["notes"] = str(changes["notes"] or "")[:2000]
             if sets:
+                _mark_edited(db, f"line:{key}", now)
                 db.execute(f"UPDATE dispatch_order_lines SET {','.join(k + '=?' for k in sets)},updated_at=? WHERE id=?", (*sets.values(), now, key))
                 db.execute("INSERT INTO dispatch_order_events(line_id,action,actor,changes_json,created_at) VALUES(?,?,?,?,?)",
                            (key, "work_updated", actor, json.dumps(sets), now))
@@ -497,6 +603,8 @@ def update(row_id: str, changes: dict[str, Any], user: dict | None = None) -> di
             if "notes" in changes:
                 sets["reviewer_notes"] = str(changes["notes"] or "")[:2000]
             if sets:
+                _save_live_case(db, key)
+                _mark_edited(db, f"rf:{key}", now)
                 db.execute(f"UPDATE dispatch_risk_cases SET {','.join(k + '=?' for k in sets)},updated_at=? WHERE order_number=?", (*sets.values(), now, key))
         else:
             raise ValueError("Unknown row")
