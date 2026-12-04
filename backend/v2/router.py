@@ -319,7 +319,7 @@ async def get_me(user: dict = Depends(get_current_user)):
     """What this person may open. Admins get everything."""
     admin = user.get("role") == "admin"
     return {"id": user["id"], "name": user.get("name") or "", "role": user.get("role") or "employee", "admin": admin,
-            "pages": {} if admin else access.grants_for(int(user["id"]))}
+            "pages": {} if admin else access.grants_for(int(user["id"])), "blocked": access.blocked_pages(user)}
 
 
 @router.get("/access")

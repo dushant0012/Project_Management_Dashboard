@@ -149,7 +149,7 @@ export interface WorkDone {
 };
 
 export interface Grant { level: "view" | "edit"; hidden_tabs: string[] }
-export interface V2Me { id: number; name: string; role: string; admin: boolean; pages: Record<string, Grant> }
+export interface V2Me { id: number; name: string; role: string; admin: boolean; pages: Record<string, Grant>; blocked?: string[] }
 export interface AccessUser { id: number; name: string; email: string; role: string; active: boolean; last_seen: string; created_at: string; must_change_password: boolean; grants: Record<string, Grant> }
 export interface SafetyCheck { key: string; tone: "bad" | "warn" | "good"; title: string; text: string; fix: string; who: { id: number; name: string }[]; action: string }
 export interface AccessData {

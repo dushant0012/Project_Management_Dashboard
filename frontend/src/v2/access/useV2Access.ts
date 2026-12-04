@@ -14,7 +14,7 @@ export function useV2Access() {
     const grant = (slug: string) => data?.pages?.[slug];
     const canOpen = (slug: string) => {
       const item = V2_MENU.find((m) => m.slug === slug);
-      if (!data || !item) return false;
+      if (!data || !item || data.blocked?.includes(slug)) return false;
       return admin || (!item.adminOnly && Boolean(grant(slug)));
     };
     return {
