@@ -190,6 +190,8 @@ export interface ColumnLook {
 }
 
 export interface PageLook {
+  design?: import("../lib/masterShared").MasterLook;
+  pinnedColumns?: string[];
   _updated_at?: string;
   _updated_by?: string;
   title?: string;

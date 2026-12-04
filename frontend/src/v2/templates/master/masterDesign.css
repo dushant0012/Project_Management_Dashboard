@@ -1,0 +1,76 @@
+/* Extend the original Master design rules to the V2 table and toolbar markup. */
+.v2-master-workspace .v2-panel-nav {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 4px;
+  padding: 5px;
+  overflow-x: auto;
+  vertical-align: middle;
+  border: 1px solid rgb(var(--border));
+  border-radius: 14px;
+  background: rgb(var(--bg2));
+}
+.v2-master-workspace .v2-panel-nav > button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: rgb(var(--text-secondary));
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 150ms, color 150ms;
+}
+.v2-master-workspace .v2-panel-nav > button:hover { background: rgb(var(--bg3)); color: rgb(var(--text-primary)); }
+.v2-master-workspace .v2-panel-nav > button[aria-pressed="true"] { background: rgb(var(--accent)); color: white; box-shadow: 0 1px 3px rgb(0 0 0 / 12%); }
+.v2-master-workspace .v2-panel-nav > button:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: -2px; }
+/* Sticky cells must paint an opaque surface above horizontally scrolling cells. */
+body[data-v2-master] .v2-master-workspace table :is(th, td)[data-v2-pinned] { background-color: rgb(var(--bg2)); }
+body[data-v2-master] .v2-master-workspace table th[data-v2-pinned] { background-color: rgb(var(--bg2)) !important; }
+body[data-v2-master][data-ml-stripes] .v2-master-workspace table tbody tr:nth-child(even) > td[data-v2-pinned] { background-color: color-mix(in srgb, rgb(var(--text-primary)) 3.5%, rgb(var(--bg2))); }
+body[data-v2-master][data-ml-stripes="strong"] .v2-master-workspace table tbody tr:nth-child(even) > td[data-v2-pinned] { background-color: color-mix(in srgb, rgb(var(--text-primary)) 8%, rgb(var(--bg2))); }
+body[data-v2-master][data-ml-stripes="tint"] .v2-master-workspace table tbody tr:nth-child(even) > td[data-v2-pinned] { background-color: color-mix(in srgb, var(--ml-header, #6366f1) 7%, rgb(var(--bg2))); }
+body[data-v2-master] .v2-master-workspace table tbody tr:hover > td[data-v2-pinned] { background-color: rgb(var(--bg3)); }
+body[data-v2-master][data-ml-hover] .v2-master-workspace table tbody tr:hover > td[data-v2-pinned] { background-color: color-mix(in srgb, var(--ml-header, #6366f1) 11%, rgb(var(--bg2))); }
+body[data-v2-master] .v2-master-workspace table tbody tr[data-v2-active] > td[data-v2-pinned] { background-color: color-mix(in srgb, rgb(var(--accent)) 10%, rgb(var(--bg2))); }
+/* Keep control wrappers in sync with their inputs; exclude card and pop-up layouts. */
+body[data-v2-master][data-ml-filter-h="sm"] .v2-master-workspace [data-v2-design-controls] label:has(> select, > input:not([type="checkbox"], [type="radio"])) { height: 30px; }
+body[data-v2-master][data-ml-filter-h="lg"] .v2-master-workspace [data-v2-design-controls] label:has(> select, > input:not([type="checkbox"], [type="radio"])) { height: 44px; }
+body[data-v2-master] .v2-master-workspace table thead th .v2-header-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--ml-header, #6366f1) 24%, transparent);
+  border-radius: 5px;
+  padding: 5px 10px;
+  background: color-mix(in srgb, var(--ml-header, #6366f1) 12%, transparent);
+  color: var(--ml-header-text, var(--ml-header, #6366f1)) !important;
+}
+body[data-v2-master][data-ml-header-style="solid"] table thead th .v2-header-pill {
+  background: var(--ml-header, #6366f1);
+  color: var(--ml-header-text, #fff) !important;
+}
+body[data-v2-master][data-ml-header-style="plain"] .v2-master-workspace table thead th .v2-header-pill { border-color: transparent; background: transparent; }
+body[data-v2-master] table thead th .v2-header-pill :is(button, span, svg) { color: inherit !important; }
+body[data-v2-master][data-ml-filter-h="sm"] .v2-master-workspace :is(header, [data-v2-design-controls]) :is(input:not([type="checkbox"], [type="radio"]), select, button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { min-height: 30px; height: 30px; }
+body[data-v2-master][data-ml-filter-h="lg"] .v2-master-workspace :is(header, [data-v2-design-controls]) :is(input:not([type="checkbox"], [type="radio"]), select, button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { min-height: 44px; height: 44px; }
+body[data-v2-master][data-ml-filter-text="sm"] .v2-master-workspace :is(header, [data-v2-design-controls]) :is(input:not([type="checkbox"], [type="radio"]), select, button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { font-size: 10px !important; }
+body[data-v2-master][data-ml-filter-text="lg"] .v2-master-workspace :is(header, [data-v2-design-controls]) :is(input:not([type="checkbox"], [type="radio"]), select, button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { font-size: 14px !important; }
+body[data-v2-master][data-ml-corners="square"] .v2-master-workspace :is(header, [data-v2-design-controls]) :is(input:not([type="checkbox"], [type="radio"]), select, button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { border-radius: 3px !important; }
+body[data-v2-master][data-ml-corners="pill"] .v2-master-workspace :is(header, [data-v2-design-controls]) :is(input:not([type="checkbox"], [type="radio"]), select, button):not(table *, [role="dialog"] *, [role="menu"] *, [role="listbox"] *, .absolute *, .fixed *) { border-radius: 9999px !important; }
+body[data-v2-master] .v2-master-workspace > header button:has(.lucide-refresh-cw) {
+  color: #fff;
+  background: var(--ml-button, rgb(var(--accent)));
+  border-color: var(--ml-button, rgb(var(--accent)));
+}
+body[data-v2-master] .v2-master-workspace > header button:has(.lucide-refresh-cw) svg { color: inherit; }
+body[data-v2-master][data-ml-button-style="soft"] .v2-master-workspace > header button:has(.lucide-refresh-cw) {
+  color: var(--ml-button, rgb(var(--accent)));
+  background: color-mix(in srgb, var(--ml-button, rgb(var(--accent))) 12%, transparent);
+}
+body[data-v2-master][data-ml-button-style="outline"] .v2-master-workspace > header button:has(.lucide-refresh-cw) { color: var(--ml-button, rgb(var(--accent))); background: transparent; }
