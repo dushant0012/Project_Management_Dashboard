@@ -24,11 +24,11 @@ import {
   Plus, Trash2, X, RefreshCw, Lock, Globe, Pin
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Sparkles, LayoutDashboard, Building2, ListTodo, TrendingUp, Shirt, Store, Factory, ShoppingBag, BookOpen, PackageCheck, Package, Headphones, Search as SearchIcon, Mail, ShieldCheck } from "lucide-react";
+import { Sparkles, LayoutDashboard, ClipboardList, Building2, ListTodo, TrendingUp, Shirt, Store, Factory, ShoppingBag, BookOpen, PackageCheck, Package, Headphones, Search as SearchIcon, Mail, ShieldCheck } from "lucide-react";
 
 /* One icon per new dashboard, so the rows can be told apart at a glance. */
 const V2_ICONS: Record<string, typeof Sparkles> = {
-  company: Building2, tasks: ListTodo, sales: TrendingUp, products: Shirt, wholesale: Store,
+  company: Building2, board: ClipboardList, tasks: ListTodo, sales: TrendingUp, products: Shirt, wholesale: Store,
   "factory-orders": Factory, buying: ShoppingBag, bookkeeping: BookOpen, "pick-desk": PackageCheck,
   orders: Package, "customer-service": Headphones, seo: SearchIcon, "email-marketing": Mail, access: ShieldCheck,
 };

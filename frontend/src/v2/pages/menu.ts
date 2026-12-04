@@ -16,6 +16,7 @@ const TEMPLATE_TABS: [string, string][] = [["audit", "Overview"], ["plan", "Plan
 
 export const V2_MENU: V2MenuItem[] = [
   { slug: "company", title: "Company", tabs: [] },
+  { slug: "board", title: "Board", tabs: [] },
   { slug: "tasks", title: "Tasks", tabs: [["inbox", "Waiting for you"], ["bots", "Bots"], ["team", "Team"]] },
   { slug: "sales", title: "Sales", tabs: TEMPLATE_TABS },
   { slug: "products", title: "Products", tabs: TEMPLATE_TABS },

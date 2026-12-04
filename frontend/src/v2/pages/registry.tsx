@@ -19,6 +19,7 @@ import { sales } from "./sales";
 // Pages with their own screen load only when opened.
 const PickDeskBoard = lazy(() => import("../pick-desk/PickDeskBoard").then((m) => ({ default: m.PickDeskBoard })));
 const FactoryOrders = lazy(() => import("../factory/FactoryOrders").then((m) => ({ default: m.FactoryOrders })));
+const BoardPage = lazy(() => import("../board/BoardPage").then((m) => ({ default: m.BoardPage })));
 const CompanyPage = lazy(() => import("../company/CompanyPage").then((m) => ({ default: m.CompanyPage })));
 const BuyingDesk = lazy(() => import("../buying/BuyingDesk").then((m) => ({ default: m.BuyingDesk })));
 const AccessPage = lazy(() => import("../access/AccessPage").then((m) => ({ default: m.AccessPage })));
@@ -33,6 +34,7 @@ export interface V2PageEntry {
 
 export const V2_PAGES: V2PageEntry[] = [
   { slug: "company", title: "Company", section: "task_management", render: () => <CompanyPage /> },
+  { slug: "board", title: "Board", section: "task_management", render: (canEdit) => <BoardPage canEdit={canEdit} /> },
   { slug: "tasks", title: "Tasks", section: "task_management", render: () => <TaskTemplate config={tasksPage} /> },
   { slug: "sales", title: "Sales", section: "products", render: (canEdit) => <MasterTemplate config={sales} canEdit={canEdit} /> },
   { slug: "products", title: "Products", section: "products", render: (canEdit) => <MasterTemplate config={products} canEdit={canEdit} /> },
