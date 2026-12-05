@@ -96,7 +96,7 @@ export function useMasterLinkedState<T>(key: MasterSharedKey, initialValue: T, {
 }
 
 /** One tab of the Master product pop-up, as laid out for everyone: its place and whether it shows. The list's order is the tabs' order. */
-export type MasterPopupTab = { id: string; place: "tab" | "overview"; hidden: boolean };
+export type MasterPopupTab = { id: string; place: "tab" | "overview"; hidden: boolean; /** A new name for the tab, for everyone. */ label?: string };
 /** The Master product pop-up's own tabs after the Overview, in their standard order. A person only sees the ones they have access to. */
 export const MASTER_POPUP_TABS: { id: string; label: string; desc: string }[] = [
   { id: "reachouts", label: "Work", desc: "Work orders and tasks for this product" },

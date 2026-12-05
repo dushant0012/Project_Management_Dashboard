@@ -1,5 +1,5 @@
-import { ChevronDown, ChevronsDownUp, ChevronsUpDown, CircleAlert, FlaskConical, LayoutDashboard, ListChecks, Palette, RefreshCw, ShieldCheck, Sparkles, Store, Target } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { ChevronDown, ChevronsDownUp, ChevronsUpDown, CircleAlert, LayoutDashboard, ListChecks, Palette, RefreshCw, ShieldCheck, Sparkles, Store, Target } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useGetLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation } from "../../api/v2Api";
 import { CustomizePanel } from "../../ui/CustomizePanel";
@@ -24,7 +24,12 @@ import { LIVE_PAGES, SyncButton } from "../../ui/SyncButton";
 import { VerdictPill } from "../../ui/Review";
 import { Scorecard, type ScoreItem } from "../../ui/Scorecard";
 import { StatCards } from "../../ui/StatCards";
-import { HEALTH_LABEL, HealthBadge, Pill, type Health } from "../../ui/StatusBadge";
+import { TEMPLATE_NAME, useTopBlocks } from "../../ui/topBlocks";
+import { pageValue, PinnedCards, useColumnLookSaver, useOverviewLayout, useOverviewPins } from "../../ui/columnTools";
+import { keyNumbers, LayoutSwitch, RecordAudit, RecordBoard, type RecordLayout } from "../master/RecordViews";
+import { RecordSubtasks } from "../../tasks/SubtaskWork";
+import { TASK_TAB } from "../../popup/Popup";
+import { HEALTH_LABEL, HealthBadge, type Health } from "../../ui/StatusBadge";
 import { auditRows, buildTree, filterTree, HEALTH_RANK, rowMatchesText, sumTotals } from "./audit";
 import { AuditOverview, draftFor } from "./AuditOverview";
 import { BulkCreateTasks, type BulkItem } from "../../tasks/BulkCreateTasks";
@@ -99,6 +104,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const healthFilter = (params.get("status") ?? "all") as HealthFilter;
   const view = (params.get("view") ?? "audit") as View;
   const openId = params.get("row");
+  const layout: RecordLayout = params.get("layout") === "board" ? "board" : params.get("layout") === "audit" ? "audit" : "sheet";
 
   const update = useCallback(
     (changes: Record<string, string | null>) => {
@@ -125,6 +131,9 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   // Hidden columns: the page's defaults, then what the team hid in Customize, then each person's own choice.
   const { data: lookData } = useGetLookQuery(config.key);
   const look = lookData ?? {};
+  const showBlock = useTopBlocks(config.key);
+  const pins = useOverviewPins(config.key);
+  const saveColumn = useColumnLookSaver(config.key);
   const [saveLook] = useSaveLookMutation();
   const [customizing, setCustomizing] = useState(false);
   const [myVisibility, setVisibility] = useStoredVisibility(`v2:${config.key}:columns:mine`, {});
@@ -264,12 +273,28 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const overviewTab: PopupTab = {
     key: "overview",
     label: "Overview",
-    render: (ctx) => <AuditOverview ctx={ctx} config={config} audit={auditOf(ctx.row)} idleLabel={healthLabel("idle")} tasks={tasks} canEdit={canEdit} />,
+    render: (ctx) => <AuditOverview ctx={ctx} config={config} audit={auditOf(ctx.row)} idleLabel={healthLabel("idle")} tasks={tasks} canEdit={canEdit} pins={{ keys: pins.second, look, onLook: canEdit ? saveColumn : undefined, onUnpin: pins.canEdit ? (k) => void pins.toggle("second", k) : undefined }} />,
   };
 
   const openWithTab = (row: TreeRow, tab?: string) => {
     if (tab) setRequestedTab({ key: tab, nonce: Date.now() });
     update({ row: row.id });
+  };
+
+  // The 1st overview: numbers and whole pop-up tabs switched on from a pop-up (same as the AI master template).
+  const [firstLayout, setFirstLayout] = useOverviewLayout(`v2:${config.key}:overview1:layout`);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  useEffect(() => {
+    if (openId) setFocusId(openId);
+  }, [openId]);
+  const focusRow = (focusId ? rowsById.get(focusId.toLowerCase()) : undefined) ?? shown[0];
+  const pageTabs = withSharedTabs(config.popup.tabs);
+  const firstTab = (id: string, r: TreeRow): { label: string; body: ReactNode } => {
+    if (id === TASK_TAB.subtasks) return { label: "Subtasks", body: <RecordSubtasks style={taskStyleFor(config.key, r.id)} title={r.title} /> };
+    const tab = pageTabs.find((t) => t.key === id);
+    if (!tab) return { label: id, body: <p className="text-[13px] text-dark-text3">Open the pop-up to see this tab.</p> };
+    const ctx = { page: config.key, row: r, fields, range, extras: { rows: data?.rows, previous: data?.meta.previous }, openRow: (x: TreeRow) => update({ row: x.id }), openTab: () => undefined };
+    return { label: tab.label, body: tab.render(ctx) };
   };
 
   const storeSelect = stores.length > 0 && (
@@ -281,10 +306,10 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
               aria-label="Store"
               className="h-9 appearance-none rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-sm font-medium text-dark-text outline-none hover:border-dark-border2 focus:border-dark-accent/60"
             >
-              <option value="all">All stores ({tree.length})</option>
+              <option value="all">All stores</option>
               {stores.map((s) => (
                 <option key={s} value={s}>
-                  {s} ({tree.filter((r) => r.fields.store === s).length})
+                  {s}
                 </option>
               ))}
             </select>
@@ -321,14 +346,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
         }
       />
 
-      {data?.meta.sample && (
-        <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] text-dark-text">
-          <FlaskConical size={15} className="shrink-0 text-amber-600" />
-          <span>
-            <b>Sample numbers.</b> {typeof data.meta.sample_note === "string" ? data.meta.sample_note : "Missing figures (orders, conversion, unique opens, unsubscribes) are made up so you can try the page."} Turn off “Sample numbers” for real data.
-          </span>
-        </div>
-      )}
+      <p className="text-xs text-dark-text3">Using the {TEMPLATE_NAME.audit}</p>
 
       {typeof data?.meta.notice === "string" && data.meta.notice && (
         <div className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] text-dark-text">
@@ -342,9 +360,39 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
 
       {view === "audit" && (
         <>
-          {Array.isArray(data?.meta.scorecard) && <Scorecard items={data.meta.scorecard as ScoreItem[]} />}
-          <StatCards stats={config.stats.map((s) => ({ ...s, value: typeof totals[s.key] === "number" ? (totals[s.key] as number) : null }))} />
+          {showBlock("banner") && Array.isArray(data?.meta.scorecard) && <Scorecard items={data.meta.scorecard as ScoreItem[]} />}
+          {showBlock("stats") && <StatCards stats={config.stats.map((s) => ({ ...s, value: typeof totals[s.key] === "number" ? (totals[s.key] as number) : null }))} />}
+          {pins.first.length > 0 && <LayoutSwitch value={firstLayout} onChange={setFirstLayout} />}
+          {pins.first.length > 0 && (
+            <PinnedCards
+              layout={firstLayout}
+              keys={pins.first}
+              fields={fields}
+              valueOf={(f) => pageValue(f, totals, shown).value}
+              hint={(f) => pageValue(f, totals, shown).how}
+              look={look}
+              onLook={canEdit ? saveColumn : undefined}
+              onUnpin={pins.canEdit ? (k) => void pins.toggle("first", k) : undefined}
+            />
+          )}
+          {focusRow && pins.firstTabs.map((id) => {
+            const t = firstTab(id, focusRow);
+            return (
+              <section key={id} className="rounded-xl border border-dark-border bg-dark-bg2 p-4">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-semibold text-dark-text">{t.label}</span>
+                  <span className="text-[12px] text-dark-text3">for</span>
+                  <select value={focusRow.id} onChange={(e) => setFocusId(e.target.value)} aria-label={`Row for ${t.label}`} className="h-8 max-w-[260px] rounded-lg border border-dark-border bg-dark-bg px-2 text-[13px] text-dark-text">
+                    {shown.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
+                  </select>
+                  {pins.canEdit && <button type="button" onClick={() => void pins.toggleTab("first", id)} className="ml-auto text-[12px] text-dark-text3 hover:text-red-500">Remove</button>}
+                </div>
+                {t.body}
+              </section>
+            );
+          })}
           <div className="flex flex-wrap items-center gap-2">
+            <LayoutSwitch value={layout} onChange={(v) => update({ layout: v === "sheet" ? null : v })} />
             {storeSelect}
             {groupOptions.length > 1 && <Segmented options={groupOptions} value={group} onChange={(g) => update({ group: g })} />}
             <Segmented options={healthOptions} value={healthFilter} onChange={(h) => update({ status: h })} />
@@ -352,15 +400,12 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
               {tasks.board && tasks.canCreate && bulkItems.length > 0 && (
                 <BulkCreateTasks page={config.key} botId={config.bot} board={tasks.board} connectionKey={tasks.connectionKey} items={bulkItems} existing={tasks.tasks} onDone={(n) => setBulkNotice(`${n} fix${n === 1 ? "" : "es"} approved and handed out. See the Tasks tab.`)} />
               )}
-              <SearchInput value={search} onChange={setSearch} placeholder={config.searchPlaceholder} />
-              <button
-                type="button"
-                onClick={() => setExpandAll((e) => !e)}
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2"
-              >
-                {expandAll ? <ChevronsDownUp size={15} className="text-dark-text3" /> : <ChevronsUpDown size={15} className="text-dark-text3" />}
-                {expandAll ? "Collapse" : "Expand"} all
-              </button>
+              <div className="w-44"><SearchInput value={search} onChange={setSearch} placeholder="Search…" /></div>
+              {layout === "sheet" && (
+                <button type="button" onClick={() => setExpandAll((e) => !e)} title={expandAll ? "Collapse all" : "Expand all"} aria-label={expandAll ? "Collapse all" : "Expand all"} className="grid h-9 w-9 place-items-center rounded-lg border border-dark-border bg-dark-bg2 text-dark-text3 hover:text-dark-text">
+                  {expandAll ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
+                </button>
+              )}
               {!data?.meta.no_range && <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text" title="Show how each number changed against the previous period">
                 <input type="checkbox" checked={showChange} onChange={(e) => setShowChange(e.target.checked)} className="accent-indigo-500" />
                 Change
@@ -379,6 +424,10 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
             <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-6 text-center text-sm text-dark-text">
               Couldn't load this page. <button type="button" onClick={() => refetch()} className="font-medium text-dark-accent underline">Try again</button>
             </div>
+          ) : layout === "board" ? (
+            <RecordBoard rows={shown} auditOf={auditOf} healthLabel={healthLabel} numbers={keyNumbers(fields, visibility)} look={look} activeId={openRow?.id} onOpen={(r) => openWithTab(r, "overview")} empty={!data ? "Loading…" : "No rows match these filters."} />
+          ) : layout === "audit" ? (
+            <RecordAudit rows={shown} groups={(data?.meta.groups ?? []).map((g) => ({ key: g.key, label: look.groups?.[g.key] || g.label }))} auditOf={auditOf} badge={badge} numbers={keyNumbers(fields, visibility, 4)} look={look} onOpen={(r) => openWithTab(r, "overview")} empty={!data ? "Loading…" : "No rows match these filters."} />
           ) : (
             <DataTable
           rows={shown}
@@ -394,6 +443,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
           expandAll={expandAll}
           onOrderChange={setOrder}
           onRowClick={(r) => openWithTab(r, "overview")}
+          onColumnLook={canEdit ? saveColumn : undefined}
           empty={!data ? "Loading…" : search || healthFilter !== "all" ? "No rows match these filters." : "Nothing in this date range."}
         />
       )}
@@ -416,8 +466,8 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
         ))}
 
       {view === "plan" && <PlanSection ws={ws ?? {}} board={tasks.board} connectionKey={tasks.connectionKey} planTasks={planTasks} page={config.key} canEdit={canEdit} onSave={onSaveWorkspace} />}
-      {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} />}
-      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} />}
+      {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
+      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
 
       {customizing && (
         <CustomizePanel
@@ -466,14 +516,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
         context={look.title || config.title}
         kindOf={config.popup.kindOf}
         subtitle={(r) => (
-          <span className="flex flex-wrap items-center gap-1.5">
-            {badge(auditOf(r).health)}
-            {(config.popup.badgeFields ?? []).map((k) => {
-              const v = r.fields[k];
-              return typeof v === "string" && v ? <Pill key={k}>{v}</Pill> : null;
-            })}
-            {tasks.fixFor(r.id) && <FixBadge fix={tasks.fixFor(r.id)} />}
-          </span>
+          tasks.fixFor(r.id) ? <FixBadge fix={tasks.fixFor(r.id)} /> : null
         )}
         taskStyle={(r) => taskStyleFor(config.key, r.id)}
         requestedTab={requestedTab}

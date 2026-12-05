@@ -25,6 +25,8 @@ export interface Row {
   review?: Review;
   /** The same numbers for the previous period of equal length. */
   prev?: Record<string, FieldValue>;
+  /** Week-by-week numbers for the line charts: this period, and the period before. */
+  trend?: { labels: string[]; series: Record<string, number[]>; prev?: Record<string, number[]> };
   /** Owner, pinned, and findings someone dismissed. */
   meta?: RowMeta;
   /** Extra detail for the pop-up (e.g. each store's status, price and links). */
@@ -187,10 +189,17 @@ export interface ColumnLook {
   hidden?: boolean;
   /** Pill colour per value, e.g. { "flow": "#0d9488" } (keys lower-case). */
   values?: Record<string, string>;
+  /** One colour for every value in the column (hex), shown as a pill or as the text colour. */
+  valueColor?: string;
+  valueStyle?: "pill" | "text";
 }
 
 export interface PageLook {
   design?: import("../lib/masterShared").MasterLook;
+  /** Numbers switched on from the pop-up's Analytics: "first" shows on the page's Main overview, "second" on the pop-up's Overview. */
+  overviewPins?: { first?: string[]; second?: string[]; third?: string[]; firstTabs?: string[]; secondTabs?: string[]; thirdTabs?: string[] };
+  /** AI master template only: which optional top blocks each page shows (off unless listed). */
+  topBlocks?: Record<string, ("lists" | "stats" | "banner" | "plan")[]>;
   pinnedColumns?: string[];
   _updated_at?: string;
   _updated_by?: string;

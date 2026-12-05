@@ -378,7 +378,7 @@ def load(q: str = "", store_key: str = "", status: str = "", group: str = "", so
     rows = []
     for rec, f, live, _h in ordered[offset: offset + limit]:
         r = row(rec["id"], _fields(rec), group=rec["segment"], title=rec["company"] or rec["name"] or rec["email"],
-                subtitle=" · ".join(x for x in [rec["name"] if rec["company"] else "", rec["store_label"], ", ".join(x for x in [rec["city"], rec["province"]] if x)] if x),
+                subtitle=" · ".join(x for x in [rec["name"] if rec["company"] else "", ", ".join(x for x in [rec["city"], rec["province"]] if x)] if x),
                 findings=f, review=_review(rec, live))
         r["detail"] = {"wholesale": {k: rec[k] for k in ("cid", "store", "store_label", "name", "company", "email", "phone", "address", "city", "province", "zip", "country", "channel", "comm_notes", "links", "manager_notes", "agent_notes", "first_order", "registered", "segment")}}
         rows.append(r)

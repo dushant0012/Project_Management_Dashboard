@@ -492,7 +492,7 @@ function buildConfig(canEdit: boolean): MasterConfig {
       { label: "RF holds open", key: "rf", type: "number" },
       { label: "Value waiting", key: "value", type: "currency", hint: "Price of the open lines" },
     ],
-    storeLabel: (s) => (s === "Other" ? "Other channels" : `${s} orders`),
+    storeLabel: (s) => (s === "Other" ? "Other channels" : s),
     renderers: { step: (r) => <StepCell row={r} canEdit={canEdit} />, station: (r) => <Station row={r} />, age: (r) => <Waiting row={r} /> },
     hiddenColumns: ["customer", "risk", "notes", "ordered", "conf"],
     initialSort: { id: "age", desc: true },

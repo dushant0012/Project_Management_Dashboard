@@ -17,6 +17,9 @@ import { Delta } from "../../ui/Delta";
 import { formatDate, formatValue } from "../../ui/format";
 import { ReviewCard } from "../../ui/Review";
 import { HealthBadge } from "../../ui/StatusBadge";
+import { PinnedCards, useOverviewLayout } from "../../ui/columnTools";
+import { LayoutSwitch } from "../master/RecordViews";
+import type { ColumnLook, PageLook } from "../../types";
 import type { AuditConfig, AuditedRow, Finding } from "./types";
 
 const SEVERITY_STYLE = {
@@ -33,6 +36,8 @@ interface Props {
   canEdit: boolean;
   /** Page-specific block shown above the review (e.g. each store's status and price). */
   top?: React.ReactNode;
+  /** The second overview: numbers switched on from the Analytics tab. Starts empty. */
+  pins?: { keys: string[]; look?: PageLook; onLook?: (key: string, patch: ColumnLook) => Promise<unknown>; onUnpin?: (key: string) => void };
 }
 
 export function draftFor(f: Finding, row: PopupContext["row"]): TaskDraft {
@@ -47,7 +52,7 @@ export function draftFor(f: Finding, row: PopupContext["row"]): TaskDraft {
   };
 }
 
-export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, top }: Props) {
+export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, top, pins }: Props) {
   const { row, fields, page } = ctx;
   const [drafting, setDrafting] = useState<string | null>(null);
   const [dismissing, setDismissing] = useState<string | null>(null);
@@ -58,6 +63,7 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
   const previous = ctx.extras.previous as { start: string; end: string } | undefined;
   const periodLabel = previous ? `${formatDate(previous.start)} – ${formatDate(previous.end)}` : undefined;
   const owner = row.meta?.owner ?? "";
+  const [overviewLayout, setOverviewLayout] = useOverviewLayout(`v2:${page}:overview2:layout`);
   const pageBadge = ctx.extras.badge as ((h: "problem" | "attention") => React.ReactNode) | undefined;
   // Settings' active users, plus the current owner if they're not in that list (e.g. a designer added by name).
   const people = tasks.board ? assigneeChoices(tasks.board) : [];
@@ -70,6 +76,7 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
 
   return (
     <div className="space-y-5">
+      {!pins && (
       <div className="flex flex-wrap items-center gap-3">
         <label className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 pl-3 pr-2 text-[13px] text-dark-text">
           <UserRound size={14} className="text-dark-text3" />
@@ -91,8 +98,21 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
         </label>
         {periodLabel && <span className="text-[12px] text-dark-text3">Changes are against the previous period ({periodLabel}).</span>}
       </div>
+      )}
 
-      {highlight.some((f) => row.fields[f.key] !== null && row.fields[f.key] !== undefined) && (
+      {pins ? (
+        pins.keys.length > 0 ? (
+          <div className="space-y-2">
+          <LayoutSwitch value={overviewLayout} onChange={setOverviewLayout} />
+          <PinnedCards layout={overviewLayout} keys={pins.keys} fields={fields} valueOf={(f) => row.fields[f.key]} prevOf={(f) => row.prev?.[f.key]} look={pins.look} onLook={pins.onLook} onUnpin={pins.onUnpin} periodLabel={periodLabel} />
+          </div>
+        ) : (
+          <p className="rounded-xl border border-dashed border-dark-border px-4 py-8 text-center text-[13px] text-dark-text3">
+            Empty. Switch on <b>2nd</b> on any number in <button type="button" onClick={() => ctx.openTab("analytics")} className="font-semibold text-dark-accent hover:underline">Analytics</button>.
+          </p>
+        )
+      ) : (
+        highlight.some((f) => row.fields[f.key] !== null && row.fields[f.key] !== undefined) && (
         <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
           {highlight.filter((f) => row.fields[f.key] !== null && row.fields[f.key] !== undefined).slice(0, 4).map((f) => (
             <article key={f.key} className="min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 dark:border-dark-border dark:bg-dark-bg3" title={f.description || undefined}>
@@ -104,8 +124,16 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
             </article>
           ))}
         </div>
+        )
       )}
 
+      {/* The Overview shows only what was switched on; the audit's findings stay reachable when there are any. */}
+      {(!pins || audit.findings.length > 0) && (
+      <details className="group rounded-xl border border-dark-border bg-dark-bg2/40 px-4 py-3">
+        <summary className="cursor-pointer text-[13px] font-semibold text-dark-text">
+          {pins ? `What the audit found · ${audit.findings.length}` : `More about this ${ctx.extras.noun ? String(ctx.extras.noun) : "record"}`}
+        </summary>
+        <div className="mt-4 space-y-5">
       {top}
 
       {row.review && <ReviewCard review={row.review} />}
@@ -236,6 +264,9 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
           <FieldGrid row={row} fields={fields} skip={config.popup.highlight} />
         </div>
       </section>
+        </div>
+      </details>
+      )}
     </div>
   );
 }

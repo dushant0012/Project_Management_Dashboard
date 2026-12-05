@@ -233,7 +233,7 @@ export const wholesale: MasterConfig = {
     { label: "Avg order", key: "aov", type: "currency" },
     { label: "Reach-outs this week", key: "worked_week", type: "number", hint: "Logged in Work by the team" },
   ],
-  storeLabel: (s) => `${s} buyers`,
+  storeLabel: (s) => s,
   renderers: {
     store: (r) => (
       <span className="inline-flex items-center gap-1.5">
@@ -250,7 +250,7 @@ export const wholesale: MasterConfig = {
     { key: "value", label: "Value", columns: ["store", "spend_365", "lifetime", "orders", "aov"] },
   ],
   popup: {
-    kindOf: (r) => `Wholesale buyer · ${buyerOf(r)?.store_label ?? ""}`,
+    kindOf: () => "Wholesale buyer",
     highlight: ["spend_365", "orders", "aov", "days_since"],
     badgeFields: ["store"],
     tabs: [infoTab, analyticsTab, workTab],

@@ -13,6 +13,7 @@ import { customerService } from "./customerService";
 import { tasksPage } from "./tasks";
 import { TaskTemplate } from "../templates/task/TaskTemplate";
 import { wholesale } from "./wholesale";
+import { content } from "./content";
 import { bookkeepingConfig } from "./bookkeeping";
 import { sales } from "./sales";
 import { ads } from "./ads";
@@ -41,6 +42,7 @@ export const V2_PAGES: V2PageEntry[] = [
   { slug: "sales", title: "Sales", section: "products", render: (canEdit) => <MasterTemplate config={sales} canEdit={canEdit} /> },
   { slug: "products", title: "Products", section: "products", render: (canEdit) => <MasterTemplate config={products} canEdit={canEdit} /> },
   { slug: "wholesale", title: "Wholesale", section: "customer_master", render: (canEdit) => <MasterTemplate config={wholesale} canEdit={canEdit} /> },
+  { slug: "content", title: "Content", section: "content", render: (canEdit) => <MasterTemplate config={content} canEdit={canEdit} /> },
   { slug: "buying", title: "Buying", section: "products", render: (canEdit) => <BuyingDesk canEdit={canEdit} /> },
   { slug: "factory-orders", title: "Factory Orders", section: "products", render: (canEdit) => <FactoryOrders canEdit={canEdit} /> },
   { slug: "bookkeeping", title: "Bookkeeping", section: "bookkeeping", render: (canEdit) => <MasterTemplate config={bookkeepingConfig(canEdit)} canEdit={canEdit} /> },

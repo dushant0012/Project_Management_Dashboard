@@ -21,6 +21,7 @@ export const V2_MENU: V2MenuItem[] = [
   { slug: "sales", title: "Sales", tabs: TEMPLATE_TABS },
   { slug: "products", title: "Products", tabs: TEMPLATE_TABS },
   { slug: "wholesale", title: "Wholesale", tabs: TEMPLATE_TABS },
+  { slug: "content", title: "Content", tabs: TEMPLATE_TABS },
   { slug: "factory-orders", title: "Factory Orders", tabs: [["offer", "Agent's offer"], ["develop", "Design & swatches"], ["order", "PO & deposit"], ["production", "Production"], ["shipping", "China → US"], ["listing", "Listing"], ["selling", "Selling & reorder"]] },
   { slug: "buying", title: "Buying", tabs: [] },
   { slug: "bookkeeping", title: "Bookkeeping", tabs: TEMPLATE_TABS },
