@@ -121,11 +121,11 @@ export function CustomizePanel({ look, columns: baseColumns, sections, groups, s
 
   return createPortal(
     <div className="fixed inset-0 z-[10050] flex justify-end bg-black/30" onMouseDown={onClose}>
-      <aside className="flex h-full w-[min(560px,96vw)] flex-col border-l border-dark-border bg-dark-bg2 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label={sharedTemplate ? "Customize Master Template V2" : "Customize this page"}>
+      <aside className="flex h-full w-[min(560px,96vw)] flex-col border-l border-dark-border bg-dark-bg2 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label={sharedTemplate ? "Customize the AI master template" : "Customize this page"}>
         <header className="flex items-center gap-2 border-b border-dark-border px-5 py-4">
           <Palette size={18} className="text-indigo-500" />
           <div className="flex-1">
-            <h2 className="text-base font-semibold text-dark-text">{sharedTemplate ? "Customize Master Template V2" : "Customize this page"}</h2>
+            <h2 className="text-base font-semibold text-dark-text">{sharedTemplate ? "Customize the AI master template" : "Customize this page"}</h2>
             <p className="text-[12px] text-dark-text3">{sharedTemplate ? "Changes apply to all five linked New Dashboard panels." : "Changes are saved for everyone who opens it."}</p>
           </div>
           <button type="button" onClick={onClose} className="rounded p-1.5 text-dark-text3 hover:bg-dark-bg3 hover:text-dark-text" aria-label="Close">

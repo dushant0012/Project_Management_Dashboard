@@ -2980,7 +2980,7 @@
     {
       "id": "master_template_v2",
       "path": "/master-template-v2",
-      "label": "Master Template V2",
+      "label": "AI master template",
       "description": "Shared layout for New Dashboard Master panels",
       "group": "New dashboard",
       "icon": "TableProperties",

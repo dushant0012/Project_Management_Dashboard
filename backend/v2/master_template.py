@@ -18,6 +18,8 @@ class ColumnLook(BaseModel):
     color: str | None = None
     hidden: bool | None = None
     values: dict[str, str] | None = None
+    valueColor: str | None = Field(default=None, pattern=r"^#[0-9a-fA-F]{6}$")
+    valueStyle: Literal["pill", "text"] | None = None
 
 
 class PopupTab(BaseModel):
@@ -25,6 +27,7 @@ class PopupTab(BaseModel):
     id: str
     place: Literal["tab", "overview"] = "tab"
     hidden: bool = False
+    label: str | None = Field(default=None, max_length=60)
 
 
 class MasterDesign(BaseModel):
@@ -71,6 +74,8 @@ class MasterLook(BaseModel):
     sections: dict[str, str] = Field(default_factory=dict)
     statuses: dict[str, dict[str, str]] = Field(default_factory=dict)
     addedColumns: list[AddedColumn] = Field(default_factory=list, max_length=100)
+    # Which optional blocks each page shows at the top (off unless listed here).
+    topBlocks: dict[str, list[Literal["lists", "stats", "banner", "plan"]]] = Field(default_factory=dict)
 
     def settings(self):
         return self.model_dump(exclude_none=True)

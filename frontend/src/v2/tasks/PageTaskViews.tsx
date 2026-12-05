@@ -1,20 +1,25 @@
 /**
  * A page's tasks shown with the Task Template's own views — Board (status
- * columns, drag, quick actions), List (grouped table) and Sheet — and opened
- * in Task Management's own task pop-up. The tasks are the page's Task
+ * columns, drag, quick actions) and List (grouped table) — and opened in the
+ * AI pop-up template every v2 record uses (Overview with the task's fields,
+ * then Analytics, Work, Subtasks, Checklist, Files & Sheets, Activity). The tasks are the page's Task
  * Management tasks (style "Audit: <page>:…"), so everything here is the same
  * task employees and bots see in Task Management.
  */
 import { ArrowUpDown, BarChart3, Columns3, Filter, Flag, LayoutList, Palette, Plus, Search, Table2 } from "lucide-react";
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Popup } from "../popup/Popup";
+import { withSharedTabs } from "../popup/sharedTabs";
+import { asRow } from "../workspace/ItemViews";
+import type { TreeRow } from "../types";
+import type { TaskPatch } from "../../components/task_management/model";
 import "../../components/task_management/template.css";
-import TaskPopup from "../../components/task_management/popup/TaskPopup";
 import { assigneeChoices, newClientId, peopleOf, type BoardResponse, type BoardTask, type StepSummary } from "../../components/task_management/model";
 import { PriorityEditor, defaultPriorities } from "../../components/task_management/PriorityEditor";
 import { useGetLookQuery, useSaveLookMutation } from "../api/v2Api";
 import { StatusLookDialog, WorkDoneView } from "./taskExtras";
 import { statusGroups } from "../../components/task_template/page/statusColumns";
-import { BoardView, GroupingView, SheetView, type TaskViewProps } from "../../components/task_template/views";
+import { BoardView, GroupingView, type TaskViewProps } from "../../components/task_template/views";
 import { errorMessage, useApplyOpsMutation, useCreateTaskMutation, usePatchTaskMutation, useSetBoardPrioritiesMutation } from "../../store/taskManagementApi";
 import { Segmented, type SegmentOption } from "../ui/Controls";
 
@@ -81,11 +86,14 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
       sort === "due" ? (a.due_date || "9999").localeCompare(b.due_date || "9999") : sort === "priority" ? rank(a) - rank(b) || b.id - a.id : b.id - a.id,
     );
   }, [allTasks, who, prio, q, sort]);
-  const [view, setView] = useStored<View>(`${storageKey}:view`, "board");
+  const [storedView, setView] = useStored<View>(`${storageKey}:view`, "board");
+  // List and Sheet showed the same thing, so only List is offered; an old saved "sheet" opens as List.
+  const view: View = storedView === "sheet" ? "list" : storedView;
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<{ id: number; path: string[] } | null>(null);
   const [notice, setNotice] = useState<{ text: string; tone: "ok" | "error" } | null>(null);
   const [patchTask] = usePatchTaskMutation();
+  const openTask = open ? allTasks.find((t) => t.id === open.id) ?? null : null;
   const [applyOps] = useApplyOpsMutation();
   const [createTask] = useCreateTaskMutation();
 
@@ -160,7 +168,6 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const viewOptions: SegmentOption<View>[] = [
     { key: "board", label: "Board" },
     { key: "list", label: "List" },
-    { key: "sheet", label: "Sheet" },
     { key: "work", label: "Work done" },
   ];
   const icon = { board: <Columns3 size={14} />, list: <LayoutList size={14} />, sheet: <Table2 size={14} />, work: <BarChart3 size={14} /> }[view];
@@ -248,27 +255,85 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
           <div className="tm-scroll max-h-[calc(100vh-330px)] min-h-[360px] overflow-auto">
             {view === "board" && <BoardView {...props} />}
             {view === "list" && <GroupingView {...props} />}
-            {view === "sheet" && <SheetView {...props} />}
           </div>
         )}
       </div>
-      {open && (
-        <TaskPopup
-          key={`${open.id}:${open.path.join("/")}`}
-          taskId={open.id}
-          path={open.path}
-          depth={open.path.length}
-          connectionKey={connectionKey}
-          board={board}
-          notify={(text, tone) => show(text, tone === "error" ? "error" : "ok")}
-          onClose={() => setOpen(open.path.length ? { id: open.id, path: open.path.slice(0, -1) } : null)}
-          onOpenPath={(path) => setOpen({ id: open.id, path })}
-          onNavigate={(depth) => setOpen({ id: open.id, path: open.path.slice(0, Math.max(0, depth)) })}
-          onDeleted={() => setOpen(null)}
-          siblingTaskIds={tasks.map((t) => t.id)}
-          onOpenTask={(id) => setOpen({ id, path: [] })}
-        />
-      )}
+      <Popup
+        ctx={openTask ? { page, row: taskRow(openTask), fields: [], range: { start: "", end: "" }, extras: {} } : null}
+        tabs={[
+          { key: "overview", label: "Overview", render: () => (openTask ? <TaskOverview task={openTask} board={board} onPatch={(p) => patch(openTask, p)} /> : null) },
+          ...withSharedTabs([]),
+        ]}
+        sequence={tasks.map(taskRow)}
+        context="Tasks"
+        kindOf={() => "Task"}
+        subtitle={() =>
+          openTask ? (
+            <span className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="rounded-full bg-dark-bg3 px-2 py-0.5 font-semibold text-dark-text2">{openTask.manual_status || "Not started"}</span>
+              {openTask.priority && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-300">{openTask.priority}</span>}
+              {openTask.assigned_user && <span className="text-dark-text3">{openTask.assigned_user}</span>}
+            </span>
+          ) : null
+        }
+        taskStyle={() => openTask?.style || newTaskStyle}
+        taskIdOf={(r) => Number(r.id.replace("task-", "")) || undefined}
+        onOpen={(r) => setOpen({ id: Number(r.id.replace("task-", "")), path: [] })}
+        onClose={() => setOpen(null)}
+      />
+    </div>
+  );
+}
+
+const taskRow = (t: BoardTask): TreeRow => asRow(`task-${t.id}`, t.image_label || `Task #${t.id}`);
+
+/** The task pop-up's Overview: the task's own fields, changed in place. */
+function TaskOverview({ task, board, onPatch }: { task: BoardTask; board: BoardResponse; onPatch: (p: TaskPatch) => void }) {
+  const [label, setLabel] = useState(task.image_label ?? "");
+  const [note, setNote] = useState(task.note ?? "");
+  useEffect(() => {
+    setLabel(task.image_label ?? "");
+    setNote(task.note ?? "");
+  }, [task.id, task.image_label, task.note]);
+  const can = board.me.can_edit;
+  const statuses = statusGroups([], [], {}).map((g) => g.title);
+  const people = assigneeChoices(board);
+  const box = "h-9 w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[13px] text-dark-text outline-none focus:border-dark-accent/60 disabled:opacity-60";
+  const field = (name: string, control: ReactNode) => (
+    <label className="block">
+      <span className="text-[11px] font-bold uppercase tracking-wide text-dark-text3">{name}</span>
+      <div className="mt-1">{control}</div>
+    </label>
+  );
+  return (
+    <div className="space-y-4">
+      {field("Task", <input value={label} disabled={!can} onChange={(e) => setLabel(e.target.value)} onBlur={() => label.trim() && label !== task.image_label && onPatch({ label: label.trim() })} className={box} />)}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {field("Status", (
+          <select value={task.manual_status ?? ""} disabled={!can} onChange={(e) => onPatch({ status: e.target.value })} className={box}>
+            {[...new Set([task.manual_status ?? "", ...statuses])].filter(Boolean).map((x) => <option key={x}>{x}</option>)}
+          </select>
+        ))}
+        {field("Priority", (
+          <select value={task.priority ?? ""} disabled={!can} onChange={(e) => onPatch({ priority: e.target.value })} className={box}>
+            <option value="">None</option>
+            {["Urgent", "High", "Medium", "Low"].map((x) => <option key={x}>{x}</option>)}
+          </select>
+        ))}
+        {field("Owner", (
+          <select value={task.assigned_user ?? ""} disabled={!can} onChange={(e) => onPatch({ assigned_user: e.target.value })} className={box}>
+            <option value="">Nobody yet</option>
+            {[...new Set([task.assigned_user ?? "", ...people])].filter(Boolean).map((x) => <option key={x}>{x}</option>)}
+          </select>
+        ))}
+        {field("List", (
+          <select value={task.board_list ?? ""} disabled={!can} onChange={(e) => onPatch({ board_list: e.target.value })} className={box}>
+            {board.lists.map((l) => <option key={l.id} value={l.title}>{l.title}</option>)}
+          </select>
+        ))}
+        {field("Due", <input type="date" value={task.due_date ?? ""} disabled={!can} onChange={(e) => onPatch({ due_date: e.target.value })} className={box} />)}
+      </div>
+      {field("Note", <textarea value={note} disabled={!can} rows={4} onChange={(e) => setNote(e.target.value)} onBlur={() => note !== (task.note ?? "") && onPatch({ note })} className={`${box} h-auto py-2`} placeholder="What this task is about" />)}
     </div>
   );
 }

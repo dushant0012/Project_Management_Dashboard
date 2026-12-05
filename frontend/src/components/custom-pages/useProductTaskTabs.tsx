@@ -17,7 +17,7 @@ const SECTIONS = [
 type Section = typeof SECTIONS[number]["id"];
 
 /** Master record popups and Task Management edit the same task through the same API cache. */
-export function useProductTaskTabs(row: Record<string, unknown>, context: RecordTaskContext, options: { allowSamples?: boolean } = {}) {
+export function useProductTaskTabs(row: Record<string, unknown>, context: RecordTaskContext, options: { allowSamples?: boolean; taskId?: number } = {}) {
   const allowSamples = options.allowSamples === true;
   const identity = recordTaskIdentity(row, context);
   const style = identity?.style ?? "";
@@ -28,7 +28,8 @@ export function useProductTaskTabs(row: Record<string, unknown>, context: Record
   });
   const tasks = useMemo(() => tasksForProduct(board?.tasks ?? [], style), [board?.tasks, style]);
   const [selection, setSelection] = useState<{ style: string; id: number } | null>(null);
-  const taskId = selection?.style === style && tasks.some(task => task.id === selection.id) ? selection.id : tasks[0]?.id;
+  // A task opened on its own (from a Tasks list) always shows that task.
+  const taskId = options.taskId ?? (selection?.style === style && tasks.some(task => task.id === selection.id) ? selection.id : tasks[0]?.id);
   const { currentData: detail } = useGetTaskQuery(taskId ?? 0, { skip: !taskId, pollingInterval: 20_000, skipPollingIfUnfocused: true });
   const [createTask] = useCreateTaskMutation();
   const [creating, setCreating] = useState(false);
@@ -93,7 +94,7 @@ export function useProductTaskTabs(row: Record<string, unknown>, context: Record
         path={path} onPath={changePath} emptyDetail={emptyDetail} onEnsureTask={create} creating={creating}
         allowSamples={allowSamples} recordName={identity?.name}
         onActivity={() => openTab("product-task-activity")}
-        selector={<>{createMessage}{taskId ? <label className="flex flex-wrap items-center gap-2 text-xs font-semibold text-dark-text2">Task
+        selector={<>{createMessage}{options.taskId ? <a className="text-xs text-indigo-600 hover:underline dark:text-indigo-300" href={`/task-management?task=${taskId}`} target="_blank" rel="noreferrer">Open in Task Management</a> : taskId ? <label className="flex flex-wrap items-center gap-2 text-xs font-semibold text-dark-text2">Task
           <select aria-label="Record task" className="input-field max-w-full min-w-0 text-xs sm:min-w-64" value={taskId} onChange={event => setSelection({ style, id: Number(event.target.value) })}>
             {tasks.map(task => <option key={task.id} value={task.id}>#{task.id} · {task.image_label}</option>)}
           </select>

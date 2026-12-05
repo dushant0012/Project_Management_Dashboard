@@ -26,6 +26,7 @@ import { assigneeChoices } from "../../../components/task_management/model";
 import { DataTable, type ExtraColumn } from "../../ui/DataTable";
 import { accentVars } from "../../ui/look";
 import { OverviewParts } from "./OverviewParts";
+import { keyNumbers, LayoutSwitch, RecordAudit, RecordBoard, type RecordLayout } from "./RecordViews";
 import "./masterDesign.css";
 import { MasterCustomize } from "../../../components/MasterTemplateControls";
 import { setV2MasterDraft, useV2MasterDraft } from "./design";
@@ -37,8 +38,13 @@ import { LIVE_PAGES, SyncButton } from "../../ui/SyncButton";
 import { VerdictPill } from "../../ui/Review";
 import { SectionTabs, type Section } from "../../ui/SectionTabs";
 import { StatCards } from "../../ui/StatCards";
+import { TEMPLATE_NAME, useTopBlocks, type TopBlock } from "../../ui/topBlocks";
+import { pageValue, PinnedCards, useColumnLookSaver, useOverviewLayout, useOverviewPins, type ColumnFilter } from "../../ui/columnTools";
+import { RecordSubtasks } from "../../tasks/SubtaskWork";
+import { TASK_TAB } from "../../popup/Popup";
+import type { ColumnLook } from "../../types";
 import { WorkLists } from "../../ui/WorkLists";
-import { HEALTH_LABEL, HealthBadge, Pill, type Health } from "../../ui/StatusBadge";
+import { HEALTH_LABEL, HealthBadge, type Health } from "../../ui/StatusBadge";
 import { AuditsSection, PlanSection, SkillsSection } from "../../workspace/WorkspaceSections";
 import { auditRows, buildTree, HEALTH_RANK } from "../audit/audit";
 import { AuditOverview, draftFor } from "../audit/AuditOverview";
@@ -52,6 +58,8 @@ export interface MasterConfig extends Omit<AuditConfig, "deriveTotals" | "stats"
   stats: { label: string; key: string; type: "number" | "percent" | "currency"; hint?: string }[];
   /** Records per page. */
   pageSize?: number;
+  /** Page-specific names for the section tabs (Customize can still override). */
+  sectionLabels?: Partial<Record<"audit" | "plan" | "tasks" | "audits" | "skills", string>>;
   /** Block at the top of the pop-up's Overview (e.g. every store's status and price). */
   overviewTop?: (row: TreeRow) => ReactNode;
   /** What a record is called, e.g. ["style", "styles"]. */
@@ -101,6 +109,15 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const cols = params.get("cols") ?? "";
   const focus = params.get("focus") ?? "";
   const allVendors = params.get("allv") === "1";
+  const layout = (["sheet", "board", "audit"].includes(params.get("layout") ?? "") ? params.get("layout") : "sheet") as RecordLayout;
+  // Column filters from the table headers, kept in the address so a link keeps them; the server applies them to every row.
+  const colFilters = useMemo<Record<string, ColumnFilter>>(() => {
+    try {
+      return JSON.parse(params.get("f") ?? "{}");
+    } catch {
+      return {};
+    }
+  }, [params]);
   const [suggested, setSuggested] = useState<string[]>([]);
   const [editFocus, setEditFocus] = useState(false);
   const [updateMeta] = useUpdateRowMetaMutation();
@@ -129,6 +146,9 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const [pushing, setPushing] = useState(false);
   const [pushNotice, setPushNotice] = useState<{ text: string; tone: "ok" | "error" } | null>(null);
   const pageSize = config.pageSize ?? 100;
+  const topBlock = useTopBlocks(config.key);
+  // Pages start clean; the AI master template itself previews every block so they can be chosen.
+  const showBlock = (b: TopBlock) => Boolean(masterEditor) || topBlock(b);
   const [noun, nouns] = config.noun ?? ["record", "records"];
 
   const update = useCallback(
@@ -186,6 +206,17 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
     catch { setTemplateError("Could not save pinned columns. Please try again."); }
     finally { savingTemplate.current = false; }
   };
+  const pins = useOverviewPins(config.key);
+  const saveColumn = useColumnLookSaver(config.key);
+  // Rename / colour a column: the AI master template saves for every page, a page saves for itself.
+  const onColumnLook = (key: string, patch: ColumnLook) => {
+    if (!masterEditor) return saveColumn(key, patch);
+    const cols = latestShared.current.columns ?? {};
+    const col: ColumnLook = { ...(cols[key] ?? {}), ...patch };
+    for (const k of Object.keys(col) as (keyof ColumnLook)[]) if (col[k] === undefined) delete col[k];
+    return saveTemplate({ columns: { ...cols, [key]: col } });
+  };
+  const canStyle = masterEditor ? masterEditor.canEdit : canEdit;
   const focusVendors = look.focusVendors ?? suggested;
   const [myVisibility, setVisibility] = useStoredVisibility(`v2:${config.key}:columns:mine`, {});
   const activeView = config.views?.find((v) => v.key === cols);
@@ -223,6 +254,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
       sort: sortKey || undefined,
       desc,
       window: windowKey,
+      filters: Object.keys(colFilters).length ? JSON.stringify(colFilters) : undefined,
       offset: pageNo * pageSize,
       limit: pageSize,
     },
@@ -253,6 +285,10 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const audited = useMemo(() => auditRows(tree, config as AuditConfig), [tree, config]);
   const auditOf = useCallback((r: TreeRow): AuditedRow => audited.get(r.id) ?? { health: "good", findings: [], dismissed: [] }, [audited]);
   const [order, setOrder] = useState<TreeRow[]>([]);
+  // Board and Audit keep the pop-up's previous / next in the page order.
+  useEffect(() => {
+    if (layout !== "sheet") setOrder(tree);
+  }, [layout, tree]);
   const [requestedTab, setRequestedTab] = useState<{ key: string; nonce: number } | null>(null);
   const openRow = openId ? tree.find((r) => r.id === openId) ?? null : null;
 
@@ -271,10 +307,10 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const fixTasks = tasks.tasks.filter((t) => !isPlanTask(t));
   const openCount = (list: typeof fixTasks) => list.filter((t) => fixStage(t) !== "fixed").length;
   const sections: Section<View>[] = [
-    { key: "audit", label: look.sections?.audit || "Overview", icon: <LayoutDashboard size={15} /> },
+    { key: "audit", label: look.sections?.audit || config.sectionLabels?.audit || "Overview", icon: <LayoutDashboard size={15} /> },
     { key: "plan", label: look.sections?.plan || "Plan", icon: <Target size={15} />, count: openCount(planTasks) },
     { key: "tasks", label: look.sections?.tasks || "Tasks", icon: <ListChecks size={15} />, count: openCount(fixTasks) },
-    { key: "audits", label: look.sections?.audits || "Audits", icon: <ShieldCheck size={15} />, count: ws?.audits?.length ?? 0 },
+    { key: "audits", label: look.sections?.audits || config.sectionLabels?.audits || "Audits", icon: <ShieldCheck size={15} />, count: ws?.audits?.length ?? 0 },
     { key: "skills", label: look.sections?.skills || "Skills", icon: <Sparkles size={15} />, count: ws?.skills?.length ?? 0 },
   ];
 
@@ -311,7 +347,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
       },
       ...(config.pageColumns ?? []),
       ...added,
-      { id: "_health", header: "Status", render: (r) => badge(auditOf(r).health), sortValue: (r) => HEALTH_RANK[auditOf(r).health] },
+      { id: "_health", header: "Health", render: (r) => badge(auditOf(r).health), sortValue: (r) => HEALTH_RANK[auditOf(r).health] },
       { id: "_review", header: "Our take", render: (r) => <VerdictPill review={r.review} /> },
       { id: "_owner", header: "Owner", render: (r) => (r.meta?.owner ? <span className="text-dark-text2">{r.meta.owner}</span> : <span className="text-dark-text3">–</span>) },
       { id: "_fix", header: "Fix · whose turn", render: (r) => <FixBadge fix={tasks.fixFor(r.id)} /> },
@@ -330,7 +366,24 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const overviewTab: PopupTab = {
     key: "overview",
     label: "Overview",
-    render: (ctx) => <AuditOverview ctx={ctx} config={config as AuditConfig} audit={auditOf(ctx.row)} idleLabel={healthLabel("idle")} tasks={tasks} canEdit={canEdit} top={<>{config.overviewTop?.(ctx.row)}<OverviewParts ctx={ctx} design={design} /></>} />,
+    render: (ctx) => <AuditOverview ctx={ctx} config={config as AuditConfig} audit={auditOf(ctx.row)} idleLabel={healthLabel("idle")} tasks={tasks} canEdit={canEdit} top={<>{config.overviewTop?.(ctx.row)}<OverviewParts ctx={ctx} design={design} /></>} pins={{ keys: pins.second, look, onLook: canStyle ? onColumnLook : undefined, onUnpin: pins.canEdit ? (k) => void pins.toggle("second", k) : undefined }} />,
+  };
+
+  // The 1st overview: numbers and whole pop-up tabs switched on from a pop-up.
+  const [firstLayout, setFirstLayout] = useOverviewLayout(`v2:${config.key}:overview1:layout`);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  useEffect(() => {
+    if (openId) setFocusId(openId);
+  }, [openId]);
+  const focusRow = tree.find((r) => r.id === focusId) ?? tree[0];
+  const pageTabs = withSharedTabs(config.popup.tabs);
+  const TASK_LABEL: Record<string, string> = { [TASK_TAB.subtasks]: "Subtasks", [TASK_TAB.checklist]: "Checklist", [TASK_TAB.files]: "Files & Sheets", [TASK_TAB.activity]: "Activity" };
+  const firstTab = (id: string, r: TreeRow): { label: string; body: ReactNode } => {
+    if (id === TASK_TAB.subtasks) return { label: "Subtasks", body: <RecordSubtasks style={taskStyleFor(config.key, r.id)} title={r.title} /> };
+    const tab = pageTabs.find((t) => t.key === id);
+    if (!tab) return { label: TASK_LABEL[id] ?? id, body: <p className="text-[13px] text-dark-text3">Open the pop-up to see this tab.</p> };
+    const ctx = { page: config.key, row: r, fields, range: { start: range?.start ?? "", end: range?.end ?? "" }, extras: { rowStatus: (x: TreeRow) => badge(auditOf(x).health), badge, meta: data?.meta, rows: data?.rows, noun }, openRow: (x: TreeRow) => update({ row: x.id }, true), openTab: () => undefined };
+    return { label: tab.label, body: tab.render(ctx) };
   };
 
   const sorting: SortingState = sortKey ? [{ id: sortKey, desc }] : [];
@@ -356,7 +409,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   return (
     <div className="v2-master-workspace space-y-5 p-6" style={accentVars(design?.buttonColor ?? look.accent)}>
       <PageHeader
-        title={masterEditor ? "Master Template V2" : look.title || config.title}
+        title={masterEditor ? TEMPLATE_NAME.master : look.title || config.title}
         description={masterEditor ? `${config.title} - Live workspace` : look.description || config.description}
         actions={
           <>
@@ -379,23 +432,47 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
 
       {masterEditor?.panels}
       {templateError && <p role="alert" className="text-red-500">{templateError}</p>}
-      {masterEditor && <p className="text-xs text-dark-text3">Customize updates the shared V2 template. Record edits and actions apply to the selected panel.</p>}
       {masterEditor && masterError && <p role="alert" className="text-sm text-red-500">Shared settings could not be loaded. Use Refresh to retry.</p>}
-      {!masterEditor && <p className="text-xs text-dark-text3">Shared design: <Link to="/master-template-v2" className="text-dark-accent hover:underline">Master Template V2</Link>. Page customization keeps its own names and filters; shared settings take priority.</p>}
+      {!masterEditor && <p className="text-xs text-dark-text3">Using the <Link to="/master-template-v2" className="text-dark-accent hover:underline">{TEMPLATE_NAME.master}</Link> </p>}
       <SectionTabs sections={shownSections} value={shownSections.some((x) => x.key === view) ? view : shownSections[0]?.key ?? view} onChange={(v) => update({ view: v }, true)} />
       <PeopleList people={people} />
 
       {view === "audit" && (
         <>
-          {data?.meta.lists && <WorkLists lists={data.meta.lists} value={focus} onChange={(k) => update({ focus: k })} />}
-          <StatCards stats={config.stats.map((s) => ({ ...s, value: typeof totals[s.key] === "number" ? (totals[s.key] as number) : null }))} />
-          {data?.meta.sample_note ? <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-[13px] text-amber-800 dark:text-amber-200">{String(data.meta.sample_note)}</p> : null}
-          {config.banner?.({ data })}
-          {(config.views?.length || data?.meta.windows) && (
+          {showBlock("lists") && data?.meta.lists && <WorkLists lists={data.meta.lists} value={focus} onChange={(k) => update({ focus: k })} />}
+          {showBlock("stats") && <StatCards stats={config.stats.map((s) => ({ ...s, value: typeof totals[s.key] === "number" ? (totals[s.key] as number) : null }))} />}
+          {pins.first.length > 0 && <LayoutSwitch value={firstLayout} onChange={setFirstLayout} />}
+          {pins.first.length > 0 && (
+            <PinnedCards
+              layout={firstLayout}
+              keys={pins.first}
+              fields={fields}
+              valueOf={(f) => pageValue(f, totals, data?.rows ?? []).value}
+              hint={(f) => pageValue(f, totals, data?.rows ?? []).how}
+              look={look}
+              onLook={canStyle ? onColumnLook : undefined}
+              onUnpin={pins.canEdit ? (k) => void pins.toggle("first", k) : undefined}
+            />
+          )}
+          {focusRow && pins.firstTabs.map((id) => {
+            const t = firstTab(id, focusRow);
+            return (
+              <section key={id} className="rounded-xl border border-dark-border bg-dark-bg2 p-4">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-semibold text-dark-text">{t.label}</span>
+                  <span className="text-[12px] text-dark-text3">brought from the pop-up · for</span>
+                  <select value={focusRow.id} onChange={(e) => setFocusId(e.target.value)} aria-label={`Record for ${t.label}`} className="h-8 max-w-[240px] rounded-lg border border-dark-border bg-dark-bg px-2 text-[13px] text-dark-text">
+                    {tree.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
+                  </select>
+                  {pins.canEdit && <button type="button" onClick={() => void pins.toggleTab("first", id)} className="ml-auto text-[12px] text-dark-text3 hover:text-red-500">Remove from 1st overview</button>}
+                </div>
+                {t.body}
+              </section>
+            );
+          })}
+          {showBlock("banner") && config.banner?.({ data })}
+          {(data?.meta.windows || (!masterEditor && data?.meta.supports_sample)) && (
             <div data-v2-design-controls className="flex flex-wrap items-center gap-2">
-              {config.views && config.views.length > 0 && (
-                <Segmented options={[{ key: "", label: "Overview" }, ...config.views.map((v) => ({ key: v.key, label: v.label }))]} value={cols} onChange={(v) => update({ cols: v }, true)} />
-              )}
               {data?.meta.windows && (
                 <span className="ml-auto inline-flex items-center gap-2 text-[13px] text-dark-text3">
                   Sold &amp; views over
@@ -467,7 +544,11 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             </div>
           )}
           <div data-v2-design-controls className="flex flex-wrap items-center gap-2">
-            {select(<Store size={15} />, store, (v) => update({ store: v }), "Store", [["all", "All stores"], ...(data?.meta.stores ?? []).map((s) => [s, config.storeLabel ? config.storeLabel(s) : `Live on ${s}`] as [string, string])])}
+            {config.views && config.views.length > 0 && (
+              <Segmented options={[{ key: "", label: "Overview" }, ...config.views.map((v) => ({ key: v.key, label: v.label }))]} value={cols} onChange={(v) => update({ cols: v }, true)} />
+            )}
+            <LayoutSwitch value={layout} onChange={(v) => update({ layout: v === "sheet" ? null : v }, true)} />
+            {select(<Store size={15} />, store, (v) => update({ store: v }), "Store", [["all", "All stores"], ...(data?.meta.stores ?? []).map((s) => [s, config.storeLabel ? config.storeLabel(s) : s] as [string, string])])}
             {focusVendors.length > 0 && !vendor && (
               <span className="relative inline-flex items-center gap-1">
                 <Segmented
@@ -512,9 +593,13 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
               {tasks.board && tasks.canCreate && bulkItems.length > 0 && (
                 <BulkCreateTasks page={config.key} botId={config.bot} board={tasks.board} connectionKey={tasks.connectionKey} items={bulkItems} existing={tasks.tasks} onDone={(n) => setBulkNotice(`${n} fix${n === 1 ? "" : "es"} approved and handed out. See the Tasks tab.`)} />
               )}
-              <SearchInput value={search} onChange={setSearch} placeholder={config.searchPlaceholder} />
+              <div className="w-44"><SearchInput value={search} onChange={setSearch} placeholder="Search…" /></div>
               <ColumnsMenu fields={fields} value={visibility} onChange={setVisibility} />
-              {masterEditor?.canEdit && <button type="button" className="btn-secondary h-9" onClick={() => setCustomizing(true)}>Add column / column settings</button>}
+              {masterEditor?.canEdit && (
+                <button type="button" onClick={() => setCustomizing(true)} title="Add column / column settings" aria-label="Column settings" className="grid h-9 w-9 place-items-center rounded-lg border border-dark-border bg-dark-bg2 text-dark-text3 hover:text-dark-text">
+                  <Settings2 size={15} />
+                </button>
+              )}
             </div>
           </div>
           {bulkNotice && (
@@ -534,7 +619,17 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             </div>
           ) : (
             <>
-              <DataTable
+              {layout === "board" && (
+                <RecordBoard rows={tree} auditOf={auditOf} healthLabel={healthLabel} numbers={keyNumbers(fields, visibility)} look={look} activeId={openRow?.id}
+                  onOpen={(r) => { setRequestedTab({ key: "overview", nonce: Date.now() }); update({ row: r.id }, true); }}
+                  empty={!data ? "Loading…" : `No ${nouns} match these filters.`} />
+              )}
+              {layout === "audit" && (
+                <RecordAudit rows={tree} groups={data?.meta.groups ?? []} auditOf={auditOf} badge={badge} numbers={keyNumbers(fields, visibility, 4)} look={look}
+                  onOpen={(r) => { setRequestedTab({ key: "overview", nonce: Date.now() }); update({ row: r.id }, true); }}
+                  empty={!data ? "Loading…" : `No ${nouns} match these filters.`} />
+              )}
+              {layout === "sheet" && <DataTable
                 rows={tree}
                 fields={fields}
                 extraColumns={extraColumns}
@@ -551,6 +646,9 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
                 look={columnOrder}
                 pinnedColumns={look.pinnedColumns}
                 renderers={config.renderers}
+                onColumnLook={canStyle ? onColumnLook : undefined}
+                filters={colFilters}
+                onFiltersChange={(next) => update({ f: Object.keys(next).length ? JSON.stringify(next) : null })}
                 editable={canEdit && config.editable ? Object.fromEntries(config.editable.map((e) => [e.key, {
                   pending: (r: TreeRow) => pending.find((c) => c.rowId === r.id && c.field === e.key)?.to,
                   onEdit: (r: TreeRow, to: number) =>
@@ -560,7 +658,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
                     ]),
                 }])) : undefined}
                 empty={!data ? "Loading…" : `No ${nouns} match these filters.`}
-              />
+              />}
               <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-dark-text3">
                 <span>
                   {total ? `${from.toLocaleString()}–${to.toLocaleString()} of ${total.toLocaleString()} ${total === 1 ? noun : nouns}` : `0 ${nouns}`}
@@ -587,8 +685,8 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
           <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-sm text-dark-text3">{tasks.unavailable ? "Task Management couldn't be reached." : "Loading tasks…"}</div>
         ))}
       {view === "plan" && <PlanSection ws={ws ?? {}} board={tasks.board} connectionKey={tasks.connectionKey} planTasks={planTasks} page={config.key} canEdit={canEdit} onSave={onSaveWorkspace} />}
-      {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} />}
-      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} />}
+      {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
+      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
 
       {designOpen && masterEditor && <MasterCustomize
         live={savedDesign} updatedAt={sharedLook?._updated_at} onClose={() => setDesignOpen(false)}
@@ -598,7 +696,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
           onToggle: key => { const pins = latestShared.current.pinnedColumns ?? ["name"]; void savePins(pins.includes(key) ? pins.filter(id => id !== key) : [...pins, key].slice(0, 2)); },
           onClear: () => { void savePins([]); },
         }}
-        adapter={{ title: "Master Template V2", subject: "V2 Master pages", linkedCount: 5,
+        adapter={{ title: TEMPLATE_NAME.master, subject: "AI master template pages", linkedCount: 6,
           onPublish: (next: MasterLook) => saveTemplate({ design: next }), onDraft: setV2MasterDraft,
           popupTabs: masterEditor.popupTabs,
         }}
@@ -615,7 +713,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             ...extraColumns.map((c) => ({ key: c.id, label: c.header })),
             ...fields.filter((f) => f.key !== "name").map((f) => ({ key: f.key, label: f.label, values: f.type === "status" ? [...new Set(tree.map((r) => String(r.fields[f.key] ?? "")).filter(Boolean))].sort() : undefined })),
           ]}
-          sections={sections.map((x) => ({ key: x.key, label: { audit: "Overview", plan: "Plan", tasks: "Tasks", audits: "Audits", skills: "Skills" }[x.key] }))}
+          sections={sections.map((x) => ({ key: x.key, label: { audit: config.sectionLabels?.audit || "Overview", plan: "Plan", tasks: "Tasks", audits: config.sectionLabels?.audits || "Audits", skills: "Skills" }[x.key] }))}
           groups={masterEditor ? [] : (data?.meta.groups ?? []).map((g) => ({ key: g.key, label: g.label }))}
           statuses={(["problem", "attention", "good", "idle"] as Health[]).map((h) => ({ key: h, label: h === "idle" ? config.idleLabel ?? HEALTH_LABEL.idle : HEALTH_LABEL[h], color: true }))}
           onSave={(next) => {
@@ -630,20 +728,13 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
 
       <Popup
         design={design}
-        ctx={openRow ? { page: config.key, row: openRow, fields, range: { start: "", end: "" }, extras: { rowStatus: (r: TreeRow) => badge(auditOf(r).health), badge, meta: data?.meta, rows: data?.rows } } : null}
+        ctx={openRow ? { page: config.key, row: openRow, fields, range: { start: "", end: "" }, extras: { rowStatus: (r: TreeRow) => badge(auditOf(r).health), badge, meta: data?.meta, rows: data?.rows, noun } } : null}
         tabs={[overviewTab, ...withSharedTabs(config.popup.tabs)]}
         sequence={order}
         context={look.title || config.title}
         kindOf={config.popup.kindOf}
         subtitle={(r) => (
-          <span className="flex flex-wrap items-center gap-1.5">
-            {badge(auditOf(r).health)}
-            {(config.popup.badgeFields ?? []).map((k) => {
-              const v = r.fields[k];
-              return typeof v === "string" && v ? <Pill key={k}>{v}</Pill> : null;
-            })}
-            {tasks.fixFor(r.id) && <FixBadge fix={tasks.fixFor(r.id)} />}
-          </span>
+          tasks.fixFor(r.id) ? <FixBadge fix={tasks.fixFor(r.id)} /> : null
         )}
         imageOf={(r) => (typeof r.fields.image === "string" && r.fields.image ? r.fields.image : undefined)}
         taskStyle={(r) => taskStyleFor(config.key, r.id)}

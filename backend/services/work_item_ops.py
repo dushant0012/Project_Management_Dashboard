@@ -227,9 +227,10 @@ def find_step(steps: list, path: list[str]) -> tuple[list, int, dict]:
 def _apply_step_fields(step: dict, value: dict, events: list[str], label: str) -> None:
     if not isinstance(value, dict) or not value:
         raise OpError("Nothing to change")
-    unknown = set(value) - {"text", "status", "done", "priority", "assignee", "start_date", "due_date", "notes"}
+    unknown = set(value) - {"text", "status", "done", "priority", "assignee", "start_date", "due_date", "notes"} - set(WORK_FIELDS)
     if unknown:
         raise OpError(f"Unknown step field: {sorted(unknown)[0]}")
+    _apply_work_fields(step, value, events, label)
     if "text" in value:
         text = _text(value["text"])
         if text != step.get("text"):
@@ -274,6 +275,116 @@ def _apply_step_fields(step: dict, value: dict, events: list[str], label: str) -
         if notes != (step.get("notes") or ""):
             step["notes"] = notes
             events.append(f"edited notes on subtask {label}")
+
+
+# Work data a subtask collects, so a manager can see how the work really went:
+# planned vs actual time, who does it (bot, a person, an approval), flags,
+# where to do it, the roadblock that stopped it and each report on it.
+WORK_FIELDS = ("planned_minutes", "actual_minutes", "timer_started_at", "doer", "approver", "flags", "where_url", "roadblock", "reports")
+DOERS = ("bot", "human", "approval")
+MAX_FLAGS = 10
+MAX_REPORTS = 200
+_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$")
+
+
+def _minutes(value: Any, field: str, limit: int = 100_000) -> int | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0 or value > limit:
+        raise OpError(f"{field} must be minutes between 0 and {limit}")
+    return int(round(value))
+
+
+def _optional_iso(value: Any, field: str) -> str | None:
+    if value in (None, ""):
+        return None
+    if not isinstance(value, str) or not _ISO.match(value):
+        raise OpError(f"{field} must be a date and time")
+    return value
+
+
+def _clean_roadblock(value: Any) -> dict | None:
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise OpError("roadblock must be an object")
+    out = {
+        "reason": _text(value.get("reason"), 1000, field="roadblock reason"),
+        "waiting_on": _optional_text(value.get("waiting_on"), 120, "waiting on"),
+        "opened_at": _optional_iso(value.get("opened_at"), "opened_at") or now_iso(),
+        "opened_by": _optional_text(value.get("opened_by"), 120, "opened_by"),
+        "resolved_at": _optional_iso(value.get("resolved_at"), "resolved_at"),
+        "resolution": _optional_text(value.get("resolution"), 1000, "resolution"),
+        "minutes_lost": _minutes(value.get("minutes_lost"), "minutes_lost"),
+    }
+    return out
+
+
+def _clean_report(value: Any, seen: set[str]) -> dict:
+    if not isinstance(value, dict):
+        raise OpError("Each report must be an object")
+    rid = value.get("id")
+    if not isinstance(rid, str) or not _ID.match(rid) or rid in seen:
+        rid = new_id("r")
+    seen.add(rid)
+    proof = value.get("proof")
+    return {
+        "id": rid,
+        "at": _optional_iso(value.get("at"), "report time") or now_iso(),
+        "by": _optional_text(value.get("by"), 120, "report by"),
+        "text": _text(value.get("text"), 2000, field="report"),
+        "qty": _minutes(value.get("qty"), "qty", 1_000_000),
+        "minutes": _minutes(value.get("minutes"), "report minutes"),
+        "proof": _http_url(proof) if proof else None,
+    }
+
+
+def _apply_work_fields(step: dict, value: dict, events: list[str], label: str) -> None:
+    for key, word in (("planned_minutes", "planned time"), ("actual_minutes", "time spent")):
+        if key in value:
+            mins = _minutes(value[key], key)
+            if mins != step.get(key):
+                step[key] = mins
+                events.append(f"set {word} on subtask {label} to {mins} min" if mins is not None else f"cleared {word} on subtask {label}")
+    if "timer_started_at" in value:
+        step["timer_started_at"] = _optional_iso(value["timer_started_at"], "timer_started_at")
+    if "doer" in value:
+        doer = None if value["doer"] in (None, "") else _choice(value["doer"], DOERS, "doer")
+        if doer != step.get("doer"):
+            step["doer"] = doer
+            events.append(f"set subtask {label} to be done by {doer or 'anyone'}")
+    if "approver" in value:
+        approver = _optional_text(value["approver"], 120, "approver")
+        if approver != step.get("approver"):
+            step["approver"] = approver
+            events.append(f"set {approver} to approve subtask {label}" if approver else f"cleared the approver of subtask {label}")
+    if "flags" in value:
+        flags = value["flags"] or []
+        if not isinstance(flags, list) or len(flags) > MAX_FLAGS:
+            raise OpError(f"flags must be a list of up to {MAX_FLAGS}")
+        clean = list(dict.fromkeys(_text(f, 40, field="flag") for f in flags))
+        if clean != (step.get("flags") or []):
+            step["flags"] = clean
+            events.append(f"flagged subtask {label}: {', '.join(clean)}" if clean else f"cleared flags on subtask {label}")
+    if "where_url" in value:
+        step["where_url"] = _http_url(value["where_url"]) if value["where_url"] else None
+    if "roadblock" in value:
+        before = step.get("roadblock")
+        block = _clean_roadblock(value["roadblock"])
+        step["roadblock"] = block
+        if block and not block["resolved_at"] and not (before and not before.get("resolved_at")):
+            events.append(f"reported a roadblock on subtask {label}: {block['reason']}")
+        elif block and block["resolved_at"] and before and not before.get("resolved_at"):
+            events.append(f"solved the roadblock on subtask {label}")
+    if "reports" in value:
+        reports = value["reports"] or []
+        if not isinstance(reports, list) or len(reports) > MAX_REPORTS:
+            raise OpError(f"reports must be a list of up to {MAX_REPORTS}")
+        seen: set[str] = set()
+        clean = [_clean_report(r, seen) for r in reports]
+        if len(clean) > len(step.get("reports") or []):
+            events.append(f"reported on subtask {label}: {clean[-1]['text'][:120]}")
+        step["reports"] = clean
 
 
 def apply_step_op(steps: list, op: dict) -> list[str]:

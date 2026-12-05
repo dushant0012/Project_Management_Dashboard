@@ -1263,6 +1263,16 @@ def _sort_rows_by_revenue(data_rows: list[dict], revenue_sort: str) -> None:
     )
 
 
+_DONE_SCORE = "(SELECT cr9.score FROM content_reviews cr9 WHERE cr9.content_id = cd.id AND cr9.status = 'completed' ORDER BY cr9.completed_at DESC, cr9.id DESC LIMIT 1)"
+# Health buckets used by the Content Master V2 page: latest completed review score.
+_HEALTH_WHERE = {
+    "problem": f"{_DONE_SCORE} < 40",
+    "attention": f"({_DONE_SCORE} >= 40 AND {_DONE_SCORE} < 70)",
+    "good": f"{_DONE_SCORE} >= 70",
+    "idle": f"{_DONE_SCORE} IS NULL",
+}
+
+
 @router.get("/data")
 def list_content_data(
     date_from: str | None = None,
@@ -1282,22 +1292,26 @@ def list_content_data(
     page: int = 1,
     per_page: int = 100,
     include_metrics: bool = True,
+    metrics_from: str | None = None,
+    metrics_to: str | None = None,
+    health: str | None = None,
+    live_ga: bool = True,
     user: dict = Depends(require_section("content")),
 ):
     where = ["1=1"]
     params: list = []
-    if date_from: where.append("date >= ?"); params.append(date_from)
-    if date_to:   where.append("date <= ?"); params.append(date_to)
-    if employee:  where.append("employee = ?"); params.append(employee)
+    if date_from: where.append("cd.date >= ?"); params.append(date_from)
+    if date_to:   where.append("cd.date <= ?"); params.append(date_to)
+    if employee:  where.append("cd.employee = ?"); params.append(employee)
     if type:
         if type == "Collection":
             collection_types = ["Collection", "Collections", "Product", "Products", "Meta Description", "Meta", "Meta Desc", "FAQs", "FAQ"]
-            where.append(f"type IN ({','.join('?' for _ in collection_types)})")
+            where.append(f"cd.type IN ({','.join('?' for _ in collection_types)})")
             params.extend(collection_types)
         else:
-            where.append("type = ?")
+            where.append("cd.type = ?")
             params.append(type)
-    if status:    where.append("status = ?");   params.append(status)
+    if status:    where.append("cd.status = ?");   params.append(status)
     if search:
         generic_terms = {"dress", "dresses", "blog", "blogs", "collection", "collections", "product", "products"}
         terms = [
@@ -1309,14 +1323,16 @@ def list_content_data(
             terms = [search.strip().lower()]
         for term in terms:
             where.append("""(
-                lower(replace(coalesce(live_url, ''), '-', ' ')) LIKE ?
-                OR lower(coalesce(employee, '')) LIKE ?
-                OR lower(coalesce(type, '')) LIKE ?
-                OR lower(coalesce(process, '')) LIKE ?
-                OR lower(coalesce(status, '')) LIKE ?
+                lower(replace(coalesce(cd.live_url, ''), '-', ' ')) LIKE ?
+                OR lower(coalesce(cd.employee, '')) LIKE ?
+                OR lower(coalesce(cd.type, '')) LIKE ?
+                OR lower(coalesce(cd.process, '')) LIKE ?
+                OR lower(coalesce(cd.status, '')) LIKE ?
             )""")
             like = f"%{term}%"
             params.extend([like, like, like, like, like])
+    if health in _HEALTH_WHERE:
+        where.append(_HEALTH_WHERE[health])
     clause = " AND ".join(where)
     live_url_path_sql = """
         replace(
@@ -1353,7 +1369,7 @@ def list_content_data(
     elif semrush_position_sort == "asc":
         order_sql = "CASE WHEN semrush_position > 0 THEN 0 ELSE 1 END, semrush_position ASC, cd.date DESC, cd.id DESC"
 
-    metrics_start, metrics_end, metrics_days = _metrics_window(date_from, date_to)
+    metrics_start, metrics_end, metrics_days = _metrics_window(metrics_from or date_from, metrics_to or date_to)
     select_sql = _CONTENT_DATA_SELECT.format(live_url_path_sql=live_url_path_sql, clause=clause)
     query_params = [metrics_start, metrics_end, metrics_start, metrics_end, metrics_start, metrics_end] + params
     cache_key = _content_cache_key("content:data:v6", {
@@ -1374,6 +1390,10 @@ def list_content_data(
         "page": page,
         "per_page": per_page,
         "include_metrics": include_metrics,
+        "metrics_from": metrics_from,
+        "metrics_to": metrics_to,
+        "health": health,
+        "live_ga": live_ga,
     })
     cached = _content_cache_get(cache_key)
     if cached is not None:
@@ -1384,7 +1404,7 @@ def list_content_data(
 
     _ensure_content_semrush_table()
     with get_db() as conn:
-        total = conn.execute(f"SELECT COUNT(*) FROM content_data WHERE {clause}", params).fetchone()[0]
+        total = conn.execute(f"SELECT COUNT(*) FROM content_data cd WHERE {clause}", params).fetchone()[0]
 
         needs_metric_sort = avg_time_sort in ("asc", "desc") or revenue_sort in ("asc", "desc")
         should_enrich_metrics = include_metrics or needs_metric_sort
@@ -1413,9 +1433,10 @@ def list_content_data(
             ).fetchall()
             data_rows = [dict(r) for r in rows]
             if should_enrich_metrics:
-                _enrich_avg_time_metrics(data_rows, metrics_days, metrics_start, metrics_end)
-                _enrich_live_pageviews_for_missing(data_rows, metrics_days, metrics_start, metrics_end)
-                _clear_metrics_for_zero_views(data_rows)
+                if live_ga:  # live Google Analytics lookups are slow; the V2 page uses the stored numbers only
+                    _enrich_avg_time_metrics(data_rows, metrics_days, metrics_start, metrics_end)
+                    _enrich_live_pageviews_for_missing(data_rows, metrics_days, metrics_start, metrics_end)
+                    _clear_metrics_for_zero_views(data_rows)
                 _enrich_revenue_metrics(data_rows, metrics_days, metrics_start, metrics_end)
             else:
                 for row in data_rows:
