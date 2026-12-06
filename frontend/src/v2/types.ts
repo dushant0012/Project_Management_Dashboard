@@ -135,6 +135,8 @@ export interface PageData {
     offset?: number;
     limit?: number;
     health_counts?: Record<string, number>;
+    /** The page's status (Problem, Good…) comes from its checks in the browser, so the status filter runs here. */
+    client_status?: boolean;
     totals?: Record<string, number | null>;
     store_keys?: Record<string, string>;
     vendors?: [string, number][];

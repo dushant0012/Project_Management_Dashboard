@@ -285,7 +285,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
     return Object.fromEntries([...fields.map((f) => f.key), "_star", "_health", "_review", "_owner", "_fix", ...(config.pageColumns ?? []).map((c) => c.id), ...(look.addedColumns ?? []).map((c) => `added:${c.key}`)].map((k) => [k, keep.has(k)]));
   }, [activeView, baseVisibility, fields]);
   const columnOrder = activeView ? { ...look, order: activeView.columns } : look;
-  const total = data?.meta.total ?? 0;
+  const serverTotal = data?.meta.total ?? 0;
   const tasks = usePageTasks(config.key);
   const [updateRow] = useUpdateRowMutation();
   const { data: ws } = useGetWorkspaceQuery(config.key);
@@ -293,12 +293,19 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const onSaveWorkspace = (next: Workspace) => saveWorkspace({ page: config.key, data: next }).unwrap();
   const isPlanTask = (t: { style: string | null }) => /^audit:\s*[^:]+:plan:/i.test(t.style ?? "");
 
-  const tree = useMemo(() => {
+  const allTree = useMemo(() => {
     const built = buildTree(data?.rows ?? []);
     // Ticked-off records stay on the list, at the bottom.
     return config.doneField ? [...built].sort((a, b) => Number(Boolean(a.fields[config.doneField!.key])) - Number(Boolean(b.fields[config.doneField!.key]))) : built;
   }, [data, config.doneField]);
-  const audited = useMemo(() => auditRows(tree, config as AuditConfig), [tree, config]);
+  const audited = useMemo(() => auditRows(allTree, config as AuditConfig), [allTree, config]);
+  // Pages whose status comes from their checks (not the server) filter by status here.
+  const clientStatus = Boolean(data?.meta.client_status);
+  const tree = useMemo(
+    () => (clientStatus && healthFilter !== "all" ? allTree.filter((r) => audited.get(r.id)?.health === healthFilter) : allTree),
+    [allTree, audited, clientStatus, healthFilter],
+  );
+  const total = clientStatus && healthFilter !== "all" ? tree.length : serverTotal;
   const auditOf = useCallback((r: TreeRow): AuditedRow => audited.get(r.id) ?? { health: "good", findings: [], dismissed: [] }, [audited]);
   const [order, setOrder] = useState<TreeRow[]>([]);
   // Board and Audit keep the pop-up's previous / next in the page order.
@@ -310,7 +317,12 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
 
   const healthLabel = (h: Health) => look.statuses?.[h]?.label || (h === "idle" ? config.idleLabel ?? HEALTH_LABEL.idle : HEALTH_LABEL[h]);
   const badge = (h: Health) => <HealthBadge health={h} label={healthLabel(h)} color={look.statuses?.[h]?.color || undefined} />;
-  const counts = data?.meta.health_counts ?? {};
+  const counts = useMemo(() => {
+    if (!clientStatus) return data?.meta.health_counts ?? {};
+    const out: Record<string, number> = {};
+    for (const r of allTree) { const h = audited.get(r.id)?.health ?? "good"; out[h] = (out[h] ?? 0) + 1; }
+    return out;
+  }, [clientStatus, data?.meta.health_counts, allTree, audited]);
   const healthOptions: SegmentOption<HealthFilter>[] = [
     { key: "all", label: "Any status" },
     { key: "problem", label: healthLabel("problem"), count: counts.problem ?? 0, tone: "red" },

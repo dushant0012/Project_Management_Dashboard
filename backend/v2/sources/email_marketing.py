@@ -103,7 +103,7 @@ def _fill_sample(mkey: str, base: dict[str, Any]) -> None:
     base["orders"] = round(base["revenue"] / (70 + 80 * _sample(mkey, "aov"))) if base["revenue"] else 0
 
 
-def load(start: str | None = None, end: str | None = None, sample: bool = False, **_: Any) -> dict[str, Any]:
+def _load_all(start: str | None = None, end: str | None = None, sample: bool = False) -> dict[str, Any]:
     start, end = _default_range(start, end)
     with get_db() as conn:
         # `orders` arrives with the next Klaviyo sync; until then count none.
@@ -239,6 +239,60 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
             "stores": email_board.STORES,
         },
     }
+
+
+def load(q: str = "", store_key: str = "", status: str = "", group: str = "", sort: str = "revenue",
+         desc: bool = True, offset: int = 0, limit: int | None = None, start: str | None = None,
+         end: str | None = None, sample: bool = False, **_: Any) -> dict[str, Any]:
+    """Every campaign and flow, searched, filtered, sorted and paged here for the
+    AI master template. The status (Problem, Good…) comes from the page's checks in
+    the browser, so a status filter returns every match and the browser narrows it."""
+    data = _load_all(start, end, sample)
+    rows = data["rows"]
+    kids: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        if r.get("parent_id"):
+            kids[r["parent_id"]].append(r)
+    top = [r for r in rows if not r.get("parent_id")]
+
+    def text(r: dict[str, Any]) -> str:
+        return f"{r.get('title') or ''} {r['fields'].get('subject') or ''}".lower()
+
+    def stores(r: dict[str, Any]) -> set[str]:
+        own = {r["fields"].get("store")} if r["fields"].get("store") else set()
+        return own | {k["fields"].get("store") for k in kids.get(r["id"], []) if k["fields"].get("store")}
+
+    needle = (q or "").strip().lower()
+    if needle:
+        top = [r for r in top if needle in text(r) or any(needle in text(k) for k in kids.get(r["id"], []))]
+    if group and group != "all":
+        top = [r for r in top if r.get("group") == group]
+    if store_key and store_key != "all":
+        top = [r for r in top if store_key in stores(r) or not stores(r)]
+
+    def key(r: dict[str, Any]) -> tuple[int, Any]:
+        v = r["fields"].get(sort) if sort != "name" else (r.get("title") or "").lower()
+        return (v is None, v if v is not None else 0)
+
+    try:
+        top.sort(key=key, reverse=bool(desc))
+        if sort != "name":
+            top.sort(key=lambda r: r["fields"].get(sort) is None)  # blanks last either way
+    except TypeError:
+        pass
+
+    totals = _with_rates({k: sum((r["fields"].get(k) or 0) for r in top) for k in COUNTS})
+    for k in data["meta"].get("unavailable") or []:
+        totals[k] = None
+    total = len(top)
+    paged = top if status or not limit else top[int(offset or 0): int(offset or 0) + int(limit)]
+    out = [x for r in paged for x in (r, *kids.get(r["id"], []))]
+    meta = {**data["meta"], "server": True, "client_status": True, "total": total, "offset": int(offset or 0),
+            "totals": {**totals, "records": total},
+            "store_keys": {s: s for s in data["meta"].get("stores") or []}}
+    if limit:
+        meta["limit"] = int(limit)
+    return {**data, "rows": out, "meta": meta}
 
 
 def series(row_id: str, start: str | None = None, end: str | None = None, **_: Any) -> dict[str, Any]:

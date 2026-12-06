@@ -153,7 +153,7 @@ def _read(page: str, user: dict | None) -> tuple[str, int | None, str]:
 TEMPLATES = {
     "sales": "AI master template", "products": "AI master template", "wholesale": "AI master template",
     "content": "AI master template", "bookkeeping": "AI master template", "orders": "AI master template",
-    "customer-service": "AI audit template", "seo": "AI audit template", "email-marketing": "AI audit template",
+    "customer-service": "AI audit template", "seo": "AI audit template", "email-marketing": "AI master template",
     "ads": "AI audit template", "dev": "AI audit template",
     "tasks": "Task template",
     "company": "Own screen", "board": "Own screen", "buying": "Own screen",

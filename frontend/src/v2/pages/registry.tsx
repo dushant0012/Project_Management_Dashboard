@@ -50,7 +50,7 @@ export const V2_PAGES: V2PageEntry[] = [
   { slug: "orders", title: "Orders", section: "order_management", template: "master", render: (canEdit) => <MasterTemplate config={ordersConfig(canEdit)} canEdit={canEdit} /> },
   { slug: "customer-service", title: "Customer Service", section: "customer_service", template: "audit", render: (canEdit) => <AuditTemplate config={customerService} canEdit={canEdit} /> },
   { slug: "seo", title: "SEO", section: "seo", template: "audit", render: (canEdit) => <AuditTemplate config={seo} canEdit={canEdit} /> },
-  { slug: "email-marketing", title: "Email Marketing", section: "email", template: "audit", render: (canEdit) => <AuditTemplate config={emailMarketing} canEdit={canEdit} /> },
+  { slug: "email-marketing", title: "Email Marketing", section: "email", template: "master", render: (canEdit) => <MasterTemplate config={emailMarketing} canEdit={canEdit} /> },
   { slug: "ads", title: "Ads", section: "ads", template: "audit", render: (canEdit) => <AuditTemplate config={ads} canEdit={canEdit} /> },
   { slug: "dev", title: "Dev", section: "task_management", template: "audit", render: (canEdit) => <AuditTemplate config={devAudit} canEdit={canEdit} /> },
   { slug: "access", title: "Access & Safety", section: "admin", template: "own", render: () => <AccessPage /> },

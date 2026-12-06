@@ -1,9 +1,10 @@
 /**
  * Email Marketing — Klaviyo campaigns and flows, audited.
- * Data: backend/v2/sources/email_marketing.py. Template: Audit.
+ * Data: backend/v2/sources/email_marketing.py. Template: AI master template.
  */
 import { childrenTab, trendTab } from "../popup/tabs";
-import type { AuditCheck, AuditConfig } from "../templates/audit/types";
+import type { AuditCheck } from "../templates/audit/types";
+import type { MasterConfig } from "../templates/master/MasterTemplate";
 import type { TreeRow } from "../types";
 import { formatValue } from "../ui/format";
 
@@ -156,9 +157,8 @@ const checks: AuditCheck[] = [
   },
 ];
 
-const round = (n: number, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 
-export const emailMarketing: AuditConfig = {
+export const emailMarketing: MasterConfig = {
   key: "email-marketing",
   bot: "email-bot",
   title: "Email Marketing",
@@ -167,25 +167,12 @@ export const emailMarketing: AuditConfig = {
   description: "Every Klaviyo campaign and flow, with the emails inside each flow, checked against our targets.",
   nameLabel: "Campaign / flow",
   searchPlaceholder: "Search name or subject…",
-  defaultDays: 30,
+  dateRange: { defaultDays: 30 },
+  noun: ["campaign or flow", "campaigns and flows"],
   checks,
   isIdle: (r) => num(r, "delivered") === 0 && num(r, "revenue") === 0,
   idleLabel: "No sends",
   childNoun: ["email", "emails"],
-  deriveTotals: (s) => {
-    const d = s.delivered || 0;
-    return d
-      ? {
-          open_rate: round((s.opened / d) * 100),
-          click_rate: round((s.clicked / d) * 100),
-          unsub_rate: round((s.unsubscribed / d) * 100),
-          bounce_rate: round((s.bounced / d) * 100),
-          spam_rate: round((s.spam / d) * 100, 3),
-          conversion_rate: round((s.orders / d) * 100),
-          revenue_per_recipient: round(s.revenue / d),
-        }
-      : {};
-  },
   stats: [
     { label: "Revenue", key: "revenue", type: "currency" },
     { label: "Delivered", key: "delivered", type: "number" },
