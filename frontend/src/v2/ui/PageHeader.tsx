@@ -16,7 +16,7 @@ export function PageHeader({ title, description, lastSyncedAt, actions }: Props)
         <h1 className="text-2xl font-bold tracking-tight text-dark-text">{title}</h1>
         {(description || lastSyncedAt) && (
           // Colour sits on the inner span: the old dashboard's CSS boxes any "h1 + p.text-dark-text3".
-          <p className="mt-1 text-sm">
+          <p className="mt-1 text-[15px]">
             <span className="text-dark-text3">
               {description}
               {description && lastSyncedAt && <span className="mx-1.5">·</span>}

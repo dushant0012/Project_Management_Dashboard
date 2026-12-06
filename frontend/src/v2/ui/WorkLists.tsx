@@ -43,10 +43,10 @@ export function WorkLists({ lists, value, onChange }: { lists: WorkList[]; value
               </span>
               <span className="text-3xl font-bold tabular-nums tracking-tight text-dark-text">{l.count.toLocaleString()}</span>
             </div>
-            <div className="mt-3 text-sm font-semibold text-dark-text">{l.label}</div>
-            <div className="mt-0.5 text-[12px] leading-snug text-dark-text3">{l.hint}</div>
+            <div className="mt-3 text-[15px] font-semibold text-dark-text">{l.label}</div>
+            <div className="mt-0.5 text-[15px] leading-snug text-dark-text3">{l.hint}</div>
             {l.value > 0 && (
-              <div className="mt-2 text-[12px] font-semibold text-dark-text2">
+              <div className="mt-2 text-[15px] font-semibold text-dark-text2">
                 {money.format(l.value)} <span className="font-normal text-dark-text3">{l.value_label}</span>
               </div>
             )}

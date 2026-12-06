@@ -111,7 +111,7 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
     setNotice(`${bot ? bot.name : "A task"} will check ${list.length} styles on other stores. See Tasks.`);
   };
 
-  if (isLoading || !meta) return <div className="p-6 text-sm text-dark-text3">Loading…</div>;
+  if (isLoading || !meta) return <div className="p-6 text-[15px] text-dark-text3">Loading…</div>;
   const chips: [Filter, string, number][] = [
     ["all", "All", rows.length],
     ["new", "New on this sheet", rows.filter((r) => r.fields.is_new).length],
@@ -128,27 +128,27 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
         description="Pick what to order from a vendor's open stock: big pictures, what's new, how it sells for us, and the order built by clicking sizes."
         actions={<ImportSheet canEdit={canEdit} current={meta.sheet_name} onDone={(sid, text) => { setSheet(sid); loadedFor.current = ""; setNotice(text); }} />}
       />
-      {meta.sample_note && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-[13px] text-amber-800 dark:text-amber-200">{meta.sample_note}</p>}
-      {notice && <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[13px] text-dark-text"><span>{notice}</span><button type="button" onClick={() => setNotice("")} aria-label="Dismiss">×</button></div>}
+      {meta.sample_note && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-[15px] text-amber-800 dark:text-amber-200">{meta.sample_note}</p>}
+      {notice && <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[15px] text-dark-text"><span>{notice}</span><button type="button" onClick={() => setNotice("")} aria-label="Dismiss">×</button></div>}
 
       <div className="flex flex-wrap items-center gap-2">
         {meta.sheets.map((s) => (
-          <button key={s.key} type="button" onClick={() => setSheet(s.key)} className={`rounded-xl border px-3 py-1.5 text-left text-[13px] ${s.key === meta.sheet ? "border-dark-accent bg-dark-accent/10 font-semibold text-dark-text" : "border-dark-border text-dark-text2"}`}>
-            {s.name}<span className="ml-2 text-[11px] font-normal text-dark-text3">{s.lines} lines · read {s.imported_at}</span>
+          <button key={s.key} type="button" onClick={() => setSheet(s.key)} className={`rounded-xl border px-3 py-1.5 text-left text-[15px] ${s.key === meta.sheet ? "border-dark-accent bg-dark-accent/10 font-semibold text-dark-text" : "border-dark-border text-dark-text2"}`}>
+            {s.name}<span className="ml-2 text-[13px] font-normal text-dark-text3">{s.lines} lines · read {s.imported_at}</span>
           </button>
         ))}
       </div>
 
       {meta.ours_top.length > 0 && (
         <section className="rounded-2xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
-          <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-dark-text3">What already sells for us from {meta.vendor} · {meta.ours_count} styles in our store</div>
+          <div className="mb-2 text-[13px] font-bold uppercase tracking-wide text-dark-text3">What already sells for us from {meta.vendor} · {meta.ours_count} styles in our store</div>
           <div className="flex gap-3 overflow-x-auto pb-1">
             {meta.ours_top.map((o) => (
               <div key={o.style} className="w-28 shrink-0">
                 {o.image ? <img src={o.image} alt="" className="h-36 w-28 rounded-lg object-cover" loading="lazy" /> : <div className="h-36 w-28 rounded-lg bg-dark-bg3" />}
-                <div className="mt-1 text-[12px] font-semibold text-dark-text">{o.style}</div>
-                <div className="text-[11px] text-dark-text3">{o.sold_365} sold in a year · {o.stock} left</div>
-                {o.on_sheet && <div className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">On this sheet</div>}
+                <div className="mt-1 text-[15px] font-semibold text-dark-text">{o.style}</div>
+                <div className="text-[13px] text-dark-text3">{o.sold_365} sold in a year · {o.stock} left</div>
+                {o.on_sheet && <div className="text-[13px] font-semibold text-emerald-600 dark:text-emerald-300">On this sheet</div>}
               </div>
             ))}
           </div>
@@ -161,7 +161,7 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Style or colour" className="input-field h-9 w-48 pl-8" />
         </label>
         {chips.map(([k, label, n]) => (
-          <button key={k} type="button" onClick={() => setFilter(k)} className={`h-9 rounded-lg border px-3 text-[13px] ${filter === k ? "border-dark-accent bg-dark-accent text-white" : "border-dark-border text-dark-text2"}`}>
+          <button key={k} type="button" onClick={() => setFilter(k)} className={`h-9 rounded-lg border px-3 text-[15px] ${filter === k ? "border-dark-accent bg-dark-accent text-white" : "border-dark-border text-dark-text2"}`}>
             {label} <span className={filter === k ? "opacity-80" : "text-dark-text3"}>{n}</span>
           </button>
         ))}
@@ -171,7 +171,7 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
           <option value="ours">Our best sellers first</option>
         </select>
       </div>
-      {meta.first_import && filter === "new" && <p className="text-[13px] text-dark-text3">"New" shows from the second import on: it's what wasn't on the sheet last time.</p>}
+      {meta.first_import && filter === "new" && <p className="text-[15px] text-dark-text3">"New" shows from the second import on: it's what wasn't on the sheet last time.</p>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {shown.map((r) => {
@@ -180,20 +180,20 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
           return (
             <article key={r.id} className={`flex flex-col overflow-hidden rounded-2xl border bg-dark-bg2 shadow-sm ${mine ? "border-dark-accent" : "border-dark-border"}`}>
               <button type="button" onClick={() => l.images.length && setZoom({ row: r, i: 0 })} className="relative block bg-dark-bg3">
-                {l.images[0] ? <img src={img(l.images[0])} alt={`${r.title} ${r.subtitle}`} className="aspect-[3/4] w-full object-cover" loading="lazy" /> : <div className="grid h-24 w-full place-items-center text-[12px] text-dark-text3">No picture yet</div>}
+                {l.images[0] ? <img src={img(l.images[0])} alt={`${r.title} ${r.subtitle}`} className="aspect-[3/4] w-full object-cover" loading="lazy" /> : <div className="grid h-24 w-full place-items-center text-[15px] text-dark-text3">No picture yet</div>}
                 <span className="absolute left-2 top-2 flex flex-col items-start gap-1">
-                  {Boolean(r.fields.is_new) && <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-bold text-white">NEW</span>}
-                  {mine && <span className="rounded-full bg-dark-accent px-2 py-0.5 text-[11px] font-bold text-white">{sum(mine)} in order</span>}
+                  {Boolean(r.fields.is_new) && <span className="rounded-full bg-emerald-600 px-2 py-0.5 text-[13px] font-bold text-white">NEW</span>}
+                  {mine && <span className="rounded-full bg-dark-accent px-2 py-0.5 text-[13px] font-bold text-white">{sum(mine)} in order</span>}
                 </span>
-                {l.images.length > 1 && <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">{l.images.length} photos</span>}
+                {l.images.length > 1 && <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-[13px] text-white">{l.images.length} photos</span>}
               </button>
               <div className="flex flex-1 flex-col gap-2 p-3">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-mono text-[15px] font-semibold text-dark-text">{r.title}</span>
-                  <span className="min-w-0 flex-1 truncate text-[12px] text-dark-text2">{r.subtitle}</span>
-                  <span className="text-[12px] tabular-nums text-dark-text3">{String(r.fields.total)} open</span>
+                  <span className="font-mono text-[17px] font-semibold text-dark-text">{r.title}</span>
+                  <span className="min-w-0 flex-1 truncate text-[15px] text-dark-text2">{r.subtitle}</span>
+                  <span className="text-[15px] tabular-nums text-dark-text3">{String(r.fields.total)} open</span>
                 </div>
-                <div className="text-[12px]">
+                <div className="text-[15px]">
                   {r.fields.we_sell ? (
                     <span className="text-dark-text2">We sell it: <b className="text-dark-text">{String(r.fields.our_sold_365)}</b> in a year, {String(r.fields.our_sold_30)} in 30 days, {String(r.fields.our_stock)} left{r.fields.our_speed ? <b className="ml-1 text-emerald-600 dark:text-emerald-300">· {String(r.fields.our_speed)}</b> : null}</span>
                   ) : <span className="text-dark-text3">Not in our store yet</span>}
@@ -202,7 +202,7 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
                   {meta.sizes.filter((s) => l.sizes[s]).map((s) => {
                     const n = mine?.[s] ?? 0;
                     return (
-                      <span key={s} className={`inline-flex items-stretch overflow-hidden rounded-lg border text-[12px] ${n ? "border-dark-accent" : "border-dark-border"}`}>
+                      <span key={s} className={`inline-flex items-stretch overflow-hidden rounded-lg border text-[15px] ${n ? "border-dark-accent" : "border-dark-border"}`}>
                         {n > 0 && <button type="button" onClick={() => bump(r.id, s, -1, l.sizes[s])} className="px-1 text-dark-text3 hover:bg-dark-bg3" aria-label={`One less ${s}`}><Minus size={11} /></button>}
                         <button type="button" disabled={!canEdit} onClick={() => bump(r.id, s, 1, l.sizes[s])} title={`${l.sizes[s]} available. Click to add one.`} className={`px-2 py-1 tabular-nums ${n ? "bg-dark-accent font-semibold text-white" : "text-dark-text hover:bg-dark-bg3"}`}>
                           <b>{s}</b> <span className={n ? "opacity-90" : "text-dark-text3"}>{n ? `${n}/${l.sizes[s]}` : l.sizes[s]}</span>
@@ -210,9 +210,9 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
                       </span>
                     );
                   })}
-                  {Object.keys(l.sizes).length === 0 && <span className="text-[12px] text-dark-text3">No sizes open right now</span>}
+                  {Object.keys(l.sizes).length === 0 && <span className="text-[15px] text-dark-text3">No sizes open right now</span>}
                 </div>
-                <div className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[12px]">
+                <div className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-1 text-[15px]">
                   <a className="inline-flex items-center gap-1 text-dark-accent" target="_blank" rel="noreferrer" href={`https://www.google.com/search?q=${encodeURIComponent(`${meta.vendor} ${r.title}`)}`}>Google <ExternalLink size={10} /></a>
                   <a className="inline-flex items-center gap-1 text-dark-accent" target="_blank" rel="noreferrer" href={`https://www.nordstrom.com/sr?keyword=${encodeURIComponent(`${meta.vendor} ${r.title}`)}`}>Nordstrom <ExternalLink size={10} /></a>
                   <a className="inline-flex items-center gap-1 text-dark-accent" target="_blank" rel="noreferrer" href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${meta.vendor} ${r.title} ${r.subtitle}`)}`}>Pictures <ExternalLink size={10} /></a>
@@ -222,26 +222,26 @@ export function BuyingDesk({ canEdit }: { canEdit: boolean }) {
           );
         })}
       </div>
-      {shown.length === 0 && <p className="rounded-xl bg-dark-bg2 px-4 py-10 text-center text-[13px] text-dark-text3">Nothing matches.</p>}
+      {shown.length === 0 && <p className="rounded-xl bg-dark-bg2 px-4 py-10 text-center text-[15px] text-dark-text3">Nothing matches.</p>}
 
       {/* The order, always in reach */}
       <div className="sticky bottom-0 z-30 -mx-6 border-t border-dark-border bg-dark-bg2/95 px-6 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.08)] backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-3">
           <ShoppingCart size={18} className="text-dark-text3" />
           <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-semibold text-dark-text">{picked.length ? `${picked.length} line${picked.length === 1 ? "" : "s"} · ${units} units for ${meta.vendor}` : "Click a size on a card to start the order"}</div>
-            {picked.length > 0 && <div className="truncate text-[12px] text-dark-text3">{picked.slice(0, 6).map((r) => `${r.title} ${r.subtitle} (${sum(order[r.id])})`).join(" · ")}{picked.length > 6 ? " …" : ""}</div>}
+            <div className="text-[15px] font-semibold text-dark-text">{picked.length ? `${picked.length} line${picked.length === 1 ? "" : "s"} · ${units} units for ${meta.vendor}` : "Click a size on a card to start the order"}</div>
+            {picked.length > 0 && <div className="truncate text-[15px] text-dark-text3">{picked.slice(0, 6).map((r) => `${r.title} ${r.subtitle} (${sum(order[r.id])})`).join(" · ")}{picked.length > 6 ? " …" : ""}</div>}
           </div>
           {tasks.board && <button type="button" onClick={() => void research()} className="btn-secondary inline-flex h-9 items-center gap-1.5" title="Looks each style up on Nordstrom, Macy's, Dillard's and Google"><Bot size={14} /> {picked.length ? "Check these elsewhere" : "Check the first 12 elsewhere"}</button>}
           <button type="button" disabled={!picked.length} onClick={copy} className="btn-secondary inline-flex h-9 items-center gap-1.5 disabled:opacity-40"><ClipboardCopy size={14} /> Copy order</button>
           <button type="button" disabled={!dirty || saving || !canEdit} onClick={() => void saveOrder()} className="btn-primary inline-flex h-9 items-center gap-1.5 disabled:opacity-40"><Check size={14} /> {dirty ? "Save order" : "Saved"}</button>
-          {picked.length > 0 && canEdit && <button type="button" onClick={() => { setOrder({}); setDirty(true); }} className="text-[12px] text-dark-text3 underline">Clear</button>}
+          {picked.length > 0 && canEdit && <button type="button" onClick={() => { setOrder({}); setDirty(true); }} className="text-[15px] text-dark-text3 underline">Clear</button>}
         </div>
       </div>
 
       {zoom && (
         <div className="fixed inset-0 z-50 flex flex-col bg-black/90 p-4" role="dialog" aria-label="Photo" onClick={() => setZoom(null)}>
-          <div className="flex items-center gap-2 text-sm text-white">
+          <div className="flex items-center gap-2 text-[15px] text-white">
             <span className="flex-1">{zoom.row.title} · {zoom.row.subtitle} · {zoom.i + 1} of {lineOf(zoom.row).images.length}</span>
             <button type="button" className="rounded-lg bg-white px-3 py-1.5 text-black" aria-label="Close"><X size={14} /></button>
           </div>
@@ -279,16 +279,16 @@ function ImportSheet({ canEdit, current, onDone }: { canEdit: boolean; current: 
       {(pending || error) && (
         <div className="fixed inset-0 z-[10050] grid place-items-center bg-black/30 p-4" onMouseDown={() => { setPending(null); setError(""); }}>
           <div className="w-[min(480px,96vw)] rounded-2xl border border-dark-border bg-dark-bg2 p-5 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog">
-            {error && <p className="text-sm text-red-600 dark:text-red-300">{error}</p>}
+            {error && <p className="text-[15px] text-red-600 dark:text-red-300">{error}</p>}
             {pending && p && (
               <>
-                <h2 className="flex items-center gap-2 text-base font-semibold text-dark-text"><Sparkles size={16} /> Import a vendor sheet</h2>
-                <label className="mt-3 block text-[11px] font-bold uppercase tracking-wide text-dark-text3">Vendor / sheet name
-                  <input value={pending.name} onChange={(e) => setPending({ ...pending, name: e.target.value })} className="input-field mt-1 block h-9 w-full text-sm normal-case" />
+                <h2 className="flex items-center gap-2 text-[17px] font-semibold text-dark-text"><Sparkles size={16} /> Import a vendor sheet</h2>
+                <label className="mt-3 block text-[13px] font-bold uppercase tracking-wide text-dark-text3">Vendor / sheet name
+                  <input value={pending.name} onChange={(e) => setPending({ ...pending, name: e.target.value })} className="input-field mt-1 block h-9 w-full text-[15px] normal-case" />
                 </label>
-                <p className="mt-3 text-[13px] text-dark-text2"><b>{p.lines}</b> lines, <b>{p.units.toLocaleString()}</b> units open, <b>{p.pictures}</b> with pictures. Sizes: {p.sizes.join(", ")}.</p>
-                {p.new !== null && <p className="mt-1 text-[13px] text-dark-text2"><b>{p.new}</b> new since the last import, <b>{p.gone}</b> gone.</p>}
-                <p className="mt-2 text-[12px] text-dark-text3">Pictures are copied in now, because Airtable's picture links stop working after a few hours. A big sheet takes a minute.</p>
+                <p className="mt-3 text-[15px] text-dark-text2"><b>{p.lines}</b> lines, <b>{p.units.toLocaleString()}</b> units open, <b>{p.pictures}</b> with pictures. Sizes: {p.sizes.join(", ")}.</p>
+                {p.new !== null && <p className="mt-1 text-[15px] text-dark-text2"><b>{p.new}</b> new since the last import, <b>{p.gone}</b> gone.</p>}
+                <p className="mt-2 text-[15px] text-dark-text3">Pictures are copied in now, because Airtable's picture links stop working after a few hours. A big sheet takes a minute.</p>
                 <div className="mt-4 flex justify-end gap-2">
                   <button type="button" className="btn-secondary h-9" onClick={() => setPending(null)}>Cancel</button>
                   <button type="button" className="btn-primary h-9" disabled={isLoading || !pending.name.trim()} onClick={() => void create({ page: PAGE, data: { csv_b64: pending.b64, name: pending.name.trim(), commit: true } }).unwrap().then((r) => { const x = r as { sheet?: string; added?: number; pictures?: number }; setPending(null); onDone(x.sheet ?? "", `Imported ${x.added} lines and ${x.pictures ?? 0} pictures.`); }, (e) => setError((e as { data?: { detail?: string } })?.data?.detail || "Import failed."))}>{isLoading ? "Importing…" : "Import"}</button>

@@ -275,4 +275,62 @@ def series(row_id: str, start: str | None = None, end: str | None = None, **_: A
     }
 
 
-SOURCE = Source(key="email-marketing", section="email", load=load, series=series, workspace=email_board.workspace)
+def connections(meta: dict[str, Any], rows: int = 0, **_: Any) -> list[dict[str, Any]]:
+    """Klaviyo (live, one account per store), the daily Klaviyo sync, orders and the Email Communication board."""
+    import os
+    from datetime import datetime, timezone
+
+    from config import settings
+    from v2.connections import fresh_status
+
+    keys = {"TDO": bool(settings.KLAVIYO_API_KEY), **{st: bool(os.getenv(f"KLAVIYO_API_KEY_{st}")) for st in ("UK", "KOS", "WDO", "IA")}}
+    info = meta.get("live") if isinstance(meta.get("live"), dict) else {}
+    failed = info.get("failed") or {}
+    stores = []
+    for st, has in keys.items():
+        if not has:
+            stores.append({"store": st, "status": "not_connected", "message": f"Add KLAVIYO_API_KEY{'' if st == 'TDO' else '_' + st} on the server"})
+        elif st in failed:
+            stores.append({"store": st, "status": "error", "message": str(failed[st])})
+        else:
+            stores.append({"store": st, "status": "ok" if info.get("live") else "stale", "message": "" if info.get("live") else "Not read yet"})
+    if not any(keys.values()):
+        live_status, live_msg = "not_connected", "No Klaviyo key is set on the server."
+    elif info.get("error"):
+        live_status, live_msg = "error", str(info["error"])
+    elif failed and not info.get("connected"):
+        live_status, live_msg = "error", "Every store with a key failed."
+    elif info.get("live"):
+        live_status = "ok"
+        waiting = [s["store"] for s in stores if s["status"] == "not_connected"]
+        live_msg = f"{len(info.get('connected') or [])} store(s) live" + (f" · {', '.join(waiting)} waiting for a key" if waiting else "")
+    else:
+        live_status, live_msg = "stale", "Still reading Klaviyo. Check again in a minute."
+
+    last = meta.get("last_synced_at")
+    unavailable = meta.get("unavailable") or []
+    board_file = email_board._FILE
+    try:
+        board_at = datetime.fromtimestamp(board_file.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+        board_items = len(email_board._items())
+    except OSError:
+        board_at, board_items = None, 0
+
+    return [
+        {"key": "klaviyo-live", "name": "Klaviyo API", "kind": "Live API", "used_for": "Opens, clicks, revenue and unsubscribes for every campaign and flow",
+         "status": live_status, "message": live_msg, "last_success_at": info.get("at"), "records": info.get("fetched"),
+         "needs": [{"label": f"Klaviyo key for {st}", "ok": has} for st, has in keys.items()], "stores": stores},
+        {"key": "klaviyo-sync", "name": "Klaviyo daily sync", "kind": "Database (data.db)", "used_for": "Day-by-day history: line charts and last period",
+         "status": fresh_status(last, has_data=bool(last)), "message": f"Newest day in the data: {meta.get('latest_data_date') or 'none'}",
+         "last_success_at": last, "records": rows, "needs": [{"label": "klaviyo_message_performance table has rows", "ok": bool(last)}], "stores": []},
+        {"key": "orders", "name": "Orders from emails", "kind": "Klaviyo metric", "used_for": "Orders and conversion rate columns",
+         "status": "not_connected" if "orders" in unavailable else "ok",
+         "message": "Arrives with the next Klaviyo sync; shown as – until then." if "orders" in unavailable else "",
+         "last_success_at": last if "orders" not in unavailable else None, "records": None, "needs": [], "stores": []},
+        {"key": "email-board", "name": "Email Communication board", "kind": "Saved board (file)", "used_for": "Findings, plans and our take on each row",
+         "status": "ok" if board_items else "not_connected", "message": f"{board_items} items" if board_items else "The board file is missing.",
+         "last_success_at": board_at, "records": board_items, "needs": [], "stores": []},
+    ]
+
+
+SOURCE = Source(key="email-marketing", section="email", load=load, series=series, workspace=email_board.workspace, connections=connections)

@@ -280,7 +280,9 @@ def _apply_step_fields(step: dict, value: dict, events: list[str], label: str) -
 # Work data a subtask collects, so a manager can see how the work really went:
 # planned vs actual time, who does it (bot, a person, an approval), flags,
 # where to do it, the roadblock that stopped it and each report on it.
-WORK_FIELDS = ("planned_minutes", "actual_minutes", "timer_started_at", "doer", "approver", "flags", "where_url", "roadblock", "reports")
+WORK_FIELDS = ("planned_minutes", "actual_minutes", "timer_started_at", "doer", "approver", "flags", "where_url", "roadblock", "reports", "why", "how", "signoffs")
+DECISIONS = ("waiting", "approved", "no", "need_info", "done")
+MAX_SIGNOFFS = 8
 DOERS = ("bot", "human", "approval")
 MAX_FLAGS = 10
 MAX_REPORTS = 200
@@ -339,6 +341,17 @@ def _clean_report(value: Any, seen: set[str]) -> dict:
     }
 
 
+def _clean_signoff(value: Any) -> dict:
+    """One person's answer on a subtask: approve, no, need info or done, with a comment."""
+    if not isinstance(value, dict):
+        raise OpError("each sign-off must be an object")
+    who = _text(value.get("who"), 80, field="who")
+    decision = _choice(value.get("decision") or "waiting", DECISIONS, "decision")
+    return {"who": who, "decision": decision,
+            "comment": _optional_text(value.get("comment"), 1000, "comment") or "",
+            "at": _optional_iso(value.get("at"), "at") or now_iso()}
+
+
 def _apply_work_fields(step: dict, value: dict, events: list[str], label: str) -> None:
     for key, word in (("planned_minutes", "planned time"), ("actual_minutes", "time spent")):
         if key in value:
@@ -376,6 +389,31 @@ def _apply_work_fields(step: dict, value: dict, events: list[str], label: str) -
             events.append(f"reported a roadblock on subtask {label}: {block['reason']}")
         elif block and block["resolved_at"] and before and not before.get("resolved_at"):
             events.append(f"solved the roadblock on subtask {label}")
+    if "why" in value:
+        why = _optional_text(value["why"], 2000, "why")
+        if why != step.get("why"):
+            step["why"] = why
+            step.pop("why_from", None)
+    if "how" in value:
+        how = _optional_text(value["how"], 2000, "how")
+        if how != step.get("how"):
+            step["how"] = how
+            step.pop("how_from", None)  # a person wrote this: the starter list must not overwrite it
+            events.append(f"wrote why subtask {label} is needed" if why else f"cleared the reason on subtask {label}")
+    if "signoffs" in value:
+        rows = value["signoffs"] or []
+        if not isinstance(rows, list) or len(rows) > MAX_SIGNOFFS:
+            raise OpError(f"signoffs must be a list of up to {MAX_SIGNOFFS}")
+        clean: list[dict] = []
+        for r in rows:
+            one = _clean_signoff(r)
+            clean = [c for c in clean if c["who"] != one["who"]] + [one]  # one answer per person
+        before = {c["who"]: c["decision"] for c in (step.get("signoffs") or [])}
+        for c in clean:
+            if before.get(c["who"]) != c["decision"] and c["decision"] != "waiting":
+                word = {"approved": "approved", "no": "said no to", "need_info": "asked for more on", "done": "marked done"}[c["decision"]]
+                events.append(f"{c['who']} {word} subtask {label}")
+        step["signoffs"] = clean
     if "reports" in value:
         reports = value["reports"] or []
         if not isinstance(reports, list) or len(reports) > MAX_REPORTS:

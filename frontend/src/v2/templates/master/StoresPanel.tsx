@@ -19,7 +19,7 @@ export function StoresPanel({ row, pushEnabled }: { row: TreeRow; pushEnabled: b
   return (
     <div className="space-y-4">
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg2">
-        <h3 className="flex items-center gap-2 border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">
+        <h3 className="flex items-center gap-2 border-b border-slate-200 px-4 py-2.5 text-[13px] font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">
           <StoreIcon size={14} className="text-indigo-500" /> Stores
           <span className="ml-auto flex gap-2">
             <PushButton label="Push price to all stores" enabled={pushEnabled} />
@@ -35,7 +35,7 @@ export function StoresPanel({ row, pushEnabled }: { row: TreeRow; pushEnabled: b
 
       {tags.length > 0 && (
         <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg2">
-          <h3 className="flex items-center gap-2 border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">
+          <h3 className="flex items-center gap-2 border-b border-slate-200 px-4 py-2.5 text-[13px] font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">
             <Tag size={14} className="text-indigo-500" /> Tags <span className="font-normal text-dark-text3">({tags.length})</span>
             <span className="ml-auto">
               <PushButton label="Push tags to all stores" enabled={pushEnabled} />
@@ -43,7 +43,7 @@ export function StoresPanel({ row, pushEnabled }: { row: TreeRow; pushEnabled: b
           </h3>
           <div className="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto p-3">
             {tags.map((t) => (
-              <span key={t} className="rounded-md bg-dark-bg3 px-2 py-0.5 text-[12px] text-dark-text2">
+              <span key={t} className="rounded-md bg-dark-bg3 px-2 py-0.5 text-[15px] text-dark-text2">
                 {t}
               </span>
             ))}
@@ -61,15 +61,15 @@ function StoreCard({ s, wholesaleMismatch }: { s: StoreDetail; wholesaleMismatch
   return (
     <div className={`bg-white p-3 dark:bg-dark-bg2 ${s.status ? "" : "opacity-60"}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] font-bold text-dark-text">{s.label}</span>
-        <span className="rounded-full px-2 py-0.5 text-[10px] font-bold capitalize" style={color ? colorPill(color) : undefined}>
+        <span className="text-[15px] font-bold text-dark-text">{s.label}</span>
+        <span className="rounded-full px-2 py-0.5 text-[13px] font-bold capitalize" style={color ? colorPill(color) : undefined}>
           {status}
         </span>
       </div>
-      <div className={`mt-2 text-lg font-bold tabular-nums ${wholesaleMismatch ? "text-amber-600 dark:text-amber-400" : "text-dark-text"}`} title={wholesaleMismatch ? "Different from the other wholesale stores" : undefined}>
+      <div className={`mt-2 text-[20px] font-bold tabular-nums ${wholesaleMismatch ? "text-amber-600 dark:text-amber-400" : "text-dark-text"}`} title={wholesaleMismatch ? "Different from the other wholesale stores" : undefined}>
         {s.price !== null ? formatValue("currency", s.price) : "–"}
       </div>
-      <div className="h-4 text-[11px] text-dark-text3">
+      <div className="h-4 text-[13px] text-dark-text3">
         {s.compare_at ? (
           <>
             <span className="line-through">{formatValue("currency", s.compare_at)}</span>
@@ -79,7 +79,7 @@ function StoreCard({ s, wholesaleMismatch }: { s: StoreDetail; wholesaleMismatch
           s.status && "No compare-at"
         )}
       </div>
-      <div className="mt-2 flex gap-2 text-[11px] font-semibold">
+      <div className="mt-2 flex gap-2 text-[13px] font-semibold">
         {s.url && (
           <a href={s.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-indigo-600 hover:underline dark:text-indigo-300">
             Store <ExternalLink size={10} />

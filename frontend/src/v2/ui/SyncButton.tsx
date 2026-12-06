@@ -54,7 +54,7 @@ export function SyncButton({ page, start, end, onProgress }: Props) {
       type="button"
       onClick={click}
       disabled={spinning}
-      className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2 disabled:opacity-70"
+      className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text hover:border-dark-border2 disabled:opacity-70"
       title={error ? "Sync didn't work. Try again." : "Pull fresh data from the live sources now"}
     >
       <RefreshCw size={15} className={`${error ? "text-red-500" : "text-dark-text3"} ${spinning ? "animate-spin" : ""}`} />

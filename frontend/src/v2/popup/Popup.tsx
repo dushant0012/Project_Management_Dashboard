@@ -61,6 +61,8 @@ interface Props {
   context: string;
   /** What kind of record this is, for the header pill (e.g. "Flow"). */
   kindOf?: (row: TreeRow) => string;
+  /** The page carries its own status, so the header shows no review chip. */
+  noReview?: boolean;
   /** Small pills under the title (status, type…). */
   subtitle?: (row: TreeRow) => ReactNode;
   /** A picture for the header (e.g. the product photo). */
@@ -84,7 +86,7 @@ export function Popup(props: Props) {
   return <RecordDialog {...props} ctx={props.ctx} />;
 }
 
-function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf, taskStyle, taskIdOf, noOverviewPins, requestedTab, onOpen, onClose, design }: Props & { ctx: NonNullable<Props["ctx"]> }) {
+function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, subtitle, imageOf, taskStyle, taskIdOf, noOverviewPins, requestedTab, onOpen, onClose, design }: Props & { ctx: NonNullable<Props["ctx"]> }) {
   const { row } = ctx;
   const dialog = useResizableDialog(true, "tdo.v2.recordDialogSize.v1");
   const [tabKey, setTabKey] = useState<string>("");
@@ -107,12 +109,12 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
     ...(taskStyle ? taskTabs.map((t) => ({ id: t.id, label: t.label, icon: t.icon, badge: t.badge, content: () => t.content(setTabKey) })) : []),
   ];
   // Work and Activity are the same thing (how the work is going), so with a task they live in Subtasks, the 3rd overview.
-  const folded = taskStyle ? rawTabs.filter((t) => t.id === "work" || t.id === TASK_TAB.activity) : [];
+  const folded = taskStyle ? rawTabs.filter((t) => t.id === "work" || t.id === TASK_TAB.activity || t.id === TASK_TAB.checklist) : [];
   const sourceTabs = rawTabs
     .filter((t) => !folded.includes(t))
     .map((t) =>
       t.id === TASK_TAB.subtasks
-        ? { ...t, badge: undefined, content: () => <ThirdOverview ctx={full} pins={pins} folded={folded} noPins={Boolean(noOverviewPins)} subtasks={<RecordSubtasks style={taskStyle!(row)} title={row.title} taskId={taskIdOf?.(row)} />} pinnedTabs={thirdTabs} /> }
+        ? { ...t, content: () => <ThirdOverview ctx={full} pins={pins} folded={folded} noPins={Boolean(noOverviewPins)} subtasks={<RecordSubtasks style={taskStyle!(row)} title={row.title} taskId={taskIdOf?.(row)} />} pinnedTabs={thirdTabs} /> }
         : t,
     );
   const layout = design?.popupTabs ?? [];
@@ -176,6 +178,7 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
             <div key={h.dir} onPointerDown={(e) => dialog.start(e, h.dir)} className={`absolute z-30 ${h.className}`} aria-hidden />
           ))}
           <ProductPopupHeader
+            review={noReview ? null : undefined}
             title={row.title}
             context={context}
             kind={kindRepeats ? undefined :
@@ -206,7 +209,7 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
             }
             actions={
               <>
-                {ctx.page !== "template" && <a href="/master-template-v2?panel=popup" className="hidden whitespace-nowrap rounded-md bg-indigo-500/10 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 hover:underline sm:inline dark:text-indigo-300" title="This pop-up comes from this template. Change it there and every pop-up changes.">From: {POPUP_TEMPLATE}</a>}
+                {ctx.page !== "template" && <a href="/master-template-v2?panel=popup" className="hidden whitespace-nowrap rounded-md bg-indigo-500/10 px-2 py-0.5 text-[13px] font-semibold text-indigo-700 hover:underline sm:inline dark:text-indigo-300" title="This pop-up comes from this template. Change it there and every pop-up changes.">From: {POPUP_TEMPLATE}</a>}
                 <button type="button" onClick={dialog.reset} title="Reset size" aria-label="Reset modal size" className={iconButton}>
                   <RotateCcw size={16} />
                 </button>
@@ -222,7 +225,7 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
             onChange={setTabKey}
             chips={
               !noOverviewPins && active && active.id !== "overview" ? (
-                <span className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-dark-text3" title="Show this whole tab on an overview too">
+                <span className="flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 dark:text-dark-text3" title="Show this whole tab on an overview too">
                   Show on
                   <SlotChips
                     isOn={(slot: OverviewSlot) => pins[`${slot}Tabs` as const].includes(active.id)}
@@ -234,7 +237,7 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, subtitle, imageOf,
               ) : null
             }
           />
-          <main className="min-h-0 flex-1 overflow-y-auto bg-white p-5 dark:bg-dark-bg/35">{active?.content()}{active?.id === "overview" && embeddedTabs.map(tab => <section key={tab.id} className="mt-6 border-t border-dark-border pt-4" data-master-overview-tab={tab.id}><h3 className="mb-3 text-sm font-semibold">{tab.label}</h3>{tab.content()}</section>)}</main>
+          <main className="min-h-0 flex-1 overflow-y-auto bg-white p-5 dark:bg-dark-bg/35">{active?.content()}{active?.id === "overview" && embeddedTabs.map(tab => <section key={tab.id} className="mt-6 border-t border-dark-border pt-4" data-master-overview-tab={tab.id}><h3 className="mb-3 text-[15px] font-semibold">{tab.label}</h3>{tab.content()}</section>)}</main>
         </div>
       </div>
     </PageOverlay>
@@ -264,11 +267,11 @@ function TabBar({ tabs, active, onChange, chips }: { tabs: { id: string; label: 
                 onChange(tabs[next].id);
                 e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
               }}
-              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-semibold transition-all [&_svg]:h-[14px] [&_svg]:w-[14px] ${on ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200 dark:bg-dark-bg2 dark:text-indigo-300 dark:ring-dark-border" : "text-slate-500 hover:bg-white/60 hover:text-slate-900 dark:text-dark-text3 dark:hover:bg-dark-bg2/60 dark:hover:text-dark-text"}`}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[15px] font-semibold transition-all [&_svg]:h-[14px] [&_svg]:w-[14px] ${on ? "bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200 dark:bg-dark-bg2 dark:text-indigo-300 dark:ring-dark-border" : "text-slate-500 hover:bg-white/60 hover:text-slate-900 dark:text-dark-text3 dark:hover:bg-dark-bg2/60 dark:hover:text-dark-text"}`}
             >
               <ProductTabIcon label={tab.label} icon={tab.icon} />
               <span>{tab.label}</span>
-              {tab.badge != null && <span className={`rounded-full px-1.5 text-[10px] tabular-nums ${on ? "bg-indigo-500/10" : "bg-slate-300/60 dark:bg-dark-bg"}`}>{tab.badge}</span>}
+              {tab.badge != null && <span className={`rounded-full px-1.5 text-[13px] tabular-nums ${on ? "bg-indigo-500/10" : "bg-slate-300/60 dark:bg-dark-bg"}`}>{tab.badge}</span>}
             </button>
           );
         })}
@@ -293,31 +296,31 @@ function ThirdOverview({ ctx, pins, folded, subtasks, pinnedTabs, noPins }: { ct
             const change = typeof v === "number" && typeof prev === "number" && prev ? ((v - prev) / Math.abs(prev)) * 100 : null;
             return (
               <div key={f.key} className="rounded-xl border border-dark-border bg-dark-bg2 px-3 py-2">
-                <div className="flex items-center justify-between gap-1 text-[11px] font-bold uppercase tracking-wide text-dark-text3">
+                <div className="flex items-center justify-between gap-1 text-[13px] font-bold uppercase tracking-wide text-dark-text3">
                   <span className="truncate">{f.label}</span>
                   {pins.canEdit && <button type="button" onClick={() => void pins.toggle("third", f.key)} title="Remove from the 3rd overview" className="text-dark-text3 hover:text-red-500">×</button>}
                 </div>
-                <div className="text-[16px] font-bold tabular-nums text-dark-text">{formatValue(f.type, v)}</div>
-                {change !== null && <div className={`text-[11px] tabular-nums ${change >= 0 ? "text-emerald-600" : "text-red-600"}`}>{change >= 0 ? "▲" : "▼"} {Math.abs(change).toFixed(0)}%</div>}
+                <div className="text-[17px] font-bold tabular-nums text-dark-text">{formatValue(f.type, v)}</div>
+                {change !== null && <div className={`text-[13px] tabular-nums ${change >= 0 ? "text-emerald-600" : "text-red-600"}`}>{change >= 0 ? "▲" : "▼"} {Math.abs(change).toFixed(0)}%</div>}
               </div>
             );
           })}
         </div>
       )}
-      <Suspense fallback={<p className="text-sm text-dark-text3">Loading…</p>}>{subtasks}</Suspense>
+      <Suspense fallback={<p className="text-[15px] text-dark-text3">Loading…</p>}>{subtasks}</Suspense>
       {pinnedTabs.map((t) => (
         <section key={t.id} className="border-t border-dark-border pt-4">
-          <h3 className="mb-3 text-sm font-semibold">{t.label}</h3>
+          <h3 className="mb-3 text-[15px] font-semibold">{t.label}</h3>
           {t.content()}
         </section>
       ))}
       {folded.length > 0 && (
         <section className="border-t border-dark-border pt-4">
-          <h3 className="mb-3 text-sm font-semibold">Reports &amp; activity</h3>
+          <h3 className="mb-3 text-[15px] font-semibold">Reports &amp; activity</h3>
           <div className="space-y-5">
             {folded.map((t) => (
               <div key={t.id}>
-                <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-dark-text3">{t.id === "work" ? "Work done" : "Activity"}</div>
+                <div className="mb-2 text-[13px] font-bold uppercase tracking-wide text-dark-text3">{t.id === "work" ? "Work done" : "Activity"}</div>
                 {t.content()}
               </div>
             ))}

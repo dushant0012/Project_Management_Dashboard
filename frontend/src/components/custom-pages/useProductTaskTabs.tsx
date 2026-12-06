@@ -76,7 +76,7 @@ export function useProductTaskTabs(row: Record<string, unknown>, context: Record
   const scopedChecklist = path.length ? scopedStep?.checklist ?? [] : detail?.checklist;
   const steps = scopedSteps ? countSteps(scopedSteps) : null;
   const counts: Record<Section, string | number | undefined> = {
-    steps: steps ? `${steps.done}/${steps.total}` : taskId ? undefined : "0/0",
+    steps: steps ? steps.total : taskId ? undefined : 0,
     checklist: scopedChecklist ? `${scopedChecklist.filter(item => item.done).length}/${scopedChecklist.length}` : taskId ? undefined : "0/0",
     files: path.length ? scopedStep?.files?.length ?? 0 : detail ? detail.files.source.length + detail.files.images.length + detail.files.videos.length : taskId ? undefined : 0,
     activity: undefined,

@@ -197,6 +197,8 @@ export interface ColumnLook {
 export interface PageLook {
   design?: import("../lib/masterShared").MasterLook;
   /** Numbers switched on from the pop-up's Analytics: "first" shows on the page's Main overview, "second" on the pop-up's Overview. */
+  /** Master template only: dashboards the team marked done. */
+  dashboardsDone?: string[];
   overviewPins?: { first?: string[]; second?: string[]; third?: string[]; firstTabs?: string[]; secondTabs?: string[]; thirdTabs?: string[] };
   /** AI master template only: which optional top blocks each page shows (off unless listed). */
   topBlocks?: Record<string, ("lists" | "stats" | "banner" | "plan")[]>;

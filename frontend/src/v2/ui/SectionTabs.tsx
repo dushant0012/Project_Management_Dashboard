@@ -20,13 +20,13 @@ export function SectionTabs<K extends string>({ sections, value, onChange }: { s
             role="tab"
             aria-selected={on}
             onClick={() => onChange(s.key)}
-            className={`-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 pb-2.5 pt-1.5 text-sm font-semibold transition-colors ${
+            className={`-mb-px inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 pb-2.5 pt-1.5 text-[15px] font-semibold transition-colors ${
               on ? "border-dark-accent text-dark-text" : "border-transparent text-dark-text3 hover:text-dark-text"
             }`}
           >
             {s.icon}
             {s.label}
-            {s.count !== undefined && <span className={`rounded-full px-1.5 text-[11px] tabular-nums ${on ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text3"}`}>{s.count}</span>}
+            {s.count !== undefined && <span className={`rounded-full px-1.5 text-[13px] tabular-nums ${on ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text3"}`}>{s.count}</span>}
           </button>
         );
       })}

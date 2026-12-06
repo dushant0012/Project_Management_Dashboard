@@ -47,11 +47,11 @@ function WorkLog({ page, row }: PopupContext) {
     }
   };
 
-  const input = "h-9 rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[13px] text-dark-text outline-none focus:border-dark-accent/60";
+  const input = "h-9 rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60";
   return (
     <div className="space-y-3">
       <div className="rounded-xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
-        <div className="mb-2 flex items-center gap-2 text-xs font-bold text-dark-text"><ClipboardList size={14} className="text-dark-text3" /> Log work on this</div>
+        <div className="mb-2 flex items-center gap-2 text-[13px] font-bold text-dark-text"><ClipboardList size={14} className="text-dark-text3" /> Log work on this</div>
         <input value={what} onChange={(e) => setWhat(e.target.value)} onKeyDown={(e) => e.key === "Enter" && void save()} placeholder="What was done (e.g. called the vendor, rewrote the title, sent 6 styles)" className={`${input} w-full`} maxLength={1000} />
         <div className="mt-2 grid gap-2 sm:grid-cols-4">
           <select value={how} onChange={(e) => setHow(e.target.value)} className={input} aria-label="How">
@@ -62,21 +62,21 @@ function WorkLog({ page, row }: PopupContext) {
           <input value={qty} onChange={(e) => setQty(e.target.value.replace(/[^0-9]/g, ""))} placeholder="How many" inputMode="numeric" className={input} />
           <input type="date" value={on} onChange={(e) => setOn(e.target.value)} className={input} aria-label="Date" />
         </div>
-        {error && <p className="mt-1 text-[12px] text-red-600 dark:text-red-300">{error}</p>}
+        {error && <p className="mt-1 text-[15px] text-red-600 dark:text-red-300">{error}</p>}
         <div className="mt-2 flex justify-end">
           <button type="button" disabled={saving} onClick={() => void save()} className="btn-primary h-8">{saving ? "Saving…" : "Add to work log"}</button>
         </div>
       </div>
       <div className="overflow-hidden rounded-xl border border-dark-border bg-dark-bg2 shadow-sm">
-        <div className="border-b border-dark-border px-4 py-2.5 text-xs font-bold text-dark-text">Work log{list.length ? ` · ${list.length} entries · ${total} done` : ""}</div>
+        <div className="border-b border-dark-border px-4 py-2.5 text-[13px] font-bold text-dark-text">Work log{list.length ? ` · ${list.length} entries · ${total} done` : ""}</div>
         {isLoading ? (
-          <p className="p-4 text-sm text-dark-text3">Loading…</p>
+          <p className="p-4 text-[15px] text-dark-text3">Loading…</p>
         ) : list.length === 0 ? (
-          <p className="p-4 text-[13px] text-dark-text3">Nothing logged yet. Bots log here too when they work on it.</p>
+          <p className="p-4 text-[15px] text-dark-text3">Nothing logged yet. Bots log here too when they work on it.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-[13px]">
-              <thead className="text-left text-[11px] uppercase tracking-wide text-dark-text3">
+            <table className="w-full text-[15px]">
+              <thead className="text-left text-[13px] uppercase tracking-wide text-dark-text3">
                 <tr><th className="px-4 py-2 font-semibold">When</th><th className="px-2 font-semibold">Who</th><th className="px-2 font-semibold">How</th><th className="px-2 font-semibold">What</th><th className="px-2 font-semibold">Result</th><th className="px-2 text-right font-semibold">#</th><th /></tr>
               </thead>
               <tbody>
@@ -145,19 +145,19 @@ function ListView({ list, page }: { list: Stat[]; page: string }) {
       {list.map((s) => (
         <div key={s.f.key} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.6fr)_auto] items-center gap-3 border-t border-dark-border px-4 py-2.5 first:border-0">
           <div className="min-w-0">
-            <div className="truncate text-[12px] text-dark-text3" title={s.f.description}>{s.f.label}</div>
-            <div className="text-[15px] font-bold tabular-nums text-dark-text">{formatValue(s.f.type, s.v)}</div>
+            <div className="truncate text-[15px] text-dark-text3" title={s.f.description}>{s.f.label}</div>
+            <div className="text-[17px] font-bold tabular-nums text-dark-text">{formatValue(s.f.type, s.v)}</div>
           </div>
-          <div className="text-[12px] tabular-nums">
+          <div className="text-[15px] tabular-nums">
             <ChangeText s={s} />
-            <div className="text-[11px] text-dark-text3">{s.prev !== null ? `was ${formatValue(s.f.type, s.prev)}` : "no last period"}</div>
+            <div className="text-[13px] text-dark-text3">{s.prev !== null ? `was ${formatValue(s.f.type, s.prev)}` : "no last period"}</div>
           </div>
           <div>
             <div className="relative h-2 rounded-full bg-dark-bg3">
               {s.medPos !== null && <span className="absolute top-[-3px] h-[14px] w-px bg-dark-text3" style={{ left: `${s.medPos}%` }} title="Median" />}
               <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-indigo-500 shadow" style={{ left: `${s.pos}%` }} />
             </div>
-            <div className="mt-1 flex justify-between text-[11px] text-dark-text3">
+            <div className="mt-1 flex justify-between text-[13px] text-dark-text3">
               <span>{s.median !== null ? `median ${formatValue(s.f.type, s.median, { compact: true })}` : ""}</span>
               <span>{s.pct !== null ? `higher than ${s.pct}%` : ""}</span>
             </div>
@@ -205,7 +205,7 @@ function Winner({ data, f, otherName }: { data: { mine: number; other: number | 
   const ahead = weeks.filter((d) => (low ? d.mine < d.other! : d.mine > d.other!)).length;
   const win = ahead * 2 >= weeks.length;
   return (
-    <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${win ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-red-500/10 text-red-700 dark:text-red-300"}`}>
+    <span className={`rounded-full px-2 py-0.5 text-[13px] font-bold ${win ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-red-500/10 text-red-700 dark:text-red-300"}`}>
       {win ? "Winning" : "Behind"} · ahead of {otherName} {ahead} of {weeks.length}
     </span>
   );
@@ -213,14 +213,14 @@ function Winner({ data, f, otherName }: { data: { mine: number; other: number | 
 
 function AgainstSwitch({ value, onChange, canAverage }: { value: Against; onChange: (v: Against) => void; canAverage: boolean }) {
   return (
-    <span className="inline-flex items-center gap-2 text-[12px] text-dark-text3">
+    <span className="inline-flex items-center gap-2 text-[15px] text-dark-text3">
       Against
       <Segmented options={[...(canAverage ? [{ key: "average" as const, label: "Page average" }] : []), { key: "last" as const, label: "Last period" }]} value={canAverage ? value : "last"} onChange={onChange} />
     </span>
   );
 }
 
-const noTrend = <p className="rounded-xl border border-dashed border-dark-border p-6 text-center text-[13px] text-dark-text3">This page has no week-by-week numbers yet, so there are no lines to draw.</p>;
+const noTrend = <p className="rounded-xl border border-dashed border-dark-border p-6 text-center text-[15px] text-dark-text3">This page has no week-by-week numbers yet, so there are no lines to draw.</p>;
 
 /** One big line chart: pick a number, see this one against the page average or its last period. */
 function LinesView({ list, row, rows, page }: { list: Stat[]; row: TreeRow; rows: TreeRow[]; page: string }) {
@@ -237,14 +237,14 @@ function LinesView({ list, row, rows, page }: { list: Stat[]; row: TreeRow; rows
     <div className="space-y-3 rounded-xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
       <div className="flex flex-wrap items-center gap-1.5">
         {withTrend.map((x) => (
-          <button key={x.f.key} type="button" onClick={() => setKey(x.f.key)} className={`rounded-full px-3 py-1 text-[12px] font-semibold ${x.f.key === s.f.key ? "bg-indigo-500 text-white" : "bg-dark-bg3 text-dark-text2 hover:text-dark-text"}`}>{x.f.label}</button>
+          <button key={x.f.key} type="button" onClick={() => setKey(x.f.key)} className={`rounded-full px-3 py-1 text-[15px] font-semibold ${x.f.key === s.f.key ? "bg-indigo-500 text-white" : "bg-dark-bg3 text-dark-text2 hover:text-dark-text"}`}>{x.f.label}</button>
         ))}
         <span className="ml-auto"><AgainstSwitch value={mode} onChange={setMode} canAverage={canAverage} /></span>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="text-[22px] font-bold tabular-nums text-dark-text">{formatValue(s.f.type, s.v)}</span>{" "}
-          <span className="text-[12px] tabular-nums"><ChangeText s={s} /></span>
+          <span className="text-[15px] tabular-nums"><ChangeText s={s} /></span>
         </div>
         <Winner data={data} f={s.f} otherName={otherName} />
       </div>
@@ -276,7 +276,7 @@ function AllLinesView({ list, row, rows, page }: { list: Stat[]; row: TreeRow; r
   const otherName = mode === "average" ? "page average" : "last period";
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] text-dark-text3">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-dark-text3">
         <span><span className="mr-1 inline-block h-0.5 w-4 align-middle" style={{ background: THIS_COLOR }} /> This one <span className="ml-3 mr-1 inline-block h-0.5 w-4 border-t-2 border-dashed align-middle" style={{ borderColor: OTHER_COLOR }} /> {otherName.replace(/^./, (c) => c.toUpperCase())}</span>
         <AgainstSwitch value={mode} onChange={setMode} canAverage={canAverage} />
       </div>
@@ -286,10 +286,10 @@ function AllLinesView({ list, row, rows, page }: { list: Stat[]; row: TreeRow; r
           return (
             <div key={s.f.key} className="rounded-xl border border-dark-border bg-dark-bg2 p-3 shadow-sm">
               <div className="flex items-start justify-between gap-2">
-                <span className="truncate text-[12px] text-dark-text3">{s.f.label}</span>
-                <span className="text-[12px] tabular-nums"><ChangeText s={s} /></span>
+                <span className="truncate text-[15px] text-dark-text3">{s.f.label}</span>
+                <span className="text-[15px] tabular-nums"><ChangeText s={s} /></span>
               </div>
-              <div className="text-[18px] font-bold tabular-nums text-dark-text">{formatValue(s.f.type, s.v)}</div>
+              <div className="text-[20px] font-bold tabular-nums text-dark-text">{formatValue(s.f.type, s.v)}</div>
               <div className="h-[90px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data} margin={{ left: 0, right: 0, top: 6, bottom: 0 }}>
@@ -323,7 +323,7 @@ function PieView({ list, page }: { list: Stat[]; page: string }) {
         const data = [{ name: "this", value: part }, { name: "rest", value: Math.max(0, 100 - part) }];
         return (
           <div key={s.f.key} className="rounded-xl border border-dark-border bg-dark-bg2 p-3 shadow-sm">
-            <div className="truncate text-[12px] font-semibold text-dark-text2">{s.f.label}</div>
+            <div className="truncate text-[15px] font-semibold text-dark-text2">{s.f.label}</div>
             <div className="relative mx-auto h-[130px] w-[130px]">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -334,13 +334,13 @@ function PieView({ list, page }: { list: Stat[]; page: string }) {
                 </PieChart>
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="text-[16px] font-bold tabular-nums text-dark-text">{part < 1 && part > 0 ? part.toFixed(1) : Math.round(part)}%</span>
+                <span className="text-[17px] font-bold tabular-nums text-dark-text">{part < 1 && part > 0 ? part.toFixed(1) : Math.round(part)}%</span>
               </div>
             </div>
-            <div className="text-center text-[11px] text-dark-text3">
+            <div className="text-center text-[13px] text-dark-text3">
               {isShare ? `of all ${s.f.label.toLowerCase()} on this page` : `higher than ${s.pct ?? 0}% of the others`}
             </div>
-            <div className="mt-1 text-center text-[13px] font-semibold tabular-nums text-dark-text">
+            <div className="mt-1 text-center text-[15px] font-semibold tabular-nums text-dark-text">
               {formatValue(s.f.type, s.v)}{isShare && <span className="font-normal text-dark-text3"> of {formatValue(s.f.type, s.total, { compact: true })}</span>}
             </div>
             <div className="mt-2 flex justify-center"><OverviewSwitches page={page} fieldKey={s.f.key} /></div>
@@ -363,19 +363,19 @@ function CardsView({ list, page }: { list: Stat[]; page: string }) {
         return (
           <div key={s.f.key} className={`rounded-xl border bg-dark-bg2 p-4 shadow-sm ${top ? "border-emerald-400/60" : low ? "border-red-400/60" : "border-dark-border"}`}>
             <div className="flex items-start justify-between gap-2">
-              <span className="truncate text-[12px] text-dark-text3">{s.f.label}</span>
-              {top && <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">TOP</span>}
-              {low && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] font-bold text-red-700 dark:text-red-300">LOW</span>}
+              <span className="truncate text-[15px] text-dark-text3">{s.f.label}</span>
+              {top && <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[13px] font-bold text-emerald-700 dark:text-emerald-300">TOP</span>}
+              {low && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[13px] font-bold text-red-700 dark:text-red-300">LOW</span>}
             </div>
             <div className="mt-1 text-[24px] font-bold tabular-nums text-dark-text">{formatValue(s.f.type, s.v)}</div>
-            <div className="mt-0.5 text-[12px] tabular-nums"><ChangeText s={s} /> <span className="text-dark-text3">{s.prev !== null ? `from ${formatValue(s.f.type, s.prev, { compact: true })}` : "no last period"}</span></div>
+            <div className="mt-0.5 text-[15px] tabular-nums"><ChangeText s={s} /> <span className="text-dark-text3">{s.prev !== null ? `from ${formatValue(s.f.type, s.prev, { compact: true })}` : "no last period"}</span></div>
             <div className="mt-3 flex items-end gap-[2px]" title="Every record on this page, highest first; this one in colour">
               {s.ranked.slice(0, 40).map((x, i) => {
                 const h = s.ranked[0] > 0 ? Math.max(3, (Math.max(0, x) / s.ranked[0]) * 28) : 3;
                 return <span key={i} className={`w-full rounded-sm ${i === rank - 1 ? "bg-indigo-500" : "bg-dark-bg3"}`} style={{ height: h }} />;
               })}
             </div>
-            <div className="mt-1 flex justify-between text-[11px] text-dark-text3">
+            <div className="mt-1 flex justify-between text-[13px] text-dark-text3">
               <span>#{rank} of {s.ranked.length}</span>
               <span>{s.median !== null ? `median ${formatValue(s.f.type, s.median, { compact: true })}` : ""}</span>
             </div>
@@ -406,7 +406,7 @@ function Compare({ row: baseRow, fields, extras, page, range }: PopupContext) {
   // Compare like with like: rows in the same group (e.g. flows with flows), not the page as a whole.
   const rows = ((extras.rows as TreeRow[] | undefined) ?? []).filter((r) => r.id !== row.id && (!row.group || r.group === row.group) && !r.parent_id === !row.parent_id);
   const list = stats(row, fields, rows);
-  if (!list.length) return <p className="text-sm text-dark-text3">No numbers to compare for this one.</p>;
+  if (!list.length) return <p className="text-[15px] text-dark-text3">No numbers to compare for this one.</p>;
   // Pages without week-by-week numbers can't draw lines yet: no line views there.
   const hasTrend = list.some((x) => row.trend?.series[x.f.key]?.length);
   const shownView: AnalyticsView = !hasTrend && (view === "lines" || view === "all-lines") ? "cards" : view;

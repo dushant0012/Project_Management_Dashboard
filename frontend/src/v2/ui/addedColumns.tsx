@@ -24,9 +24,9 @@ function Cell({ page, row, col, canEdit, color }: { page: string; row: TreeRow; 
   };
   if (!canEdit) {
     if (!value) return <span className="text-dark-text3">–</span>;
-    return col.type === "choice" && color ? <span className="rounded-md px-1.5 py-0.5 text-[11px] font-semibold" style={colorPill(color)}>{value}</span> : <span>{value}</span>;
+    return col.type === "choice" && color ? <span className="rounded-md px-1.5 py-0.5 text-[13px] font-semibold" style={colorPill(color)}>{value}</span> : <span>{value}</span>;
   }
-  const base = "h-7 w-full min-w-[90px] rounded-md border border-transparent bg-transparent px-1.5 text-[13px] text-dark-text outline-none hover:border-dark-border focus:border-dark-accent/60 focus:bg-dark-bg";
+  const base = "h-7 w-full min-w-[90px] rounded-md border border-transparent bg-transparent px-1.5 text-[15px] text-dark-text outline-none hover:border-dark-border focus:border-dark-accent/60 focus:bg-dark-bg";
   if (col.type === "choice") {
     return (
       <select value={value} onClick={stop} onChange={(e) => { setValue(e.target.value); commit(e.target.value); }} className={base} style={value && color ? colorPill(color) : undefined}>

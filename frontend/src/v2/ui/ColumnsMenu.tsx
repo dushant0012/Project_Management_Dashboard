@@ -23,7 +23,7 @@ export function ColumnsMenu({ fields, value, onChange }: { fields: FieldDef[]; v
       {open && (
         <div className="absolute right-0 z-30 mt-1 max-h-[60vh] w-60 overflow-auto rounded-xl border border-dark-border bg-dark-bg2 p-1.5 shadow-xl">
           {choosable.map((f) => (
-            <label key={f.key} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-dark-text2 hover:bg-dark-bg3">
+            <label key={f.key} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[15px] text-dark-text2 hover:bg-dark-bg3">
               <input type="checkbox" checked={value[f.key] !== false} onChange={(e) => onChange({ ...value, [f.key]: e.target.checked })} className="accent-indigo-500" />
               {f.label}
             </label>

@@ -250,6 +250,82 @@ async def get_page(
     return data
 
 
+@router.get("/pages/{page}/day-report")
+async def get_day_report(page: str, on: str = "", user: dict = Depends(get_current_user)):
+    """End of day for this page, written from the subtask and plan data."""
+    from fastapi.concurrency import run_in_threadpool
+
+    from v2 import task_plan
+
+    await _source_for(page, user)
+
+    def run() -> dict[str, Any]:
+        from routes import task_management_routes as tm
+
+        tasks = []
+        prefix = f"audit: {page}:"
+        with get_db() as conn:
+            rows = conn.execute(
+                "SELECT id, image_label, subtasks FROM designer_pipeline_items WHERE lower(style) LIKE ?", (prefix + "%",)
+            ).fetchall()
+        for r in rows:
+            tasks.append({"id": r["id"], "title": r["image_label"], "steps": tm.ops_lib.parse_steps(json.loads(r["subtasks"] or "[]"))})
+        return task_plan.day_report(page, tasks, on)
+
+    return await run_in_threadpool(run)
+
+
+@router.get("/pages/{page}/starter-tasks")
+async def get_starter_tasks(page: str, user: dict = Depends(get_current_user)):
+    """The dashboard team's tasks meant for this page, and which aren't on the task board yet."""
+    from v2 import starter_tasks
+
+    await _source_for(page, user)
+    return starter_tasks.status(page)
+
+
+@router.post("/pages/{page}/starter-tasks")
+async def post_starter_tasks(page: str, body: dict = Body(...), user: dict = Depends(get_current_user)):
+    """Bring this page's missing starter tasks into Task Management (once)."""
+    from fastapi.concurrency import run_in_threadpool
+
+    from v2 import starter_tasks
+
+    await _source_for(page, user)
+    key = str(body.get("connectionKey") or "")
+    if not key:
+        raise HTTPException(status_code=400, detail="connectionKey is required")
+    out = await run_in_threadpool(starter_tasks.bring_in, page, key, str(body.get("board_list") or "TODO"), user)
+    access.log(user, "starter-tasks", page, f"brought in {len(out['made'])} tasks")
+    return out
+
+
+@router.get("/pages/{page}/connections")
+async def get_connections(page: str, user: dict = Depends(get_current_user)):
+    """Where the page's numbers come from, whether each feed works, and the dashboard team's checks for it."""
+    from datetime import datetime, timezone
+
+    from fastapi.concurrency import run_in_threadpool
+
+    from v2 import connections as conn
+
+    source = await _source_for(page, user)
+
+    def run() -> dict[str, Any]:
+        data = _cached_load(source, page, start=None, end=None, sample=False, user=user)
+        meta = data.get("meta") or {}
+        rows = int(meta.get("total") or len([r for r in data.get("rows", []) if r.get("parent_id") is None]))
+        try:
+            cards = source.connections(meta=meta, rows=rows, user=user) if source.connections else conn.generic(page, meta, rows)
+        except Exception as e:  # a broken check must not hide the page
+            cards = [{"key": "page-data", "name": "Page data", "kind": "Database", "used_for": "Every number on this page",
+                      "status": "error", "message": str(e)[:200], "last_success_at": None, "records": rows, "needs": [], "stores": []}]
+        return {"connections": cards, "checks": conn.security_checks(page, cards),
+                "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+
+    return await run_in_threadpool(run)
+
+
 @router.get("/pages/{page}/series")
 async def get_series(
     page: str,

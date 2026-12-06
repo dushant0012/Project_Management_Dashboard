@@ -16,8 +16,8 @@ import { useTopBlocks } from "../ui/topBlocks";
 import { asRow, ItemBoard, ItemPopup, useItemView, ViewSwitch } from "./ItemViews";
 
 const card = "rounded-xl border border-dark-border bg-dark-bg2";
-const h3 = "text-[11px] font-bold uppercase tracking-wide text-dark-text3";
-const input = "input-field h-8 w-full text-[13px]";
+const h3 = "text-[13px] font-bold uppercase tracking-wide text-dark-text3";
+const input = "input-field h-8 w-full text-[15px]";
 
 export interface Editable {
   canEdit: boolean;
@@ -28,7 +28,7 @@ export interface Editable {
 function SavedBy({ ws }: { ws: Workspace }) {
   if (!ws._updated_at) return null;
   return (
-    <span className="text-[11px] text-dark-text3">
+    <span className="text-[13px] text-dark-text3">
       Saved {formatDateTime(ws._updated_at)}
       {ws._updated_by && ws._updated_by !== "seed" ? ` by ${ws._updated_by}` : ""}
     </span>
@@ -96,13 +96,13 @@ export function PlanSection({ ws, board, connectionKey, planTasks, page, canEdit
           </div>
           {editing ? (
             <>
-              <textarea value={draft.goal ?? ""} onChange={(e) => setDraft({ ...draft, goal: e.target.value })} rows={2} className="input-field w-full text-[14px] font-semibold" placeholder="What this team is here to achieve" />
-              <textarea value={team.direction ?? ""} onChange={(e) => setTeam("direction", e.target.value)} rows={3} className="input-field mt-2 w-full text-[13px]" placeholder="Our direction right now: who does what, what comes first" />
+              <textarea value={draft.goal ?? ""} onChange={(e) => setDraft({ ...draft, goal: e.target.value })} rows={2} className="input-field w-full text-[15px] font-semibold" placeholder="What this team is here to achieve" />
+              <textarea value={team.direction ?? ""} onChange={(e) => setTeam("direction", e.target.value)} rows={3} className="input-field mt-2 w-full text-[15px]" placeholder="Our direction right now: who does what, what comes first" />
             </>
           ) : (
             <>
-              <p className="text-[15px] font-semibold text-dark-text">{ws.goal || <span className="text-dark-text3">No goal written yet.</span>}</p>
-              {team.direction && <p className="mt-2 text-[13px] text-dark-text2">{team.direction}</p>}
+              <p className="text-[17px] font-semibold text-dark-text">{ws.goal || <span className="text-dark-text3">No goal written yet.</span>}</p>
+              {team.direction && <p className="mt-2 text-[15px] text-dark-text2">{team.direction}</p>}
             </>
           )}
         </div>
@@ -145,20 +145,20 @@ export function PlanSection({ ws, board, connectionKey, planTasks, page, canEdit
                 </div>
               ) : (
                 <>
-                  <div className="flex items-center gap-1.5 text-[12px] font-medium text-dark-text3">
+                  <div className="flex items-center gap-1.5 text-[15px] font-medium text-dark-text3">
                     <Gauge size={13} /> {n.label}
                   </div>
                   <div className="mt-1 flex items-baseline gap-2">
                     <span className="text-xl font-semibold tabular-nums text-dark-text">{n.now}</span>
-                    <span className="text-[12px] text-dark-text3">target {n.target}</span>
+                    <span className="text-[15px] text-dark-text3">target {n.target}</span>
                   </div>
-                  {n.note && <div className="mt-0.5 truncate text-[11px] text-dark-text3">{n.note}</div>}
+                  {n.note && <div className="mt-0.5 truncate text-[13px] text-dark-text3">{n.note}</div>}
                 </>
               )}
             </div>
           ))}
           {editing && (
-            <button type="button" onClick={() => setDraft({ ...draft, numbers: [...numbers, { label: "", now: "", target: "", note: "" }] })} className={`${card} flex items-center justify-center gap-1 border-dashed px-4 py-3 text-[13px] text-dark-text3 hover:text-dark-text`}>
+            <button type="button" onClick={() => setDraft({ ...draft, numbers: [...numbers, { label: "", now: "", target: "", note: "" }] })} className={`${card} flex items-center justify-center gap-1 border-dashed px-4 py-3 text-[15px] text-dark-text3 hover:text-dark-text`}>
               <Plus size={14} /> Add a number
             </button>
           )}
@@ -172,11 +172,11 @@ export function PlanSection({ ws, board, connectionKey, planTasks, page, canEdit
           tasks={planTasks}
           newTaskStyle={`Audit: ${page}:plan:new`}
           storageKey={`v2:${page}:plan`}
-          toolbar={<span className="text-sm font-semibold text-dark-text">Big moves and take-overs</span>}
+          toolbar={<span className="text-[15px] font-semibold text-dark-text">Big moves and take-overs</span>}
           emptyText="No plan items yet. Press “New task” to add the first big move."
         />
       ) : (
-        <div className={`${card} px-4 py-10 text-center text-sm text-dark-text3`}>Loading the plan…</div>
+        <div className={`${card} px-4 py-10 text-center text-[15px] text-dark-text3`}>Loading the plan…</div>
       )}
 
       {(stop.length > 0 || editing) && (
@@ -199,15 +199,15 @@ export function PlanSection({ ws, board, connectionKey, planTasks, page, canEdit
                   </div>
                 ) : (
                   <>
-                    <div className="text-[13px] font-medium text-dark-text">{s.t}</div>
-                    <div className="text-[12px] text-dark-text3">{s.why}</div>
+                    <div className="text-[15px] font-medium text-dark-text">{s.t}</div>
+                    <div className="text-[15px] text-dark-text3">{s.why}</div>
                   </>
                 )}
               </li>
             ))}
             {editing && (
               <li>
-                <button type="button" onClick={() => setDraft({ ...draft, stop: [...stop, { t: "", why: "" }] })} className="flex h-full w-full items-center justify-center gap-1 rounded-lg border border-dashed border-dark-border px-3 py-2 text-[13px] text-dark-text3 hover:text-dark-text">
+                <button type="button" onClick={() => setDraft({ ...draft, stop: [...stop, { t: "", why: "" }] })} className="flex h-full w-full items-center justify-center gap-1 rounded-lg border border-dashed border-dark-border px-3 py-2 text-[15px] text-dark-text3 hover:text-dark-text">
                   <Plus size={14} /> Add one
                 </button>
               </li>
@@ -221,7 +221,7 @@ export function PlanSection({ ws, board, connectionKey, planTasks, page, canEdit
 
 function Person({ icon, role, name }: { icon: ReactNode; role: string; name: string }) {
   return (
-    <div className="flex items-center gap-2 text-[13px]">
+    <div className="flex items-center gap-2 text-[15px]">
       <span className="grid h-7 w-7 place-items-center rounded-full bg-dark-bg3">{icon}</span>
       <span className="font-medium text-dark-text">{name}</span>
       <span className="text-dark-text3">· {role}</span>
@@ -231,7 +231,7 @@ function Person({ icon, role, name }: { icon: ReactNode; role: string; name: str
 
 function TeamInput({ icon, role, value, onChange }: { icon: ReactNode; role: string; value: string; onChange: (v: string) => void }) {
   return (
-    <label className="flex items-center gap-2 text-[13px]">
+    <label className="flex items-center gap-2 text-[15px]">
       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-dark-bg3">{icon}</span>
       <input value={value} onChange={(e) => onChange(e.target.value)} className={input} placeholder={role} />
       <span className="shrink-0 text-dark-text3">{role}</span>
@@ -275,7 +275,7 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
   const statusPill = (a: AuditItem) => {
     const [label, tone] = AUDIT_STATUS[statusOf(a)];
     return canEdit ? (
-      <select value={statusOf(a)} onClick={(e) => e.stopPropagation()} onChange={(e) => patch(a.id, { status: e.target.value })} className={`rounded-full border-0 px-2 py-0.5 text-[11px] font-semibold ${tone}`}>
+      <select value={statusOf(a)} onClick={(e) => e.stopPropagation()} onChange={(e) => patch(a.id, { status: e.target.value })} className={`rounded-full border-0 px-2 py-0.5 text-[13px] font-semibold ${tone}`}>
         {Object.entries(AUDIT_STATUS).map(([k, [l]]) => (
           <option key={k} value={k}>
             {l}
@@ -283,13 +283,13 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
         ))}
       </select>
     ) : (
-      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${tone}`}>{label}</span>
+      <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${tone}`}>{label}</span>
     );
   };
   const freqText = (a: AuditItem) => FREQ[a.freq ?? ""] ?? a.freq ?? "–";
   const lastRunText = (a: AuditItem) => (a.lastRun ? formatDate(a.lastRun, true) : "Never");
   const auditParts = (a: AuditItem) => (
-    <div className="space-y-3 text-[13px]">
+    <div className="space-y-3 text-[15px]">
       {a.find && <Line label="What it could find" text={a.find} />}
       {a.checks && <Line label="What it checks" text={a.checks} />}
       {a.where && <Line label="Where" text={a.where} />}
@@ -305,7 +305,7 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
     </div>
   );
   const auditForm = (a: AuditItem) => (
-    <div className="grid gap-2 text-[13px] md:grid-cols-2">
+    <div className="grid gap-2 text-[15px] md:grid-cols-2">
       <input value={a.name} onChange={(e) => patch(a.id, { name: e.target.value })} className={`${input} md:col-span-2`} placeholder="Audit name" />
       <input value={a.find ?? ""} onChange={(e) => patch(a.id, { find: e.target.value })} className={`${input} md:col-span-2`} placeholder="What it could find" />
       <select value={a.freq ?? "weekly"} onChange={(e) => patch(a.id, { freq: e.target.value })} className={input}>
@@ -316,9 +316,9 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
       </select>
       <input type="date" value={a.lastRun ?? ""} onChange={(e) => patch(a.id, { lastRun: e.target.value })} className={input} />
       <input value={a.needs ?? ""} onChange={(e) => patch(a.id, { needs: e.target.value })} className={`${input} md:col-span-2`} placeholder="Accounts or access it needs" />
-      <textarea value={a.checks ?? ""} onChange={(e) => patch(a.id, { checks: e.target.value })} rows={2} className="input-field w-full text-[13px]" placeholder="What it checks" />
-      <textarea value={a.where ?? ""} onChange={(e) => patch(a.id, { where: e.target.value })} rows={2} className="input-field w-full text-[13px]" placeholder="Where" />
-      <textarea value={(a.lastResult ?? []).join("\n")} onChange={(e) => patch(a.id, { lastResult: e.target.value.split("\n").filter(Boolean) })} rows={3} className="input-field w-full text-[13px] md:col-span-2" placeholder="Last result, one line each" />
+      <textarea value={a.checks ?? ""} onChange={(e) => patch(a.id, { checks: e.target.value })} rows={2} className="input-field w-full text-[15px]" placeholder="What it checks" />
+      <textarea value={a.where ?? ""} onChange={(e) => patch(a.id, { where: e.target.value })} rows={2} className="input-field w-full text-[15px]" placeholder="Where" />
+      <textarea value={(a.lastResult ?? []).join("\n")} onChange={(e) => patch(a.id, { lastResult: e.target.value.split("\n").filter(Boolean) })} rows={3} className="input-field w-full text-[15px] md:col-span-2" placeholder="Last result, one line each" />
       <select value={a.priority ?? 2} onChange={(e) => patch(a.id, { priority: Number(e.target.value) })} className={input}>
         <option value={1}>High priority</option>
         <option value={2}>Medium priority</option>
@@ -338,8 +338,8 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
       <div className={`${card} overflow-hidden`}>
         <div className="flex flex-wrap items-center gap-2 border-b border-dark-border px-4 py-3">
           <div>
-            <div className="text-sm font-semibold text-dark-text">Audits the bot runs</div>
-            <div className="text-[12px] text-dark-text3">Biggest money first. What an audit finds shows up as a finding on the right campaign or flow, with a task.</div>
+            <div className="text-[15px] font-semibold text-dark-text">Audits the bot runs</div>
+            <div className="text-[15px] text-dark-text3">Biggest money first. What an audit finds shows up as a finding on the right campaign or flow, with a task.</div>
           </div>
           <span className="ml-auto flex items-center gap-3">
             <SavedBy ws={ws} />
@@ -352,11 +352,11 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
           </span>
         </div>
         {view === "list" && (
-          <table className="w-full text-[13px]">
+          <table className="w-full text-[15px]">
             <thead className="bg-dark-bg">
               <tr>
                 {["Audit", "How often", "Last run", "Status"].map((h) => (
-                  <th key={h} className="px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3">{h}</th>
+                  <th key={h} className="px-4 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3">{h}</th>
                 ))}
               </tr>
             </thead>
@@ -365,7 +365,7 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
                 <tr key={a.id} onClick={() => openPopup(a.id)} className="cursor-pointer border-t border-dark-border/70 hover:bg-dark-bg3/60">
                   <td className="px-4 py-2.5">
                     <div className="font-medium text-dark-text">{a.name}</div>
-                    {a.find && <div className="text-[12px] text-dark-text3">{a.find}</div>}
+                    {a.find && <div className="text-[15px] text-dark-text3">{a.find}</div>}
                   </td>
                   <td className="whitespace-nowrap px-4 py-2.5 text-dark-text2">{freqText(a)}</td>
                   <td className="whitespace-nowrap px-4 py-2.5 text-dark-text2">{lastRunText(a)}</td>
@@ -394,11 +394,11 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
           </div>
         )}
         {view === "audit" && (
-        <table className="w-full text-[13px]">
+        <table className="w-full text-[15px]">
           <thead className="bg-dark-bg">
             <tr>
               {["Audit · what it could find", "How often", "Last run", "What it needs", "Status", ""].map((h) => (
-                <th key={h} className="px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3">
+                <th key={h} className="px-4 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3">
                   {h}
                 </th>
               ))}
@@ -424,7 +424,7 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
                             <ChevronDown size={14} className={`text-dark-text3 transition-transform ${isOpen ? "" : "-rotate-90"}`} />
                             {a.name}
                           </div>
-                          {a.find && <div className="pl-5 text-[12px] text-dark-text3">{a.find}</div>}
+                          {a.find && <div className="pl-5 text-[15px] text-dark-text3">{a.find}</div>}
                         </>
                       )}
                     </td>
@@ -446,7 +446,7 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
                     <td className="whitespace-nowrap px-4 py-2.5 text-dark-text2">
                       {isEdit ? <input type="date" value={a.lastRun ?? ""} onChange={(e) => patch(a.id, { lastRun: e.target.value })} className={input} /> : a.lastRun ? formatDate(a.lastRun, true) : "Never"}
                     </td>
-                    <td className="max-w-[320px] px-4 py-2.5 text-[12px] text-dark-text2">
+                    <td className="max-w-[320px] px-4 py-2.5 text-[15px] text-dark-text2">
                       {isEdit ? (
                         <input value={a.needs ?? ""} onChange={(e) => patch(a.id, { needs: e.target.value })} className={input} placeholder="Accounts or access it needs" />
                       ) : (
@@ -458,7 +458,7 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
                     </td>
                     <td className="px-4 py-2.5">
                       {canEdit ? (
-                        <select value={a.status ?? "planned"} onClick={(e) => e.stopPropagation()} onChange={(e) => patch(a.id, { status: e.target.value })} className={`rounded-full border-0 px-2 py-0.5 text-[11px] font-semibold ${tone}`}>
+                        <select value={a.status ?? "planned"} onClick={(e) => e.stopPropagation()} onChange={(e) => patch(a.id, { status: e.target.value })} className={`rounded-full border-0 px-2 py-0.5 text-[13px] font-semibold ${tone}`}>
                           {Object.entries(AUDIT_STATUS).map(([k, [l]]) => (
                             <option key={k} value={k}>
                               {l}
@@ -466,7 +466,7 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
                           ))}
                         </select>
                       ) : (
-                        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${tone}`}>{label}</span>
+                        <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${tone}`}>{label}</span>
                       )}
                     </td>
                     <td className="whitespace-nowrap px-2 py-2.5 text-right">
@@ -484,20 +484,20 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
                   </tr>
                   {(isOpen || isEdit) && (
                     <tr className="bg-dark-bg/60">
-                      <td colSpan={6} className="px-10 py-3 text-[13px]">
+                      <td colSpan={6} className="px-10 py-3 text-[15px]">
                         {isEdit ? (
                           <div className="grid gap-2 md:grid-cols-2">
                             <label className="block">
                               <span className={h3}>What it checks</span>
-                              <textarea value={a.checks ?? ""} onChange={(e) => patch(a.id, { checks: e.target.value })} rows={2} className="input-field w-full text-[13px]" />
+                              <textarea value={a.checks ?? ""} onChange={(e) => patch(a.id, { checks: e.target.value })} rows={2} className="input-field w-full text-[15px]" />
                             </label>
                             <label className="block">
                               <span className={h3}>Where</span>
-                              <textarea value={a.where ?? ""} onChange={(e) => patch(a.id, { where: e.target.value })} rows={2} className="input-field w-full text-[13px]" />
+                              <textarea value={a.where ?? ""} onChange={(e) => patch(a.id, { where: e.target.value })} rows={2} className="input-field w-full text-[15px]" />
                             </label>
                             <label className="block md:col-span-2">
                               <span className={h3}>Last result · one line each</span>
-                              <textarea value={(a.lastResult ?? []).join("\n")} onChange={(e) => patch(a.id, { lastResult: e.target.value.split("\n").filter(Boolean) })} rows={3} className="input-field w-full text-[13px]" />
+                              <textarea value={(a.lastResult ?? []).join("\n")} onChange={(e) => patch(a.id, { lastResult: e.target.value.split("\n").filter(Boolean) })} rows={3} className="input-field w-full text-[15px]" />
                             </label>
                             <label className="block">
                               <span className={h3}>Priority</span>
@@ -573,8 +573,8 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
 
       <div className={`${card} overflow-hidden`}>
         <div className="border-b border-dark-border px-4 py-3">
-          <div className="text-sm font-semibold text-dark-text">Automatic checks on this page</div>
-          <div className="text-[12px] text-dark-text3">Run on every campaign and flow each time the data refreshes. These set the Problem / Needs attention status.</div>
+          <div className="text-[15px] font-semibold text-dark-text">Automatic checks on this page</div>
+          <div className="text-[15px] text-dark-text3">Run on every campaign and flow each time the data refreshes. These set the Problem / Needs attention status.</div>
         </div>
         <ul>
           {checks.map((c) => {
@@ -583,8 +583,8 @@ export function AuditsSection({ ws, checks, canEdit, onSave, page = "page", cont
               <li key={c.key} className="flex flex-wrap items-start gap-3 border-t border-dark-border/70 px-4 py-2.5 first:border-t-0">
                 <HealthBadge health={c.severity} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[13px] font-medium text-dark-text">{c.label}</div>
-                  {fix && fix.length > 0 && <div className="text-[12px] text-dark-text3">Fix: {fix[0]}</div>}
+                  <div className="text-[15px] font-medium text-dark-text">{c.label}</div>
+                  {fix && fix.length > 0 && <div className="text-[15px] text-dark-text3">Fix: {fix[0]}</div>}
                 </div>
               </li>
             );
@@ -650,7 +650,7 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
   const statusPill = (s: Skill) => {
     const [label, tone] = SKILL_STATUS[s.skillStatus ?? "draft"] ?? SKILL_STATUS.draft;
     return canEdit ? (
-      <select value={s.skillStatus ?? "draft"} onClick={(e) => e.stopPropagation()} onChange={(e) => patch(s.title, { skillStatus: e.target.value })} className={`rounded-full border-0 px-2 py-0.5 text-[11px] font-semibold ${tone}`}>
+      <select value={s.skillStatus ?? "draft"} onClick={(e) => e.stopPropagation()} onChange={(e) => patch(s.title, { skillStatus: e.target.value })} className={`rounded-full border-0 px-2 py-0.5 text-[13px] font-semibold ${tone}`}>
         {Object.entries(SKILL_STATUS).map(([k, [l]]) => (
           <option key={k} value={k}>
             {l}
@@ -658,14 +658,14 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
         ))}
       </select>
     ) : (
-      <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${tone}`}>{label}</span>
+      <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${tone}`}>{label}</span>
     );
   };
   const stores = (s: Skill) =>
     s.stores && s.stores.length > 0 ? (
       <span className="flex flex-nowrap gap-1 whitespace-nowrap">
         {s.stores.map((st) => (
-          <span key={st} className="rounded bg-indigo-500/10 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 dark:text-indigo-300">
+          <span key={st} className="rounded bg-indigo-500/10 px-1.5 py-0.5 text-[13px] font-bold text-indigo-700 dark:text-indigo-300">
             {st}
           </span>
         ))}
@@ -676,7 +676,7 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
   const lastRun = (s: Skill) => (s.lastRun ? `Last run ${formatDate(s.lastRun, true)}` : "Not run yet");
   // The skill's sub-sections, shown in the Audit view and the pop-up.
   const parts = (s: Skill) => (
-    <div className="space-y-3 text-[13px]">
+    <div className="space-y-3 text-[15px]">
       {(s.summary || s.why) && <Line label="What it does" text={s.summary || s.why || ""} />}
       {s.ask && <Line label="Say" text={`“${s.ask}”`} />}
       {s.steps && s.steps.length > 0 && (
@@ -695,16 +695,16 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
     </div>
   );
   const form = (s: Skill) => (
-    <div className="space-y-2 text-[13px]">
-      <input value={s.title} onChange={(e) => { patch(s.title, { title: e.target.value }); setEditing(e.target.value); setOpenTitle(e.target.value); }} className="input-field h-8 w-full text-[15px] font-semibold" placeholder="Skill name" />
+    <div className="space-y-2 text-[15px]">
+      <input value={s.title} onChange={(e) => { patch(s.title, { title: e.target.value }); setEditing(e.target.value); setOpenTitle(e.target.value); }} className="input-field h-8 w-full text-[17px] font-semibold" placeholder="Skill name" />
       <input value={(s.stores ?? []).join(", ")} onChange={(e) => patch(s.title, { stores: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} className={input} placeholder="Stores, e.g. TDO, KOS" />
-      <textarea value={s.summary ?? s.why ?? ""} onChange={(e) => patch(s.title, { summary: e.target.value })} rows={2} className="input-field w-full text-[13px]" placeholder="What it does" />
+      <textarea value={s.summary ?? s.why ?? ""} onChange={(e) => patch(s.title, { summary: e.target.value })} rows={2} className="input-field w-full text-[15px]" placeholder="What it does" />
       <input value={s.ask ?? ""} onChange={(e) => patch(s.title, { ask: e.target.value })} className={input} placeholder="What to say to run it" />
-      <textarea value={(s.steps ?? []).join("\n")} onChange={(e) => patch(s.title, { steps: e.target.value.split("\n").filter(Boolean) })} rows={4} className="input-field w-full text-[13px]" placeholder="Steps, one per line" />
-      <textarea value={(s.rules ?? []).join("\n")} onChange={(e) => patch(s.title, { rules: e.target.value.split("\n").filter(Boolean) })} rows={2} className="input-field w-full text-[13px]" placeholder="Rules, one per line" />
+      <textarea value={(s.steps ?? []).join("\n")} onChange={(e) => patch(s.title, { steps: e.target.value.split("\n").filter(Boolean) })} rows={4} className="input-field w-full text-[15px]" placeholder="Steps, one per line" />
+      <textarea value={(s.rules ?? []).join("\n")} onChange={(e) => patch(s.title, { rules: e.target.value.split("\n").filter(Boolean) })} rows={2} className="input-field w-full text-[15px]" placeholder="Rules, one per line" />
     </div>
   );
-  const th = "px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3";
+  const th = "px-4 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3";
 
   return (
     <div className="space-y-3">
@@ -720,11 +720,11 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
         </span>
       </div>
 
-      {skills.length === 0 && <div className={`${card} px-4 py-10 text-center text-sm text-dark-text3`}>No skills yet.</div>}
+      {skills.length === 0 && <div className={`${card} px-4 py-10 text-center text-[15px] text-dark-text3`}>No skills yet.</div>}
 
       {skills.length > 0 && view === "list" && (
         <div className={`${card} overflow-x-auto`}>
-          <table className="w-full text-[13px]">
+          <table className="w-full text-[15px]">
             <thead className="bg-dark-bg">
               <tr>
                 {["Skill", "Stores", "Status", "Last run"].map((h) => <th key={h} className={th}>{h}</th>)}
@@ -735,7 +735,7 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
                 <tr key={s.title} onClick={() => open(s.title)} className="cursor-pointer border-t border-dark-border/70 hover:bg-dark-bg3/60">
                   <td className="px-4 py-2.5">
                     <div className="font-medium text-dark-text">{s.title}</div>
-                    {(s.summary || s.why) && <div className="max-w-[380px] truncate text-[12px] text-dark-text3">{s.summary || s.why}</div>}
+                    {(s.summary || s.why) && <div className="max-w-[380px] truncate text-[15px] text-dark-text3">{s.summary || s.why}</div>}
                   </td>
                   <td className="px-4 py-2.5">{stores(s)}</td>
                   <td className="px-4 py-2.5">{statusPill(s)}</td>
@@ -771,7 +771,7 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
                   {stores(s)}
                   <span className="ml-auto flex items-center gap-3">
                     {statusPill(s)}
-                    <button type="button" onClick={(e) => { e.stopPropagation(); open(s.title); }} className="text-[12px] font-semibold text-dark-accent">Open</button>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); open(s.title); }} className="text-[15px] font-semibold text-dark-accent">Open</button>
                   </span>
                 </div>
                 {isOpen && <div className="bg-dark-bg/60 px-10 py-3">{parts(s)}</div>}
@@ -800,7 +800,7 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
           return (
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <span className="text-[12px] text-dark-text3">{lastRun(s)}</span>
+                <span className="text-[15px] text-dark-text3">{lastRun(s)}</span>
                 {canEdit && (
                   <span className="ml-auto flex gap-2">
                     <button type="button" onClick={() => setEditing(isEdit ? null : s.title)} className="btn-secondary inline-flex h-8 items-center gap-1">

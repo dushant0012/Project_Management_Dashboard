@@ -36,7 +36,7 @@ export const tagsTab: PopupTab = {
 };
 
 const card = "overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg2";
-const head = "border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-900 dark:border-dark-border dark:text-dark-text";
+const head = "border-b border-slate-200 px-4 py-2.5 text-[13px] font-bold text-slate-900 dark:border-dark-border dark:text-dark-text";
 
 export const labelsTab: PopupTab = {
   key: "labels",
@@ -47,17 +47,17 @@ export const labelsTab: PopupTab = {
         <h3 className={head}>Custom labels (Google feed for ads)</h3>
         <dl className="divide-y divide-dark-border/70">
           {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex items-center justify-between px-4 py-2 text-[13px]">
+            <div key={i} className="flex items-center justify-between px-4 py-2 text-[15px]">
               <dt className="text-dark-text3">Custom label {i}</dt>
               <dd className="font-medium text-dark-text">{i === 0 && row.detail?.label ? row.detail.label : <span className="text-dark-text3">–</span>}</dd>
             </div>
           ))}
         </dl>
-        <p className="border-t border-dark-border/70 px-4 py-2 text-[12px] text-dark-text3">Change labels in the Tags tab → “Google Label”, then push.</p>
+        <p className="border-t border-dark-border/70 px-4 py-2 text-[15px] text-dark-text3">Change labels in the Tags tab → “Google Label”, then push.</p>
       </section>
       <section className={card}>
         <h3 className={head}>Google Merchant Center</h3>
-        <p className="px-4 py-3 text-[13px] text-dark-text3">No Merchant Center errors on file for this style on this computer. When the Merchant Center sync runs, its errors show here and as findings on the Overview.</p>
+        <p className="px-4 py-3 text-[15px] text-dark-text3">No Merchant Center errors on file for this style on this computer. When the Merchant Center sync runs, its errors show here and as findings on the Overview.</p>
       </section>
     </div>
   ),
@@ -78,11 +78,11 @@ export const syncTab: PopupTab = {
     return (
       <section className={card}>
         <h3 className={head}>Is it the same everywhere?</h3>
-        <table className="w-full text-[13px]">
+        <table className="w-full text-[15px]">
           <thead className="bg-dark-bg">
             <tr>
               {["Store", "Listed", "Price here", "Price in the store", "Stock", "Issues"].map((h) => (
-                <th key={h} className="px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3">
+                <th key={h} className="px-4 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3">
                   {h}
                 </th>
               ))}
@@ -106,7 +106,7 @@ export const syncTab: PopupTab = {
                   <td className="px-4 py-2.5 tabular-nums text-dark-text2">{formatValue("currency", st.price)}</td>
                   <td className="px-4 py-2.5 tabular-nums">{s?.price_ok === false ? <Warn text={`${live} (${s.live_price && Number(s.live_price[0]) !== Number(s.live_price[1]) ? "variants differ" : "doesn't match"})`} /> : <span className="text-dark-text2">{live}</span>}</td>
                   <td className="px-4 py-2.5 tabular-nums text-dark-text2">{s?.stock ?? "–"}</td>
-                  <td className="px-4 py-2.5 text-[12px]">{s?.issues.length ? s.issues.map((i) => <div key={i} className="text-amber-700 dark:text-amber-300">• {i}</div>) : <span className="text-dark-text3">–</span>}</td>
+                  <td className="px-4 py-2.5 text-[15px]">{s?.issues.length ? s.issues.map((i) => <div key={i} className="text-amber-700 dark:text-amber-300">• {i}</div>) : <span className="text-dark-text3">–</span>}</td>
                 </tr>
               );
             })}
@@ -134,11 +134,11 @@ export const priceTab: PopupTab = {
         </div>
         <section className={card}>
           <h3 className={head}>Every store</h3>
-          <table className="w-full text-[13px]">
+          <table className="w-full text-[15px]">
             <thead className="bg-dark-bg">
               <tr>
                 {["Store", "Price", "Compare at", "Discount", "Profit per unit", "Markup"].map((h) => (
-                  <th key={h} className="px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3">
+                  <th key={h} className="px-4 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3">
                     {h}
                   </th>
                 ))}
@@ -157,7 +157,7 @@ export const priceTab: PopupTab = {
               ))}
             </tbody>
           </table>
-          <p className="border-t border-dark-border/70 px-4 py-2 text-[12px] text-dark-text3">Change the retail or wholesale price by clicking it in the table; changes wait in the push list at the top.</p>
+          <p className="border-t border-dark-border/70 px-4 py-2 text-[15px] text-dark-text3">Change the retail or wholesale price by clicking it in the table; changes wait in the push list at the top.</p>
         </section>
       </div>
     );
@@ -167,8 +167,8 @@ export const priceTab: PopupTab = {
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
     <article className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 dark:border-dark-border dark:bg-dark-bg3">
-      <div className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">{label}</div>
-      <div className="mt-2 text-lg font-bold tabular-nums text-dark-text">{value}</div>
+      <div className="text-[13px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">{label}</div>
+      <div className="mt-2 text-[20px] font-bold tabular-nums text-dark-text">{value}</div>
     </article>
   );
 }
@@ -204,14 +204,14 @@ export const launchTab: PopupTab = {
         <div className="grid gap-3 sm:grid-cols-3">
           <Kpi label="Ready to sell" value={`${pct}%`} />
           <article className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 dark:border-dark-border dark:bg-dark-bg3">
-            <div className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">Views</div>
-            <div className="mt-2 text-lg font-bold tabular-nums text-dark-text">{l.views.toLocaleString()}</div>
-            <div className="text-[11px] text-dark-text3">{versus(l.views, l.vendor_views)}</div>
+            <div className="text-[13px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">Views</div>
+            <div className="mt-2 text-[20px] font-bold tabular-nums text-dark-text">{l.views.toLocaleString()}</div>
+            <div className="text-[13px] text-dark-text3">{versus(l.views, l.vendor_views)}</div>
           </article>
           <article className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 dark:border-dark-border dark:bg-dark-bg3">
-            <div className="text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">Sold</div>
-            <div className="mt-2 text-lg font-bold tabular-nums text-dark-text">{l.sold.toLocaleString()}</div>
-            <div className="text-[11px] text-dark-text3">{versus(l.sold, l.vendor_sold)}</div>
+            <div className="text-[13px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">Sold</div>
+            <div className="mt-2 text-[20px] font-bold tabular-nums text-dark-text">{l.sold.toLocaleString()}</div>
+            <div className="text-[13px] text-dark-text3">{versus(l.sold, l.vendor_sold)}</div>
           </article>
         </div>
         <section className={card}>
@@ -223,10 +223,10 @@ export const launchTab: PopupTab = {
           </div>
           <ul className="divide-y divide-dark-border/70">
             {l.checks.map((c) => (
-              <li key={c.label} className="flex items-center gap-2.5 px-4 py-2.5 text-[13px]">
+              <li key={c.label} className="flex items-center gap-2.5 px-4 py-2.5 text-[15px]">
                 {c.done ? <CheckCircle2 size={16} className="shrink-0 text-emerald-500" /> : <Circle size={16} className="shrink-0 text-red-400" />}
                 <span className={c.done ? "text-dark-text2" : "font-medium text-dark-text"}>{c.label}</span>
-                {!c.done && <span className="ml-auto text-[11px] font-semibold text-red-500">To do</span>}
+                {!c.done && <span className="ml-auto text-[13px] font-semibold text-red-500">To do</span>}
               </li>
             ))}
           </ul>

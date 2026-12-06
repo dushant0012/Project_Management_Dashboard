@@ -12,6 +12,7 @@ import { FieldGrid } from "../../popup/tabs";
 import { ProposalCard } from "../../tasks/ProposalCard";
 import { CreateTaskForm, type TaskDraft } from "../../tasks/CreateTaskForm";
 import { StagePill, Turn } from "../../tasks/FixBadge";
+import { MainTaskLink } from "../../tasks/MainTask";
 import { fixStage, taskStyleFor, whoseTurn, type usePageTasks } from "../../tasks/recordTasks";
 import { Delta } from "../../ui/Delta";
 import { formatDate, formatValue } from "../../ui/format";
@@ -78,14 +79,14 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
     <div className="space-y-5">
       {!pins && (
       <div className="flex flex-wrap items-center gap-3">
-        <label className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 pl-3 pr-2 text-[13px] text-dark-text">
+        <label className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 pl-3 pr-2 text-[15px] text-dark-text">
           <UserRound size={14} className="text-dark-text3" />
           <span className="text-dark-text3">Owner</span>
           <select
             value={owner}
             disabled={!canEdit || savingMeta}
             onChange={(e) => setMeta({ owner: e.target.value })}
-            className="h-7 rounded-md border-0 bg-transparent pr-1 text-[13px] font-medium text-dark-text outline-none disabled:opacity-60"
+            className="h-7 rounded-md border-0 bg-transparent pr-1 text-[15px] font-medium text-dark-text outline-none disabled:opacity-60"
             title="Who looks after this. New tasks go to them."
           >
             <option value="">Nobody yet</option>
@@ -96,7 +97,7 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
             ))}
           </select>
         </label>
-        {periodLabel && <span className="text-[12px] text-dark-text3">Changes are against the previous period ({periodLabel}).</span>}
+        {periodLabel && <span className="text-[15px] text-dark-text3">Changes are against the previous period ({periodLabel}).</span>}
       </div>
       )}
 
@@ -107,7 +108,7 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
           <PinnedCards layout={overviewLayout} keys={pins.keys} fields={fields} valueOf={(f) => row.fields[f.key]} prevOf={(f) => row.prev?.[f.key]} look={pins.look} onLook={pins.onLook} onUnpin={pins.onUnpin} periodLabel={periodLabel} />
           </div>
         ) : (
-          <p className="rounded-xl border border-dashed border-dark-border px-4 py-8 text-center text-[13px] text-dark-text3">
+          <p className="rounded-xl border border-dashed border-dark-border px-4 py-8 text-center text-[15px] text-dark-text3">
             Empty. Switch on <b>2nd</b> on any number in <button type="button" onClick={() => ctx.openTab("analytics")} className="font-semibold text-dark-accent hover:underline">Analytics</button>.
           </p>
         )
@@ -116,7 +117,7 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
         <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-3">
           {highlight.filter((f) => row.fields[f.key] !== null && row.fields[f.key] !== undefined).slice(0, 4).map((f) => (
             <article key={f.key} className="min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 dark:border-dark-border dark:bg-dark-bg3" title={f.description || undefined}>
-              <div className="truncate text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">{f.label}</div>
+              <div className="truncate text-[13px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3">{f.label}</div>
               <div className="mt-2 truncate text-xl font-bold tabular-nums text-slate-950 dark:text-dark-text">{formatValue(f.type, row.fields[f.key], { compact: true })}</div>
               <div className="mt-1 h-4">
                 <Delta fieldKey={f.key} type={f.type} now={row.fields[f.key]} prev={row.prev?.[f.key]} periodLabel={periodLabel} />
@@ -130,7 +131,7 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
       {/* The Overview shows only what was switched on; the audit's findings stay reachable when there are any. */}
       {(!pins || audit.findings.length > 0) && (
       <details className="group rounded-xl border border-dark-border bg-dark-bg2/40 px-4 py-3">
-        <summary className="cursor-pointer text-[13px] font-semibold text-dark-text">
+        <summary className="cursor-pointer text-[15px] font-semibold text-dark-text">
           {pins ? `What the audit found · ${audit.findings.length}` : `More about this ${ctx.extras.noun ? String(ctx.extras.noun) : "record"}`}
         </summary>
         <div className="mt-4 space-y-5">
@@ -139,18 +140,18 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
       {row.review && <ReviewCard review={row.review} />}
 
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg2">
-        <h3 className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">
+        <h3 className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5 text-[13px] font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">
           <span>What the audit found</span>
           {rowTasks.length > 0 && (
-            <button type="button" onClick={() => ctx.openTab(TASK_TAB.subtasks)} className="text-[11px] font-semibold text-indigo-600 hover:underline dark:text-indigo-300">
+            <button type="button" onClick={() => ctx.openTab(TASK_TAB.subtasks)} className="text-[13px] font-semibold text-indigo-600 hover:underline dark:text-indigo-300">
               {rowTasks.length} task{rowTasks.length === 1 ? "" : "s"} on this →
             </button>
           )}
         </h3>
         <div className="space-y-2 p-4">
-          {audit.health === "idle" && <p className="text-sm text-dark-text2">{idleLabel} in this date range, so there is nothing to judge.</p>}
+          {audit.health === "idle" && <p className="text-[15px] text-dark-text2">{idleLabel} in this date range, so there is nothing to judge.</p>}
           {audit.health !== "idle" && audit.findings.length === 0 && (
-            <p className="flex items-center gap-2 text-sm text-dark-text">
+            <p className="flex items-center gap-2 text-[15px] text-dark-text">
               <CheckCircle2 size={16} className="text-emerald-500" /> All checks passed.
             </p>
           )}
@@ -161,16 +162,14 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
               <div key={f.check.key} className={`rounded-xl border px-4 py-3 ${SEVERITY_STYLE[f.check.severity]}`}>
                 <div className="flex flex-wrap items-center gap-2">
                   {pageBadge ? pageBadge(f.check.severity) : <HealthBadge health={f.check.severity} />}
-                  <span className="text-sm font-semibold text-dark-text">{f.check.label}</span>
-                  {f.source && <span className="rounded bg-teal-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-teal-700 dark:text-teal-300">{f.source}</span>}
+                  <span className="text-[15px] font-semibold text-dark-text">{f.check.label}</span>
+                  {f.source && <span className="rounded bg-teal-500/10 px-1.5 py-0.5 text-[13px] font-semibold text-teal-700 dark:text-teal-300">{f.source}</span>}
                   <span className="ml-auto flex items-center gap-2">
                     {existing ? (
                       <>
                         <StagePill stage={fixStage(existing)} />
                         {whoseTurn(existing) && <Turn name={whoseTurn(existing)} bot={Boolean(existing.bot_id)} />}
-                        <button type="button" onClick={() => ctx.openTab(TASK_TAB.checklist)} className="text-[12px] font-semibold text-indigo-600 hover:underline dark:text-indigo-300">
-                          Open task
-                        </button>
+                        <MainTaskLink page={page} taskId={existing.id} />
                       </>
                     ) : (
                       !isChildSummary &&
@@ -187,7 +186,7 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
                     )}
                   </span>
                 </div>
-                {f.message && <p className="mt-1 text-[13px] text-dark-text2">{f.message}</p>}
+                {f.message && <p className="mt-1 text-[15px] text-dark-text2">{f.message}</p>}
                 {!existing && !isChildSummary && drafting !== f.check.key && dismissing !== f.check.key && tasks.canCreate && tasks.board && (
                   <ProposalCard
                     board={tasks.board}
@@ -227,24 +226,24 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
           })}
           {audit.dismissed.length > 0 && (
             <details className="rounded-xl border border-dashed border-dark-border px-4 py-2">
-              <summary className="cursor-pointer text-[12px] font-semibold text-dark-text3">
+              <summary className="cursor-pointer text-[15px] font-semibold text-dark-text3">
                 {audit.dismissed.length} dismissed finding{audit.dismissed.length === 1 ? "" : "s"}
               </summary>
               <ul className="mt-2 space-y-2">
                 {audit.dismissed.map((f) => {
                   const d = row.meta?.dismissed[f.check.key];
                   return (
-                    <li key={f.check.key} className="flex flex-wrap items-center gap-2 text-[13px]">
+                    <li key={f.check.key} className="flex flex-wrap items-center gap-2 text-[15px]">
                       <span className="font-medium text-dark-text2 line-through">{f.check.label}</span>
                       {d && (
-                        <span className="text-[12px] text-dark-text3">
+                        <span className="text-[15px] text-dark-text3">
                           {d.reason ? `“${d.reason}” · ` : ""}
                           {d.by}, {formatDate(d.at)}
                           {d.until ? ` · until ${formatDate(d.until)}` : " · for good"}
                         </span>
                       )}
                       {canEdit && (
-                        <button type="button" onClick={() => setMeta({ restore: f.check.key })} className="ml-auto inline-flex items-center gap-1 text-[12px] font-semibold text-indigo-600 hover:underline dark:text-indigo-300">
+                        <button type="button" onClick={() => setMeta({ restore: f.check.key })} className="ml-auto inline-flex items-center gap-1 text-[15px] font-semibold text-indigo-600 hover:underline dark:text-indigo-300">
                           <RotateCcw size={12} /> Bring back
                         </button>
                       )}
@@ -254,12 +253,12 @@ export function AuditOverview({ ctx, config, audit, idleLabel, tasks, canEdit, t
               </ul>
             </details>
           )}
-          {tasks.unavailable && <p className="text-[12px] text-dark-text3">Task Management couldn't be reached, so tasks can't be created right now.</p>}
+          {tasks.unavailable && <p className="text-[15px] text-dark-text3">Task Management couldn't be reached, so tasks can't be created right now.</p>}
         </div>
       </section>
 
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-dark-border dark:bg-dark-bg2">
-        <h3 className="border-b border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">Details</h3>
+        <h3 className="border-b border-slate-200 px-4 py-2.5 text-[13px] font-bold text-slate-900 dark:border-dark-border dark:text-dark-text">Details</h3>
         <div className="px-4 pb-2">
           <FieldGrid row={row} fields={fields} skip={config.popup.highlight} />
         </div>
@@ -276,8 +275,8 @@ function DismissForm({ onCancel, onDismiss }: { onCancel: () => void; onDismiss:
   const [days, setDays] = useState<string>("30");
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 p-2">
-      <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why it's not a problem (optional)" className="input-field h-8 min-w-[220px] flex-1 text-[13px]" autoFocus />
-      <select value={days} onChange={(e) => setDays(e.target.value)} className="input-field h-8 text-[13px]">
+      <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Why it's not a problem (optional)" className="input-field h-8 min-w-[220px] flex-1 text-[15px]" autoFocus />
+      <select value={days} onChange={(e) => setDays(e.target.value)} className="input-field h-8 text-[15px]">
         <option value="7">For 7 days</option>
         <option value="30">For 30 days</option>
         <option value="90">For 90 days</option>

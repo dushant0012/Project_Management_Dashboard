@@ -70,17 +70,17 @@ export function ItemBoard<T>({ columns, items, columnOf, title, meta, onOpen, ke
         return (
           <div key={c.key} className="rounded-xl border border-dark-border bg-dark-bg2">
             <div className="flex items-center gap-2 border-b border-dark-border px-3 py-2">
-              <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${c.tone}`}>{c.label}</span>
-              <span className="text-[12px] text-dark-text3">{list.length}</span>
+              <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${c.tone}`}>{c.label}</span>
+              <span className="text-[15px] text-dark-text3">{list.length}</span>
             </div>
             <div className="space-y-2 p-2">
               {list.map((i) => (
                 <button key={keyOf(i)} type="button" onClick={() => onOpen(i)} className="block w-full rounded-lg border border-dark-border bg-dark-bg px-3 py-2 text-left hover:border-dark-border2">
-                  <div className="text-[13px] font-medium text-dark-text">{title(i)}</div>
-                  {meta && <div className="mt-0.5 text-[12px] text-dark-text3">{meta(i)}</div>}
+                  <div className="text-[15px] font-medium text-dark-text">{title(i)}</div>
+                  {meta && <div className="mt-0.5 text-[15px] text-dark-text3">{meta(i)}</div>}
                 </button>
               ))}
-              {list.length === 0 && <div className="px-2 py-3 text-center text-[12px] text-dark-text3">Nothing here</div>}
+              {list.length === 0 && <div className="px-2 py-3 text-center text-[15px] text-dark-text3">Nothing here</div>}
             </div>
           </div>
         );

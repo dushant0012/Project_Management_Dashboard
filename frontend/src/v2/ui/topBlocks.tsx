@@ -64,18 +64,18 @@ export function TopBlocksPanel({ canEdit }: { canEdit: boolean }) {
     <div className="rounded-xl border border-dark-border bg-dark-bg2">
       <button type="button" onClick={() => setOpen((o) => !o)} className="flex w-full items-center gap-2 px-4 py-3 text-left">
         <LayoutTemplate size={16} className="text-dark-text3" />
-        <span className="text-sm font-semibold text-dark-text">Top blocks</span>
-        <span className="text-[12px] text-dark-text3">Pages start clean. Switch a block on to show it at the top of that page.</span>
-        <span className="ml-auto text-[12px] font-semibold text-dark-accent">{open ? "Hide" : "Choose"}</span>
+        <span className="text-[15px] font-semibold text-dark-text">Top blocks</span>
+        <span className="text-[15px] text-dark-text3">Pages start clean. Switch a block on to show it at the top of that page.</span>
+        <span className="ml-auto text-[15px] font-semibold text-dark-accent">{open ? "Hide" : "Choose"}</span>
       </button>
       {open && (
         <div className="overflow-x-auto border-t border-dark-border">
-          <table className="w-full text-[13px]">
+          <table className="w-full text-[15px]">
             <thead className="bg-dark-bg">
               <tr>
-                <th className="px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3">Page</th>
+                <th className="px-4 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3">Page</th>
                 {TOP_BLOCKS.map((b) => (
-                  <th key={b.key} title={b.hint} className="px-3 py-2 text-center text-[11px] font-semibold uppercase tracking-wide text-dark-text3">{b.label}</th>
+                  <th key={b.key} title={b.hint} className="px-3 py-2 text-center text-[13px] font-semibold uppercase tracking-wide text-dark-text3">{b.label}</th>
                 ))}
               </tr>
             </thead>
@@ -83,7 +83,7 @@ export function TopBlocksPanel({ canEdit }: { canEdit: boolean }) {
               {TEMPLATE_PAGES.map((p) => (
                 <tr key={p.key} className="border-t border-dark-border/70">
                   <td className="px-4 py-2 text-dark-text">
-                    {p.label} <span className="text-[11px] text-dark-text3">· {TEMPLATE_NAME[p.template]}</span>
+                    {p.label} <span className="text-[13px] text-dark-text3">· {TEMPLATE_NAME[p.template]}</span>
                   </td>
                   {TOP_BLOCKS.map((b) => (
                     <td key={b.key} className="px-3 py-2 text-center">
@@ -101,8 +101,8 @@ export function TopBlocksPanel({ canEdit }: { canEdit: boolean }) {
               ))}
             </tbody>
           </table>
-          {error && <p role="alert" className="px-4 py-2 text-[12px] text-red-500">{error}</p>}
-          {!canEdit && <p className="px-4 py-2 text-[12px] text-dark-text3">Ask someone who can edit Products to change these.</p>}
+          {error && <p role="alert" className="px-4 py-2 text-[15px] text-red-500">{error}</p>}
+          {!canEdit && <p className="px-4 py-2 text-[15px] text-dark-text3">Ask someone who can edit Products to change these.</p>}
         </div>
       )}
     </div>

@@ -162,6 +162,8 @@ export const emailMarketing: AuditConfig = {
   key: "email-marketing",
   bot: "email-bot",
   title: "Email Marketing",
+  // The Overview is the audit (every campaign and flow, with its findings), so no separate Audits tab; one Tasks area.
+  sections: ["audit", "tasks", "connections"],
   description: "Every Klaviyo campaign and flow, with the emails inside each flow, checked against our targets.",
   nameLabel: "Campaign / flow",
   searchPlaceholder: "Search name or subject…",

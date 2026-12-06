@@ -75,25 +75,25 @@ export function CreateTaskForm({ board, connectionKey, style, draft, defaultOwne
     }
   };
 
-  const label = "mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3";
+  const label = "mb-1 block text-[13px] font-bold uppercase tracking-wide text-slate-500 dark:text-dark-text3";
   return (
     <div className="space-y-3 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 dark:border-indigo-500/30 dark:bg-indigo-500/5">
       <label className="block">
         <span className={label}>Task</span>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} className="input-field h-9 w-full text-sm" />
+        <input value={title} onChange={(e) => setTitle(e.target.value)} className="input-field h-9 w-full text-[15px]" />
       </label>
       <label className="block">
         <span className={label}>What's wrong</span>
-        <textarea value={problem} onChange={(e) => setProblem(e.target.value)} rows={2} className="input-field w-full text-sm" />
+        <textarea value={problem} onChange={(e) => setProblem(e.target.value)} rows={2} className="input-field w-full text-[15px]" />
       </label>
       <label className="block">
         <span className={label}>How to fix it · one step per line, becomes the checklist</span>
-        <textarea value={steps} onChange={(e) => setSteps(e.target.value)} rows={4} className="input-field w-full text-sm" />
+        <textarea value={steps} onChange={(e) => setSteps(e.target.value)} rows={4} className="input-field w-full text-[15px]" />
       </label>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <label className="block">
           <span className={label}>Who does it</span>
-          <select value={owner} onChange={(e) => setOwner(e.target.value)} className="input-field h-9 w-full text-sm">
+          <select value={owner} onChange={(e) => setOwner(e.target.value)} className="input-field h-9 w-full text-[15px]">
             <option value="">Choose…</option>
             {bots.length > 0 && (
               <optgroup label="Bots">
@@ -115,11 +115,11 @@ export function CreateTaskForm({ board, connectionKey, style, draft, defaultOwne
         </label>
         <label className="block">
           <span className={label}>Due</span>
-          <input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="input-field h-9 w-full text-sm" />
+          <input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="input-field h-9 w-full text-[15px]" />
         </label>
         <label className="block">
           <span className={label}>Priority</span>
-          <select value={priority} onChange={(e) => setPriority(e.target.value)} className="input-field h-9 w-full text-sm">
+          <select value={priority} onChange={(e) => setPriority(e.target.value)} className="input-field h-9 w-full text-[15px]">
             {PRIORITIES.map((p) => (
               <option key={p}>{p}</option>
             ))}
@@ -127,11 +127,11 @@ export function CreateTaskForm({ board, connectionKey, style, draft, defaultOwne
         </label>
       </div>
       {owner.startsWith("bot:") && (
-        <p className="flex items-center gap-1.5 text-[12px] text-slate-600 dark:text-dark-text2">
+        <p className="flex items-center gap-1.5 text-[15px] text-slate-600 dark:text-dark-text2">
           <Bot size={13} /> The bot picks this up from Task Management and reports back in the task's Activity.
         </p>
       )}
-      {error && <p role="alert" className="text-[13px] text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p role="alert" className="text-[15px] text-red-600 dark:text-red-400">{error}</p>}
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onCancel} className="btn-secondary">
           Cancel

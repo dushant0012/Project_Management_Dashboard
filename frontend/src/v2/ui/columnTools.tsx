@@ -85,25 +85,25 @@ export function ColumnLookDialog({ title, defaultLabel, look, onSave, onClose }:
     <Overlay onClose={onClose}>
       <div role="dialog" aria-label={`${title} colors`} className="w-[340px] rounded-2xl border border-dark-border bg-dark-bg2 p-5 shadow-2xl">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-[15px] font-semibold text-dark-text">{title} colors</h3>
+          <h3 className="text-[17px] font-semibold text-dark-text">{title} colors</h3>
           <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 text-dark-text3 hover:text-dark-text"><X size={16} /></button>
         </div>
-        <label className="block text-[13px] text-dark-text2">Header name</label>
-        <input value={name} onChange={(e) => setName(e.target.value)} className="input-field mt-1 h-9 w-full text-[13px]" />
+        <label className="block text-[15px] text-dark-text2">Header name</label>
+        <input value={name} onChange={(e) => setName(e.target.value)} className="input-field mt-1 h-9 w-full text-[15px]" />
         <div className="mt-2 flex items-center justify-between">
-          <button type="button" onClick={() => { setName(defaultLabel); void save({ label: undefined }); }} className="text-[12px] text-dark-text3 hover:text-dark-text">Reset name</button>
+          <button type="button" onClick={() => { setName(defaultLabel); void save({ label: undefined }); }} className="text-[15px] text-dark-text3 hover:text-dark-text">Reset name</button>
           <button type="button" disabled={!name.trim() || name === (look?.label ?? defaultLabel)} onClick={() => void save({ label: name.trim() === defaultLabel ? undefined : name.trim() })} className="btn-primary h-8 disabled:opacity-40">Save name</button>
         </div>
         <hr className="my-4 border-dark-border" />
-        <label className="block text-[13px] text-dark-text2">Apply to</label>
-        <select value={target} onChange={(e) => setTarget(e.target.value as "values" | "header")} className="input-field mt-1 h-9 w-full text-[13px]">
+        <label className="block text-[15px] text-dark-text2">Apply to</label>
+        <select value={target} onChange={(e) => setTarget(e.target.value as "values" | "header")} className="input-field mt-1 h-9 w-full text-[15px]">
           <option value="values">All values in this column</option>
           <option value="header">The header</option>
         </select>
         {target === "values" && (
           <div className="mt-2 flex gap-2">
             {(["pill", "text"] as const).map((s) => (
-              <button key={s} type="button" onClick={() => setStyle(s)} className={`h-8 rounded-lg border px-3 text-[13px] ${style === s ? "border-dark-accent text-dark-text" : "border-dark-border text-dark-text2"}`}>
+              <button key={s} type="button" onClick={() => setStyle(s)} className={`h-8 rounded-lg border px-3 text-[15px] ${style === s ? "border-dark-accent text-dark-text" : "border-dark-border text-dark-text2"}`}>
                 {s === "pill" ? "Pill background" : "Text / digits"}
               </button>
             ))}
@@ -111,10 +111,10 @@ export function ColumnLookDialog({ title, defaultLabel, look, onSave, onClose }:
         )}
         <div className="mt-3 flex items-center gap-2 rounded-xl border border-dark-border p-2">
           <input type="color" value={hex ? color : "#059668"} onChange={(e) => setColor(e.target.value)} aria-label="Pick a colour" className="h-9 w-12 cursor-pointer rounded border-0 bg-transparent" />
-          <span className="text-[11px] font-semibold text-dark-text3">HEX</span>
-          <input value={color} onChange={(e) => setColor(e.target.value)} className="input-field h-8 flex-1 font-mono text-[13px]" />
+          <span className="text-[13px] font-semibold text-dark-text3">HEX</span>
+          <input value={color} onChange={(e) => setColor(e.target.value)} className="input-field h-8 flex-1 font-mono text-[15px]" />
         </div>
-        {error && <p role="alert" className="mt-2 text-[12px] text-red-500">{error}</p>}
+        {error && <p role="alert" className="mt-2 text-[15px] text-red-500">{error}</p>}
         <div className="mt-4 flex justify-between">
           <button type="button" onClick={() => void save(target === "header" ? { color: undefined } : { valueColor: undefined, valueStyle: undefined })} className="btn-secondary h-9">Clear colour</button>
           <button
@@ -154,18 +154,18 @@ export function FilterPopover({ title, numeric, value, onApply, onClose, anchor 
   return createPortal(
     <div ref={ref} role="dialog" aria-label={`${title} filter`} className="fixed z-[10070] w-[260px] rounded-xl border border-dark-border bg-dark-bg2 p-4 text-left normal-case shadow-2xl" style={{ top, left }} onClick={(e) => e.stopPropagation()}>
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-[14px] font-semibold tracking-normal text-dark-text">{title} {numeric ? "range" : "filter"}</h4>
+        <h4 className="text-[15px] font-semibold tracking-normal text-dark-text">{title} {numeric ? "range" : "filter"}</h4>
         <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 text-dark-text3 hover:text-dark-text"><X size={14} /></button>
       </div>
       {numeric ? (
         <div className="grid grid-cols-2 gap-2">
-          <label className="text-[12px] font-normal tracking-normal text-dark-text2">From<input autoFocus type="number" value={min} onChange={(e) => setMin(e.target.value)} placeholder="No minimum" className="input-field mt-1 h-9 w-full text-[13px]" /></label>
-          <label className="text-[12px] font-normal tracking-normal text-dark-text2">To<input type="number" value={max} onChange={(e) => setMax(e.target.value)} placeholder="No maximum" className="input-field mt-1 h-9 w-full text-[13px]" /></label>
+          <label className="text-[15px] font-normal tracking-normal text-dark-text2">From<input autoFocus type="number" value={min} onChange={(e) => setMin(e.target.value)} placeholder="No minimum" className="input-field mt-1 h-9 w-full text-[15px]" /></label>
+          <label className="text-[15px] font-normal tracking-normal text-dark-text2">To<input type="number" value={max} onChange={(e) => setMax(e.target.value)} placeholder="No maximum" className="input-field mt-1 h-9 w-full text-[15px]" /></label>
         </div>
       ) : (
-        <input autoFocus value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && apply()} placeholder="Contains…" className="input-field h-9 w-full text-[13px]" />
+        <input autoFocus value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && apply()} placeholder="Contains…" className="input-field h-9 w-full text-[15px]" />
       )}
-      <p className="mt-2 text-[11px] font-normal tracking-normal text-dark-text3">{numeric ? "Includes both limits. Leave either blank for no limit." : "Shows rows whose value contains this text."}</p>
+      <p className="mt-2 text-[13px] font-normal tracking-normal text-dark-text3">{numeric ? "Includes both limits. Leave either blank for no limit." : "Shows rows whose value contains this text."}</p>
       <div className="mt-3 flex justify-end gap-2">
         <button type="button" onClick={() => { onApply(undefined); onClose(); }} className="btn-secondary h-8">Clear</button>
         <button type="button" onClick={apply} className="btn-primary h-8">Apply</button>
@@ -261,13 +261,13 @@ export function SlotChips({ isOn, onToggle, canEdit, what }: { isOn: (slot: Over
             onClick={() => void onToggle(slot).then(() => setError("")).catch(() => setError("Could not save"))}
             aria-pressed={on}
             title={canEdit ? `${on ? "Remove" : "Show"} ${what} ${on ? "from" : "on"} ${title}` : "You need edit rights on this page"}
-            className={`h-6 min-w-[34px] rounded-full border px-2 text-[11px] font-bold disabled:cursor-not-allowed disabled:opacity-50 ${on ? "border-indigo-500 bg-indigo-500 text-white" : "border-dark-border bg-transparent text-dark-text3 hover:border-indigo-400 hover:text-dark-text"}`}
+            className={`h-6 min-w-[34px] rounded-full border px-2 text-[13px] font-bold disabled:cursor-not-allowed disabled:opacity-50 ${on ? "border-indigo-500 bg-indigo-500 text-white" : "border-dark-border bg-transparent text-dark-text3 hover:border-indigo-400 hover:text-dark-text"}`}
           >
             {label}
           </button>
         );
       })}
-      {error && <span className="text-[11px] text-red-500">{error}</span>}
+      {error && <span className="text-[13px] text-red-500">{error}</span>}
     </span>
   );
 }
@@ -312,13 +312,13 @@ export function PinnedCards({ keys, fields, valueOf, prevOf, look, onLook, onUnp
           return (
             <div key={f.key} className="border-t border-dark-border/70 first:border-t-0">
               <div onClick={() => layout === "audit" && setOpened(isOpen ? null : f.key)} className={`flex items-center gap-3 px-4 py-2 ${layout === "audit" ? "cursor-pointer hover:bg-dark-bg3/60" : ""}`}>
-                <span className="flex-1 truncate text-[13px] text-dark-text2" style={col?.color ? { color: col.color } : undefined}>{col?.label || f.label}</span>
-                <span className="text-[14px] font-semibold tabular-nums text-dark-text"><ValueColor look={col}>{formatValue(f.type, valueOf(f))}</ValueColor></span>
+                <span className="flex-1 truncate text-[15px] text-dark-text2" style={col?.color ? { color: col.color } : undefined}>{col?.label || f.label}</span>
+                <span className="text-[15px] font-semibold tabular-nums text-dark-text"><ValueColor look={col}>{formatValue(f.type, valueOf(f))}</ValueColor></span>
                 {prevOf && <span className="w-28 text-right"><Delta fieldKey={f.key} type={f.type} now={valueOf(f)} prev={prevOf(f)} periodLabel={periodLabel} compact /></span>}
                 {tools(f)}
               </div>
               {isOpen && (
-                <div className="bg-dark-bg/60 px-6 py-2 text-[12px] text-dark-text2">
+                <div className="bg-dark-bg/60 px-6 py-2 text-[15px] text-dark-text2">
                   <div>Now: <b>{formatValue(f.type, valueOf(f))}</b>{prevOf ? <> · Before: <b>{formatValue(f.type, prevOf(f))}</b></> : null}</div>
                   <div className="text-dark-text3">{hint?.(f) ?? f.description ?? ""}</div>
                 </div>
@@ -337,7 +337,7 @@ export function PinnedCards({ keys, fields, valueOf, prevOf, look, onLook, onUnp
         return (
           <article key={f.key} className="group relative min-w-0 rounded-xl border border-dark-border bg-dark-bg2 px-4 py-3" title={hint?.(f) ?? f.description ?? undefined} style={col?.color ? { borderTopColor: col.color, borderTopWidth: 3 } : undefined}>
             <div className="flex items-center gap-1">
-              <div className="truncate text-[10px] font-bold uppercase tracking-wide text-dark-text3" style={col?.color ? { color: col.color } : undefined}>{col?.label || f.label}</div>
+              <div className="truncate text-[13px] font-bold uppercase tracking-wide text-dark-text3" style={col?.color ? { color: col.color } : undefined}>{col?.label || f.label}</div>
               <span className="ml-auto flex gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
                 {onLook && <button type="button" onClick={() => setEditing(f)} className="rounded p-0.5 text-dark-text3 hover:text-dark-text" aria-label={`Colours for ${f.label}`}><Palette size={12} /></button>}
                 {onUnpin && <button type="button" onClick={() => onUnpin(f.key)} className="rounded p-0.5 text-dark-text3 hover:text-red-500" aria-label={`Remove ${f.label}`}><X size={12} /></button>}

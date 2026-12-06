@@ -1,0 +1,1042 @@
+{
+ "_about": "The dashboard team's real work, from the Dashboard Team Board. A task about one dashboard carries its row id and opens in that dashboard's pop-up; a task about the dashboards in general has no row and lives in the Tasks tab beside All dashboards. Brought in once per page with POST /api/v2/pages/{page}/starter-tasks.",
+ "tasks": [
+  {
+   "id": "seo-1",
+   "page": "board",
+   "row": "seo",
+   "priority": "High",
+   "area": "",
+   "title": "Connect the SEO page to Search Console",
+   "why": "The SEO page says Real data, but it is a snapshot: nothing is connected, so the numbers never move.",
+   "steps": [
+    {
+     "title": "Say which Search Console properties the server can read",
+     "what": "Nobody has written down which GSC properties cover our five stores, so the sync has nothing to point at.",
+     "how": "🤖 Bot: list every verified property in the Google account and match each one to a store by its domain.\n🔑 Access needed: the dashboard service account added as a restricted user on each Search Console property.\n🙋 Approve: Farzan confirms the property-to-store mapping before it is written into the settings file.",
+     "minutes": 30
+    },
+    {
+     "title": "Pull clicks, impressions and position per page and per query, daily",
+     "what": "The page shows a one-off snapshot; without a daily pull the numbers never move.",
+     "how": "🤖 Bot: call the Search Console API once a day per property, for page rows and query rows, and keep one row per day so nothing is overwritten.\n🤖 Bot: start with a 16-month backfill so the page has history on day one.\n🔑 Access needed: the Search Console read scope on the service account (the step above).",
+     "minutes": 120
+    },
+    {
+     "title": "Write them into the table the SEO page reads",
+     "what": "The sync is useless until it lands in the table backend/v2/sources/seo.py reads.",
+     "how": "🤖 Bot: create the table, write the daily rows into it, and point backend/v2/sources/seo.py at the table instead of the snapshot file.\n🙋 Approve: Farzan says yes before the SEO page stops reading the old snapshot, since the page changes the moment it is switched.",
+     "minutes": 90
+    },
+    {
+     "title": "Confirm the page's numbers change the next day",
+     "what": "Proof it is live data, so the page can stop saying Sample numbers only.",
+     "how": "🤖 Bot: note today's clicks, run the job again tomorrow and compare the two days.\n👤 Person: open /v2/seo and sanity-check three pages against Search Console by eye.\n🙋 Approve: Farzan flips the Dashboards row from Sample numbers only to Real data once both match.",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "id": "seo-2",
+   "page": "board",
+   "row": "seo",
+   "priority": "Medium",
+   "area": "",
+   "title": "Bring the rest of the SEO data in",
+   "why": "Shopify SEO fields, 404s, speed and Merchant Center are missing, so the audits can't be complete.",
+   "steps": [
+    {
+     "title": "Shopify SEO fields and 404s",
+     "what": "Titles, descriptions and broken URLs are the fixes the SEO bot acts on, and none of them are in the page yet.",
+     "how": "🤖 Bot: read title, meta description and handle for every product and collection from the Shopify Admin API and write them as SEO findings.\n🤖 Bot: take the 404 list from the store logs and add each broken URL as its own finding.\n🔑 Access needed: read_products and read_content on all five stores' Shopify apps.",
+     "minutes": 120
+    },
+    {
+     "title": "Site speed per template",
+     "what": "Speed problems belong to a template, not a page, so one number per template is what the team can act on.",
+     "how": "🤖 Bot: pick one sample URL per template and run PageSpeed on it weekly, storing the score against the template name, not the URL.\n🔑 Access needed: a PageSpeed Insights API key on the server.\n🙋 Approve: Farzan confirms the sample URL chosen for each template is a fair one.",
+     "minutes": 90
+    },
+    {
+     "title": "Merchant Center problems",
+     "what": "Disapproved products stop ads and are invisible on the SEO page today.",
+     "how": "🤖 Bot: pull the Merchant Center product-status feed daily and add every disapproval as an SEO finding with its reason.\n🔑 Access needed: Merchant Center read access for each of the five accounts.\n👤 Person: the SEO bot cannot fix a policy disapproval — those go to whoever owns the listing.",
+     "minutes": 90
+    },
+    {
+     "title": "Point the existing SEO script at the dashboard tables",
+     "what": "The script already does the work but writes somewhere else, so it is duplicated effort.",
+     "how": "🤖 Bot: change the existing SEO script's output to the dashboard tables and run both old and new for one day.\n👤 Person: compare the two outputs for that day.\n🙋 Approve: Farzan says yes before the old destination is switched off.",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "ads-1",
+   "page": "board",
+   "row": "ads",
+   "priority": "High",
+   "area": "",
+   "title": "The Ads page shows nothing — connect the ad accounts",
+   "why": "Ads reads 0 records, so no campaign can be judged.",
+   "steps": [
+    {
+     "title": "Google Ads (GOOGLE_ADS_*) spend and conversions per day",
+     "what": "The Ads page is empty: no account is connected, so Vinay's campaigns show nothing.",
+     "how": "🤖 Bot: pull spend, clicks and conversions per campaign per day from the Google Ads API and store one row per campaign per day.\n🔑 Access needed: GOOGLE_ADS_DEVELOPER_TOKEN, client id, secret and refresh token, plus the manager account linked to all five ad accounts.\n🙋 Approve: Vinay confirms which ad accounts belong on the page before anything is pulled.",
+     "minutes": 120
+    },
+    {
+     "title": "Meta spend per day",
+     "what": "Meta is half the spend and is missing from every ads number.",
+     "how": "🤖 Bot: use the Meta marketing API to pull spend and results per ad set per day into the same table, so Google and Meta sit side by side.\n🔑 Access needed: a long-lived Meta system-user token with ads_read on the business account.\n🙋 Approve: Vinay confirms the ad accounts.",
+     "minutes": 90
+    },
+    {
+     "title": "Confirm live campaigns appear on the page",
+     "what": "Nothing is connected until the page shows a campaign that is running today.",
+     "how": "🤖 Bot: load the page and compare its campaign list with what is live in each platform.\n👤 Person: Vinay checks three live campaigns against Google Ads and Meta.\n🙋 Approve: Farzan flips the Dashboards row to Real data once they match.",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "id": "social-1",
+   "page": "board",
+   "row": "social",
+   "priority": "High",
+   "area": "",
+   "title": "Build the Social dashboard",
+   "why": "There is no Social page at all, and the Instagram and Facebook numbers live in a script that writes to Sheets.",
+   "steps": [
+    {
+     "title": "Decide the template: AI audit template",
+     "what": "Picking the template first stops the page being hand-made, which is what went wrong before.",
+     "how": "🙋 Approve: Farzan confirms Social is built on the AI audit template — nothing is built until that is settled.\n🤖 Bot: write the decision into the Dashboards list so the row stops saying Not built.",
+     "minutes": 15
+    },
+    {
+     "title": "Save the Instagram and Facebook numbers into dashboard tables",
+     "what": "The numbers are read live today, so nothing can be compared week to week.",
+     "how": "🤖 Bot: pull posts, reels, views, likes, comments, shares and leads once a day and store one row per post per day, so weeks can be compared.\n🔑 Access needed: a long-lived Instagram Graph token and the Facebook page token — the current Instagram token has expired.\n👤 Person: reconnect the Instagram account so a fresh token can be issued.",
+     "minutes": 120
+    },
+    {
+     "title": "Build the page on the template",
+     "what": "So Social looks and behaves like every other dashboard.",
+     "how": "🤖 Bot: build the page from the audit template's config — no custom screen — and register it in the pages list.\n🙋 Approve: Farzan looks at it once before it goes in the menu.",
+     "minutes": 90
+    },
+    {
+     "title": "Check posts, reels, views and leads show",
+     "what": "The Instagram token expired, so this is where it will break first.",
+     "how": "🤖 Bot: load the page and check posts, reels, views and leads all have values.\n👤 Person: compare three posts against the Instagram app.\n🙋 Approve: Farzan flips the row to Real data.",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "listings-1",
+   "page": "board",
+   "row": "listings",
+   "priority": "High",
+   "area": "",
+   "title": "Build the Listings dashboard",
+   "why": "Farzan asked for all the numbers from Frank's sheet and the videos; there is no page yet.",
+   "steps": [
+    {
+     "title": "Decide the template",
+     "what": "Nothing can be built until the template is agreed.",
+     "how": "🙋 Approve: Farzan confirms Listings uses the AI master template.\n🤖 Bot: record the template in the Dashboards list.",
+     "minutes": 15
+    },
+    {
+     "title": "List which numbers come from Frank's sheet",
+     "what": "Half the listing numbers live in Frank's sheet and nobody has written down which.",
+     "how": "👤 Person: Frank walks through his sheet tab by tab and says which columns matter.\n🤖 Bot: write that as a one-line list per column, so the connection step has something exact to build against.",
+     "minutes": 45
+    },
+    {
+     "title": "Connect them",
+     "what": "Typing them in by hand is what makes the page go stale.",
+     "how": "🤖 Bot: read the sheet on a schedule into a listings table and point the page at the table, never at the sheet live.\n🔑 Access needed: the dashboard service account shared as a viewer on Frank's sheet.",
+     "minutes": 120
+    },
+    {
+     "title": "Say which numbers came in and which are missing",
+     "what": "Farzan asked to be told honestly when data is missing instead of showing a made-up figure.",
+     "how": "🤖 Bot: compare the columns that arrived against the list and write the gap into the row's What's wrong box.\n🙋 Approve: Farzan reads the gap and decides whether the page goes live with it.",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "id": "content-1",
+   "page": "board",
+   "row": "content",
+   "priority": "Medium",
+   "area": "",
+   "title": "Finish the Content dashboard",
+   "why": "The page is reading but shows nothing of its own yet.",
+   "steps": [
+    {
+     "title": "Check what the Content source returns",
+     "what": "The page shows records, but nobody has checked they are the right ones.",
+     "how": "🤖 Bot: call the content source directly and put its rows next to the live content list.\n👤 Person: say which rows are wrong or missing — the bot cannot tell which content matters.",
+     "minutes": 30
+    },
+    {
+     "title": "Connect the missing pieces",
+     "what": "Partly connected is the same as not connected for anyone reading the page.",
+     "how": "🤖 Bot: add the missing fields to backend/v2/sources/content.py and store them with the rest.\n🙋 Approve: Farzan confirms the fields before they appear on the page.",
+     "minutes": 90
+    },
+    {
+     "title": "Confirm records show on the page",
+     "what": "Closes the task with something you can see.",
+     "how": "🤖 Bot: open /v2/content and check the record count matches the source.\n🙋 Approve: Farzan flips the row once it does.",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "id": "dev-1",
+   "page": "board",
+   "row": "dev",
+   "priority": "High",
+   "area": "",
+   "title": "Dev page can't read its data",
+   "why": "The Dev dashboard returns an error, so no developer audit can be seen.",
+   "steps": [
+    {
+     "title": "Open the page and read the error",
+     "what": "The page says No data: can't read it and nobody has looked at why.",
+     "how": "🤖 Bot: load /v2/dev, read the server log for that exact request and write the real error into the task.\n👤 Person: nothing needed yet — this is just reading.",
+     "minutes": 20
+    },
+    {
+     "title": "Check the Developer Audit sheet is reachable from the server",
+     "what": "It usually is a permission on the sheet, not a bug in the code.",
+     "how": "🤖 Bot: call the Developer Audit sheet with the server's own credentials and report whether it answers.\n🔑 Access needed: the dashboard service account shared on the Developer Audit sheet — this is usually the whole problem.",
+     "minutes": 30
+    },
+    {
+     "title": "Fix the read and confirm the audits list",
+     "what": "Done means the audits are on screen.",
+     "how": "🤖 Bot: fix whatever the error points at and reload until the audit rows appear.\n👤 Person: check the audits listed are the real ones.\n🙋 Approve: Farzan flips the row from No data: can't read it.",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "product-1",
+   "page": "board",
+   "row": "product",
+   "priority": "Medium",
+   "area": "",
+   "title": "Products: load store details only when a row opens",
+   "why": "First load is 1.9 s and 400 KB for 100 rows, so the page feels slow.",
+   "steps": [
+    {
+     "title": "Send per-store detail on open",
+     "what": "Every row carries all five stores' detail, which is why the page is slow.",
+     "how": "🤖 Bot: split the endpoint so the list returns the summary only, and the per-store detail is fetched when a row's pop-up opens.\n🤖 Bot: keep the response shape the page already expects, so nothing else has to change.",
+     "minutes": 120
+    },
+    {
+     "title": "Add indexes for the sort columns",
+     "what": "Sorting a 34,000-row table without indexes scans the whole table.",
+     "how": "🤖 Bot: add indexes on the columns the Products page sorts by and re-run the slow queries to confirm they use them.\n🙋 Approve: Farzan says yes before an index is added on live — it locks the table briefly on 34,000 rows.",
+     "minutes": 45
+    },
+    {
+     "title": "Measure the load again",
+     "what": "A speed fix with no before and after is a guess.",
+     "how": "🤖 Bot: time the page before and after and write both numbers into the task's reports.\n👤 Person: open the page once and say whether it feels different.",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "id": "product-2",
+   "page": "board",
+   "row": "product",
+   "priority": "Medium",
+   "area": "",
+   "title": "Fix messy product data",
+   "why": "Wrong data gives wrong advice on the page.",
+   "steps": [
+    {
+     "title": "Duplicate product types",
+     "what": "The same type is spelled several ways, so every grouping is wrong.",
+     "how": "🤖 Bot: list every distinct product type with how many products use it.\n👤 Person: merchandising picks the one spelling to keep for each group — the bot must not guess this.\n🙋 Approve: Farzan signs off the mapping before anything is rewritten.",
+     "minutes": 90
+    },
+    {
+     "title": "A real brand field (not \"Master Products\")",
+     "what": "Brand is being read from a field that holds something else.",
+     "how": "🤖 Bot: add a brand column, fill it from the vendor data, and stop reading Master Products as brand.\n👤 Person: check 20 products' brands by eye before the old reading is removed.",
+     "minutes": 90
+    },
+    {
+     "title": "A flag for our own stock vs. vendor stock",
+     "what": "Buying and Pick Desk need to tell the two apart and today they cannot.",
+     "how": "🤖 Bot: add an own-stock flag and set it from the warehouse list, then show it on the Products page.\n👤 Person: confirm the warehouse list is the right source for what we own.",
+     "minutes": 60
+    },
+    {
+     "title": "Empty customer fields",
+     "what": "Empty fields look like a broken page to anyone reading it.",
+     "how": "🤖 Bot: find which customer fields are empty on live, fill the ones we hold and hide the ones we do not.\n🙋 Approve: Farzan says which fields may be hidden rather than shown empty.",
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "id": "cs-1",
+   "page": "board",
+   "row": "cs",
+   "priority": "Medium",
+   "area": "",
+   "title": "Customer Service: connect the other channels",
+   "why": "The bot can't answer channels it can't see.",
+   "steps": [
+    {
+     "title": "Quo texts, calls and voicemails (QUO_API_KEY)",
+     "what": "Texts and missed calls are a large part of customer service and none of it reaches the page.",
+     "how": "🤖 Bot: pull messages, calls and voicemails from Quo daily into the CS table, with the channel named on each row.\n🔑 Access needed: QUO_API_KEY on the server.",
+     "minutes": 120
+    },
+    {
+     "title": "Reviews.io",
+     "what": "Review replies are customer service and are tracked nowhere.",
+     "how": "🤖 Bot: pull reviews and their replies daily and add them as CS records.\n🔑 Access needed: a Reviews.io API key with read access for each store.",
+     "minutes": 90
+    },
+    {
+     "title": "Faire and FashionGo messages, website chat",
+     "what": "Wholesale buyers write in three places that the page cannot see.",
+     "how": "🤖 Bot: add each channel's message feed to the same CS table.\n🔑 Access needed: Faire and FashionGo message API access, and the website chat's export key.\n👤 Person: website chat may have no API — if so, say which tool it is so the bot can check.",
+     "minutes": 120
+    },
+    {
+     "title": "Store when the customer last wrote",
+     "what": "Without it nobody can tell who is waiting.",
+     "how": "🤖 Bot: keep a last-message timestamp per customer and sort the CS list by it, oldest waiting first.",
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "id": "orders-1",
+   "page": "board",
+   "row": "orders",
+   "priority": "Medium",
+   "area": "",
+   "title": "Orders: pick one build and import automatically",
+   "why": "There are two builds of the same sheet, and yesterday's orders still come in by CSV.",
+   "steps": [
+    {
+     "title": "Keep Pick Desk or Dispatch Board",
+     "what": "Two builds do the same job, so work is being done twice.",
+     "how": "🤖 Bot: list what Pick Desk does and what Dispatch Board does, side by side.\n🙋 Approve: Farzan picks the one to keep — the bot must not choose this.",
+     "minutes": 45
+    },
+    {
+     "title": "Pull yesterday's orders each morning (Fri–Sun on Mondays)",
+     "what": "Orders are imported by hand today, so the page is behind.",
+     "how": "🤖 Bot: add a morning job that pulls the previous day, and the whole weekend when it runs on a Monday.\n🔑 Access needed: read_orders on all five Shopify apps.",
+     "minutes": 90
+    },
+    {
+     "title": "Shopify orders flow straight into Orders and Pick Desk",
+     "what": "The point of the job is that nobody touches it again.",
+     "how": "🤖 Bot: write the pulled orders into both screens' tables and watch one real order arrive end to end.\n👤 Person: confirm the order looks right in the screen the team actually uses.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "sales-1",
+   "page": "board",
+   "row": "sales",
+   "priority": "Medium",
+   "area": "",
+   "title": "Sales: nightly sync, plus Faire and FashionGo",
+   "why": "The page calls Shopify live, and the wholesale marketplaces are missing.",
+   "steps": [
+    {
+     "title": "Nightly sync into a table",
+     "what": "Sales are read live, so the page is slow and cannot show history.",
+     "how": "🤖 Bot: add a nightly job writing orders and revenue per store per day into a sales table, with a 24-month backfill.\n🔑 Access needed: read_orders on all five Shopify apps.",
+     "minutes": 120
+    },
+    {
+     "title": "FASHIONGO_API_KEY / FASHIONGO_VENDOR_ID",
+     "what": "FashionGo sales are missing from every sales number.",
+     "how": "🤖 Bot: pull FashionGo orders into the same table.\n🔑 Access needed: FASHIONGO_API_KEY and FASHIONGO_VENDOR_ID on the server.",
+     "minutes": 90
+    },
+    {
+     "title": "Faire sales",
+     "what": "Same gap as FashionGo: wholesale revenue is invisible.",
+     "how": "🤖 Bot: pull Faire orders daily into the sales table.\n🔑 Access needed: a Faire API token on the existing Faire account.",
+     "minutes": 90
+    },
+    {
+     "title": "Give IA's Shopify app read_reports so IA is included",
+     "what": "IA is left out of totals because the app lacks one permission.",
+     "how": "👤 Person: add read_reports to the IA Shopify app and reinstall it — only an account owner can do this.\n🤖 Bot: re-run the sync and confirm IA appears in the totals.",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "sales-2",
+   "page": "board",
+   "row": "sales",
+   "priority": "Medium",
+   "area": "",
+   "title": "Sales: GA4 visits and ad spend per day",
+   "why": "69% of TDO sales carry no source, so the page can't say what brought them.",
+   "steps": [
+    {
+     "title": "GA4 sessions and revenue by channel and landing page",
+     "what": "Sales with no traffic beside them cannot explain a good or bad day.",
+     "how": "🤖 Bot: pull GA4 sessions and revenue by channel and landing page daily into the sales table.\n🔑 Access needed: the dashboard service account added as a GA4 property viewer.",
+     "minutes": 120
+    },
+    {
+     "title": "Google Ads and Meta spend per day",
+     "what": "Spend next to revenue is what makes the page worth opening.",
+     "how": "🤖 Bot: reuse the ads sync built for the Ads page and join it to sales by day and store, so spend sits next to revenue.\n🙋 Approve: Vinay confirms the day and store join is the right one before the page shows a return figure.",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "bookkeeping-1",
+   "page": "board",
+   "row": "bookkeeping",
+   "priority": "Low",
+   "area": "",
+   "title": "Bookkeeping: bring the charges in automatically",
+   "why": "The page runs on sample charges.",
+   "steps": [
+    {
+     "title": "QuickBooks or Plaid",
+     "what": "Charges are typed in by hand, so the page is always behind.",
+     "how": "🙋 Approve: Farzan picks QuickBooks or Plaid — they are different connections and different costs.\n🤖 Bot: connect the chosen one read-only and pull transactions daily into the bookkeeping table.\n🔑 Access needed: the bookkeeping login, or an accountant invite, for whichever is chosen.",
+     "minutes": 150
+    },
+    {
+     "title": "Read-only access to the billing inbox for receipts",
+     "what": "A charge without its receipt cannot be checked.",
+     "how": "🤖 Bot: read the billing inbox and match receipts to charges by amount and date, leaving unmatched ones flagged.\n🔑 Access needed: read-only access to the billing inbox for the dashboard service account.\n👤 Person: clear the unmatched ones by hand each month.",
+     "minutes": 120
+    },
+    {
+     "title": "Seats and last sign-in from each tool",
+     "what": "We pay for seats nobody uses and cannot see it.",
+     "how": "🤖 Bot: pull seat counts and last sign-in per tool monthly and show them beside that tool's charge.\n🔑 Access needed: an admin API key per tool — the bot will list which tools have no API so they can be counted by hand.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "factory-1",
+   "page": "board",
+   "row": "factory-orders",
+   "priority": "Medium",
+   "area": "",
+   "title": "Factory Orders: real orders and a channel to the agent",
+   "why": "The page is one sample style.",
+   "steps": [
+    {
+     "title": "A table per style and per order (offer, PO, deposit, deadline, shipment)",
+     "what": "Factory orders live in messages today, so nothing can be tracked.",
+     "how": "🤖 Bot: create the style table and the order table with the stages (offer, PO, deposit, deadline, shipment).\n👤 Person: the buying team lists the orders running now so they can be loaded.\n🙋 Approve: Farzan confirms the stages match how factory orders really run.",
+     "minutes": 150
+    },
+    {
+     "title": "Selling numbers per style and colour",
+     "what": "Reorders are guessed because selling speed is not beside the order.",
+     "how": "🤖 Bot: join sales per style and colour onto the factory style row, so reorders are read off the page.\n🔑 Access needed: nothing new — this uses the sales table from the Sales task.",
+     "minutes": 90
+    },
+    {
+     "title": "FACTORY_AGENT_CHANNEL / WhatsApp",
+     "what": "The agent is reached by personal WhatsApp, so nothing is recorded.",
+     "how": "🤖 Bot: record every message against its order once the channel exists.\n🔑 Access needed: FACTORY_AGENT_CHANNEL set up as a WhatsApp Business number the dashboard can read and write.\n👤 Person: tell the agent to move off personal WhatsApp onto that number.",
+     "minutes": 120
+    },
+    {
+     "title": "A login for the China agent that sees only her styles",
+     "what": "She needs the page without seeing the rest of the company.",
+     "how": "🤖 Bot: add a limited account locked to the factory page and only her own styles.\n👤 Person: test it with that login before it is given to her.\n🙋 Approve: Farzan says yes before an outside person gets a login.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "buying-1",
+   "page": "board",
+   "row": "buying",
+   "priority": "Low",
+   "area": "",
+   "title": "Buying: refresh the vendor Airtables every morning",
+   "why": "The London Times sheet was a one-time CSV import.",
+   "steps": [
+    {
+     "title": "AIRTABLE_TOKEN (read-only)",
+     "what": "Vendor sheets are opened by hand, so Buying is always a day behind.",
+     "how": "👤 Person: create a read-only Airtable token on the vendor bases.\n🤖 Bot: set AIRTABLE_TOKEN on the server and confirm it reads.",
+     "minutes": 20
+    },
+    {
+     "title": "Refresh each sheet in BUYING_AIRTABLE_SHEETS daily",
+     "what": "One sheet refreshed by hand is not a system.",
+     "how": "🤖 Bot: add a morning job that reads every sheet in BUYING_AIRTABLE_SHEETS and writes it into the buying table.\n👤 Person: confirm the sheet list is complete — the bot only sees what is listed.",
+     "minutes": 120
+    },
+    {
+     "title": "Copy and resize new pictures",
+     "what": "Vendor pictures are huge and slow the page down.",
+     "how": "🤖 Bot: copy new pictures to our storage, resize them, and store our own URL so the page stops loading vendor images.\n🔑 Access needed: write access to the image bucket.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "wholesale-1",
+   "page": "board",
+   "row": "wholesale",
+   "priority": "Low",
+   "area": "",
+   "title": "Wholesale: fill the empty customer fields",
+   "why": "health_status, primary_persona and communication_preference are empty, and 2,505 \"signed up, no order\" accounts may not be real leads.",
+   "steps": [
+    {
+     "title": "Say whether the fields are filled on live",
+     "what": "They may only be empty on this computer's copy, which changes the whole task.",
+     "how": "🤖 Bot: check the same customers on live and write down which fields are empty there.\n👤 Person: nothing yet — this decides whether the task is real or a local-copy problem.",
+     "minutes": 30
+    },
+    {
+     "title": "Add a flag that tells wholesale leads from retail sign-ups",
+     "what": "Wholesale leads are mixed in with retail, so the list cannot be worked.",
+     "how": "🤖 Bot: add the flag, set it from how the account was created, and filter the Wholesale page by it.\n👤 Person: confirm the rule for what counts as a wholesale lead.\n🙋 Approve: Farzan signs off the rule before old accounts are tagged.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "owner-1",
+   "page": "board",
+   "row": "owner-dashboard",
+   "priority": "Medium",
+   "area": "",
+   "title": "Owner dashboard and per-person access",
+   "why": "One dashboard only Farzan sees, for bookkeeping, and the ability to close a whole dashboard or single tabs for employees.",
+   "steps": [
+    {
+     "title": "Build the owner-only view",
+     "what": "Farzan needs one screen with the numbers nobody else should see.",
+     "how": "🤖 Bot: build the owner view on the AI master template and limit it to the owner role.\n🙋 Approve: Farzan says which numbers belong on it — nobody else can decide that.",
+     "minutes": 120
+    },
+    {
+     "title": "Close a dashboard or a tab per person",
+     "what": "Access is all-or-nothing today.",
+     "how": "🤖 Bot: use v2_access so an admin can switch off a page, or a single tab, per person.\n🙋 Approve: Farzan confirms who may change access.",
+     "minutes": 120
+    },
+    {
+     "title": "Check it with a test employee login",
+     "what": "Access control is only real once it has been tested from the other side.",
+     "how": "👤 Person: sign in as the test employee and try to reach a closed page.\n🤖 Bot: check the API refuses it too, not just the menu.",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "gen-merge",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Go live safely",
+   "title": "Merge the new dashboard into dev and keep it checked",
+   "why": "The new pages only exist on one computer, and changes go live with no automatic checks.",
+   "steps": [
+    {
+     "title": "Open a pull request and merge it",
+     "what": "The new dashboard only exists on dev, so nobody else can run it.",
+     "how": "🤖 Bot: open the dev to main pull request with the change list written out.\n🙋 Approve: Farzan reviews and clicks Merge — the bot never merges to main.",
+     "minutes": 30
+    },
+    {
+     "title": "Re-enable .github/workflows/ci.yml",
+     "what": "CI is switched off, so a broken build reaches main unnoticed.",
+     "how": "🤖 Bot: turn .github/workflows/ci.yml back on and fix what the first run reports.\n🔑 Access needed: GitHub Actions enabled on the repo.",
+     "minutes": 60
+    },
+    {
+     "title": "Run npm run build and the v2 tests on every pull request",
+     "what": "TypeScript errors have reached the server before.",
+     "how": "🤖 Bot: add npm run build and the v2 tests as required checks on every pull request.\n🙋 Approve: Farzan agrees that a red check blocks a merge.",
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "id": "gen-staging",
+   "page": "board",
+   "row": "",
+   "priority": "Medium",
+   "area": "Go live safely",
+   "title": "Set up a test copy of the dashboard (staging)",
+   "why": "So changes can be looked at before the team sees them.",
+   "steps": [
+    {
+     "title": "A second copy on the server with its own database copy",
+     "what": "Changes are tested on live today, which is how the site breaks.",
+     "how": "🤖 Bot: set up a second folder on the server with its own copy of the database, served on its own address.\n🔑 Access needed: server shell access and a subdomain pointed at it.\n🙋 Approve: Farzan approves the extra server cost.",
+     "minutes": 150
+    },
+    {
+     "title": "Deploy dev there first",
+     "what": "Staging is pointless unless everything lands there first.",
+     "how": "🤖 Bot: point the dev branch's deploy at staging and leave main as the only thing that reaches live.\n🙋 Approve: Farzan confirms before the deploy targets change.",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "gen-backup",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Go live safely",
+   "title": "Daily database backup, and test a restore",
+   "why": "The new tables hold plans, decisions, access and the activity log.",
+   "steps": [
+    {
+     "title": "Back up every night, keep 14 days",
+     "what": "There is no backup at all right now.",
+     "how": "🤖 Bot: add a nightly dump to off-server storage, keeping 14 days.\n🔑 Access needed: a storage bucket and its key.\n🙋 Approve: Farzan approves where the backups are kept — it is the whole database.",
+     "minutes": 90
+    },
+    {
+     "title": "Restore one backup to staging and confirm it opens",
+     "what": "A backup nobody has restored is not a backup.",
+     "how": "🤖 Bot: restore last night's file onto staging and open three pages on it.\n👤 Person: look at one restored page and say it is right.",
+     "minutes": 60
+    },
+    {
+     "title": "Back up before new tables go live",
+     "what": "Table changes are the riskiest moment.",
+     "how": "🤖 Bot: add a backup step to the deploy script before any migration runs.",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "gen-runbook",
+   "page": "board",
+   "row": "",
+   "priority": "Medium",
+   "area": "Go live safely",
+   "title": "Write how to go live and how to undo",
+   "why": "So anyone can ship or roll back without guessing.",
+   "steps": [
+    {
+     "title": "One short page: deploy steps, how to roll back, where the logs are",
+     "what": "Only one person can deploy or undo a deploy today.",
+     "how": "🤖 Bot: write the page — deploy steps, how to roll back, where the logs are.\n👤 Person: someone other than the usual deployer follows it once, start to finish.\n🤖 Bot: fix whatever they got stuck on.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "gen-env",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Go live safely",
+   "title": "Make the app load its settings file",
+   "why": "The file is named backend/env (no dot, Windows line endings), so the app never loads it.",
+   "steps": [
+    {
+     "title": "Rename or load it as .env with Unix line endings",
+     "what": "The settings file is not being read, so syncs run without their keys.",
+     "how": "🤖 Bot: rename the file to .env, convert the line endings to Unix and restart.\n🔑 Access needed: shell access on the machine.",
+     "minutes": 20
+    },
+    {
+     "title": "Confirm the syncs run after a restart",
+     "what": "Proof the settings are actually loaded.",
+     "how": "🤖 Bot: restart and check each sync's last-run time moves.",
+     "minutes": 20
+    },
+    {
+     "title": "Say whether the live server has the same problem",
+     "what": "If live has it too, every sync there is failing quietly.",
+     "how": "🤖 Bot: check the live server's file the same way and report either way.\n🙋 Approve: Farzan says yes before anything is renamed on live.",
+     "minutes": 20
+    }
+   ]
+  },
+  {
+   "id": "gen-commit",
+   "page": "board",
+   "row": "",
+   "priority": "Medium",
+   "area": "Go live safely",
+   "title": "Explain the commit that removed 175 files",
+   "why": "On Dec 1 it removed Klaviyo preview images, work-order videos and WhatsApp images.",
+   "steps": [
+    {
+     "title": "Say what it removed and why",
+     "what": "175 files went in one commit and nobody can say what was in them.",
+     "how": "🤖 Bot: read the commit, group what it deleted and write a short summary into the task.",
+     "minutes": 45
+    },
+    {
+     "title": "Confirm nothing is lost on the live server",
+     "what": "The worry is a file live still needs.",
+     "how": "🤖 Bot: compare the deleted list against what live serves and report anything still referenced.\n👤 Person: decide what to restore if something is.",
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "id": "gen-bots",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Bots",
+   "title": "Register the 11 bots on the live server",
+   "why": "Approve hands tasks to bots that exist only on one computer, so nothing happens.",
+   "steps": [
+    {
+     "title": "Add listing-bot, wholesale-bot, factory-bot, orders-bot, cs-bot, seo-bot, email-bot, sales-bot, bookkeeping-bot, buying-bot and viktor",
+     "what": "Tasks cannot be handed to a bot that is not registered.",
+     "how": "🤖 Bot: register all eleven bots on the live server with their ids and the pages they cover.\n🔑 Access needed: admin on the live dashboard.",
+     "minutes": 90
+    },
+    {
+     "title": "Give each the logins it is missing",
+     "what": "A registered bot with no access cannot do its task.",
+     "how": "🤖 Bot: list, bot by bot, which login or key it still lacks.\n👤 Person: create those keys — the bot cannot make its own credentials.\n🙋 Approve: Farzan approves each key before it goes on the server.",
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "gen-job",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Bots",
+   "title": "Server job: run the checks, autopilot and fix checks every hour",
+   "why": "Today they only run while someone has the Tasks page open.",
+   "steps": [
+    {
+     "title": "Load each page's findings every hour",
+     "what": "Findings are only refreshed when someone opens a page.",
+     "how": "🤖 Bot: add an hourly job that runs each page's checks and stores the findings.\n🙋 Approve: Farzan agrees to the hourly load before it is switched on.",
+     "minutes": 120
+    },
+    {
+     "title": "Create tasks for autopilot rules (never ones that need a person)",
+     "what": "The point is that routine fixes start themselves.",
+     "how": "🤖 Bot: create a task only where the rule is marked autopilot, and leave everything else for a person.\n🙋 Approve: Farzan marks which rules are autopilot — the bot must not mark its own.",
+     "minutes": 90
+    },
+    {
+     "title": "Re-check finished fixes and send back ones still failing after 7 days",
+     "what": "Fixes get marked done without being checked.",
+     "how": "🤖 Bot: re-run the check 7 days after a fix is marked done and reopen the task if it still fails.\n👤 Person: the reopened task goes back to whoever marked it done.",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "gen-runner",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Bots",
+   "title": "Build the bot runner",
+   "why": "So bots pick up approved tasks and do them with nobody watching.",
+   "steps": [
+    {
+     "title": "Pick up tasks by bot_id",
+     "what": "Bots have nothing that hands them work.",
+     "how": "🤖 Bot: build a runner that polls for tasks by bot_id and claims one at a time.\n🙋 Approve: Farzan approves what a bot may do without asking.",
+     "minutes": 150
+    },
+    {
+     "title": "Report progress in the task and in the work log",
+     "what": "Farzan asked to see what a bot did without asking anyone.",
+     "how": "🤖 Bot: write each step's progress into the subtask's reports and into the work log.",
+     "minutes": 90
+    },
+    {
+     "title": "Record what each bot costs per task",
+     "what": "Nobody knows what the bots cost.",
+     "how": "🤖 Bot: store tokens and cost per run on the task so the spend is visible.\n👤 Person: set the monthly ceiling.",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "gen-speed",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Speed",
+   "title": "Move the syncs out of the web server",
+   "why": "At start-up it loads 54,000 products and 640,000 inventory levels, and every request waits behind it.",
+   "steps": [
+    {
+     "title": "Run syncs in a separate worker",
+     "what": "A sync blocks the web server, so pages hang while it runs.",
+     "how": "🤖 Bot: move the sync jobs into their own worker process.\n🔑 Access needed: permission to run a second process on the server.",
+     "minutes": 120
+    },
+    {
+     "title": "Confirm pages stay fast while a sync runs",
+     "what": "This is the test that the move worked.",
+     "how": "🤖 Bot: time three pages during a sync, before and after the change, and write both numbers down.",
+     "minutes": 30
+    },
+    {
+     "title": "Turn on Redis for the page cache",
+     "what": "Pages recompute the same numbers for every visitor.",
+     "how": "🤖 Bot: point the cache at Redis with a short expiry per page.\n🔑 Access needed: a Redis instance.\n🙋 Approve: Farzan approves the cost.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "gen-keys",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Safety",
+   "title": "Take the Google keys out of the code and replace them",
+   "why": "Keys sit in the repo and its history.",
+   "steps": [
+    {
+     "title": "Remove them from the code and the history",
+     "what": "Live Google keys are sitting in the repository.",
+     "how": "🤖 Bot: strip the keys from the files and rewrite the history so they are gone from old commits.\n🙋 Approve: Farzan says yes before history is rewritten — everyone must re-clone afterwards.",
+     "minutes": 120
+    },
+    {
+     "title": "Create new keys and keep them on the server only",
+     "what": "Anything that was committed has to be treated as leaked.",
+     "how": "👤 Person: create the replacement keys in the Google console.\n🤖 Bot: set them on the server and revoke the old ones once the new ones work.",
+     "minutes": 60
+    },
+    {
+     "title": "No working store tokens on laptops",
+     "what": "A laptop with live tokens is the easiest way to lose the stores.",
+     "how": "🤖 Bot: list every local copy that holds a live token.\n👤 Person: remove them and use staging tokens on laptops.",
+     "minutes": 60
+    }
+   ]
+  },
+  {
+   "id": "gen-signin",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Safety",
+   "title": "Close sign-ups and make signing in safe",
+   "why": "Anyone can create an account, passwords can be 6 characters, and the token sits in localStorage.",
+   "steps": [
+    {
+     "title": "Set V2_SIGNUPS=closed and remove test accounts",
+     "what": "Anyone can sign up today.",
+     "how": "🤖 Bot: set V2_SIGNUPS=closed and delete the test accounts.\n🙋 Approve: Farzan confirms which accounts are test ones before any is deleted.",
+     "minutes": 30
+    },
+    {
+     "title": "Minimum 10 characters and a code step for admins",
+     "what": "Admin accounts open everything.",
+     "how": "🤖 Bot: enforce the 10-character minimum and add a second step for admin sign-in.\n👤 Person: each admin enrolls their own device — the bot cannot do this for them.",
+     "minutes": 120
+    },
+    {
+     "title": "Keep the token in an httpOnly, Secure cookie",
+     "what": "The token is readable by any script on the page today.",
+     "how": "🤖 Bot: move the token into an httpOnly Secure cookie and stop reading it from storage.\n👤 Person: everyone signs in again after this ships.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "gen-access",
+   "page": "board",
+   "row": "",
+   "priority": "Medium",
+   "area": "Safety",
+   "title": "Make the old APIs respect per-person access",
+   "why": "Pick Desk and Task Management still use the old sections.",
+   "steps": [
+    {
+     "title": "Check v2_access on the APIs the new pages call",
+     "what": "A locked page is pointless if its API answers anyone.",
+     "how": "🤖 Bot: add the v2_access check to each API the new pages call.\n👤 Person: test with a limited login and try to reach a closed page's API directly.\n🙋 Approve: Farzan confirms the page-to-permission mapping.",
+     "minutes": 120
+    }
+   ]
+  },
+  {
+   "id": "gen-alerts",
+   "page": "board",
+   "row": "",
+   "priority": "Medium",
+   "area": "Safety",
+   "title": "Slack alerts when something breaks",
+   "why": "Nobody would notice a stopped sync for days.",
+   "steps": [
+    {
+     "title": "Alert when a sync stops, a store token expires, or the site goes down",
+     "what": "We find out from a blank page instead of a message.",
+     "how": "🤖 Bot: post to Slack from the hourly job when a sync stops, a store token expires, or the site does not answer.\n🔑 Access needed: a Slack webhook for the channel.\n🙋 Approve: Farzan picks the channel so it does not become noise.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "gen-old",
+   "page": "board",
+   "row": "",
+   "priority": "Medium",
+   "area": "Clean-up",
+   "title": "Delete the old pages once their new version is approved",
+   "why": "One place to work, and a much smaller app.",
+   "steps": [
+    {
+     "title": "Point old menu entries at the new pages",
+     "what": "People keep using the old screens because the menu still leads there.",
+     "how": "🤖 Bot: repoint each old menu entry at its new page once that page is approved.\n🙋 Approve: Farzan approves page by page, not all at once.",
+     "minutes": 45
+    },
+    {
+     "title": "Delete old pages, their code and unused tables",
+     "what": "Two versions of a page means two places to fix a bug.",
+     "how": "🤖 Bot: delete the old pages, their code and unused tables after a week with no traffic, with a backup taken first.\n🙋 Approve: Farzan says yes to each deletion.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "gen-questions",
+   "page": "board",
+   "row": "",
+   "priority": "High",
+   "area": "Start here",
+   "title": "Answer the open questions that block pages",
+   "why": "Several pages can't be finished until these are decided.",
+   "steps": [
+    {
+     "title": "Where KOS, WDO, IA and UK email data comes from",
+     "what": "Email numbers for four stores cannot be built until this is answered.",
+     "how": "👤 Person: Shweta says which Klaviyo account each of KOS, WDO, IA and UK uses.\n🤖 Bot: write it down so the email work can start.",
+     "minutes": 30
+    },
+    {
+     "title": "Whether the dashboard table is the source of truth for products",
+     "what": "Two sources means nobody trusts either.",
+     "how": "🙋 Approve: Farzan decides whether the dashboard table is the source of truth for products.\n🤖 Bot: record the decision where the product work can see it.",
+     "minutes": 30
+    },
+    {
+     "title": "Where factory orders live today",
+     "what": "The Factory page cannot be built without it.",
+     "how": "👤 Person: the buying team lists every place a factory order is recorded today.\n🤖 Bot: write it up as the starting point for the Factory page.",
+     "minutes": 30
+    },
+    {
+     "title": "How orders go to each vendor",
+     "what": "Orders and Pick Desk both depend on the answer.",
+     "how": "👤 Person: say, per vendor, whether orders go by email, portal or sheet.\n🤖 Bot: write it into one table the Orders and Pick Desk work can read.",
+     "minutes": 45
+    }
+   ]
+  },
+  {
+   "id": "t01",
+   "page": "email-marketing",
+   "row": "",
+   "priority": "High",
+   "area": "",
+   "title": "Replace the Klaviyo key that fails",
+   "why": "The Email page's numbers are wrong or missing because the key returns an error (401).",
+   "steps": [
+    {
+     "title": "Put a working Klaviyo private key (read access: metrics, campaigns, flows) where the live server reads it",
+     "what": "The current key fails, so every email number on the page is stale.",
+     "how": "👤 Person: create a Klaviyo private key with read access to metrics, campaigns and flows.\n🤖 Bot: set it where the live server reads it and confirm the server picks it up.\n🙋 Approve: Farzan approves a new key going onto live.",
+     "minutes": 30
+    },
+    {
+     "title": "Run the Klaviyo sync once and confirm it finishes",
+     "what": "A key is only right once a run completes.",
+     "how": "🤖 Bot: run the Klaviyo sync once by hand, watch it to the end and report the campaign count.\n👤 Person: Shweta checks that count looks right.",
+     "minutes": 30
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "page": "email-marketing",
+   "row": "",
+   "priority": "High",
+   "area": "",
+   "title": "Fix the Klaviyo sync, and add the other 4 stores",
+   "why": "Open rate passes 100% (total, not unique opens), unsubscribes are always 0, and KOS, WDO, IA and UK aren't there.",
+   "steps": [
+    {
+     "title": "Use unique opens and real unsubscribes",
+     "what": "Total opens overstate performance and the unsubscribe figure is not the real one.",
+     "how": "🤖 Bot: switch the sync to unique opens and the real unsubscribe metric, then re-pull the last 90 days.\n🙋 Approve: Shweta agrees the numbers on the page are about to change, and why.",
+     "minutes": 90
+    },
+    {
+     "title": "Check the new orders column after a sync",
+     "what": "Orders attributed to email is the number Shweta is judged on.",
+     "how": "🤖 Bot: run a sync and compare the orders column against Klaviyo's own attribution for three campaigns.\n👤 Person: Shweta says whether the three match closely enough to trust.",
+     "minutes": 45
+    },
+    {
+     "title": "Add KLAVIYO_API_KEY_WDO / _KOS / _IA / _UK",
+     "what": "Only TDO is connected; four stores are missing.",
+     "how": "👤 Person: create a Klaviyo key per store (WDO, KOS, IA, UK).\n🤖 Bot: set all four on the server and run the sync per store.\n🔑 Access needed: admin on each store's Klaviyo account.",
+     "minutes": 90
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "page": "email-marketing",
+   "row": "",
+   "priority": "Medium",
+   "area": "",
+   "title": "Move the Email checks to the backend",
+   "why": "The Email checks live in the frontend, so the hourly server job can't see them.",
+   "steps": [
+    {
+     "title": "Move them from frontend/src/v2/pages/emailMarketing.ts into backend/v2/sources/email_marketing.py",
+     "what": "Checks in the browser cannot run on a schedule or feed the hourly job.",
+     "how": "🤖 Bot: port each check from frontend/src/v2/pages/emailMarketing.ts to backend/v2/sources/email_marketing.py and return them as findings.\n🤖 Bot: run both copies for a day and compare the findings they produce.\n🙋 Approve: Farzan says yes before the frontend copy is deleted.",
+     "minutes": 120
+    }
+   ]
+  }
+ ]
+}

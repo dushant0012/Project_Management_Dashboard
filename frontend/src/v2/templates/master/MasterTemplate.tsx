@@ -4,11 +4,11 @@
  * pop-up, tasks, Plan / Audits / Skills and Customize as the Audit template.
  * Products is its first page.
  */
-import { ChevronDown, ChevronLeft, ChevronRight, LayoutDashboard, ListChecks, Palette, RefreshCw, Settings2, ShieldCheck, Sparkles, Star, Store, Tags, Target } from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, LayoutDashboard, ListChecks, Palette, Plug, RefreshCw, Settings2, ShieldCheck, Sparkles, Star, Store, Tags, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { SortingState } from "@tanstack/react-table";
-import { useGetLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation, useUpdateRowMetaMutation } from "../../api/v2Api";
+import { useGetLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useUpdateRowMutation } from "../../api/v2Api";
 import { Popup, type PopupTab } from "../../popup/Popup";
 import { BulkCreateTasks, type BulkItem } from "../../tasks/BulkCreateTasks";
 import { FixBadge } from "../../tasks/FixBadge";
@@ -46,11 +46,13 @@ import type { ColumnLook } from "../../types";
 import { WorkLists } from "../../ui/WorkLists";
 import { HEALTH_LABEL, HealthBadge, type Health } from "../../ui/StatusBadge";
 import { AuditsSection, PlanSection, SkillsSection } from "../../workspace/WorkspaceSections";
+import { ConnectionsSection } from "../../workspace/ConnectionsSection";
+import { StarterTasks } from "../../tasks/StarterTasks";
 import { auditRows, buildTree, HEALTH_RANK } from "../audit/audit";
 import { AuditOverview, draftFor } from "../audit/AuditOverview";
 import type { AuditConfig, AuditedRow } from "../audit/types";
 
-type View = "audit" | "plan" | "tasks" | "audits" | "skills";
+type View = "audit" | "plan" | "tasks" | "audits" | "skills" | "connections";
 type HealthFilter = "all" | Health;
 
 export interface MasterConfig extends Omit<AuditConfig, "deriveTotals" | "stats"> {
@@ -60,6 +62,8 @@ export interface MasterConfig extends Omit<AuditConfig, "deriveTotals" | "stats"
   pageSize?: number;
   /** Page-specific names for the section tabs (Customize can still override). */
   sectionLabels?: Partial<Record<"audit" | "plan" | "tasks" | "audits" | "skills", string>>;
+  /** Which sections the page shows (default: all). Plan left out = its tasks show in Tasks: one place for tasks. */
+  sections?: ("audit" | "plan" | "tasks" | "audits" | "skills" | "connections")[];
   /** Block at the top of the pop-up's Overview (e.g. every store's status and price). */
   overviewTop?: (row: TreeRow) => ReactNode;
   /** What a record is called, e.g. ["style", "styles"]. */
@@ -81,6 +85,12 @@ export interface MasterConfig extends Omit<AuditConfig, "deriveTotals" | "stats"
   banner?: (ctx: { data: PageData | undefined }) => ReactNode;
   /** How the store filter reads each store (default "Live on TDO"). */
   storeLabel?: (store: string) => string;
+  /** Where a record's name links to, e.g. the page it is about. */
+  rowLink?: (row: TreeRow) => string | undefined;
+  /** A field people tick when a record is finished: ticked ones drop to the bottom, nothing is deleted. */
+  doneField?: { key: string; label: string };
+  /** Keep the Tasks tab for work about the page itself; a record's own tasks stay in its pop-up. */
+  pageTasksOnly?: boolean;
 }
 
 export interface PendingChange {
@@ -276,12 +286,17 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const columnOrder = activeView ? { ...look, order: activeView.columns } : look;
   const total = data?.meta.total ?? 0;
   const tasks = usePageTasks(config.key);
+  const [updateRow] = useUpdateRowMutation();
   const { data: ws } = useGetWorkspaceQuery(config.key);
   const [saveWorkspace] = useSaveWorkspaceMutation();
   const onSaveWorkspace = (next: Workspace) => saveWorkspace({ page: config.key, data: next }).unwrap();
   const isPlanTask = (t: { style: string | null }) => /^audit:\s*[^:]+:plan:/i.test(t.style ?? "");
 
-  const tree = useMemo(() => buildTree(data?.rows ?? []), [data]);
+  const tree = useMemo(() => {
+    const built = buildTree(data?.rows ?? []);
+    // Ticked-off records stay on the list, at the bottom.
+    return config.doneField ? [...built].sort((a, b) => Number(Boolean(a.fields[config.doneField!.key])) - Number(Boolean(b.fields[config.doneField!.key]))) : built;
+  }, [data, config.doneField]);
   const audited = useMemo(() => auditRows(tree, config as AuditConfig), [tree, config]);
   const auditOf = useCallback((r: TreeRow): AuditedRow => audited.get(r.id) ?? { health: "good", findings: [], dismissed: [] }, [audited]);
   const [order, setOrder] = useState<TreeRow[]>([]);
@@ -305,19 +320,26 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
 
   const planTasks = tasks.tasks.filter(isPlanTask);
   const fixTasks = tasks.tasks.filter((t) => !isPlanTask(t));
+  // With no Plan section, plan tasks live in Tasks too: one place for every task.
+  const oneTaskList = Boolean(config.sections && !config.sections.includes("plan"));
+  // With pageTasksOnly, the Tasks tab holds the page's own work and each record keeps its tasks in its pop-up.
+  const taskList = config.pageTasksOnly
+    ? tasks.tasks.filter((t) => (t.style ?? "").toLowerCase().endsWith(`:${config.key}:page`.toLowerCase()) || (t.style ?? "").toLowerCase() === `audit: ${config.key}:page`)
+    : oneTaskList ? tasks.tasks : fixTasks;
   const openCount = (list: typeof fixTasks) => list.filter((t) => fixStage(t) !== "fixed").length;
   const sections: Section<View>[] = [
     { key: "audit", label: look.sections?.audit || config.sectionLabels?.audit || "Overview", icon: <LayoutDashboard size={15} /> },
     { key: "plan", label: look.sections?.plan || "Plan", icon: <Target size={15} />, count: openCount(planTasks) },
-    { key: "tasks", label: look.sections?.tasks || "Tasks", icon: <ListChecks size={15} />, count: openCount(fixTasks) },
+    { key: "tasks", label: look.sections?.tasks || "Tasks", icon: <ListChecks size={15} />, count: openCount(taskList) },
     { key: "audits", label: look.sections?.audits || config.sectionLabels?.audits || "Audits", icon: <ShieldCheck size={15} />, count: ws?.audits?.length ?? 0 },
     { key: "skills", label: look.sections?.skills || "Skills", icon: <Sparkles size={15} />, count: ws?.skills?.length ?? 0 },
+    { key: "connections", label: look.sections?.connections || "Connections", icon: <Plug size={15} /> },
   ];
 
   const added = useAddedColumns(config.key, look, canEdit);
   const people = useMemo(() => (tasks.board ? assigneeChoices(tasks.board) : []), [tasks.board]);
   const lockedTabs = useV2Access().hiddenTabs(config.key);
-  const shownSections = sections.filter((x) => canSeeTab(look, x.key, tasks.board?.me, lockedTabs));
+  const shownSections = sections.filter((x) => (!config.sections || config.sections.includes(x.key)) && canSeeTab(look, x.key, tasks.board?.me, lockedTabs));
   // A tab this person may not see never shows, even from an old link.
   const first = shownSections[0]?.key;
   useEffect(() => {
@@ -327,6 +349,27 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
 
   const extraColumns: ExtraColumn[] = useMemo(
     () => [
+      ...(config.doneField
+        ? [{
+            id: "_done",
+            header: config.doneField.label,
+            sortValue: (r: TreeRow) => (r.fields[config.doneField!.key] ? 1 : 0),
+            render: (r: TreeRow) => {
+              const on = Boolean(r.fields[config.doneField!.key]);
+              return (
+                <button
+                  type="button"
+                  disabled={!canEdit}
+                  title={on ? "Not done after all" : "Mark it done — it drops to the bottom, nothing is deleted"}
+                  onClick={(e) => { e.stopPropagation(); void updateRow({ page: config.key, row: r.id, changes: { [config.doneField!.key]: on ? "" : "Done" } }); }}
+                  className={`grid h-5 w-5 place-items-center rounded-md border disabled:cursor-not-allowed ${on ? "border-emerald-500 bg-emerald-500 text-white" : "border-dark-border text-transparent hover:border-emerald-400"}`}
+                >
+                  <Check size={13} />
+                </button>
+              );
+            },
+          }]
+        : []),
       {
         id: "_star",
         header: "★",
@@ -353,7 +396,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
       { id: "_fix", header: "Fix · whose turn", render: (r) => <FixBadge fix={tasks.fixFor(r.id)} /> },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [auditOf, tasks.tasks, look.statuses, canEdit, config.pageColumns, added],
+    [auditOf, tasks.tasks, look.statuses, canEdit, config.pageColumns, config.doneField, config.key, updateRow, added],
   );
 
   const bulkItems: BulkItem[] = useMemo(() => {
@@ -381,7 +424,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const firstTab = (id: string, r: TreeRow): { label: string; body: ReactNode } => {
     if (id === TASK_TAB.subtasks) return { label: "Subtasks", body: <RecordSubtasks style={taskStyleFor(config.key, r.id)} title={r.title} /> };
     const tab = pageTabs.find((t) => t.key === id);
-    if (!tab) return { label: TASK_LABEL[id] ?? id, body: <p className="text-[13px] text-dark-text3">Open the pop-up to see this tab.</p> };
+    if (!tab) return { label: TASK_LABEL[id] ?? id, body: <p className="text-[15px] text-dark-text3">Open the pop-up to see this tab.</p> };
     const ctx = { page: config.key, row: r, fields, range: { start: range?.start ?? "", end: range?.end ?? "" }, extras: { rowStatus: (x: TreeRow) => badge(auditOf(x).health), badge, meta: data?.meta, rows: data?.rows, noun }, openRow: (x: TreeRow) => update({ row: x.id }, true), openTab: () => undefined };
     return { label: tab.label, body: tab.render(ctx) };
   };
@@ -395,7 +438,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const select = (icon: ReactNode, value: string, onChange: (v: string) => void, label: string, options: [string, string][]) => (
     <label className="relative inline-flex h-9 items-center">
       <span className="pointer-events-none absolute left-3 text-dark-text3">{icon}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className="h-9 max-w-[220px] appearance-none rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-sm font-medium text-dark-text outline-none hover:border-dark-border2 focus:border-dark-accent/60">
+      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label} className="h-9 max-w-[220px] appearance-none rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-[15px] font-medium text-dark-text outline-none hover:border-dark-border2 focus:border-dark-accent/60">
         {options.map(([k, l]) => (
           <option key={k} value={k}>
             {l}
@@ -416,13 +459,13 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             {range && <RangePicker value={range} onChange={(r) => update({ start: r.start, end: r.end })} />}
             {config.headerActions?.({ data, canEdit, refetch })}
             {(masterEditor ? masterEditor.canEdit : canEdit) && (
-              <button disabled={Boolean(masterEditor && (masterLoading || masterError))} type="button" onClick={() => masterEditor ? setDesignOpen(true) : setCustomizing(true)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2" title="Names, colours and columns, for everyone">
+              <button disabled={Boolean(masterEditor && (masterLoading || masterError))} type="button" onClick={() => masterEditor ? setDesignOpen(true) : setCustomizing(true)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text hover:border-dark-border2" title="Names, colours and columns, for everyone">
                 <Palette size={15} className="text-dark-text3" />
                 Customize
               </button>
             )}
             {LIVE_PAGES.includes(config.key) && <SyncButton page={config.key} start={range?.start} end={range?.end} onProgress={() => refetch()} />}
-            <button type="button" onClick={() => { void refetch(); if (masterEditor) void refetchMaster(); }} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2">
+            <button type="button" onClick={() => { void refetch(); if (masterEditor) void refetchMaster(); }} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text hover:border-dark-border2">
               <RefreshCw size={15} className={`text-dark-text3 ${isFetching ? "animate-spin" : ""}`} />
               Refresh
             </button>
@@ -432,8 +475,8 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
 
       {masterEditor?.panels}
       {templateError && <p role="alert" className="text-red-500">{templateError}</p>}
-      {masterEditor && masterError && <p role="alert" className="text-sm text-red-500">Shared settings could not be loaded. Use Refresh to retry.</p>}
-      {!masterEditor && <p className="text-xs text-dark-text3">Using the <Link to="/master-template-v2" className="text-dark-accent hover:underline">{TEMPLATE_NAME.master}</Link> </p>}
+      {masterEditor && masterError && <p role="alert" className="text-[15px] text-red-500">Shared settings could not be loaded. Use Refresh to retry.</p>}
+      {!masterEditor && <p className="text-[13px] text-dark-text3">Using the <Link to="/master-template-v2" className="text-dark-accent hover:underline">{TEMPLATE_NAME.master}</Link> </p>}
       <SectionTabs sections={shownSections} value={shownSections.some((x) => x.key === view) ? view : shownSections[0]?.key ?? view} onChange={(v) => update({ view: v }, true)} />
       <PeopleList people={people} />
 
@@ -459,12 +502,12 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             return (
               <section key={id} className="rounded-xl border border-dark-border bg-dark-bg2 p-4">
                 <div className="mb-3 flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold text-dark-text">{t.label}</span>
-                  <span className="text-[12px] text-dark-text3">brought from the pop-up · for</span>
-                  <select value={focusRow.id} onChange={(e) => setFocusId(e.target.value)} aria-label={`Record for ${t.label}`} className="h-8 max-w-[240px] rounded-lg border border-dark-border bg-dark-bg px-2 text-[13px] text-dark-text">
+                  <span className="text-[15px] font-semibold text-dark-text">{t.label}</span>
+                  <span className="text-[15px] text-dark-text3">brought from the pop-up · for</span>
+                  <select value={focusRow.id} onChange={(e) => setFocusId(e.target.value)} aria-label={`Record for ${t.label}`} className="h-8 max-w-[240px] rounded-lg border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text">
                     {tree.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
                   </select>
-                  {pins.canEdit && <button type="button" onClick={() => void pins.toggleTab("first", id)} className="ml-auto text-[12px] text-dark-text3 hover:text-red-500">Remove from 1st overview</button>}
+                  {pins.canEdit && <button type="button" onClick={() => void pins.toggleTab("first", id)} className="ml-auto text-[15px] text-dark-text3 hover:text-red-500">Remove from 1st overview</button>}
                 </div>
                 {t.body}
               </section>
@@ -474,13 +517,13 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
           {(data?.meta.windows || (!masterEditor && data?.meta.supports_sample)) && (
             <div data-v2-design-controls className="flex flex-wrap items-center gap-2">
               {data?.meta.windows && (
-                <span className="ml-auto inline-flex items-center gap-2 text-[13px] text-dark-text3">
+                <span className="ml-auto inline-flex items-center gap-2 text-[15px] text-dark-text3">
                   Sold &amp; views over
                   <Segmented options={data.meta.windows.map((w) => ({ key: w.key, label: w.label }))} value={windowKey} onChange={(v) => update({ window: v === "30" ? null : v }, true)} />
                 </span>
               )}
               {!masterEditor && data?.meta.supports_sample && (
-                <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text" title="Fill missing numbers (e.g. cost) with made-up ones to try the page. Nothing is saved.">
+                <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text" title="Fill missing numbers (e.g. cost) with made-up ones to try the page. Nothing is saved.">
                   <input
                     type="checkbox"
                     checked={sample}
@@ -500,7 +543,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             </div>
           )}
           {pending.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] text-dark-text">
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[15px] text-dark-text">
               <b>{pending.length} change{pending.length === 1 ? "" : "s"} ready to push</b>
               <span className="text-dark-text3">
                 {pending
@@ -536,7 +579,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             </div>
           )}
           {pushNotice && (
-            <div role="status" className={`flex items-center justify-between rounded-xl border px-4 py-2 text-[13px] ${pushNotice.tone === "error" ? "border-red-500/30 bg-red-500/5 text-red-700 dark:text-red-300" : "border-emerald-500/30 bg-emerald-500/5 text-dark-text"}`}>
+            <div role="status" className={`flex items-center justify-between rounded-xl border px-4 py-2 text-[15px] ${pushNotice.tone === "error" ? "border-red-500/30 bg-red-500/5 text-red-700 dark:text-red-300" : "border-emerald-500/30 bg-emerald-500/5 text-dark-text"}`}>
               <span>{pushNotice.text}</span>
               <button type="button" onClick={() => setPushNotice(null)} aria-label="Dismiss">
                 ×
@@ -566,9 +609,9 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
                 )}
                 {editFocus && (
                   <div className="absolute left-0 top-full z-30 mt-1 max-h-[60vh] w-72 overflow-auto rounded-xl border border-dark-border bg-dark-bg2 p-2 shadow-xl">
-                    <div className="px-2 pb-1 text-[11px] font-bold uppercase tracking-wide text-dark-text3">Vendors we work on · saved for everyone</div>
+                    <div className="px-2 pb-1 text-[13px] font-bold uppercase tracking-wide text-dark-text3">Vendors we work on · saved for everyone</div>
                     {vendors.slice(0, 60).map(([v, n]) => (
-                      <label key={v} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] text-dark-text2 hover:bg-dark-bg3">
+                      <label key={v} className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[15px] text-dark-text2 hover:bg-dark-bg3">
                         <input
                           type="checkbox"
                           checked={focusVendors.includes(v)}
@@ -576,7 +619,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
                           className="accent-indigo-500"
                         />
                         <span className="flex-1 truncate">{v}</span>
-                        <span className="text-[11px] text-dark-text3">{n.toLocaleString()}</span>
+                        <span className="text-[13px] text-dark-text3">{n.toLocaleString()}</span>
                       </label>
                     ))}
                     <button type="button" onClick={() => setEditFocus(false)} className="btn-secondary mt-1 h-8 w-full">
@@ -603,7 +646,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             </div>
           </div>
           {bulkNotice && (
-            <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[13px] text-dark-text">
+            <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[15px] text-dark-text">
               <span>{bulkNotice}</span>
               <button type="button" onClick={() => setBulkNotice(null)} aria-label="Dismiss">
                 ×
@@ -611,7 +654,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
             </div>
           )}
           {isError ? (
-            <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-6 text-center text-sm text-dark-text">
+            <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-6 text-center text-[15px] text-dark-text">
               Couldn't load this page.{" "}
               <button type="button" onClick={() => refetch()} className="font-medium text-dark-accent underline">
                 Try again
@@ -631,6 +674,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
               )}
               {layout === "sheet" && <DataTable
                 rows={tree}
+                rowHref={config.rowLink}
                 fields={fields}
                 extraColumns={extraColumns}
                 nameLabel={config.nameLabel}
@@ -659,7 +703,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
                 }])) : undefined}
                 empty={!data ? "Loading…" : `No ${nouns} match these filters.`}
               />}
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] text-dark-text3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[15px] text-dark-text3">
                 <span>
                   {total ? `${from.toLocaleString()}–${to.toLocaleString()} of ${total.toLocaleString()} ${total === 1 ? noun : nouns}` : `0 ${nouns}`}
                   {isFetching && " · loading…"}
@@ -678,15 +722,17 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
         </>
       )}
 
+      {view === "tasks" && tasks.board && <StarterTasks page={config.key} board={tasks.board} connectionKey={tasks.connectionKey} />}
       {view === "tasks" &&
         (tasks.board ? (
-          <PageTaskViews board={tasks.board} connectionKey={tasks.connectionKey} tasks={fixTasks} newTaskStyle={`Audit: ${config.key}:page`} storageKey={`v2:${config.key}:tasks`} emptyText={`No tasks yet. Open a ${noun} with a problem and press “Create task” on a finding.`} />
+          <PageTaskViews board={tasks.board} connectionKey={tasks.connectionKey} tasks={taskList} newTaskStyle={`Audit: ${config.key}:page`} storageKey={`v2:${config.key}:tasks`} emptyText={`No tasks yet. Open a ${noun} with a problem and press “Create task” on a finding.`} />
         ) : (
-          <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-sm text-dark-text3">{tasks.unavailable ? "Task Management couldn't be reached." : "Loading tasks…"}</div>
+          <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-[15px] text-dark-text3">{tasks.unavailable ? "Task Management couldn't be reached." : "Loading tasks…"}</div>
         ))}
       {view === "plan" && <PlanSection ws={ws ?? {}} board={tasks.board} connectionKey={tasks.connectionKey} planTasks={planTasks} page={config.key} canEdit={canEdit} onSave={onSaveWorkspace} />}
       {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
       {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
+      {view === "connections" && <ConnectionsSection page={config.key} />}
 
       {designOpen && masterEditor && <MasterCustomize
         live={savedDesign} updatedAt={sharedLook?._updated_at} onClose={() => setDesignOpen(false)}

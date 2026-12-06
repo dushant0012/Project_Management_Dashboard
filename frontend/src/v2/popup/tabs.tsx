@@ -18,8 +18,8 @@ export function FieldGrid({ row, fields, skip = [] }: { row: TreeRow; fields: Fi
     <dl className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
       {shown.map((f) => (
         <div key={f.key} className="flex items-baseline justify-between gap-3 border-b border-dark-border/70 py-2" title={f.description || undefined}>
-          <dt className="text-[13px] text-dark-text3">{f.label}</dt>
-          <dd className={`min-w-0 truncate text-right text-[13px] text-dark-text ${isNumeric(f.type) ? "tabular-nums" : ""}`}>
+          <dt className="text-[15px] text-dark-text3">{f.label}</dt>
+          <dd className={`min-w-0 truncate text-right text-[15px] text-dark-text ${isNumeric(f.type) ? "tabular-nums" : ""}`}>
             {f.type === "status" ? <Pill>{String(row.fields[f.key] ?? "")}</Pill> : formatValue(f.type, row.fields[f.key])}
           </dd>
         </div>
@@ -53,10 +53,10 @@ export const detailsTab: PopupTab = {
 function TrendChart({ page, row, range }: PopupContext) {
   const { data, isFetching, isError } = useGetSeriesQuery({ page, row: row.id, start: range.start, end: range.end });
   const [metric, setMetric] = useState<string | null>(null);
-  if (isError) return <p className="text-sm text-dark-text3">Couldn't load the trend.</p>;
-  if (!data) return <p className="text-sm text-dark-text3">{isFetching ? "Loading…" : "No data."}</p>;
+  if (isError) return <p className="text-[15px] text-dark-text3">Couldn't load the trend.</p>;
+  if (!data) return <p className="text-[15px] text-dark-text3">{isFetching ? "Loading…" : "No data."}</p>;
   const m = data.metrics.find((x) => x.key === metric) ?? data.metrics[0];
-  if (!m || data.points.length === 0) return <p className="text-sm text-dark-text3">No activity in this date range.</p>;
+  if (!m || data.points.length === 0) return <p className="text-[15px] text-dark-text3">No activity in this date range.</p>;
   return (
     <div>
       <div className="mb-3 flex flex-wrap gap-1.5">
@@ -65,7 +65,7 @@ function TrendChart({ page, row, range }: PopupContext) {
             key={x.key}
             type="button"
             onClick={() => setMetric(x.key)}
-            className={`h-7 rounded-md px-2.5 text-[12px] font-medium ${x.key === m.key ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2 hover:text-dark-text"}`}
+            className={`h-7 rounded-md px-2.5 text-[15px] font-medium ${x.key === m.key ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2 hover:text-dark-text"}`}
           >
             {x.label}
           </button>
@@ -105,13 +105,13 @@ export function childrenTab(label: string, columns: string[]): PopupTab {
       const status = extras.rowStatus as ((r: TreeRow) => ReactNode) | undefined;
       return (
         <div className="overflow-hidden rounded-xl border border-dark-border">
-          <table className="w-full text-[13px]">
+          <table className="w-full text-[15px]">
             <thead className="bg-dark-bg2">
               <tr>
-                <th className="px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3">Name</th>
-                {status && <th className="px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-dark-text3">Status</th>}
+                <th className="px-3 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3">Name</th>
+                {status && <th className="px-3 py-2 text-left text-[13px] font-semibold uppercase tracking-wide text-dark-text3">Status</th>}
                 {cols.map((f) => (
-                  <th key={f.key} className="px-3 py-2 text-right text-[11px] font-semibold uppercase tracking-wide text-dark-text3">{f.label}</th>
+                  <th key={f.key} className="px-3 py-2 text-right text-[13px] font-semibold uppercase tracking-wide text-dark-text3">{f.label}</th>
                 ))}
               </tr>
             </thead>

@@ -25,14 +25,14 @@ export function OverviewParts({ ctx, design }: { ctx: PopupContext; design?: Mas
   }, [isProduct, anyVisible, ctx.row.title]);
   if (!anyVisible) return null;
   if (isProduct) return <section data-v2-overview-parts>
-    {error ? <p role="alert" className="text-sm text-dark-text3">{error}</p> : product ? <ProductStyleOverview
+    {error ? <p role="alert" className="text-[15px] text-dark-text3">{error}</p> : product ? <ProductStyleOverview
       product={product} note={ctx.row.detail?.notes ?? ""} canViewWork={false}
       onOpenMode={mode => ctx.openTab(mode === "notes" ? "details" : mode === "googleLabel" ? "labels" : mode)}
       visibleSections={{ chart: parts?.chart !== false, variants: parts?.variants !== false, notes: parts?.notes !== false, performance: false, price: false, publishChannels: false, tags: false, googleLabel: false, workSummary: false }}
-    /> : <p className="text-sm text-dark-text3">Loading product details...</p>}
+    /> : <p className="text-[15px] text-dark-text3">Loading product details...</p>}
   </section>;
   return <div className="space-y-4" data-v2-overview-parts>
     {parts?.chart !== false && <section><h3 className="mb-2 font-semibold">Activity chart</h3>{trendTab.render(ctx)}</section>}
-    {parts?.notes !== false && <section><h3 className="mb-2 font-semibold">Notes</h3><p className="whitespace-pre-wrap text-sm">{ctx.row.detail?.notes || String(ctx.row.fields.notes || "No notes on this record.")}</p></section>}
+    {parts?.notes !== false && <section><h3 className="mb-2 font-semibold">Notes</h3><p className="whitespace-pre-wrap text-[15px]">{ctx.row.detail?.notes || String(ctx.row.fields.notes || "No notes on this record.")}</p></section>}
   </div>;
 }

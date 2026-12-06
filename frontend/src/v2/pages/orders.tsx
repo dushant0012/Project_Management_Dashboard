@@ -66,7 +66,7 @@ function StepCell({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
   const [save, { isLoading }] = useUpdateRowMutation();
   const o = orderOf(row);
   const step = String(row.fields.step ?? "");
-  const pill = `inline-flex h-7 items-center rounded-full px-2.5 text-[12px] font-semibold ring-1 ring-inset ${stepTone(step)}`;
+  const pill = `inline-flex h-7 items-center rounded-full px-2.5 text-[15px] font-semibold ring-1 ring-inset ${stepTone(step)}`;
   if (!o || !canEdit) return <span className={pill}>{step}</span>;
   return (
     <select
@@ -88,7 +88,7 @@ function StepCell({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
 
 function Station({ row }: { row: TreeRow }) {
   const s = String(row.fields.station ?? "");
-  return <span className={`rounded-md px-2 py-0.5 text-[12px] font-semibold ${STATION_TONE[s] ?? "bg-dark-bg3 text-dark-text2"}`}>{s}</span>;
+  return <span className={`rounded-md px-2 py-0.5 text-[15px] font-semibold ${STATION_TONE[s] ?? "bg-dark-bg3 text-dark-text2"}`}>{s}</span>;
 }
 
 function Waiting({ row }: { row: TreeRow }) {
@@ -121,8 +121,8 @@ function WorkPanel({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
     <div className="space-y-3">
       <div className="rounded-xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-dark-text3">Where it is</div>
-          {saved && <span className="text-[12px] font-medium text-emerald-600 dark:text-emerald-300">{saved}</span>}
+          <div className="text-[13px] font-bold uppercase tracking-wider text-dark-text3">Where it is</div>
+          {saved && <span className="text-[15px] font-medium text-emerald-600 dark:text-emerald-300">{saved}</span>}
         </div>
         <div className="flex flex-wrap gap-1.5">
           {o.steps.map((s, i) => {
@@ -133,18 +133,18 @@ function WorkPanel({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
                 type="button"
                 disabled={!canEdit || isLoading || on}
                 onClick={() => void go({ step: s }, `Moved to ${s}`)}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold ring-1 ring-inset transition ${on ? stepTone(s) : "bg-dark-bg text-dark-text2 ring-dark-border hover:ring-dark-border2 hover:text-dark-text disabled:hover:ring-dark-border"}`}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[15px] font-semibold ring-1 ring-inset transition ${on ? stepTone(s) : "bg-dark-bg text-dark-text2 ring-dark-border hover:ring-dark-border2 hover:text-dark-text disabled:hover:ring-dark-border"}`}
               >
-                <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${on ? "bg-white/60 dark:bg-black/20" : "bg-dark-bg3"}`}>{i + 1}</span>
+                <span className={`grid h-5 w-5 place-items-center rounded-full text-[13px] ${on ? "bg-white/60 dark:bg-black/20" : "bg-dark-bg3"}`}>{i + 1}</span>
                 {s}
               </button>
             );
           })}
         </div>
-        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[13px] sm:grid-cols-4">
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px] sm:grid-cols-4">
           {facts.map(([k, v]) => (
             <div key={k}>
-              <dt className="text-[11px] text-dark-text3">{k}</dt>
+              <dt className="text-[13px] text-dark-text3">{k}</dt>
               <dd className="font-medium text-dark-text">{v || "–"}</dd>
             </div>
           ))}
@@ -152,8 +152,8 @@ function WorkPanel({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
       </div>
 
       {o.kind === "rf" && (
-        <div className="rounded-xl border border-orange-500/30 bg-orange-500/5 p-4 text-[13px] text-dark-text">
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-orange-700 dark:text-orange-300">Why it was held</div>
+        <div className="rounded-xl border border-orange-500/30 bg-orange-500/5 p-4 text-[15px] text-dark-text">
+          <div className="mb-1 text-[13px] font-bold uppercase tracking-wider text-orange-700 dark:text-orange-300">Why it was held</div>
           <p>{o.reason}</p>
           {o.signs && <p className="mt-1 text-dark-text2">{o.signs}</p>}
           {o.review_action && (
@@ -167,9 +167,9 @@ function WorkPanel({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
       <div className="grid gap-3 sm:grid-cols-[220px_1fr]">
         {o.kind === "line" && o.station === "pickup" ? (
           <label className="block">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-dark-text3">Vendor conf #</span>
+            <span className="text-[13px] font-bold uppercase tracking-wider text-dark-text3">Vendor conf #</span>
             <div className="mt-1 flex gap-1.5">
-              <input value={conf} disabled={!canEdit} onChange={(e) => setConf(e.target.value)} placeholder="e.g. 100455748" className="h-9 min-w-0 flex-1 rounded-lg border border-dark-border bg-dark-bg px-2.5 text-sm text-dark-text outline-none focus:border-dark-accent/60" />
+              <input value={conf} disabled={!canEdit} onChange={(e) => setConf(e.target.value)} placeholder="e.g. 100455748" className="h-9 min-w-0 flex-1 rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60" />
               <button type="button" disabled={!canEdit || isLoading || conf === String(row.fields.conf ?? "")} onClick={() => void go({ conf }, conf ? "Confirmed" : "Saved")} className="btn-primary h-9 disabled:opacity-40">
                 Save
               </button>
@@ -179,9 +179,9 @@ function WorkPanel({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
           <span className="hidden sm:block" />
         )}
         <label className="block">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-dark-text3">{o.kind === "rf" ? "Reviewer notes" : "Notes"}</span>
+          <span className="text-[13px] font-bold uppercase tracking-wider text-dark-text3">{o.kind === "rf" ? "Reviewer notes" : "Notes"}</span>
           <div className="mt-1 flex gap-1.5">
-            <input value={notes} disabled={!canEdit} onChange={(e) => setNotes(e.target.value)} placeholder="What was done or agreed" className="h-9 min-w-0 flex-1 rounded-lg border border-dark-border bg-dark-bg px-2.5 text-sm text-dark-text outline-none focus:border-dark-accent/60" />
+            <input value={notes} disabled={!canEdit} onChange={(e) => setNotes(e.target.value)} placeholder="What was done or agreed" className="h-9 min-w-0 flex-1 rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60" />
             <button type="button" disabled={!canEdit || isLoading || notes === String(row.fields.notes ?? "")} onClick={() => void go({ notes }, "Notes saved")} className="btn-secondary h-9 disabled:opacity-40">
               Save
             </button>
@@ -201,11 +201,11 @@ const orderTab: PopupTab = {
     if (!o) return null;
     return (
       <div className="overflow-hidden rounded-xl border border-dark-border bg-dark-bg2 shadow-sm">
-        <div className="border-b border-dark-border px-4 py-2.5 text-xs font-bold text-dark-text">
+        <div className="border-b border-dark-border px-4 py-2.5 text-[13px] font-bold text-dark-text">
           Order #{String(row.fields.order)} · {o.lines.length} line{o.lines.length === 1 ? "" : "s"}
         </div>
-        <table className="w-full text-[13px]">
-          <thead className="text-left text-[11px] uppercase tracking-wide text-dark-text3">
+        <table className="w-full text-[15px]">
+          <thead className="text-left text-[13px] uppercase tracking-wide text-dark-text3">
             <tr>
               <th className="px-4 py-2 font-semibold">Item</th>
               <th className="px-2 py-2 font-semibold">Station</th>
@@ -222,10 +222,10 @@ const orderTab: PopupTab = {
                   {l.qty && l.qty > 1 ? <span className="text-dark-text3"> × {l.qty}</span> : null}
                 </td>
                 <td className="px-2 py-2">
-                  <span className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${STATION_TONE[l.station] ?? ""}`}>{l.station}</span>
+                  <span className={`rounded-md px-1.5 py-0.5 text-[13px] font-semibold ${STATION_TONE[l.station] ?? ""}`}>{l.station}</span>
                 </td>
                 <td className="px-2 py-2">
-                  <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${stepTone(l.step)}`}>{l.step}</span>
+                  <span className={`inline-flex rounded-full px-2 py-0.5 text-[13px] font-semibold ring-1 ring-inset ${stepTone(l.step)}`}>{l.step}</span>
                 </td>
                 <td className="px-2 py-2 text-dark-text2">{l.vendor || "–"}</td>
                 <td className="px-4 py-2 text-right tabular-nums text-dark-text2">{formatValue("currency", l.value)}</td>
@@ -233,7 +233,7 @@ const orderTab: PopupTab = {
             ))}
           </tbody>
         </table>
-        <p className="border-t border-dark-border px-4 py-2 text-[12px] text-dark-text3">The order ships when every line is picked, picked up or cleared.</p>
+        <p className="border-t border-dark-border px-4 py-2 text-[15px] text-dark-text3">The order ships when every line is picked, picked up or cleared.</p>
       </div>
     );
   },
@@ -246,7 +246,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
     <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={onClose}>
       <div className="w-full max-w-lg rounded-2xl border border-dark-border bg-dark-bg2 p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-base font-bold text-dark-text">{title}</h2>
+          <h2 className="text-[17px] font-bold text-dark-text">{title}</h2>
           <button type="button" onClick={onClose} className="rounded p-1 text-dark-text3 hover:bg-dark-bg3" aria-label="Close">
             <X size={16} />
           </button>
@@ -257,7 +257,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
   );
 }
 
-const input = "h-9 w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 text-sm text-dark-text outline-none focus:border-dark-accent/60";
+const input = "h-9 w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60";
 
 function AddLine({ onClose }: { onClose: () => void }) {
   const [create, { isLoading }] = useCreateRowsMutation();
@@ -265,7 +265,7 @@ function AddLine({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState("");
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF((x) => ({ ...x, [k]: e.target.value }));
   const field = (label: string, el: ReactNode) => (
-    <label className="block text-[12px] font-medium text-dark-text2">
+    <label className="block text-[15px] font-medium text-dark-text2">
       {label}
       <div className="mt-1">{el}</div>
     </label>
@@ -299,7 +299,7 @@ function AddLine({ onClose }: { onClose: () => void }) {
         <div className="col-span-2">{field("Customer", <input className={input} value={f.customer} onChange={set("customer")} />)}</div>
         <div className="col-span-2">{field("Notes", <input className={input} value={f.notes} onChange={set("notes")} />)}</div>
       </div>
-      {error && <p className="mt-3 text-[13px] text-red-600 dark:text-red-300">{error}</p>}
+      {error && <p className="mt-3 text-[15px] text-red-600 dark:text-red-300">{error}</p>}
       <div className="mt-4 flex justify-end gap-2">
         <button type="button" onClick={onClose} className="btn-secondary h-9">
           Cancel
@@ -350,7 +350,7 @@ function ImportCsv({ onClose }: { onClose: () => void }) {
   const queues: Record<string, number> = { pickup: p.pickup ?? 0, picklist: p.picklist ?? 0, review: p.review ?? 0 };
   return (
     <Modal title="Import yesterday's orders" onClose={onClose}>
-      <p className="text-[13px] text-dark-text2">
+      <p className="text-[15px] text-dark-text2">
         Drop the orders export from Shopify or ShipStation (CSV). Each line goes to Pickups or the Pick list by vendor, sale items (#) and wholesale stores, the same rules as the sheet. The same file twice is skipped.
       </p>
       <button
@@ -362,14 +362,14 @@ function ImportCsv({ onClose }: { onClose: () => void }) {
           const f = e.dataTransfer.files[0];
           if (f) read(f);
         }}
-        className="mt-3 flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-dark-border px-4 py-8 text-sm text-dark-text2 hover:border-dark-accent/50"
+        className="mt-3 flex w-full flex-col items-center gap-1 rounded-xl border-2 border-dashed border-dark-border px-4 py-8 text-[15px] text-dark-text2 hover:border-dark-accent/50"
       >
         <FileUp size={22} className="text-dark-text3" />
         {file ? file.name : "Choose or drop a CSV"}
       </button>
       <input ref={ref} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
       {preview && (
-        <div className="mt-3 rounded-lg bg-dark-bg3 px-3 py-2 text-[13px] text-dark-text">
+        <div className="mt-3 rounded-lg bg-dark-bg3 px-3 py-2 text-[15px] text-dark-text">
           <b>{(p.total ?? 0).toLocaleString()} lines</b>
           {p.orders ? <span className="text-dark-text2"> in {p.orders} orders</span> : null}
           {Object.entries(queues).map(([k, n]) => (
@@ -379,8 +379,8 @@ function ImportCsv({ onClose }: { onClose: () => void }) {
           ))}
         </div>
       )}
-      {done && <p className="mt-3 text-[13px] text-emerald-700 dark:text-emerald-300">{done}</p>}
-      {error && <p className="mt-3 text-[13px] text-red-600 dark:text-red-300">{error}</p>}
+      {done && <p className="mt-3 text-[15px] text-emerald-700 dark:text-emerald-300">{done}</p>}
+      {error && <p className="mt-3 text-[15px] text-red-600 dark:text-red-300">{error}</p>}
       <div className="mt-4 flex justify-end gap-2">
         <button type="button" onClick={onClose} className="btn-secondary h-9">
           {done ? "Close" : "Cancel"}
@@ -438,7 +438,7 @@ function printSheets(data: PageData | undefined) {
 
 function OrderActions({ data, canEdit }: { data: PageData | undefined; canEdit: boolean }) {
   const [open, setOpen] = useState<"" | "add" | "import">("");
-  const btn = "inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2";
+  const btn = "inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text hover:border-dark-border2";
   return (
     <>
       <button type="button" onClick={() => printSheets(data)} className={btn} title="Today's pick list by station and rack, plus vendor pickups">

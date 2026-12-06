@@ -84,4 +84,7 @@ class Source:
     # The page's team workspace: goal, numbers, plan, audits the bot runs,
     # skills — what used to live on the team's Communication board.
     workspace: Callable[..., dict[str, Any]] | None = None
+    # Where the page's numbers come from and whether each feed works: called with the
+    # page's own meta, returns connection cards (see v2/connections.py).
+    connections: Callable[..., list[dict[str, Any]]] | None = None
     extra: dict[str, Any] = field(default_factory=dict)

@@ -56,29 +56,29 @@ export function PopupTemplatePanel({ canEdit, onPreview }: { canEdit: boolean; o
       <div className="flex flex-wrap items-center gap-2 px-4 py-3">
         <button type="button" onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 text-left">
           <PanelTop size={16} className="text-dark-text3" />
-          <span className="text-sm font-semibold text-dark-text">Master template · pop-up</span>
+          <span className="text-[15px] font-semibold text-dark-text">Master template · pop-up</span>
         </button>
-        <span className="text-[12px] text-dark-text3">Every pop-up on every page comes from this one template. Change it here and they all change.</span>
+        <span className="text-[15px] text-dark-text3">Every pop-up on every page comes from this one template. Change it here and they all change.</span>
         <span className="ml-auto flex gap-2">
           <button type="button" onClick={onPreview} className="btn-secondary h-8">Open preview</button>
-          <button type="button" onClick={() => setOpen((o) => !o)} className="text-[12px] font-semibold text-dark-accent">{open ? "Hide" : "Edit"}</button>
+          <button type="button" onClick={() => setOpen((o) => !o)} className="text-[15px] font-semibold text-dark-accent">{open ? "Hide" : "Edit"}</button>
         </span>
       </div>
       {open && (
         <div className="border-t border-dark-border px-4 py-3">
           <ol className="space-y-1.5">
-            <li className="flex items-center gap-3 rounded-lg bg-dark-bg px-3 py-2 text-[13px]">
-              <span className="w-5 text-center text-[11px] text-dark-text3">1</span>
+            <li className="flex items-center gap-3 rounded-lg bg-dark-bg px-3 py-2 text-[15px]">
+              <span className="w-5 text-center text-[13px] text-dark-text3">1</span>
               <span className="font-medium text-dark-text">Overview</span>
-              <span className="text-[12px] text-dark-text3">Starts empty; numbers switched on from Analytics show here</span>
-              <span className="ml-auto text-[11px] text-dark-text3">Always first</span>
+              <span className="text-[15px] text-dark-text3">Starts empty; numbers switched on from Analytics show here</span>
+              <span className="ml-auto text-[13px] text-dark-text3">Always first</span>
             </li>
-            <li className="px-3 text-[11px] text-dark-text3">A page's own tabs (e.g. Customer info) come after Work.</li>
+            <li className="px-3 text-[13px] text-dark-text3">A page's own tabs (e.g. Customer info) come after Work.</li>
             {tabs.map((t, i) => {
               const info = STANDARD_POPUP_TABS.find((s) => s.id === t.id)!;
               return (
-                <li key={t.id} className={`flex flex-wrap items-center gap-3 rounded-lg bg-dark-bg px-3 py-2 text-[13px] ${t.hidden ? "opacity-50" : ""}`}>
-                  <span className="w-5 text-center text-[11px] text-dark-text3">{i + 2}</span>
+                <li key={t.id} className={`flex flex-wrap items-center gap-3 rounded-lg bg-dark-bg px-3 py-2 text-[15px] ${t.hidden ? "opacity-50" : ""}`}>
+                  <span className="w-5 text-center text-[13px] text-dark-text3">{i + 2}</span>
                   <input
                     value={t.label ?? ""}
                     placeholder={info.label}
@@ -86,9 +86,9 @@ export function PopupTemplatePanel({ canEdit, onPreview }: { canEdit: boolean; o
                     maxLength={60}
                     aria-label={`Name for ${info.label}`}
                     onChange={(e) => edit(t.id, { label: e.target.value.trim() ? e.target.value : undefined })}
-                    className="h-8 w-40 rounded-md border border-dark-border bg-dark-bg2 px-2 text-[13px] font-medium text-dark-text outline-none focus:border-dark-accent/60"
+                    className="h-8 w-40 rounded-md border border-dark-border bg-dark-bg2 px-2 text-[15px] font-medium text-dark-text outline-none focus:border-dark-accent/60"
                   />
-                  <span className="min-w-0 flex-1 truncate text-[12px] text-dark-text3">{info.desc}</span>
+                  <span className="min-w-0 flex-1 truncate text-[15px] text-dark-text3">{info.desc}</span>
                   <span className="flex items-center">
                     <button type="button" disabled={!canEdit} onClick={() => edit(t.id, { hidden: !t.hidden })} className={btn} aria-label={t.hidden ? `Show ${info.label}` : `Hide ${info.label}`} title={t.hidden ? "Show" : "Hide"}>
                       {t.hidden ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -101,7 +101,7 @@ export function PopupTemplatePanel({ canEdit, onPreview }: { canEdit: boolean; o
             })}
           </ol>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            {notice && <span role={notice.ok ? "status" : "alert"} className={`text-[12px] ${notice.ok ? "text-emerald-600 dark:text-emerald-300" : "text-red-500"}`}>{notice.text}</span>}
+            {notice && <span role={notice.ok ? "status" : "alert"} className={`text-[15px] ${notice.ok ? "text-emerald-600 dark:text-emerald-300" : "text-red-500"}`}>{notice.text}</span>}
             <span className="ml-auto flex gap-2">
               {saved?.some((t) => STANDARD_POPUP_TABS.some((s) => s.id === t.id)) && (
                 <button type="button" disabled={!canEdit || isLoading} onClick={() => void publish(undefined)} className="btn-secondary inline-flex h-8 items-center gap-1"><RotateCcw size={13} /> Standard layout</button>
@@ -109,7 +109,7 @@ export function PopupTemplatePanel({ canEdit, onPreview }: { canEdit: boolean; o
               <button type="button" disabled={!canEdit || !dirty || isLoading} onClick={() => void publish(tabs)} className="btn-primary h-8 disabled:opacity-40">{isLoading ? "Saving…" : "Save for every pop-up"}</button>
             </span>
           </div>
-          {!canEdit && <p className="mt-2 text-[12px] text-dark-text3">Ask someone who can edit Products to change the pop-up template.</p>}
+          {!canEdit && <p className="mt-2 text-[15px] text-dark-text3">Ask someone who can edit Products to change the pop-up template.</p>}
         </div>
       )}
     </div>

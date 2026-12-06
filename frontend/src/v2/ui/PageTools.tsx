@@ -40,7 +40,7 @@ export function WorkDoneDialog({ page, onClose }: { page: string; onClose: () =>
       <div className="max-h-[90vh] w-[min(980px,96vw)] overflow-auto rounded-2xl border border-dark-border bg-dark-bg2 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label="Work done">
         <header className="flex items-center gap-2 border-b border-dark-border px-5 py-3">
           <BarChart3 size={16} className="text-dark-text3" />
-          <h2 className="flex-1 text-base font-semibold text-dark-text">Work done</h2>
+          <h2 className="flex-1 text-[17px] font-semibold text-dark-text">Work done</h2>
           <button type="button" onClick={onClose} className="rounded p-1.5 text-dark-text3 hover:bg-dark-bg3" aria-label="Close"><X size={16} /></button>
         </header>
         <WorkDoneView page={page} />

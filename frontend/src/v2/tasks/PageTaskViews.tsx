@@ -9,6 +9,7 @@
 import { ArrowUpDown, BarChart3, Columns3, Filter, Flag, LayoutList, Palette, Plus, Search, Table2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Popup } from "../popup/Popup";
+import { MainTaskBanner } from "./MainTask";
 import { withSharedTabs } from "../popup/sharedTabs";
 import { asRow } from "../workspace/ItemViews";
 import type { TreeRow } from "../types";
@@ -65,6 +66,7 @@ function useStored<T extends string>(key: string, fallback: T): [T, (v: T) => vo
 
 export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskStyle, storageKey, toolbar, emptyText, page: pageProp }: Props) {
   const page = pageProp ?? storageKey.split(":")[1] ?? "tasks";
+  const pageTitle = page.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const { data: look } = useGetLookQuery(page);
   const [saveLook] = useSaveLookMutation();
   const [setBoardPriorities] = useSetBoardPrioritiesMutation();
@@ -91,6 +93,11 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const view: View = storedView === "sheet" ? "list" : storedView;
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<{ id: number; path: string[] } | null>(null);
+  // A link to the main task (?task=<id>) opens it here, wherever it was clicked from.
+  useEffect(() => {
+    const wanted = Number(new URLSearchParams(window.location.search).get("task"));
+    if (wanted && allTasks.some((t) => t.id === wanted)) setOpen((o) => (o?.id === wanted ? o : { id: wanted, path: [] }));
+  }, [allTasks]);
   const [notice, setNotice] = useState<{ text: string; tone: "ok" | "error" } | null>(null);
   const [patchTask] = usePatchTaskMutation();
   const openTask = open ? allTasks.find((t) => t.id === open.id) ?? null : null;
@@ -172,7 +179,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   ];
   const icon = { board: <Columns3 size={14} />, list: <LayoutList size={14} />, sheet: <Table2 size={14} />, work: <BarChart3 size={14} /> }[view];
   const peopleChoices = assigneeChoices(board);
-  const sel = "h-8 rounded-lg border border-dark-border bg-dark-bg px-2 text-[12px] text-dark-text2";
+  const sel = "h-8 rounded-lg border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text2";
 
   return (
     <div className="space-y-3">
@@ -191,7 +198,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
       </div>
       {view !== "work" && (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-[12px] text-dark-text3"><Filter size={13} /> Filter</span>
+          <span className="inline-flex items-center gap-1 text-[15px] text-dark-text3"><Filter size={13} /> Filter</span>
           <label className="relative">
             <Search size={13} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-dark-text3" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tasks" className={`${sel} w-40 pl-7`} />
@@ -205,18 +212,18 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
             <option value="">Any priority</option>
             {["Urgent", "High", "Medium", "Low"].map((p) => <option key={p}>{p}</option>)}
           </select>
-          <span className="ml-2 inline-flex items-center gap-1 text-[12px] text-dark-text3"><ArrowUpDown size={13} /> Sort</span>
+          <span className="ml-2 inline-flex items-center gap-1 text-[15px] text-dark-text3"><ArrowUpDown size={13} /> Sort</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={sel} aria-label="Sort">
             <option value="newest">Newest first</option>
             <option value="due">Due date</option>
             <option value="priority">Priority</option>
           </select>
-          {(who || prio || q) && <button type="button" onClick={() => { setWho(""); setPrio(""); setQ(""); }} className="text-[12px] font-semibold text-dark-accent">Clear</button>}
-          <span className="text-[12px] text-dark-text3">{tasks.length} of {allTasks.length}</span>
+          {(who || prio || q) && <button type="button" onClick={() => { setWho(""); setPrio(""); setQ(""); }} className="text-[15px] font-semibold text-dark-accent">Clear</button>}
+          <span className="text-[15px] text-dark-text3">{tasks.length} of {allTasks.length}</span>
           {me.can_edit && (
             <span className="ml-auto flex gap-1.5">
-              <button type="button" onClick={() => setEditing("status")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[12px]"><Palette size={13} /> Edit statuses</button>
-              {firstListObj && <button type="button" onClick={() => setEditing("priority")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[12px]"><Flag size={13} /> Edit priorities</button>}
+              <button type="button" onClick={() => setEditing("status")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Palette size={13} /> Edit statuses</button>
+              {firstListObj && <button type="button" onClick={() => setEditing("priority")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Flag size={13} /> Edit priorities</button>}
             </span>
           )}
         </div>
@@ -239,7 +246,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         />
       )}
       {notice && (
-        <div role={notice.tone === "error" ? "alert" : "status"} className={`flex items-center justify-between rounded-lg border px-3 py-2 text-xs ${notice.tone === "error" ? "border-red-300 text-red-600" : "border-dark-border text-dark-text2"}`}>
+        <div role={notice.tone === "error" ? "alert" : "status"} className={`flex items-center justify-between rounded-lg border px-3 py-2 text-[13px] ${notice.tone === "error" ? "border-red-300 text-red-600" : "border-dark-border text-dark-text2"}`}>
           <span>{notice.text}</span>
           <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss">
             ×
@@ -250,7 +257,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         {view === "work" ? (
           <WorkDoneView page={page} />
         ) : tasks.length === 0 ? (
-          <div className="px-4 py-16 text-center text-sm text-dark-text3">{emptyText ?? "No tasks yet."}</div>
+          <div className="px-4 py-16 text-center text-[15px] text-dark-text3">{emptyText ?? "No tasks yet."}</div>
         ) : (
           <div className="tm-scroll max-h-[calc(100vh-330px)] min-h-[360px] overflow-auto">
             {view === "board" && <BoardView {...props} />}
@@ -261,7 +268,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
       <Popup
         ctx={openTask ? { page, row: taskRow(openTask), fields: [], range: { start: "", end: "" }, extras: {} } : null}
         tabs={[
-          { key: "overview", label: "Overview", render: () => (openTask ? <TaskOverview task={openTask} board={board} onPatch={(p) => patch(openTask, p)} /> : null) },
+          { key: "overview", label: "Overview", render: () => (openTask ? <TaskOverview task={openTask} board={board} page={page} pageTitle={pageTitle} onPatch={(p) => patch(openTask, p)} /> : null) },
           ...withSharedTabs([]),
         ]}
         sequence={tasks.map(taskRow)}
@@ -269,7 +276,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         kindOf={() => "Task"}
         subtitle={() =>
           openTask ? (
-            <span className="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span className="flex flex-wrap items-center gap-1.5 text-[13px]">
               <span className="rounded-full bg-dark-bg3 px-2 py-0.5 font-semibold text-dark-text2">{openTask.manual_status || "Not started"}</span>
               {openTask.priority && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-300">{openTask.priority}</span>}
               {openTask.assigned_user && <span className="text-dark-text3">{openTask.assigned_user}</span>}
@@ -288,7 +295,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
 const taskRow = (t: BoardTask): TreeRow => asRow(`task-${t.id}`, t.image_label || `Task #${t.id}`);
 
 /** The task pop-up's Overview: the task's own fields, changed in place. */
-function TaskOverview({ task, board, onPatch }: { task: BoardTask; board: BoardResponse; onPatch: (p: TaskPatch) => void }) {
+function TaskOverview({ task, board, page, pageTitle, onPatch }: { task: BoardTask; board: BoardResponse; page: string; pageTitle: string; onPatch: (p: TaskPatch) => void }) {
   const [label, setLabel] = useState(task.image_label ?? "");
   const [note, setNote] = useState(task.note ?? "");
   useEffect(() => {
@@ -298,15 +305,16 @@ function TaskOverview({ task, board, onPatch }: { task: BoardTask; board: BoardR
   const can = board.me.can_edit;
   const statuses = statusGroups([], [], {}).map((g) => g.title);
   const people = assigneeChoices(board);
-  const box = "h-9 w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[13px] text-dark-text outline-none focus:border-dark-accent/60 disabled:opacity-60";
+  const box = "h-9 w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60 disabled:opacity-60";
   const field = (name: string, control: ReactNode) => (
     <label className="block">
-      <span className="text-[11px] font-bold uppercase tracking-wide text-dark-text3">{name}</span>
+      <span className="text-[13px] font-bold uppercase tracking-wide text-dark-text3">{name}</span>
       <div className="mt-1">{control}</div>
     </label>
   );
   return (
     <div className="space-y-4">
+      <MainTaskBanner page={page} pageTitle={pageTitle} taskId={task.id} />
       {field("Task", <input value={label} disabled={!can} onChange={(e) => setLabel(e.target.value)} onBlur={() => label.trim() && label !== task.image_label && onPatch({ label: label.trim() })} className={box} />)}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {field("Status", (

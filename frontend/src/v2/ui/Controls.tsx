@@ -13,7 +13,7 @@ export function SearchInput({ value, onChange, placeholder = "Search…" }: { va
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-9 w-full rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-sm text-dark-text outline-none placeholder:text-dark-text3 focus:border-dark-accent/60 focus:ring-2 focus:ring-dark-accent/15"
+        className="h-9 w-full rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-[15px] text-dark-text outline-none placeholder:text-dark-text3 focus:border-dark-accent/60 focus:ring-2 focus:ring-dark-accent/15"
       />
       {value && (
         <button type="button" onClick={() => onChange("")} className="absolute right-2 rounded p-0.5 text-dark-text3 hover:text-dark-text" aria-label="Clear search">
@@ -51,14 +51,14 @@ export function Segmented<K extends string>({ options, value, onChange }: { opti
             role="tab"
             aria-selected={active}
             onClick={() => onChange(o.key)}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[13px] font-medium transition-colors ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-[15px] font-medium transition-colors ${
               active ? "bg-dark-accent text-white shadow-sm" : "text-dark-text2 hover:bg-dark-bg3 hover:text-dark-text"
             }`}
           >
             {o.tone && o.tone !== "default" && <span className={`h-1.5 w-1.5 rounded-full ${toneDot[o.tone]}`} />}
             {o.label}
             {o.count !== undefined && (
-              <span className={`rounded px-1 text-[11px] tabular-nums ${active ? "bg-white/20 text-white" : "bg-dark-bg3 text-dark-text3"}`}>{o.count}</span>
+              <span className={`rounded px-1 text-[13px] tabular-nums ${active ? "bg-white/20 text-white" : "bg-dark-bg3 text-dark-text3"}`}>{o.count}</span>
             )}
           </button>
         );
@@ -110,7 +110,7 @@ export function RangePicker({ value, onChange }: { value: DateRange; onChange: (
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2"
+        className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text hover:border-dark-border2"
       >
         <CalendarDays size={15} className="text-dark-text3" />
         {activePreset ? `Last ${activePreset.label}` : `${formatDate(value.start, true)} – ${formatDate(value.end, true)}`}
@@ -126,17 +126,17 @@ export function RangePicker({ value, onChange }: { value: DateRange; onChange: (
                   onChange(rangeForDays(p.days));
                   setOpen(false);
                 }}
-                className={`h-8 rounded-md text-[13px] ${activePreset?.days === p.days ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2 hover:text-dark-text"}`}
+                className={`h-8 rounded-md text-[15px] ${activePreset?.days === p.days ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2 hover:text-dark-text"}`}
               >
                 Last {p.label}
               </button>
             ))}
           </div>
           <div className="mt-3 border-t border-dark-border pt-3">
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-dark-text3">Custom</div>
+            <div className="mb-2 text-[13px] font-semibold uppercase tracking-wide text-dark-text3">Custom</div>
             <div className="flex items-center gap-2">
-              <input type="date" value={draft.start} max={draft.end} onChange={(e) => setDraft({ ...draft, start: e.target.value })} className="h-8 flex-1 rounded-md border border-dark-border bg-dark-bg px-2 text-[13px] text-dark-text" />
-              <input type="date" value={draft.end} min={draft.start} onChange={(e) => setDraft({ ...draft, end: e.target.value })} className="h-8 flex-1 rounded-md border border-dark-border bg-dark-bg px-2 text-[13px] text-dark-text" />
+              <input type="date" value={draft.start} max={draft.end} onChange={(e) => setDraft({ ...draft, start: e.target.value })} className="h-8 flex-1 rounded-md border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text" />
+              <input type="date" value={draft.end} min={draft.start} onChange={(e) => setDraft({ ...draft, end: e.target.value })} className="h-8 flex-1 rounded-md border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text" />
             </div>
             <button
               type="button"
@@ -145,7 +145,7 @@ export function RangePicker({ value, onChange }: { value: DateRange; onChange: (
                 onChange(draft);
                 setOpen(false);
               }}
-              className="mt-2 h-8 w-full rounded-md bg-dark-accent text-[13px] font-medium text-white disabled:opacity-50"
+              className="mt-2 h-8 w-full rounded-md bg-dark-accent text-[15px] font-medium text-white disabled:opacity-50"
             >
               Apply
             </button>

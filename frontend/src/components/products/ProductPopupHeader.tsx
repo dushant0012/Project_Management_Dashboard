@@ -5,14 +5,16 @@ import "../task_management/template.css";
 import "./productPopup.css";
 
 /** Product record chrome follows the Task Template popup's header and tab rhythm. */
-export function ProductPopupHeader({ title, navigation, actions, image, context = "Products", kind, subtitle }: {
+export function ProductPopupHeader({ title, navigation, actions, image, context = "Products", kind, subtitle, review }: {
   title: string; navigation?: ReactNode; actions?: ReactNode; image?: ReactNode; context?: string; kind?: ReactNode; subtitle?: ReactNode;
+  /** null hides the header's review chip (a page that has its own status). */
+  review?: { kind: string; label: string } | null;
 }) {
   return <PopupHeader navigation={navigation} actions={actions} image={image} subtitle={subtitle}
     crumbs={<><span className="h-2 w-2 rounded-sm bg-violet-500" /><span>{context}</span><ChevronRight size={12} aria-hidden /><span className="truncate">{title}</span></>}
     kind={kind ?? <span className="tm-pillbtn"><Package size={13} />Product</span>}
     title={<h2 className="tm-ttl" title={title}>{title}</h2>}
-    review={{ kind: context, label: context.replace(/s$/, "") }} />;
+    review={review === null ? null : review ?? { kind: context, label: context.replace(/s$/, "") }} />;
 }
 
 export function ProductTabIcon({ label, icon }: { label: string; icon?: ReactNode }) {

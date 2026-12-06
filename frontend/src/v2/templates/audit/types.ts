@@ -56,6 +56,8 @@ export interface AuditConfig {
   deriveTotals?: (sums: Record<string, number>) => Record<string, FieldValue>;
   stats: { label: string; key: string; type: FieldType; hint?: string }[];
   hiddenColumns?: string[];
+  /** Which sections the page shows (default: all). Plan left out = its tasks show in Tasks: one place for tasks. */
+  sections?: ("audit" | "plan" | "tasks" | "audits" | "skills" | "connections")[];
   initialSort?: { id: string; desc: boolean };
   popup: {
     /** What one record is called in the pop-up header, from the row (e.g. "Flow"). */

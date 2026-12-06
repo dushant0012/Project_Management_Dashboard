@@ -9,6 +9,8 @@ export const templateSample: MasterConfig = {
   key: "template",
   bot: "template-bot",
   title: "Master template",
+  // The dashboard team's own page: sample layout, its tasks and its connections.
+  sections: ["audit", "tasks", "connections"],
   description: "Sample records with made-up numbers, to see and design the layout every page uses.",
   nameLabel: "Record",
   searchPlaceholder: "Search the sample records…",

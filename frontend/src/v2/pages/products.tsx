@@ -40,7 +40,7 @@ function StoreDots({ row }: { row: TreeRow }) {
       {Object.entries(row.detail?.stores ?? {}).map(([k, s]) => (
         <span key={k} className="inline-flex flex-col items-center gap-0.5" title={`${s.label}: ${s.status || "not listed"}${s.price ? ` · ${formatValue("currency", s.price)}` : ""}`}>
           <span className={`h-2.5 w-2.5 rounded-full ${s.status ? DOT[s.status] ?? "bg-slate-400" : "border border-dark-border2"}`} />
-          <span className="text-[9px] font-semibold leading-none text-dark-text3">{s.label}</span>
+          <span className="text-[13px] font-semibold leading-none text-dark-text3">{s.label}</span>
         </span>
       ))}
     </span>
@@ -61,7 +61,7 @@ const PILL: Record<string, string> = {
 function Flag({ row, field }: { row: TreeRow; field: string }) {
   const v = String(row.fields[field] ?? "");
   if (!v) return <span className="text-dark-text3">–</span>;
-  return <span className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${PILL[v] ?? "bg-dark-bg3 text-dark-text2 ring-dark-border"}`}>{v}</span>;
+  return <span className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-[13px] font-semibold ring-1 ring-inset ${PILL[v] ?? "bg-dark-bg3 text-dark-text2 ring-dark-border"}`}>{v}</span>;
 }
 
 /** "12×" with a bar: how many times the expected pace (1× = normal). */
@@ -81,7 +81,7 @@ function Todo({ row }: { row: TreeRow }) {
   const v = String(row.fields.todo ?? "");
   if (!v) return <span className="text-dark-text3">–</span>;
   const tone = /^Reorder/.test(v) ? "text-red-700 dark:text-red-300" : /Promote|Keep/.test(v) ? "text-emerald-700 dark:text-emerald-300" : /Lower|Stop|Fix/.test(v) ? "text-amber-700 dark:text-amber-300" : "text-dark-text2";
-  return <span className={`whitespace-nowrap text-[12.5px] font-semibold ${tone}`}>{v}</span>;
+  return <span className={`whitespace-nowrap text-[15px] font-semibold ${tone}`}>{v}</span>;
 }
 
 function SoldBar({ row }: { row: TreeRow }) {

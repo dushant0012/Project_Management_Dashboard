@@ -28,7 +28,7 @@ function Change({ value, goodDown = false, big = false }: { value: number | null
   const good = flat ? null : value > 0 !== goodDown;
   const tone = good === null ? "text-dark-text3" : good ? "text-emerald-600 dark:text-emerald-300" : "text-red-600 dark:text-red-300";
   const Icon = flat ? Minus : value > 0 ? ArrowUpRight : ArrowDownRight;
-  return <span className={`inline-flex items-center gap-0.5 font-semibold tabular-nums ${tone} ${big ? "text-base" : "text-[13px]"}`}><Icon size={big ? 16 : 13} />{Math.abs(value).toFixed(0)}%</span>;
+  return <span className={`inline-flex items-center gap-0.5 font-semibold tabular-nums ${tone} ${big ? "text-[17px]" : "text-[15px]"}`}><Icon size={big ? 16 : 13} />{Math.abs(value).toFixed(0)}%</span>;
 }
 
 function WhyPanel({ data }: { data: PageData | undefined }) {
@@ -46,7 +46,7 @@ function WhyPanel({ data }: { data: PageData | undefined }) {
   return (
     <div className="space-y-3 rounded-2xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span className="text-[11px] font-bold uppercase tracking-wide text-dark-text3">Why {s.store} sales moved · {when}</span>
+        <span className="text-[13px] font-bold uppercase tracking-wide text-dark-text3">Why {s.store} sales moved · {when}</span>
       </div>
       <p className="text-[17px] font-semibold leading-snug text-dark-text">
         {s.store} sold {money(s.sold)}: {down ? "down" : "up"} <Change value={s.change} big /> from {before}
@@ -56,9 +56,9 @@ function WhyPanel({ data }: { data: PageData | undefined }) {
       <div className="grid gap-2 sm:grid-cols-3 xl:grid-cols-5">
         {s.drivers.map((d) => (
           <div key={d.key} className="rounded-xl border border-dark-border bg-dark-bg px-3 py-2">
-            <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wide text-dark-text3">{d.label}<Change value={d.change} goodDown={d.good_down} /></div>
-            <div className="text-lg font-bold tabular-nums text-dark-text">{val(d, d.now)}</div>
-            <div className="text-[11px] text-dark-text3">was {val(d, d.before)}</div>
+            <div className="flex items-center justify-between text-[13px] font-bold uppercase tracking-wide text-dark-text3">{d.label}<Change value={d.change} goodDown={d.good_down} /></div>
+            <div className="text-[20px] font-bold tabular-nums text-dark-text">{val(d, d.now)}</div>
+            <div className="text-[13px] text-dark-text3">was {val(d, d.before)}</div>
           </div>
         ))}
       </div>
@@ -70,15 +70,15 @@ function WhyPanel({ data }: { data: PageData | undefined }) {
 
       {s.funnel.length > 0 && (
         <div>
-          <div className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-dark-text3">Where shoppers leave</div>
+          <div className="mb-1.5 text-[13px] font-bold uppercase tracking-wide text-dark-text3">Where shoppers leave</div>
           <div className="grid gap-2 sm:grid-cols-4">
             {s.funnel.map((f, i) => {
               const worse = f.rate !== null && f.rate_before !== null && f.rate < f.rate_before * 0.85;
               return (
                 <div key={f.label} className={`rounded-xl border px-3 py-2 ${worse ? "border-red-500/40 bg-red-500/5" : "border-dark-border bg-dark-bg"}`}>
-                  <div className="text-[12px] text-dark-text3">{f.label}</div>
-                  <div className="text-lg font-bold tabular-nums text-dark-text">{Math.round(f.now).toLocaleString()}</div>
-                  <div className="text-[11px] text-dark-text3">{i === 0 ? `was ${Math.round(f.before).toLocaleString()}` : <>{f.rate?.toFixed(1)}% of the step before <span className={worse ? "font-semibold text-red-600 dark:text-red-300" : ""}>· was {f.rate_before?.toFixed(1)}%</span></>}</div>
+                  <div className="text-[15px] text-dark-text3">{f.label}</div>
+                  <div className="text-[20px] font-bold tabular-nums text-dark-text">{Math.round(f.now).toLocaleString()}</div>
+                  <div className="text-[13px] text-dark-text3">{i === 0 ? `was ${Math.round(f.before).toLocaleString()}` : <>{f.rate?.toFixed(1)}% of the step before <span className={worse ? "font-semibold text-red-600 dark:text-red-300" : ""}>· was {f.rate_before?.toFixed(1)}%</span></>}</div>
                 </div>
               );
             })}
@@ -88,7 +88,7 @@ function WhyPanel({ data }: { data: PageData | undefined }) {
 
       {s.weeks.length > 0 && (
         <div>
-          <div className="mb-1.5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-wide text-dark-text3">Sold each week · 26 weeks
+          <div className="mb-1.5 flex items-center gap-3 text-[13px] font-bold uppercase tracking-wide text-dark-text3">Sold each week · 26 weeks
             <span className="inline-flex items-center gap-1 font-normal normal-case"><span className="h-2 w-2 rounded-sm bg-indigo-500" /> sold</span>
             <span className="inline-flex items-center gap-1 font-normal normal-case"><span className="h-2 w-2 rounded-sm bg-rose-400" /> returned</span>
           </div>
@@ -100,7 +100,7 @@ function WhyPanel({ data }: { data: PageData | undefined }) {
               </div>
             ))}
           </div>
-          <div className="mt-1 flex justify-between text-[10px] text-dark-text3"><span>{s.weeks[0].week}</span><span>last 4 weeks are darker</span><span>{s.weeks[s.weeks.length - 1].week}</span></div>
+          <div className="mt-1 flex justify-between text-[13px] text-dark-text3"><span>{s.weeks[0].week}</span><span>last 4 weeks are darker</span><span>{s.weeks[s.weeks.length - 1].week}</span></div>
         </div>
       )}
     </div>
@@ -111,15 +111,15 @@ function Movers({ title, list, tone, onOpen, empty }: { title: string; list: Mov
   const max = Math.max(1, ...list.map((m) => Math.abs(m.diff)));
   return (
     <div className="rounded-xl border border-dark-border bg-dark-bg p-3">
-      <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-dark-text3">{title}</div>
-      {list.length === 0 && <p className="text-[13px] text-dark-text3">{empty}</p>}
+      <div className="mb-2 text-[13px] font-bold uppercase tracking-wide text-dark-text3">{title}</div>
+      {list.length === 0 && <p className="text-[15px] text-dark-text3">{empty}</p>}
       <ul className="space-y-1.5">
         {list.map((m) => (
           <li key={m.row}>
             <button type="button" onClick={() => onOpen(m.row)} className="group w-full text-left">
-              <div className="flex items-baseline gap-2 text-[13px]">
+              <div className="flex items-baseline gap-2 text-[15px]">
                 <span className="min-w-0 flex-1 truncate font-medium text-dark-text group-hover:text-dark-accent">{m.name}</span>
-                <span className="text-[11px] text-dark-text3">{m.kind}</span>
+                <span className="text-[13px] text-dark-text3">{m.kind}</span>
                 <span className={`font-semibold tabular-nums ${tone === "red" ? "text-red-600 dark:text-red-300" : "text-emerald-600 dark:text-emerald-300"}`}>{m.diff > 0 ? "+" : "−"}{money(Math.abs(m.diff))}</span>
               </div>
               <div className="mt-0.5 h-1 overflow-hidden rounded-full bg-dark-bg3"><div className={`h-full rounded-full ${tone === "red" ? "bg-red-500" : "bg-emerald-500"}`} style={{ width: `${(Math.abs(m.diff) / max) * 100}%` }} /></div>
