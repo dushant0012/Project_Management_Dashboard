@@ -8,7 +8,7 @@ from v2 import starter_tasks as st
 class StarterTasksTest(unittest.TestCase):
     def test_email_gets_its_klaviyo_tasks(self):
         ids = {t["id"] for t in st.for_page("email-marketing")}
-        self.assertEqual(ids, {"t01", "t16", "t17"})
+        self.assertEqual(ids, {"t01", "t16", "t17", "email-c7"})
 
     def test_no_task_on_two_pages(self):
         email = {t["id"] for t in st.for_page("email-marketing")}
@@ -19,7 +19,7 @@ class StarterTasksTest(unittest.TestCase):
     def test_missing_skips_ones_already_in(self):
         with mock.patch.object(st, "_made", return_value={(st.style_for("email-marketing").lower(), "replace the klaviyo key that fails")}):
             missing = {t["id"] for t in st.status("email-marketing")["missing"]}
-        self.assertEqual(missing, {"t16", "t17"})
+        self.assertEqual(missing, {"t16", "t17", "email-c7"})
 
     def test_a_dashboard_task_hangs_off_its_dashboard(self):
         tasks = {t["id"]: t for t in st.for_page("board")}

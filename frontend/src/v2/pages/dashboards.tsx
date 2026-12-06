@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import type { TreeRow } from "../types";
 import type { MasterConfig } from "../templates/master/MasterTemplate";
 import { useUpdateRowMutation } from "../api/v2Api";
+import { GoldCheck, isOfficialTemplate } from "../ui/OfficialBadge";
 
 /** What's wrong with a dashboard, in the cell: anything the data can't tell us. */
 function IssueCell({ row }: { row: TreeRow }) {
@@ -70,7 +71,10 @@ export const dashboards: MasterConfig = {
   // Tasks beside All dashboards are about the dashboards in general; a dashboard's own work opens in its pop-up.
   pageTasksOnly: true,
   renderers: {
-    template: (r: TreeRow) => pill(String(r.fields.template || "Not built"), TEMPLATE_TONE[String(r.fields.template || "")] ?? TEMPLATE_TONE["Not built"]),
+    template: (r: TreeRow) => {
+      const name = String(r.fields.template || "Not built");
+      return <span className="inline-flex items-center gap-1.5">{isOfficialTemplate(name) && <GoldCheck />}{pill(name, TEMPLATE_TONE[name] ?? TEMPLATE_TONE["Not built"])}</span>;
+    },
     issue: (r: TreeRow) => <IssueCell row={r} />,
     state: (r: TreeRow) => (
       <span className="inline-flex items-center gap-1.5 whitespace-nowrap" title={String(r.fields.why || "")}>

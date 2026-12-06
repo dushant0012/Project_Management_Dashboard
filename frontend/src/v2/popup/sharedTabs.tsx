@@ -21,7 +21,8 @@ const today = () => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
 };
 
-function WorkLog({ page, row }: PopupContext) {
+/** The work log. part="form": one line to log work. part="log": the list (lives in Activity). */
+export function WorkLog({ page, row, part }: PopupContext & { part?: "form" | "log" }) {
   const { data, isLoading } = useGetWorkQuery({ page, row: row.id });
   const [add, { isLoading: saving }] = useAddWorkMutation();
   const [remove] = useDeleteWorkMutation();
@@ -50,24 +51,25 @@ function WorkLog({ page, row }: PopupContext) {
   const input = "h-9 rounded-lg border border-dark-border bg-dark-bg px-2.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60";
   return (
     <div className="space-y-3">
-      <div className="rounded-xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
-        <div className="mb-2 flex items-center gap-2 text-[13px] font-bold text-dark-text"><ClipboardList size={14} className="text-dark-text3" /> Log work on this</div>
-        <input value={what} onChange={(e) => setWhat(e.target.value)} onKeyDown={(e) => e.key === "Enter" && void save()} placeholder="What was done (e.g. called the vendor, rewrote the title, sent 6 styles)" className={`${input} w-full`} maxLength={1000} />
-        <div className="mt-2 grid gap-2 sm:grid-cols-4">
-          <select value={how} onChange={(e) => setHow(e.target.value)} className={input} aria-label="How">
-            <option value="">How?</option>
-            {HOW.map((h) => <option key={h}>{h}</option>)}
-          </select>
-          <input value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="What happened" className={input} />
-          <input value={qty} onChange={(e) => setQty(e.target.value.replace(/[^0-9]/g, ""))} placeholder="How many" inputMode="numeric" className={input} />
-          <input type="date" value={on} onChange={(e) => setOn(e.target.value)} className={input} aria-label="Date" />
+      {part !== "log" && (
+        <div>
+          {/* Log work: everything on one line. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="flex shrink-0 items-center gap-1.5 text-[13px] font-bold text-dark-text"><ClipboardList size={14} className="text-dark-text3" /> Log work</span>
+            <input value={what} onChange={(e) => setWhat(e.target.value)} onKeyDown={(e) => e.key === "Enter" && void save()} placeholder="What was done" className={`${input} min-w-[200px] flex-[3]`} maxLength={1000} />
+            <select value={how} onChange={(e) => setHow(e.target.value)} className={`${input} w-[120px]`} aria-label="How">
+              <option value="">How?</option>
+              {HOW.map((h) => <option key={h}>{h}</option>)}
+            </select>
+            <input value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="What happened" className={`${input} min-w-[140px] flex-[2]`} />
+            <input value={qty} onChange={(e) => setQty(e.target.value.replace(/[^0-9]/g, ""))} placeholder="#" inputMode="numeric" className={`${input} w-16`} aria-label="How many" />
+            <input type="date" value={on} onChange={(e) => setOn(e.target.value)} className={`${input} w-[140px]`} aria-label="Date" />
+            <button type="button" disabled={saving} onClick={() => void save()} className="btn-primary h-9 shrink-0">{saving ? "Saving…" : "Add"}</button>
+          </div>
+          {error && <p className="mt-1 text-[15px] text-red-600 dark:text-red-300">{error}</p>}
         </div>
-        {error && <p className="mt-1 text-[15px] text-red-600 dark:text-red-300">{error}</p>}
-        <div className="mt-2 flex justify-end">
-          <button type="button" disabled={saving} onClick={() => void save()} className="btn-primary h-8">{saving ? "Saving…" : "Add to work log"}</button>
-        </div>
-      </div>
-      <div className="overflow-hidden rounded-xl border border-dark-border bg-dark-bg2 shadow-sm">
+      )}
+      {part !== "form" && <div className="overflow-hidden rounded-xl border border-dark-border bg-dark-bg2 shadow-sm">
         <div className="border-b border-dark-border px-4 py-2.5 text-[13px] font-bold text-dark-text">Work log{list.length ? ` · ${list.length} entries · ${total} done` : ""}</div>
         {isLoading ? (
           <p className="p-4 text-[15px] text-dark-text3">Loading…</p>
@@ -95,7 +97,7 @@ function WorkLog({ page, row }: PopupContext) {
             </table>
           </div>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

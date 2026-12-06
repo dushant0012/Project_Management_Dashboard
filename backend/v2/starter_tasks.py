@@ -45,29 +45,34 @@ def _made(page: str) -> set[tuple[str, str]]:
         return set()
 
 
+def _titles(page: str) -> set[str]:
+    return {title for _style, title in _made(page)}
+
+
 def existing_styles(page: str) -> set[str]:
     return {style for style, _title in _made(page)}
 
 
 def status(page: str) -> dict[str, Any]:
     items = for_page(page)
-    have = _made(page)
-    missing = [t for t in items if (style_of(page, t).lower(), t["title"].strip().lower()) not in have]
+    have = _titles(page)
+    missing = [t for t in items if t["title"].strip().lower() not in have]
     # Tasks already on the board whose subtasks are still missing "how it will be done".
     thin = 0
     for t in items:
-        if (style_of(page, t).lower(), t["title"].strip().lower()) in have and _needs_filling(style_of(page, t), t):
+        if t["title"].strip().lower() in have and _needs_filling(page, t):
             thin += 1
     return {"total": len(items), "needs_filling": thin,
             "missing": [{"id": t["id"], "title": t["title"], "priority": t["priority"], "area": t.get("area", ""), "row": t.get("row", "")} for t in missing]}
 
 
-def _stored_steps(style: str, title: str) -> tuple[int, list[dict[str, Any]]]:
+def _stored_steps(page: str, title: str) -> tuple[int, list[dict[str, Any]]]:
+    """The task on this page with this title (any of its styles), and its subtasks."""
     try:
         with get_db() as conn:
             row = conn.execute(
-                "SELECT id, subtasks FROM designer_pipeline_items WHERE lower(style) = ? AND lower(image_label) = ?",
-                (style.lower(), title.strip().lower()),
+                "SELECT id, subtasks FROM designer_pipeline_items WHERE lower(style) LIKE ? AND lower(trim(image_label)) = ? ORDER BY id LIMIT 1",
+                (f"audit: {page}:%".lower(), title.strip().lower()),
             ).fetchone()
         if not row:
             return 0, []
@@ -76,20 +81,20 @@ def _stored_steps(style: str, title: str) -> tuple[int, list[dict[str, Any]]]:
         return 0, []
 
 
-def _needs_filling(style: str, task: dict[str, Any]) -> bool:
+def _needs_filling(page: str, task: dict[str, Any]) -> bool:
     wanted = {str(s.get("title") or "").strip().lower() for s in task.get("steps") or [] if isinstance(s, dict)}
     if not wanted:
         return False
-    _id, steps = _stored_steps(style, task["title"])
+    _id, steps = _stored_steps(page, task["title"])
     by_title = {str(s.get("title") or "").strip().lower(): s for s in task.get("steps") or [] if isinstance(s, dict)}
     for s in steps:
         want = by_title.get(str(s.get("text") or "").strip().lower())
         if not want:
             continue
         current = str(s.get("how") or "").strip()
-        if not current:
+        if not current and str(want.get("how") or "").strip():
             return True
-        if not s.get("subtasks") and (s.get("how_from") == "starter" or _was_ours(s, want)):
+        if not s.get("subtasks") and str(s.get("how") or "").strip() and (s.get("how_from") == "starter" or _was_ours(s, want)):
             return True
         # Wording this list wrote before, now improved.
         if (s.get("how_from") == "starter" or _was_ours(s, want)) and str(want.get("how") or "").strip() != current:
@@ -147,14 +152,14 @@ def bring_in(page: str, connection_key: str, board_list: str, user: dict) -> dic
 
     from routes import designer_pipeline as pipeline
 
-    have = _made(page)
+    have = _titles(page)
     made, failed, filled = [], [], []
     for t in for_page(page):
         style = style_of(page, t)
-        if (style.lower(), t["title"].strip().lower()) in have:
+        if t["title"].strip().lower() in have:
             # Already on the board: top up each subtask's wording without touching anyone's work.
             try:
-                if _top_up(style, t, user):
+                if _top_up(page, t, user):
                     filled.append(t["id"])
             except Exception:
                 pass
@@ -179,7 +184,7 @@ def bring_in(page: str, connection_key: str, board_list: str, user: dict) -> dic
     return {"made": made, "filled": filled, "failed": failed}
 
 
-def _top_up(style: str, task: dict[str, Any], user: dict) -> bool:
+def _top_up(page: str, task: dict[str, Any], user: dict) -> bool:
     """A starter task already on the board keeps its status, signoffs and reports;
     only the wording the team reads (what it is, how it will be done, the time)
     is filled in, and only where the subtask has none."""
@@ -191,7 +196,7 @@ def _top_up(style: str, task: dict[str, Any], user: dict) -> bool:
             wanted[str(raw.get("title") or "").strip().lower()] = raw
     if not wanted:
         return False
-    item_id, steps = _stored_steps(style, task["title"])
+    item_id, steps = _stored_steps(page, task["title"])
     if not item_id or not steps:
         return False
     changed = False

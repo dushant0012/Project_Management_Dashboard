@@ -58,9 +58,9 @@ export function BulkCreateTasks({ page, board, connectionKey, items, existing, b
   };
 
   return (
-    <button type="button" disabled={busy} onClick={() => void run()} className="btn-primary h-9" title="Approve the proposed fix for every problem that has no task yet">
+    <button type="button" disabled={busy} onClick={() => void run()} className="btn-primary inline-flex h-9 items-center gap-1.5 whitespace-nowrap" title={`Turn every problem that has no task yet into a task${bot ? ` for ${bot.name}` : ""}, using the fix it proposed`}>
       {busy ? <Loader2 size={14} className="animate-spin" /> : <CheckCheck size={14} />}
-      {busy ? `Approving… ${progress}/${todo.length}` : bot ? `Approve all ${todo.length} · ${bot.name} does them` : `Approve all ${todo.length} fixes`}
+      {busy ? `Approving… ${progress}/${todo.length}` : `Approve ${todo.length} fix${todo.length === 1 ? "" : "es"}`}
     </button>
   );
 }

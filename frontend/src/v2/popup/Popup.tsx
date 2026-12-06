@@ -7,7 +7,7 @@
  * previous/next with an "n / N" counter — and the same Task Management tabs
  * (Subtasks, Checklist, Files & Sheets, Activity) linked to the open row.
  */
-import { ChevronLeft, ChevronRight, ClipboardCheck, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, RotateCcw, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { SlotChips, useOverviewPins, type OverviewSlot } from "../ui/columnTools";
 import { formatValue } from "../ui/format";
@@ -19,8 +19,11 @@ const RecordSubtasks = lazy(() => import("../tasks/SubtaskWork").then((m) => ({ 
 export const POPUP_TEMPLATE = "Master template";
 import { RESIZE_HANDLES, useResizableDialog } from "../../components/customer-master/useResizableDialog";
 import { useProductTaskTabs } from "../../components/custom-pages/useProductTaskTabs";
-import { ProductPopupHeader, ProductTabIcon } from "../../components/products/ProductPopupHeader";
+import { ProductTabIcon } from "../../components/products/ProductPopupHeader";
 import { PageOverlay } from "../../components/ui/PageOverlay";
+import { OfficialBadge } from "../ui/OfficialBadge";
+import { PopupApproval } from "../../components/products/PanelApproval";
+import { WorkLog } from "./sharedTabs";
 import type { MasterLook } from "../../lib/masterShared";
 import type { DateRange, FieldDef, TreeRow } from "../types";
 
@@ -63,6 +66,8 @@ interface Props {
   kindOf?: (row: TreeRow) => string;
   /** The page carries its own status, so the header shows no review chip. */
   noReview?: boolean;
+  /** Extra bits for the one header line (e.g. the MAIN TASK flag and the step number). */
+  headerExtra?: (row: TreeRow) => ReactNode;
   /** Small pills under the title (status, type…). */
   subtitle?: (row: TreeRow) => ReactNode;
   /** A picture for the header (e.g. the product photo). */
@@ -86,7 +91,7 @@ export function Popup(props: Props) {
   return <RecordDialog {...props} ctx={props.ctx} />;
 }
 
-function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, subtitle, imageOf, taskStyle, taskIdOf, noOverviewPins, requestedTab, onOpen, onClose, design }: Props & { ctx: NonNullable<Props["ctx"]> }) {
+function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, headerExtra, subtitle, imageOf, taskStyle, taskIdOf, noOverviewPins, requestedTab, onOpen, onClose, design }: Props & { ctx: NonNullable<Props["ctx"]> }) {
   const { row } = ctx;
   const dialog = useResizableDialog(true, "tdo.v2.recordDialogSize.v1");
   const [tabKey, setTabKey] = useState<string>("");
@@ -109,9 +114,12 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, subtitle
     ...(taskStyle ? taskTabs.map((t) => ({ id: t.id, label: t.label, icon: t.icon, badge: t.badge, content: () => t.content(setTabKey) })) : []),
   ];
   // Work and Activity are the same thing (how the work is going), so with a task they live in Subtasks, the 3rd overview.
-  const folded = taskStyle ? rawTabs.filter((t) => t.id === "work" || t.id === TASK_TAB.activity || t.id === TASK_TAB.checklist) : [];
+  const folded = taskStyle ? rawTabs.filter((t) => t.id === "work" || t.id === TASK_TAB.checklist) : [];
+  // Activity is its own tab: how fast and how much work got done — the work log, then the task's activity.
+  const activityRaw = rawTabs.find((t) => t.id === TASK_TAB.activity);
   const sourceTabs = rawTabs
     .filter((t) => !folded.includes(t))
+    .map((t) => (taskStyle && t.id === TASK_TAB.activity && activityRaw ? { ...t, label: "Activity", content: () => <div className="space-y-5"><WorkLog {...full} part="log" />{activityRaw.content()}</div> } : t))
     .map((t) =>
       t.id === TASK_TAB.subtasks
         ? { ...t, content: () => <ThirdOverview ctx={full} pins={pins} folded={folded} noPins={Boolean(noOverviewPins)} subtasks={<RecordSubtasks style={taskStyle!(row)} title={row.title} taskId={taskIdOf?.(row)} />} pinnedTabs={thirdTabs} /> }
@@ -158,9 +166,6 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, subtitle
 
   const navButton = "grid h-8 w-8 place-items-center text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950 disabled:pointer-events-none disabled:opacity-30 dark:text-dark-text2 dark:hover:bg-dark-bg3 dark:hover:text-dark-text";
   const iconButton = "grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-md text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950 dark:text-dark-text3 dark:hover:bg-dark-bg3 dark:hover:text-dark-text";
-  const kind = kindOf?.(row) ?? "Record";
-  // Don't say it twice: no "Sample record" pill above "Sample record 1".
-  const kindRepeats = row.title.toLowerCase().startsWith(kind.toLowerCase());
 
   return (
     <PageOverlay>
@@ -177,48 +182,42 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, subtitle
           {(!design?.popup || design.popup === "center") && RESIZE_HANDLES.map((h) => (
             <div key={h.dir} onPointerDown={(e) => dialog.start(e, h.dir)} className={`absolute z-30 ${h.className}`} aria-hidden />
           ))}
-          <ProductPopupHeader
-            review={noReview ? null : undefined}
-            title={row.title}
-            context={context}
-            kind={kindRepeats ? undefined :
-              <span className="tm-pillbtn">
-                <ClipboardCheck size={13} />
-                {kind}
-              </span>
-            }
-            subtitle={subtitle?.(row)}
-            image={
-              imageOf?.(row) ? (
-                <a href={imageOf(row)} target="_blank" rel="noreferrer" className="shrink-0">
-                  <img src={imageOf(row)} alt={row.title} className="h-16 w-12 rounded-lg object-cover object-top ring-1 ring-slate-200 dark:ring-dark-border" />
-                </a>
-              ) : undefined
-            }
-            navigation={
-              sequence.length > 1 && index >= 0 ? (
-                <div className="flex shrink-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-dark-border dark:bg-dark-bg">
-                  <button type="button" onClick={() => prev && onOpen(prev)} disabled={!prev} title="Previous (↑)" aria-label="Previous row" className={navButton}>
-                    <ChevronLeft size={16} />
-                  </button>
-                  <button type="button" onClick={() => next && onOpen(next)} disabled={!next} title="Next (↓)" aria-label="Next row" className={navButton}>
-                    <ChevronRight size={16} />
-                  </button>
-                </div>
-              ) : undefined
-            }
-            actions={
-              <>
-                {ctx.page !== "template" && <a href="/master-template-v2?panel=popup" className="hidden whitespace-nowrap rounded-md bg-indigo-500/10 px-2 py-0.5 text-[13px] font-semibold text-indigo-700 hover:underline sm:inline dark:text-indigo-300" title="This pop-up comes from this template. Change it there and every pop-up changes.">From: {POPUP_TEMPLATE}</a>}
-                <button type="button" onClick={dialog.reset} title="Reset size" aria-label="Reset modal size" className={iconButton}>
-                  <RotateCcw size={16} />
+          {/* One line: where you are, the name once, status, who has it — then the gold check. */}
+          <header className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 px-4 py-2.5 dark:border-dark-border">
+            {sequence.length > 1 && index >= 0 && (
+              <div className="flex shrink-0 items-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-dark-border dark:bg-dark-bg">
+                <button type="button" onClick={() => prev && onOpen(prev)} disabled={!prev} title="Previous (↑)" aria-label="Previous row" className={navButton}>
+                  <ChevronLeft size={16} />
                 </button>
-                <button type="button" onClick={onClose} title="Close (Esc)" aria-label="Close modal" className={iconButton}>
-                  <X size={17} />
+                <button type="button" onClick={() => next && onOpen(next)} disabled={!next} title="Next (↓)" aria-label="Next row" className={navButton}>
+                  <ChevronRight size={16} />
                 </button>
-              </>
-            }
-          />
+              </div>
+            )}
+            {imageOf?.(row) && (
+              <a href={imageOf(row)} target="_blank" rel="noreferrer" className="shrink-0">
+                <img src={imageOf(row)} alt={row.title} className="h-9 w-7 rounded object-cover object-top ring-1 ring-slate-200 dark:ring-dark-border" />
+              </a>
+            )}
+            <div className="flex min-w-0 items-center gap-1.5 text-[13px] text-slate-500 dark:text-dark-text3">
+              <span className="h-2 w-2 shrink-0 rounded-sm bg-violet-500" />
+              <span className="shrink-0">{context}</span>
+              <ChevronRight size={12} aria-hidden className="shrink-0" />
+              <h2 className="min-w-0 truncate text-[17px] font-bold text-slate-900 dark:text-dark-text" title={row.title}>{row.title}</h2>
+            </div>
+            {!noReview && <PopupApproval kind={context ?? "detail"} label={(context ?? "Details").replace(/s$/, "")} />}
+            {subtitle?.(row)}
+            {headerExtra?.(row)}
+            <span className="ml-auto flex shrink-0 items-center gap-1">
+              {ctx.page !== "template" && <OfficialBadge iconOnly to="/master-template-v2?panel=popup" />}
+              <button type="button" onClick={dialog.reset} title="Reset size" aria-label="Reset modal size" className={iconButton}>
+                <RotateCcw size={16} />
+              </button>
+              <button type="button" onClick={onClose} title="Close (Esc)" aria-label="Close modal" className={iconButton}>
+                <X size={17} />
+              </button>
+            </span>
+          </header>
           <TabBar
             tabs={allTabs}
             active={active?.id ?? ""}
@@ -314,19 +313,11 @@ function ThirdOverview({ ctx, pins, folded, subtasks, pinnedTabs, noPins }: { ct
           {t.content()}
         </section>
       ))}
-      {folded.length > 0 && (
-        <section className="border-t border-dark-border pt-4">
-          <h3 className="mb-3 text-[15px] font-semibold">Reports &amp; activity</h3>
-          <div className="space-y-5">
-            {folded.map((t) => (
-              <div key={t.id}>
-                <div className="mb-2 text-[13px] font-bold uppercase tracking-wide text-dark-text3">{t.id === "work" ? "Work done" : "Activity"}</div>
-                {t.content()}
-              </div>
-            ))}
-          </div>
+      {folded.map((t) => (
+        <section key={t.id} className="border-t border-dark-border pt-3">
+          {t.id === "work" ? <WorkLog {...ctx} part="form" /> : t.content()}
         </section>
-      )}
+      ))}
     </div>
   );
 }

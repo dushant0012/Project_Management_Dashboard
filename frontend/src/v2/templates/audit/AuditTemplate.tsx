@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronsDownUp, ChevronsUpDown, CircleAlert, LayoutDashboard, ListChecks, Palette, Plug, RefreshCw, ShieldCheck, Sparkles, Store, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useGetLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation } from "../../api/v2Api";
+import { useGetLookQuery, useGetMasterLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation } from "../../api/v2Api";
 import { CustomizePanel } from "../../ui/CustomizePanel";
 import { canSeeTab, PeopleList, useAddedColumns } from "../../ui/addedColumns";
 import { withSharedTabs } from "../../popup/sharedTabs";
@@ -19,7 +19,7 @@ import { FixBadge } from "../../tasks/FixBadge";
 import { fixStage, taskStyleFor, usePageTasks } from "../../tasks/recordTasks";
 import type { DateRange, TreeRow, Workspace } from "../../types";
 import { ColumnsMenu, useStoredVisibility } from "../../ui/ColumnsMenu";
-import { RangePicker, rangeForDays, SearchInput, Segmented, type SegmentOption } from "../../ui/Controls";
+import { ChoiceSelect, RangePicker, rangeForDays, SearchInput, Segmented, type SegmentOption } from "../../ui/Controls";
 import { DataTable, type ExtraColumn } from "../../ui/DataTable";
 import { PageHeader } from "../../ui/PageHeader";
 import { LIVE_PAGES, SyncButton } from "../../ui/SyncButton";
@@ -37,6 +37,7 @@ import { AuditOverview, draftFor } from "./AuditOverview";
 import { BulkCreateTasks, type BulkItem } from "../../tasks/BulkCreateTasks";
 import { Delta } from "../../ui/Delta";
 import type { AuditConfig, AuditedRow } from "./types";
+import { OfficialBadge } from "../../ui/OfficialBadge";
 
 type HealthFilter = "all" | Health;
 type View = "audit" | "plan" | "tasks" | "audits" | "skills" | "connections";
@@ -106,7 +107,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const healthFilter = (params.get("status") ?? "all") as HealthFilter;
   const view = (params.get("view") ?? "audit") as View;
   const openId = params.get("row");
-  const layout: RecordLayout = params.get("layout") === "board" ? "board" : params.get("layout") === "audit" ? "audit" : "sheet";
+  const layout = (params.get("layout") === "board" ? "board" : "sheet") as RecordLayout;
 
   const update = useCallback(
     (changes: Record<string, string | null>) => {
@@ -132,6 +133,8 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const [showChange, setShowChange] = useStoredFlag(`v2:${config.key}:showChange`, false);
   // Hidden columns: the page's defaults, then what the team hid in Customize, then each person's own choice.
   const { data: lookData } = useGetLookQuery(config.key);
+  // Same pop-up as the AI master template: its tab names, order and hidden tabs.
+  const { data: masterLook } = useGetMasterLookQuery(undefined);
   const look = lookData ?? {};
   const showBlock = useTopBlocks(config.key);
   const pins = useOverviewPins(config.key);
@@ -312,7 +315,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
               aria-label="Store"
               className="h-9 appearance-none rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-[15px] font-medium text-dark-text outline-none hover:border-dark-border2 focus:border-dark-accent/60"
             >
-              <option value="all">All stores</option>
+              <option value="all">Stores</option>
               {stores.map((s) => (
                 <option key={s} value={s}>
                   {s}
@@ -352,7 +355,6 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
         }
       />
 
-      <p className="text-[13px] text-dark-text3">Using the {TEMPLATE_NAME.audit}</p>
 
       {typeof data?.meta.notice === "string" && data.meta.notice && (
         <div className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[15px] text-dark-text">
@@ -400,13 +402,13 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
           <div className="flex flex-wrap items-center gap-2">
             <LayoutSwitch value={layout} onChange={(v) => update({ layout: v === "sheet" ? null : v })} />
             {storeSelect}
-            {groupOptions.length > 1 && <Segmented options={groupOptions} value={group} onChange={(g) => update({ group: g })} />}
-            <Segmented options={healthOptions} value={healthFilter} onChange={(h) => update({ status: h })} />
+            {groupOptions.length > 1 && <ChoiceSelect label="Type" width="w-[128px]" options={groupOptions} value={group} onChange={(g) => update({ group: g })} />}
+            <ChoiceSelect label="Status" options={healthOptions} value={healthFilter} onChange={(h) => update({ status: h })} />
             <div className="ml-auto flex flex-wrap items-center gap-2">
               {tasks.board && tasks.canCreate && bulkItems.length > 0 && (
                 <BulkCreateTasks page={config.key} botId={config.bot} board={tasks.board} connectionKey={tasks.connectionKey} items={bulkItems} existing={tasks.tasks} onDone={(n) => setBulkNotice(`${n} fix${n === 1 ? "" : "es"} approved and handed out. See the Tasks tab.`)} />
               )}
-              <div className="w-44"><SearchInput value={search} onChange={setSearch} placeholder="Search…" /></div>
+              <div className="w-32"><SearchInput value={search} onChange={setSearch} placeholder="Search…" /></div>
               {layout === "sheet" && (
                 <button type="button" onClick={() => setExpandAll((e) => !e)} title={expandAll ? "Collapse all" : "Expand all"} aria-label={expandAll ? "Collapse all" : "Expand all"} className="grid h-9 w-9 place-items-center rounded-lg border border-dark-border bg-dark-bg2 text-dark-text3 hover:text-dark-text">
                   {expandAll ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
@@ -520,6 +522,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
             : null
         }
         tabs={[overviewTab, ...withSharedTabs(config.popup.tabs)]}
+        design={masterLook?.design}
         sequence={view === "audit" ? order : []}
         context={look.title || config.title}
         kindOf={config.popup.kindOf}

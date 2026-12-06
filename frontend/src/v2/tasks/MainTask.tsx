@@ -36,3 +36,23 @@ export function MainTaskLink({ page, taskId, label }: { page: string; taskId: nu
     </a>
   );
 }
+
+/** The MAIN TASK flag for the pop-up's one header line: flag, task number, copy link. */
+export function MainTaskPill({ page, taskId }: { page: string; taskId: number }) {
+  const [copied, setCopied] = useState(false);
+  const link = `${window.location.origin}${mainTaskUrl(page, taskId)}`;
+  return (
+    <span className="flex shrink-0 items-center gap-2 text-[13px]">
+      <span className="rounded-full bg-indigo-500 px-2.5 py-0.5 font-bold uppercase tracking-wide text-white" title="The one place the work on this is reported">⭐ Main task</span>
+      <span className="text-slate-500 dark:text-dark-text3">#{taskId}</span>
+      <button
+        type="button"
+        onClick={() => { void navigator.clipboard?.writeText(link).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1500); }); }}
+        className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline dark:text-indigo-300"
+        title="Copy a link to this main task"
+      >
+        {copied ? <><Check size={11} /> Copied</> : <><Link2 size={11} /> Copy link</>}
+      </button>
+    </span>
+  );
+}

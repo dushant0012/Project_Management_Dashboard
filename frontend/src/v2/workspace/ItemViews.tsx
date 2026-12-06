@@ -4,6 +4,7 @@
  * page's own rows use, so every pop-up looks the same.
  */
 import { Columns3, ListTree, LayoutList } from "lucide-react";
+import { colorFromTone, OldBoard } from "../ui/OldBoard";
 import { useState, type ReactNode } from "react";
 import { Popup } from "../popup/Popup";
 import { withSharedTabs } from "../popup/sharedTabs";
@@ -53,7 +54,7 @@ export function ViewSwitch({ value, onChange }: { value: ItemView; onChange: (v:
   );
 }
 
-/** Columns of small cards, one column per status. */
+/** Columns of small cards, one column per status (the Tasks board look). */
 export function ItemBoard<T>({ columns, items, columnOf, title, meta, onOpen, keyOf }: {
   columns: { key: string; label: string; tone: string }[];
   items: T[];
@@ -64,28 +65,15 @@ export function ItemBoard<T>({ columns, items, columnOf, title, meta, onOpen, ke
   keyOf: (item: T) => string;
 }) {
   return (
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-      {columns.map((c) => {
-        const list = items.filter((i) => columnOf(i) === c.key);
-        return (
-          <div key={c.key} className="rounded-xl border border-dark-border bg-dark-bg2">
-            <div className="flex items-center gap-2 border-b border-dark-border px-3 py-2">
-              <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${c.tone}`}>{c.label}</span>
-              <span className="text-[15px] text-dark-text3">{list.length}</span>
-            </div>
-            <div className="space-y-2 p-2">
-              {list.map((i) => (
-                <button key={keyOf(i)} type="button" onClick={() => onOpen(i)} className="block w-full rounded-lg border border-dark-border bg-dark-bg px-3 py-2 text-left hover:border-dark-border2">
-                  <div className="text-[15px] font-medium text-dark-text">{title(i)}</div>
-                  {meta && <div className="mt-0.5 text-[15px] text-dark-text3">{meta(i)}</div>}
-                </button>
-              ))}
-              {list.length === 0 && <div className="px-2 py-3 text-center text-[15px] text-dark-text3">Nothing here</div>}
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <OldBoard
+      columns={columns.map((c) => ({ key: c.key, label: c.label, color: colorFromTone(c.tone), items: items.filter((i) => columnOf(i) === c.key) }))}
+      keyOf={keyOf} onOpen={onOpen}
+      card={(i) => (
+        <>
+          <div className="text-[13px] font-medium text-dark-text">{title(i)}</div>
+          {meta && <div className="mt-0.5 text-[13px] text-dark-text3">{meta(i)}</div>}
+        </>
+      )} />
   );
 }
 

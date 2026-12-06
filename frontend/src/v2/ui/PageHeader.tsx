@@ -6,14 +6,16 @@ interface Props {
   description?: string;
   lastSyncedAt?: string | null;
   actions?: ReactNode;
+  /** Sits right after the title (the gold check for an official template). */
+  badge?: ReactNode;
 }
 
 /** Top of every v2 page: title, one-line purpose, freshness of the data, page actions. */
-export function PageHeader({ title, description, lastSyncedAt, actions }: Props) {
+export function PageHeader({ title, description, lastSyncedAt, actions, badge }: Props) {
   return (
     <header className="flex flex-wrap items-start justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-2xl font-bold tracking-tight text-dark-text">{title}</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-dark-text">{title}{badge}</h1>
         {(description || lastSyncedAt) && (
           // Colour sits on the inner span: the old dashboard's CSS boxes any "h1 + p.text-dark-text3".
           <p className="mt-1 text-[15px]">

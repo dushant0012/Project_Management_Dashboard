@@ -6,14 +6,15 @@
  * same pop-up as everything else. The data is the task's own Task Management
  * steps, so the end-of-day report can be written from it.
  */
-import { AlertTriangle, Clock, ExternalLink, Flag, Link2, ListChecks, MessageSquare, Pencil, Play, Plus, Square, ThumbsUp } from "lucide-react";
+import { AlertTriangle, Clock, Columns3, LayoutList, Table2, ExternalLink, Flag, Link2, ListChecks, MessageSquare, Pencil, Play, Plus, Square, ThumbsUp } from "lucide-react";
+import { BOARD_COLOR, OldBoard } from "../ui/OldBoard";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { assigneeChoices, newClientId, STEP_PRIORITIES, STEP_STATUSES, type BoardResponse, type Step } from "../../components/task_management/model";
 import { tasksForProduct } from "../../components/custom-pages/productTaskTabsModel";
 import { errorMessage, useApplyOpsMutation, useCreateTaskMutation, useGetBoardConnectionQuery, useGetBoardQuery, useGetTaskQuery } from "../../store/taskManagementApi";
 import { Popup } from "../popup/Popup";
 import { MainTaskLink } from "./MainTask";
-import { Segmented } from "../ui/Controls";
+import { IconSwitch, Segmented } from "../ui/Controls";
 import { asRow } from "../workspace/ItemViews";
 
 type Roadblock = { reason: string; waiting_on?: string | null; opened_at?: string; opened_by?: string | null; resolved_at?: string | null; resolution?: string | null; minutes_lost?: number | null };
@@ -81,8 +82,7 @@ export function RecordSubtasks({ style, title, taskId: fixedId }: { style: strin
               {page && <MainTaskLink page={page} taskId={t.id} />}
             </div>
           )}
-          {shown.length <= 1 && page && <div className="flex justify-end"><MainTaskLink page={page} taskId={t.id} /></div>}
-          <SubtaskWork taskId={t.id} board={board} connectionKey={connectionKey} />
+          <SubtaskWork taskId={t.id} board={board} connectionKey={connectionKey} lead={shown.length <= 1 && page ? <MainTaskLink page={page} taskId={t.id} /> : undefined} />
         </section>
       ))}
     </div>
@@ -132,7 +132,7 @@ function SampleSubtasks({ title, board }: { title: string; board: BoardResponse 
   );
 }
 
-export function SubtaskWork({ taskId, board, connectionKey }: { taskId: number; board: BoardResponse; connectionKey: string }) {
+export function SubtaskWork({ taskId, board, connectionKey, lead }: { taskId: number; board: BoardResponse; connectionKey: string; lead?: ReactNode }) {
   const { currentData: detail } = useGetTaskQuery(taskId, { pollingInterval: 20_000, skipPollingIfUnfocused: true });
   const [applyOps] = useApplyOpsMutation();
   const [error, setError] = useState("");
@@ -141,6 +141,7 @@ export function SubtaskWork({ taskId, board, connectionKey }: { taskId: number; 
     <SubtaskList
       steps={steps}
       taskTitle={detail?.task.image_label ?? undefined}
+      lead={lead}
       can={board.me.can_edit}
       people={assigneeChoices(board)}
       me={board.me.name}
@@ -161,7 +162,7 @@ export function SubtaskWork({ taskId, board, connectionKey }: { taskId: number; 
   );
 }
 
-function SubtaskList({ steps, taskTitle, can, people, me, error, onUpdate, onAdd }: { steps: WorkStep[]; taskTitle?: string; can: boolean; people: string[]; me: string; error: string; onUpdate: (path: string[], v: Record<string, unknown>) => void; onAdd: (text: string, parent?: string) => unknown }) {
+function SubtaskList({ steps, taskTitle, lead, can, people, me, error, onUpdate, onAdd }: { steps: WorkStep[]; taskTitle?: string; lead?: ReactNode; can: boolean; people: string[]; me: string; error: string; onUpdate: (path: string[], v: Record<string, unknown>) => void; onAdd: (text: string, parent?: string) => unknown }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [newText, setNewText] = useState("");
   const [view, setViewState] = useState<SubtaskView>(() => {
@@ -184,11 +185,12 @@ function SubtaskList({ steps, taskTitle, can, people, me, error, onUpdate, onAdd
   return (
     <div className="space-y-3">
       {error && <p role="alert" className="text-[15px] text-red-500">{error}</p>}
-      <div className="flex justify-end">
-        <Segmented options={[{ key: "sheet", label: "Sheet" }, { key: "board", label: "Board" }, { key: "list", label: "List" }]} value={view} onChange={setView} />
+      <div className="flex items-center gap-2">
+        {lead}
+        <span className="ml-auto"><IconSwitch options={[{ key: "sheet" as SubtaskView, label: "Sheet", icon: <Table2 size={16} /> }, { key: "board" as SubtaskView, label: "Board", icon: <Columns3 size={16} /> }, { key: "list" as SubtaskView, label: "List", icon: <LayoutList size={16} /> }]} value={view} onChange={setView} /></span>
       </div>
       {view === "sheet" && <SubtaskSheet steps={steps} onOpen={setOpenId} />}
-      {view === "board" && <SubtaskBoard steps={steps} onOpen={setOpenId} />}
+      {view === "board" && <SubtaskBoard steps={steps} onOpen={setOpenId} onStatus={can ? (id, status) => onUpdate([id], { status }) : undefined} />}
       <div className="overflow-hidden rounded-xl border border-dark-border bg-dark-bg2">
         {view === "list" && steps.map((s, i) => {
           const status = s.status ?? (s.done ? "Done" : "Open");
@@ -231,7 +233,6 @@ function SubtaskList({ steps, taskTitle, can, people, me, error, onUpdate, onAdd
               open ? (
                 <StepPage
                   step={open}
-                  place={{ task: taskTitle, n: steps.findIndex((x) => x.id === open.id) + 1, of: steps.length }}
                   people={people}
                   me={me}
                   can={can}
@@ -243,9 +244,17 @@ function SubtaskList({ steps, taskTitle, can, people, me, error, onUpdate, onAdd
           },
         ]}
         sequence={steps.map((s) => asRow(s.id, s.text))}
-        context="Subtasks"
-        kindOf={() => "Subtask"}
+        context={taskTitle || "Subtasks"}
         noReview
+        headerExtra={(r) => {
+          const n = steps.findIndex((x) => x.id === r.id) + 1;
+          return (
+            <span className="flex shrink-0 items-center gap-2 text-[13px]">
+              <span className="rounded-full bg-indigo-500 px-2.5 py-0.5 font-bold uppercase tracking-wide text-white" title="The one place the work on this is reported">⭐ Main task</span>
+              {n > 0 && <span className="text-slate-500 dark:text-dark-text3">step {n} of {steps.length}</span>}
+            </span>
+          );
+        }}
         onOpen={(r) => setOpenId(r.id)}
         onClose={() => setOpenId(null)}
         noOverviewPins
@@ -348,23 +357,9 @@ function HowItWillBeDone({ how, setHow, step, can, onChange, onAddChild }: {
   );
 }
 
-/** Flagged on top so nobody wonders: this is the one place the work is reported. */
-function MainTaskStrip({ place }: { place?: { task?: string; n: number; of: number } }) {
-  return (
-    <div className="flex flex-wrap items-center gap-2 text-[13px]">
-      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-500 px-2.5 py-0.5 font-bold uppercase tracking-wide text-white">⭐ Main task</span>
-      <span className="text-dark-text3">All the work on this is reported here.</span>
-      {place && place.n > 0 && (
-        <span className="ml-auto min-w-0 truncate text-dark-text2" title={place.task}>
-          {place.task && <><span className="font-semibold text-dark-text">{place.task}</span> → </>}step {place.n} of {place.of}
-        </span>
-      )}
-    </div>
-  );
-}
 
 /** Everything about one subtask on one page: details, time, flags, sub-steps, notes, roadblock and reports. */
-function StepPage({ step, place, people, me, can, onChange, onChild, onAddChild }: { step: WorkStep; place?: { task?: string; n: number; of: number }; people: string[]; me: string; can: boolean; onChange: (v: Record<string, unknown>) => void; onChild: (child: WorkStep, v: Record<string, unknown>) => void; onAddChild: (text: string) => unknown }) {
+function StepPage({ step, people, me, can, onChange, onChild, onAddChild }: { step: WorkStep; people: string[]; me: string; can: boolean; onChange: (v: Record<string, unknown>) => void; onChild: (child: WorkStep, v: Record<string, unknown>) => void; onAddChild: (text: string) => unknown }) {
   const [text, setText] = useState(step.text);
   const [notes, setNotes] = useState(step.notes ?? "");
   const [where, setWhere] = useState(step.where_url ?? "");
@@ -397,9 +392,6 @@ function StepPage({ step, place, people, me, can, onChange, onChild, onAddChild 
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="min-w-0 space-y-3 lg:col-span-2">
-        <MainTaskStrip place={place} />
-      </div>
       <div className="min-w-0 space-y-3">
         {renaming && (
           <input
@@ -474,7 +466,10 @@ function StepPage({ step, place, people, me, can, onChange, onChild, onAddChild 
         {/* How it will be done: the real plan — one line per move, saying who does
             it, what access is needed and where a person has to say yes. Each line
             can become a sub-step. */}
-        <HowItWillBeDone how={how} setHow={setHow} step={step} can={can} onChange={onChange} onAddChild={onAddChild} />
+        {/* Said once: a written plan shows only until it becomes sub-steps; after that the sub-steps are the plan. */}
+        {children.length === 0 && how.trim() !== "" && (
+          <HowItWillBeDone how={how} setHow={setHow} step={step} can={can} onChange={onChange} onAddChild={onAddChild} />
+        )}
 
         <div className="flex flex-wrap items-center gap-1">
           {FLAGS.map((f) => {
@@ -488,9 +483,9 @@ function StepPage({ step, place, people, me, can, onChange, onChild, onAddChild 
           {can && !renaming && <button type="button" onClick={() => setRenaming(true)} title="Rename this subtask" className="ml-auto inline-flex h-6 items-center gap-1 rounded-full px-2 text-[13px] text-dark-text3 hover:text-dark-text"><Pencil size={10} /> Rename</button>}
         </div>
 
-        {/* Sub-steps: a small sheet, each with the same basics */}
-        <div className={card}>
-          <div className={head}><ListChecks size={12} /> Sub-steps {children.length > 0 && <span className="tabular-nums">· {children.filter((c) => (c.status ?? (c.done ? "Done" : "Open")) === "Done").length}/{children.length}</span>}</div>
+        {/* How it will be done: the sub-steps themselves — one list, not two. */}
+        {(children.length > 0 || how.trim() === "") && <div className={card}>
+          <div className={head}><ListChecks size={12} /> How it will be done {children.length > 0 && <span className="tabular-nums">· {children.filter((c) => (c.status ?? (c.done ? "Done" : "Open")) === "Done").length}/{children.length}</span>}</div>
           {children.length > 0 && (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-[15px]">
@@ -525,9 +520,9 @@ function StepPage({ step, place, people, me, can, onChange, onChild, onAddChild 
             </div>
           )}
           {can && (
-            <input value={sub} onChange={(e) => setSub(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && sub.trim()) { void Promise.resolve(onAddChild(sub.trim())); setSub(""); } }} placeholder="+ Add a sub-step and press Enter" className={`${mini} mt-1 border-dashed`} />
+            <input value={sub} onChange={(e) => setSub(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && sub.trim()) { void Promise.resolve(onAddChild(sub.trim())); setSub(""); } }} placeholder="+ Add a step (start with 🤖 bot, 🔑 access, 🙋 approve or 👤 person) and press Enter" className={`${mini} mt-1 border-dashed`} />
           )}
-        </div>
+        </div>}
 
         <textarea value={notes} disabled={!can} rows={2} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== (step.notes ?? "") && onChange({ notes })} className={`${mini} h-auto py-1.5`} placeholder="Notes: how to do it, anything the next person should know" />
       </div>
@@ -769,34 +764,25 @@ function SubtaskSheet({ steps, onOpen }: { steps: WorkStep[]; onOpen: (id: strin
   );
 }
 
-/** The subtasks in a column per status. */
-function SubtaskBoard({ steps, onOpen }: { steps: WorkStep[]; onOpen: (id: string) => void }) {
+const STEP_COLOR: Record<string, string> = { Open: BOARD_COLOR.grey, "Working on it": BOARD_COLOR.amber, Stuck: BOARD_COLOR.red, Done: BOARD_COLOR.green };
+
+/** The subtasks in a column per status (the Tasks board look). Drag a card to change its status. */
+function SubtaskBoard({ steps, onOpen, onStatus }: { steps: WorkStep[]; onOpen: (id: string) => void; onStatus?: (id: string, status: string) => void }) {
   if (!steps.length) return null;
   return (
-    <div className="grid gap-2 sm:grid-cols-4">
-      {STEP_STATUSES.map((status) => {
-        const items = steps.filter((s) => stepStatus(s) === status);
-        return (
-          <div key={status} className="rounded-xl border border-dark-border bg-dark-bg2 p-2">
-            <div className="mb-2 flex items-center gap-1.5 px-1 text-[13px] font-bold uppercase tracking-wide text-dark-text3">
-              {statusLabel(status)} <span className="ml-auto tabular-nums">{items.length}</span>
-            </div>
-            <div className="space-y-1.5">
-              {items.map((s) => (
-                <button key={s.id} type="button" onClick={() => onOpen(s.id)} className="block w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 py-2 text-left hover:border-indigo-400">
-                  <div className="text-[15px] font-medium text-dark-text">{s.text}</div>
-                  <div className="mt-1 flex flex-wrap gap-1 text-[13px] text-dark-text3">
-                    {s.assignee && <span>{s.assignee}</span>}
-                    <span className="tabular-nums">{mins((s.actual_minutes ?? 0) + (s.timer_started_at ? minutesSince(s.timer_started_at) : 0))} / {mins(s.planned_minutes)}</span>
-                    {(s.flags ?? []).slice(0, 1).map((f) => <span key={f} className="rounded-full bg-dark-bg3 px-1.5">{f}</span>)}
-                  </div>
-                </button>
-              ))}
-              {!items.length && <p className="px-1 py-2 text-[13px] text-dark-text3">None</p>}
-            </div>
+    <OldBoard
+      columns={STEP_STATUSES.map((status) => ({ key: status, label: statusLabel(status), color: STEP_COLOR[status] ?? BOARD_COLOR.grey, items: steps.filter((s) => stepStatus(s) === status) }))}
+      keyOf={(s) => s.id} onOpen={(s) => onOpen(s.id)} empty="None"
+      onDropCard={onStatus}
+      card={(s) => (
+        <>
+          <div className="text-[13px] font-medium text-dark-text">{s.text}</div>
+          <div className="mt-1 flex flex-wrap gap-1 text-[13px] text-dark-text3">
+            {s.assignee && <span>{s.assignee}</span>}
+            <span className="tabular-nums">{mins((s.actual_minutes ?? 0) + (s.timer_started_at ? minutesSince(s.timer_started_at) : 0))} / {mins(s.planned_minutes)}</span>
+            {(s.flags ?? []).slice(0, 1).map((f) => <span key={f} className="rounded-full bg-dark-bg3 px-1.5">{f}</span>)}
           </div>
-        );
-      })}
-    </div>
+        </>
+      )} />
   );
 }

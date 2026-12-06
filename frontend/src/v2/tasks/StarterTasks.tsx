@@ -25,7 +25,7 @@ export function StarterTasks({ page, board, connectionKey }: { page: string; boa
         <div className="text-[15px] font-semibold text-dark-text">
           {waiting.length
             ? `${waiting.length} dashboard team task${waiting.length === 1 ? "" : "s"} belong on this page`
-            : `${fill} task${fill === 1 ? "" : "s"} here are missing what each step is and how it will be done`}
+            : `${fill} task${fill === 1 ? " here is" : "s here are"} missing what each step is and how it will be done`}
         </div>
         <div className="truncate text-[15px] text-dark-text3">
           {waiting.length ? waiting.map((t) => t.title).join(" · ") : "Nobody's status, approvals or reports are touched."}

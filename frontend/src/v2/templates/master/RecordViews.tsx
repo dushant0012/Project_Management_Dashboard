@@ -9,8 +9,9 @@
 import { ChevronDown, Columns3, ListTree, Table2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import type { FieldDef, PageLook, TreeRow } from "../../types";
-import { Segmented } from "../../ui/Controls";
+import { IconSwitch } from "../../ui/Controls";
 import { ValueColor } from "../../ui/columnTools";
+import { BOARD_COLOR, OldBoard } from "../../ui/OldBoard";
 import { formatValue } from "../../ui/format";
 import type { Health } from "../../ui/StatusBadge";
 import type { AuditedRow } from "../audit/types";
@@ -21,19 +22,16 @@ const ICON: Record<RecordLayout, ReactNode> = { sheet: <Table2 size={14} />, boa
 const NUMERIC = new Set(["number", "percent", "currency"]);
 
 export function LayoutSwitch({ value, onChange }: { value: RecordLayout; onChange: (v: RecordLayout) => void }) {
+  // Two views, two icons: Sheet and Board (Audit is gone).
   return (
-    <span className="inline-flex items-center gap-2" title="How the records are shown">
-      <span className="text-dark-text3">{ICON[value]}</span>
-      <Segmented
-        options={[
-          { key: "sheet", label: "Sheet" },
-          { key: "board", label: "Board" },
-          { key: "audit", label: "Audit" },
-        ]}
-        value={value}
-        onChange={onChange}
-      />
-    </span>
+    <IconSwitch
+      options={[
+        { key: "sheet" as RecordLayout, label: "Sheet", icon: <Table2 size={16} /> },
+        { key: "board" as RecordLayout, label: "Board", icon: <Columns3 size={16} /> },
+      ]}
+      value={value === "board" ? "board" : "sheet"}
+      onChange={onChange}
+    />
   );
 }
 
@@ -57,11 +55,11 @@ function Numbers({ row, fields, look }: { row: TreeRow; fields: FieldDef[]; look
   );
 }
 
-const COLUMNS: { key: Health; tone: string }[] = [
-  { key: "problem", tone: "border-t-red-500" },
-  { key: "attention", tone: "border-t-amber-500" },
-  { key: "good", tone: "border-t-emerald-500" },
-  { key: "idle", tone: "border-t-slate-400" },
+const COLUMNS: { key: Health; color: string }[] = [
+  { key: "problem", color: BOARD_COLOR.red },
+  { key: "attention", color: BOARD_COLOR.amber },
+  { key: "good", color: BOARD_COLOR.green },
+  { key: "idle", color: BOARD_COLOR.grey },
 ];
 
 export function RecordBoard({ rows, auditOf, healthLabel, numbers, look, onOpen, activeId, empty }: {
@@ -75,37 +73,23 @@ export function RecordBoard({ rows, auditOf, healthLabel, numbers, look, onOpen,
   empty: ReactNode;
 }) {
   if (!rows.length) return <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-16 text-center text-[15px] text-dark-text3">{empty}</div>;
-  const columns = COLUMNS.filter((c) => c.key !== "idle" || rows.some((r) => auditOf(r).health === "idle"));
+  const columns = COLUMNS.filter((c) => c.key !== "idle" || rows.some((r) => auditOf(r).health === "idle"))
+    .map((c) => ({ key: c.key, label: healthLabel(c.key), color: c.color, items: rows.filter((r) => auditOf(r).health === c.key) }));
   return (
-    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-      {columns.map((c) => {
-        const list = rows.filter((r) => auditOf(r).health === c.key);
-        return (
-          <div key={c.key} className={`rounded-xl border border-t-4 border-dark-border bg-dark-bg2 ${c.tone}`}>
-            <div className="flex items-center gap-2 border-b border-dark-border px-3 py-2">
-              <span className="text-[15px] font-semibold text-dark-text">{healthLabel(c.key)}</span>
-              <span className="text-[15px] text-dark-text3">{list.length}</span>
-            </div>
-            <div className="max-h-[70vh] space-y-2 overflow-y-auto p-2">
-              {list.map((r) => (
-                <button key={r.id} type="button" onClick={() => onOpen(r)} className={`block w-full rounded-lg border bg-dark-bg px-3 py-2 text-left hover:border-dark-border2 ${activeId === r.id ? "border-dark-accent" : "border-dark-border"}`}>
-                  <div className="flex items-start gap-2">
-                    {typeof r.fields.image === "string" && r.fields.image && <img src={r.fields.image} alt="" loading="lazy" className="h-12 w-9 shrink-0 rounded object-cover object-top" />}
-                    <div className="min-w-0">
-                      <div className="truncate text-[15px] font-medium text-dark-text">{r.title}</div>
-                      {r.subtitle && <div className="truncate text-[13px] text-dark-text3">{r.subtitle}</div>}
-                    </div>
-                  </div>
-                  {numbers.length > 0 && <Numbers row={r} fields={numbers} look={look} />}
-                  {auditOf(r).findings.length > 0 && <div className="mt-2 truncate text-[13px] text-dark-text3">{auditOf(r).findings.map((f) => f.check.label).join(" · ")}</div>}
-                </button>
-              ))}
-              {list.length === 0 && <div className="px-2 py-4 text-center text-[15px] text-dark-text3">Nothing here</div>}
+    <OldBoard tall columns={columns} keyOf={(r) => r.id} onOpen={onOpen} activeKey={activeId}
+      card={(r) => (
+        <>
+          <div className="flex items-start gap-2">
+            {typeof r.fields.image === "string" && r.fields.image && <img src={r.fields.image} alt="" loading="lazy" className="h-12 w-9 shrink-0 rounded object-cover object-top" />}
+            <div className="min-w-0">
+              <div className="text-[13px] font-medium text-dark-text">{r.title}</div>
+              {r.subtitle && <div className="truncate text-[13px] text-dark-text3">{r.subtitle}</div>}
             </div>
           </div>
-        );
-      })}
-    </div>
+          {numbers.length > 0 && <Numbers row={r} fields={numbers} look={look} />}
+          {auditOf(r).findings.length > 0 && <div className="mt-2 truncate text-[13px] text-dark-text3">{auditOf(r).findings.map((f) => f.check.label).join(" · ")}</div>}
+        </>
+      )} />
   );
 }
 

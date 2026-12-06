@@ -1037,6 +1037,35 @@
      "minutes": 120
     }
    ]
+  },
+  {
+   "id": "email-c7",
+   "page": "email-marketing",
+   "row": "",
+   "priority": "Low",
+   "area": "Campaigns",
+   "title": "Holiday theme email, every Friday in December",
+   "why": "Event emails work (IA Homecoming made $8,238). Parties, New Year's Eve, last shipping day (Dec 15).",
+   "steps": [
+    {
+     "title": "🤖 Bot: one theme per week",
+     "what": "Parties, New Year's Eve, then the last shipping day (Dec 15).",
+     "how": "",
+     "minutes": 60
+    },
+    {
+     "title": "🤖 Bot: same design rules",
+     "what": "Every holiday email follows the saved template, so it looks like our other sends.",
+     "how": "",
+     "minutes": 30
+    },
+    {
+     "title": "🙋 Approve: Farzan — Yes each week",
+     "what": "Nothing goes out without Farzan's Yes.",
+     "how": "",
+     "minutes": 5
+    }
+   ]
   }
  ]
 }

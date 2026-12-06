@@ -9,7 +9,7 @@
 import { ArrowUpDown, BarChart3, Columns3, Filter, Flag, LayoutList, Palette, Plus, Search, Table2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Popup } from "../popup/Popup";
-import { MainTaskBanner } from "./MainTask";
+import { MainTaskPill } from "./MainTask";
 import { withSharedTabs } from "../popup/sharedTabs";
 import { asRow } from "../workspace/ItemViews";
 import type { TreeRow } from "../types";
@@ -17,12 +17,13 @@ import type { TaskPatch } from "../../components/task_management/model";
 import "../../components/task_management/template.css";
 import { assigneeChoices, newClientId, peopleOf, type BoardResponse, type BoardTask, type StepSummary } from "../../components/task_management/model";
 import { PriorityEditor, defaultPriorities } from "../../components/task_management/PriorityEditor";
-import { useGetLookQuery, useSaveLookMutation } from "../api/v2Api";
+import { useGetLookQuery, useGetMasterLookQuery, useSaveLookMutation } from "../api/v2Api";
 import { StatusLookDialog, WorkDoneView } from "./taskExtras";
 import { statusGroups } from "../../components/task_template/page/statusColumns";
 import { BoardView, GroupingView, type TaskViewProps } from "../../components/task_template/views";
 import { errorMessage, useApplyOpsMutation, useCreateTaskMutation, usePatchTaskMutation, useSetBoardPrioritiesMutation } from "../../store/taskManagementApi";
-import { Segmented, type SegmentOption } from "../ui/Controls";
+import { ChoiceSelect, Segmented, type SegmentOption } from "../ui/Controls";
+import { TaskSheet, taskIsDone } from "./TaskSheet";
 
 type View = "board" | "list" | "sheet" | "work";
 type Sort = "newest" | "due" | "priority";
@@ -74,6 +75,8 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const [prio, setPrio] = useState("");
   const [q, setQ] = useState("");
   const [sort, setSort] = useStored<Sort>(`${storageKey}:sort`, "newest");
+  // A quick look at what is still open (the default), what is done, or everything.
+  const [showWhich, setShowWhich] = useStored<"open" | "done" | "all">(`${storageKey}:show`, "open");
   const [editing, setEditing] = useState<"status" | "priority" | null>(null);
   const tasks = useMemo(() => {
     const ql = q.trim().toLowerCase();
@@ -81,13 +84,14 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
       (t) =>
         (!who || (who === "__bot" ? Boolean(t.bot_id) : peopleOf(t.assigned_user).includes(who))) &&
         (!prio || (t.priority ?? "").toLowerCase() === prio.toLowerCase()) &&
+        (showWhich === "all" || (showWhich === "done" ? taskIsDone(t) : !taskIsDone(t))) &&
         (!ql || `${t.image_label ?? ""} ${t.note ?? ""}`.toLowerCase().includes(ql)),
     );
     const rank = (t: BoardTask) => PRIORITY_RANK[(t.priority ?? "").toLowerCase()] ?? 9;
     return [...list].sort((a, b) =>
       sort === "due" ? (a.due_date || "9999").localeCompare(b.due_date || "9999") : sort === "priority" ? rank(a) - rank(b) || b.id - a.id : b.id - a.id,
     );
-  }, [allTasks, who, prio, q, sort]);
+  }, [allTasks, who, prio, q, sort, showWhich]);
   const [storedView, setView] = useStored<View>(`${storageKey}:view`, "board");
   // List and Sheet showed the same thing, so only List is offered; an old saved "sheet" opens as List.
   const view: View = storedView === "sheet" ? "list" : storedView;
@@ -181,6 +185,8 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const peopleChoices = assigneeChoices(board);
   const sel = "h-8 rounded-lg border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text2";
 
+  // Same pop-up as the AI master template: its tab names and order.
+  const { data: masterLook } = useGetMasterLookQuery(undefined);
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -189,7 +195,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
           <span className="text-dark-text3">{icon}</span>
           <Segmented options={viewOptions} value={view} onChange={setView} />
           {me.can_create && (
-            <button type="button" className="tm-btn tm-cta" onClick={() => void create("New task")}>
+            <button type="button" className="btn-primary inline-flex h-9 items-center gap-1.5" onClick={() => void create("New task")}>
               <Plus size={15} />
               New task
             </button>
@@ -198,6 +204,17 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
       </div>
       {view !== "work" && (
         <div className="flex flex-wrap items-center gap-2">
+          <ChoiceSelect
+            label="Show"
+            width="w-[175px]"
+            value={showWhich}
+            onChange={setShowWhich}
+            options={[
+              { key: "open", label: "Open tasks", count: allTasks.filter((t) => !taskIsDone(t)).length },
+              { key: "done", label: "Done", count: allTasks.filter(taskIsDone).length },
+              { key: "all", label: "All tasks", count: allTasks.length },
+            ]}
+          />
           <span className="inline-flex items-center gap-1 text-[15px] text-dark-text3"><Filter size={13} /> Filter</span>
           <label className="relative">
             <Search size={13} className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-dark-text3" />
@@ -253,15 +270,15 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
           </button>
         </div>
       )}
-      <div className="tm-e overflow-hidden rounded-xl border border-dark-border bg-dark-bg2">
+      <div className={`${view === "board" ? "tm-e " : ""}overflow-hidden rounded-xl border border-dark-border bg-dark-bg2`}>
         {view === "work" ? (
           <WorkDoneView page={page} />
         ) : tasks.length === 0 ? (
           <div className="px-4 py-16 text-center text-[15px] text-dark-text3">{emptyText ?? "No tasks yet."}</div>
         ) : (
-          <div className="tm-scroll max-h-[calc(100vh-330px)] min-h-[360px] overflow-auto">
+          <div className={`${view === "board" ? "tm-scroll " : ""}max-h-[calc(100vh-330px)] min-h-[360px] overflow-auto`}>
             {view === "board" && <BoardView {...props} />}
-            {view === "list" && <GroupingView {...props} />}
+            {view === "list" && <TaskSheet tasks={tasks} people={peopleChoices} canEdit={me.can_edit} onOpen={(id) => setOpen({ id, path: [] })} onPatch={(task, p) => patch(task, p)} />}
           </div>
         )}
       </div>
@@ -273,7 +290,8 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         ]}
         sequence={tasks.map(taskRow)}
         context="Tasks"
-        kindOf={() => "Task"}
+        design={masterLook?.design}
+        headerExtra={() => (openTask ? <MainTaskPill page={page} taskId={openTask.id} /> : null)}
         subtitle={() =>
           openTask ? (
             <span className="flex flex-wrap items-center gap-1.5 text-[13px]">
@@ -314,7 +332,6 @@ function TaskOverview({ task, board, page, pageTitle, onPatch }: { task: BoardTa
   );
   return (
     <div className="space-y-4">
-      <MainTaskBanner page={page} pageTitle={pageTitle} taskId={task.id} />
       {field("Task", <input value={label} disabled={!can} onChange={(e) => setLabel(e.target.value)} onBlur={() => label.trim() && label !== task.image_label && onPatch({ label: label.trim() })} className={box} />)}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {field("Status", (

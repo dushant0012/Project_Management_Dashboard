@@ -7,6 +7,7 @@
 import { Check, ChevronDown, ChevronLeft, ChevronRight, LayoutDashboard, ListChecks, Palette, Plug, RefreshCw, Settings2, ShieldCheck, Sparkles, Star, Store, Tags, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { OfficialBadge } from "../../ui/OfficialBadge";
 import type { SortingState } from "@tanstack/react-table";
 import { useGetLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useUpdateRowMutation } from "../../api/v2Api";
 import { Popup, type PopupTab } from "../../popup/Popup";
@@ -16,7 +17,7 @@ import { PageTaskViews } from "../../tasks/PageTaskViews";
 import { fixStage, taskStyleFor, usePageTasks } from "../../tasks/recordTasks";
 import type { PageData, PageLook, TreeRow, Workspace } from "../../types";
 import { ColumnsMenu, useStoredVisibility } from "../../ui/ColumnsMenu";
-import { RangePicker, rangeForDays, SearchInput, Segmented, type SegmentOption } from "../../ui/Controls";
+import { ChoiceSelect, RangePicker, rangeForDays, SearchInput, Segmented, type SegmentOption } from "../../ui/Controls";
 import { CustomizePanel } from "../../ui/CustomizePanel";
 import { canSeeTab, PeopleList, useAddedColumns } from "../../ui/addedColumns";
 import { withSharedTabs } from "../../popup/sharedTabs";
@@ -119,7 +120,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const cols = params.get("cols") ?? "";
   const focus = params.get("focus") ?? "";
   const allVendors = params.get("allv") === "1";
-  const layout = (["sheet", "board", "audit"].includes(params.get("layout") ?? "") ? params.get("layout") : "sheet") as RecordLayout;
+  const layout = (params.get("layout") === "board" ? "board" : "sheet") as RecordLayout;
   // Column filters from the table headers, kept in the address so a link keeps them; the server applies them to every row.
   const colFilters = useMemo<Record<string, ColumnFilter>>(() => {
     try {
@@ -452,6 +453,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   return (
     <div className="v2-master-workspace space-y-5 p-6" style={accentVars(design?.buttonColor ?? look.accent)}>
       <PageHeader
+        badge={<OfficialBadge iconOnly />}
         title={masterEditor ? TEMPLATE_NAME.master : look.title || config.title}
         description={masterEditor ? `${config.title} - Live workspace` : look.description || config.description}
         actions={
@@ -476,7 +478,6 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
       {masterEditor?.panels}
       {templateError && <p role="alert" className="text-red-500">{templateError}</p>}
       {masterEditor && masterError && <p role="alert" className="text-[15px] text-red-500">Shared settings could not be loaded. Use Refresh to retry.</p>}
-      {!masterEditor && <p className="text-[13px] text-dark-text3">Using the <Link to="/master-template-v2" className="text-dark-accent hover:underline">{TEMPLATE_NAME.master}</Link> </p>}
       <SectionTabs sections={shownSections} value={shownSections.some((x) => x.key === view) ? view : shownSections[0]?.key ?? view} onChange={(v) => update({ view: v }, true)} />
       <PeopleList people={people} />
 
@@ -591,7 +592,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
               <Segmented options={[{ key: "", label: "Overview" }, ...config.views.map((v) => ({ key: v.key, label: v.label }))]} value={cols} onChange={(v) => update({ cols: v }, true)} />
             )}
             <LayoutSwitch value={layout} onChange={(v) => update({ layout: v === "sheet" ? null : v }, true)} />
-            {select(<Store size={15} />, store, (v) => update({ store: v }), "Store", [["all", "All stores"], ...(data?.meta.stores ?? []).map((s) => [s, config.storeLabel ? config.storeLabel(s) : s] as [string, string])])}
+            {select(<Store size={15} />, store, (v) => update({ store: v }), "Store", [["all", "Stores"], ...(data?.meta.stores ?? []).map((s) => [s, config.storeLabel ? config.storeLabel(s) : s] as [string, string])])}
             {focusVendors.length > 0 && !vendor && (
               <span className="relative inline-flex items-center gap-1">
                 <Segmented
@@ -630,13 +631,13 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
               </span>
             )}
             {vendors.length > 0 && select(<Tags size={15} />, vendor, (v) => update({ vendor: v }), "Vendor", [["", "All vendors"], ...vendors.map(([v, n]) => [v, `${v} (${n.toLocaleString()})`] as [string, string])])}
-            {groupOptions.length > 1 && <Segmented options={groupOptions} value={group} onChange={(g) => update({ group: g })} />}
-            <Segmented options={healthOptions} value={healthFilter} onChange={(h) => update({ status: h })} />
+            {groupOptions.length > 1 && <ChoiceSelect label="Type" width="w-[128px]" options={groupOptions} value={group} onChange={(g) => update({ group: g })} />}
+            <ChoiceSelect label="Status" options={healthOptions} value={healthFilter} onChange={(h) => update({ status: h })} />
             <div className="ml-auto flex flex-wrap items-center gap-2">
               {tasks.board && tasks.canCreate && bulkItems.length > 0 && (
                 <BulkCreateTasks page={config.key} botId={config.bot} board={tasks.board} connectionKey={tasks.connectionKey} items={bulkItems} existing={tasks.tasks} onDone={(n) => setBulkNotice(`${n} fix${n === 1 ? "" : "es"} approved and handed out. See the Tasks tab.`)} />
               )}
-              <div className="w-44"><SearchInput value={search} onChange={setSearch} placeholder="Search…" /></div>
+              <div className="w-32"><SearchInput value={search} onChange={setSearch} placeholder="Search…" /></div>
               <ColumnsMenu fields={fields} value={visibility} onChange={setVisibility} />
               {masterEditor?.canEdit && (
                 <button type="button" onClick={() => setCustomizing(true)} title="Add column / column settings" aria-label="Column settings" className="grid h-9 w-9 place-items-center rounded-lg border border-dark-border bg-dark-bg2 text-dark-text3 hover:text-dark-text">

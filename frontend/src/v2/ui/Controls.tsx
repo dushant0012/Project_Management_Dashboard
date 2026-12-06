@@ -1,5 +1,5 @@
 import { CalendarDays, Search, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { DateRange } from "../types";
 import { formatDate } from "./format";
 
@@ -153,5 +153,55 @@ export function RangePicker({ value, onChange }: { value: DateRange; onChange: (
         </div>
       )}
     </div>
+  );
+}
+
+export interface ChoiceOption<K extends string> {
+  key: K;
+  label: string;
+  count?: number;
+}
+
+/** A dropdown in place of a row of spelled-out chips: one line, same choices. */
+export function ChoiceSelect<K extends string>({ options, value, onChange, label, icon, width = "w-[140px]" }: { options: ChoiceOption<K>[]; value: K; onChange: (k: K) => void; label: string; icon?: ReactNode; width?: string }) {
+  return (
+    <label className="relative inline-flex h-9 items-center" title={label}>
+      {icon && <span className="pointer-events-none absolute left-3 text-dark-text3">{icon}</span>}
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value as K)}
+        aria-label={label}
+        className={`h-9 ${width} truncate appearance-none rounded-lg border border-dark-border bg-dark-bg2 ${icon ? "pl-9" : "pl-3"} pr-8 text-[15px] font-medium text-dark-text outline-none hover:border-dark-border2 focus:border-dark-accent/60`}
+      >
+        {options.map((o) => (
+          <option key={o.key} value={o.key}>
+            {o.label}{typeof o.count === "number" ? ` (${o.count})` : ""}
+          </option>
+        ))}
+      </select>
+      <span className="pointer-events-none absolute right-2.5 text-[11px] text-dark-text3">▼</span>
+    </label>
+  );
+}
+
+/** Two or three views as icons only; the name shows on hover. */
+export function IconSwitch<K extends string>({ options, value, onChange }: { options: { key: K; label: string; icon: ReactNode }[]; value: K; onChange: (k: K) => void }) {
+  return (
+    <span className="inline-flex h-9 items-center overflow-hidden rounded-lg border border-dark-border bg-dark-bg2" role="tablist">
+      {options.map((o) => (
+        <button
+          key={o.key}
+          type="button"
+          role="tab"
+          aria-selected={value === o.key}
+          aria-label={o.label}
+          title={o.label}
+          onClick={() => onChange(o.key)}
+          className={`grid h-9 w-10 place-items-center ${value === o.key ? "bg-dark-accent text-white" : "text-dark-text3 hover:text-dark-text"}`}
+        >
+          {o.icon}
+        </button>
+      ))}
+    </span>
   );
 }
