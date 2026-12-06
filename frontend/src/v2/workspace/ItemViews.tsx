@@ -78,7 +78,7 @@ export function ItemBoard<T>({ columns, items, columnOf, title, meta, onOpen, ke
 }
 
 /** Opens a workspace item (an audit, a skill) in the shared record pop-up. */
-export function ItemPopup({ rows, openId, page, context, kind, subtitle, render, onOpen, onClose }: {
+export function ItemPopup({ rows, openId, page, context, kind, subtitle, render, third, headerExtra, onOpen, onClose }: {
   rows: TreeRow[];
   openId: string | null;
   page: string;
@@ -86,6 +86,10 @@ export function ItemPopup({ rows, openId, page, context, kind, subtitle, render,
   kind: string;
   subtitle?: (row: TreeRow) => ReactNode;
   render: (row: TreeRow) => ReactNode;
+  /** Fills the 3rd tab (where tasks would be) with the item's own area, e.g. a skill's. */
+  third?: (row: TreeRow) => { label: string; content: ReactNode } | undefined;
+  /** Extra bits for the header line (e.g. Push to task / Push to skills). */
+  headerExtra?: (row: TreeRow) => ReactNode;
   onOpen: (id: string) => void;
   onClose: () => void;
 }) {
@@ -95,6 +99,8 @@ export function ItemPopup({ rows, openId, page, context, kind, subtitle, render,
       ctx={row ? { page, row, fields: [], range: { start: "", end: "" }, extras: {} } : null}
       tabs={[{ key: "overview", label: "Overview", render: (ctx) => render(ctx.row) }, ...withSharedTabs([])]}
       taskStyle={(r) => taskStyleFor(page, `${kind.toLowerCase()}:${r.id}`)}
+      third={row && third ? third(row) : undefined}
+      headerExtra={headerExtra}
       sequence={rows}
       context={context}
       kindOf={() => kind}

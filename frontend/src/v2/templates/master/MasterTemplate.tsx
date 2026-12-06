@@ -23,6 +23,8 @@ import { canSeeTab, PeopleList, useAddedColumns } from "../../ui/addedColumns";
 import { withSharedTabs } from "../../popup/sharedTabs";
 import { useV2Access } from "../../access/useV2Access";
 import { assigneeChoices } from "../../../components/task_management/model";
+import { PlanBoard } from "../../plan/PlanBoard";
+import { categoriesOf } from "../../tasks/Categories";
 
 import { DataTable, type ExtraColumn } from "../../ui/DataTable";
 import { accentVars } from "../../ui/look";
@@ -291,7 +293,6 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const { data: ws } = useGetWorkspaceQuery(config.key);
   const [saveWorkspace] = useSaveWorkspaceMutation();
   const onSaveWorkspace = (next: Workspace) => saveWorkspace({ page: config.key, data: next }).unwrap();
-  const isPlanTask = (t: { style: string | null }) => /^audit:\s*[^:]+:plan:/i.test(t.style ?? "");
 
   const allTree = useMemo(() => {
     const built = buildTree(data?.rows ?? []);
@@ -331,18 +332,17 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   ];
   const groupOptions: SegmentOption<string>[] = [{ key: "all", label: "All" }, ...(data?.meta.groups ?? []).map((g) => ({ key: g.key, label: look.groups?.[g.key] || g.label }))];
 
-  const planTasks = tasks.tasks.filter(isPlanTask);
-  const fixTasks = tasks.tasks.filter((t) => !isPlanTask(t));
-  // With no Plan section, plan tasks live in Tasks too: one place for every task.
-  const oneTaskList = Boolean(config.sections && !config.sections.includes("plan"));
+  // The Plan is a planning area (the map), not a task list, so every task — plan-born
+  // ones included — lives in Tasks: one place where work gets done.
+  const fixTasks = tasks.tasks;
   // With pageTasksOnly, the Tasks tab holds the page's own work and each record keeps its tasks in its pop-up.
   const taskList = config.pageTasksOnly
     ? tasks.tasks.filter((t) => (t.style ?? "").toLowerCase().endsWith(`:${config.key}:page`.toLowerCase()) || (t.style ?? "").toLowerCase() === `audit: ${config.key}:page`)
-    : oneTaskList ? tasks.tasks : fixTasks;
+    : tasks.tasks;
   const openCount = (list: typeof fixTasks) => list.filter((t) => fixStage(t) !== "fixed").length;
   const sections: Section<View>[] = [
     { key: "audit", label: look.sections?.audit || config.sectionLabels?.audit || "Overview", icon: <LayoutDashboard size={15} /> },
-    { key: "plan", label: look.sections?.plan || "Plan", icon: <Target size={15} />, count: openCount(planTasks) },
+    { key: "plan", label: look.sections?.plan || "Plan", icon: <Target size={15} />, count: ws?.plan?.length ?? 0 },
     { key: "tasks", label: look.sections?.tasks || "Tasks", icon: <ListChecks size={15} />, count: openCount(taskList) },
     { key: "audits", label: look.sections?.audits || config.sectionLabels?.audits || "Audits", icon: <ShieldCheck size={15} />, count: ws?.audits?.length ?? 0 },
     { key: "skills", label: look.sections?.skills || "Skills", icon: <Sparkles size={15} />, count: ws?.skills?.length ?? 0 },
@@ -742,9 +742,10 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
         ) : (
           <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-[15px] text-dark-text3">{tasks.unavailable ? "Task Management couldn't be reached." : "Loading tasks…"}</div>
         ))}
-      {view === "plan" && <PlanSection ws={ws ?? {}} board={tasks.board} connectionKey={tasks.connectionKey} planTasks={planTasks} page={config.key} canEdit={canEdit} onSave={onSaveWorkspace} />}
+      {/* The Plan: the whole page in one picture (map, sheet or board); pieces get pushed to Tasks or Skills. */}
+      {view === "plan" && <PlanBoard ws={ws ?? {}} onSave={onSaveWorkspace} page={config.key} pageTitle={look.title || config.title} canEdit={canEdit} categories={categoriesOf(lookData)} board={tasks.board} connectionKey={tasks.connectionKey} tasks={tasks.tasks} newTaskStyle={`Audit: ${config.key}:plan:new`} />}
       {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
-      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
+      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} allStores={data?.meta.stores ?? []} people={people} />}
       {view === "connections" && <ConnectionsSection page={config.key} />}
 
       {designOpen && masterEditor && <MasterCustomize

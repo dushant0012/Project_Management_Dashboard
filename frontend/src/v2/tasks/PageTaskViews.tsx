@@ -10,7 +10,6 @@ import { ArrowUpDown, BarChart3, Columns3, Filter, Flag, LayoutList, Palette, Pl
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Popup } from "../popup/Popup";
 import { MainTaskPill } from "./MainTask";
-import { TaskSkills } from "../skills/TaskSkills";
 import { withSharedTabs } from "../popup/sharedTabs";
 import { asRow } from "../workspace/ItemViews";
 import type { TreeRow } from "../types";
@@ -18,7 +17,7 @@ import type { TaskPatch } from "../../components/task_management/model";
 import "../../components/task_management/template.css";
 import { assigneeChoices, newClientId, peopleOf, type BoardResponse, type BoardTask, type StepSummary } from "../../components/task_management/model";
 import { PriorityEditor, defaultPriorities } from "../../components/task_management/PriorityEditor";
-import { useGetLookQuery, useGetMasterLookQuery, useGetWorkspaceQuery, useSaveLookMutation } from "../api/v2Api";
+import { useGetLookQuery, useGetMasterLookQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation } from "../api/v2Api";
 import { StatusLookDialog, WorkDoneView } from "./taskExtras";
 import { statusGroups } from "../../components/task_template/page/statusColumns";
 import { BoardView, GroupingView, type TaskViewProps } from "../../components/task_template/views";
@@ -26,6 +25,7 @@ import { errorMessage, useApplyOpsMutation, useCreateTaskMutation, usePatchTaskM
 import { ChoiceSelect, Segmented, type SegmentOption } from "../ui/Controls";
 import { TaskSheet, taskIsDone } from "./TaskSheet";
 import { FlagEditor, FlagPill, flagOf, setFlagOps, taskFlag } from "./CustomFlag";
+import { CAT_STATUS, CategoriesEditor, categoriesOf, categoryGroups, setCategoryOps } from "./Categories";
 
 type View = "board" | "list" | "sheet" | "work";
 type Sort = "newest" | "due" | "priority";
@@ -79,7 +79,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const [sort, setSort] = useStored<Sort>(`${storageKey}:sort`, "newest");
   // A quick look at what is still open (the default), what is done, or everything.
   const [showWhich, setShowWhich] = useStored<"open" | "done" | "all">(`${storageKey}:show`, "open");
-  const [editing, setEditing] = useState<"status" | "priority" | "flag" | null>(null);
+  const [editing, setEditing] = useState<"status" | "priority" | "flag" | "category" | null>(null);
   // The team's own flag column beside Priority: its name and choices come from the page look.
   const [flagPick, setFlagPick] = useState("");
   const tasks = useMemo(() => {
@@ -98,6 +98,8 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
     );
   }, [allTasks, who, prio, flagPick, q, sort, showWhich]);
   const [storedView, setView] = useStored<View>(`${storageKey}:view`, "board");
+  // The board's columns: the page's own categories (the team's words), or the statuses.
+  const [columnsBy, setColumnsBy] = useStored<"category" | "status">(`${storageKey}:columns`, "category");
   // List and Sheet showed the same thing, so only List is offered; an old saved "sheet" opens as List.
   const view: View = storedView === "sheet" ? "list" : storedView;
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
@@ -120,23 +122,27 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const ops = useCallback((task: BoardTask, list: Parameters<typeof applyOps>[0]["ops"]) => void applyOps({ connectionKey, id: task.id, ops: list }).unwrap().catch(fail), [applyOps, connectionKey, fail]);
 
   const statusLook = look?.taskStatuses;
-  const groups = useMemo(
-    () =>
-      statusGroups(tasks, [], {}).map((g) => {
-        const l = statusLook?.[g.title];
-        if (!l) return g;
-        return { ...g, color: l.color || g.color, label: `${l.emoji ? `${l.emoji} ` : ""}${l.label || g.label || g.title}` };
-      }),
-    [tasks, statusLook],
-  );
+  const categories = useMemo(() => categoriesOf(look), [look]);
+  const groups = useMemo(() => {
+    if (columnsBy === "category") return categoryGroups(tasks, categories);
+    return statusGroups(tasks, [], {}).map((g) => {
+      const l = statusLook?.[g.title];
+      if (!l) return g;
+      return { ...g, color: l.color || g.color, label: `${l.emoji ? `${l.emoji} ` : ""}${l.label || g.label || g.title}` };
+    });
+  }, [tasks, statusLook, columnsBy, categories]);
   const firstListObj = board.lists.find((l) => /^to\s?do$/i.test(l.title)) ?? board.lists[0];
   const allTags = useMemo(() => [...new Set(tasks.flatMap((t) => t.tags ?? []))].sort(), [tasks]);
   const firstList = board.lists.find((l) => /^to\s?do$/i.test(l.title))?.title ?? board.lists[0]?.title ?? "TODO";
 
   const create = useCallback(
     async (label: string, extras?: { assigned_user?: string; due_date?: string; priority?: string }, status?: string) => {
+      // Adding inside a category column files the task under that category.
+      const category = status?.startsWith(CAT_STATUS) ? status.slice(CAT_STATUS.length) : "";
+      const realStatus = status && !status.startsWith(CAT_STATUS) && status !== "Open" ? status : undefined;
       try {
-        await createTask({ connectionKey, label, style: newTaskStyle, board_list: firstList, status: status && status !== "Open" ? status : undefined, ...extras }).unwrap();
+        const made = await createTask({ connectionKey, label, style: newTaskStyle, board_list: firstList, status: realStatus, ...extras }).unwrap();
+        if (category && made?.id) await applyOps({ connectionKey, id: made.id, ops: [{ target: "tags", op: "add", value: `cat: ${category}` }] }).unwrap();
         show(`“${label}” added`);
         return true;
       } catch (e) {
@@ -144,7 +150,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         return false;
       }
     },
-    [createTask, connectionKey, newTaskStyle, firstList, show, fail],
+    [createTask, applyOps, connectionKey, newTaskStyle, firstList, show, fail],
   );
 
   const props: TaskViewProps = {
@@ -165,7 +171,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
     onCreate: (_group, label, extras) => create(label, extras),
     onCreateInStatus: (status, label, extras) => create(label, extras, status),
     onMove: (task, list) => patch(task, { board_list: list }),
-    onStatus: (task, status) => patch(task, { status }),
+    onStatus: (task, status) => (status.startsWith(CAT_STATUS) ? ops(task, setCategoryOps(task, status.slice(CAT_STATUS.length))) : patch(task, { status })),
     onPriority: (task, priority) => patch(task, { priority }),
     onAssignee: (task, name) => patch(task, { assigned_user: name }),
     onDue: (task, date) => patch(task, { due_date: date }),
@@ -194,7 +200,23 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const flag = flagOf(look);
   const setFlag = useCallback((task: BoardTask, value: string) => ops(task, setFlagOps(task, value)), [ops]);
   const { data: workspace } = useGetWorkspaceQuery(page);
-  const skillCount = openTask ? (workspace?.skills ?? []).filter((x) => x.taskId === openTask.id).length : 0;
+  const [saveWorkspace] = useSaveWorkspaceMutation();
+  // A task we are happy with becomes a skill: it moves to the Skills tab, where
+  // it gets its own days and its own steps. Tasks and skills stay separate.
+  const pushedSkill = openTask ? (workspace?.skills ?? []).find((x) => x.taskId === openTask.id) : undefined;
+  const pushToSkills = useCallback(() => {
+    if (!openTask) return;
+    const all = workspace?.skills ?? [];
+    const base = openTask.image_label || `Task #${openTask.id}`;
+    let title = base;
+    for (let i = 2; all.some((x) => x.title === title); i += 1) title = `${base} ${i}`;
+    const steps = (openTask.steps ?? []).map((x, i) => ({
+      id: `s${Date.now().toString(36)}${i}`, text: x.text,
+      who: x.assignee ?? undefined, doer: (x.assignee ? "person" : "bot") as "person" | "bot", status: "Open" as const,
+    }));
+    void saveWorkspace({ page, data: { ...(workspace ?? {}), skills: [...all, { title, taskId: openTask.id, skillStatus: "draft", priority: 2, routine: "none", runs: [], steps, stores: [] }] } })
+      .unwrap().then(() => show(`“${title}” is now a skill — open the Skills tab to set its days`), fail);
+  }, [openTask, workspace, saveWorkspace, page, show, fail]);
   const { data: masterLook } = useGetMasterLookQuery(undefined);
   return (
     <div className="space-y-3">
@@ -213,6 +235,18 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
       </div>
       {view !== "work" && (
         <div className="flex flex-wrap items-center gap-2">
+          {view === "board" && (
+            <ChoiceSelect
+              label="Columns"
+              width="w-[160px]"
+              value={columnsBy}
+              onChange={setColumnsBy}
+              options={[
+                { key: "category", label: "Categories" },
+                { key: "status", label: "Statuses" },
+              ]}
+            />
+          )}
           <ChoiceSelect
             label="Show"
             width="w-[175px]"
@@ -255,6 +289,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
               <button type="button" onClick={() => setEditing("status")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Palette size={13} /> Edit statuses</button>
               {firstListObj && <button type="button" onClick={() => setEditing("priority")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Flag size={13} /> Edit priorities</button>}
               <button type="button" onClick={() => setEditing("flag")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Tag size={13} /> Edit {flag.label.toLowerCase()}</button>
+              <button type="button" onClick={() => setEditing("category")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Columns3 size={13} /> Edit categories</button>
             </span>
           )}
         </div>
@@ -265,6 +300,13 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
           value={statusLook ?? {}}
           onClose={() => setEditing(null)}
           onSave={(next) => saveLook({ page, data: { ...(look ?? {}), taskStatuses: next } }).unwrap().then(() => show("Statuses saved for this page"), fail)}
+        />
+      )}
+      {editing === "category" && (
+        <CategoriesEditor
+          value={look?.categories ?? []}
+          onClose={() => setEditing(null)}
+          onSave={(next) => void saveLook({ page, data: { ...(look ?? {}), categories: next } }).unwrap().then(() => show("Categories saved for this page"), fail)}
         />
       )}
       {editing === "flag" && (
@@ -308,10 +350,6 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         tabs={[
           { key: "overview", label: "Overview", render: () => (openTask ? <TaskOverview task={openTask} board={board} page={page} pageTitle={pageTitle} onPatch={(p) => patch(openTask, p)} /> : null) },
           ...withSharedTabs([]),
-          // How this task is done, saved: set one to Daily / Weekly / Monthly and it becomes a routine.
-          { key: "skills", label: "Skills", icon: <Sparkles size={14} />,
-            badge: () => (skillCount ? <span className="rounded-full bg-black/5 px-1.5 py-0.5 text-[13px] dark:bg-white/10">{skillCount}</span> : undefined),
-            render: () => (openTask ? <TaskSkills page={page} taskId={openTask.id} taskTitle={openTask.image_label || `Task #${openTask.id}`} steps={openTask.steps?.map((x) => x.text) ?? []} canEdit={me.can_edit} /> : null) },
         ]}
         sequence={tasks.map(taskRow)}
         context="Tasks"
@@ -323,6 +361,9 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
               <span className="rounded-full bg-dark-bg3 px-2 py-0.5 font-semibold text-dark-text2">{openTask.manual_status || "Not started"}</span>
               {openTask.priority && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-300">{openTask.priority}</span>}
               <FlagPill flag={flag} value={taskFlag(openTask)} />
+              {me.can_edit && (pushedSkill
+                ? <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300" title={`Saved as the skill “${pushedSkill.title}”`}><Sparkles size={12} /> In skills</span>
+                : <button type="button" onClick={pushToSkills} className="inline-flex items-center gap-1 rounded-full bg-dark-bg3 px-2 py-0.5 font-semibold text-dark-text2 hover:text-dark-text"><Sparkles size={12} /> Push to skills</button>)}
               {openTask.assigned_user && <span className="text-dark-text3">{openTask.assigned_user}</span>}
             </span>
           ) : null

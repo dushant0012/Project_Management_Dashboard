@@ -78,6 +78,9 @@ interface Props {
   taskIdOf?: (row: TreeRow) => number | undefined;
   /** Leave out the "bring this tab to an overview" switches (e.g. a subtask's own pop-up). */
   noOverviewPins?: boolean;
+  /** Puts something else in the 3rd tab, where the subtasks usually are, and renames it
+   *  (a skill keeps Overview, Analytics, Files and Activity, but has a Skill tab instead of Tasks). */
+  third?: { label: string; content: ReactNode };
   /** Ask the pop-up to open on this tab (changes each time it's set). */
   requestedTab?: { key: string; nonce: number } | null;
   onOpen: (row: TreeRow) => void;
@@ -91,7 +94,7 @@ export function Popup(props: Props) {
   return <RecordDialog {...props} ctx={props.ctx} />;
 }
 
-function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, headerExtra, subtitle, imageOf, taskStyle, taskIdOf, noOverviewPins, requestedTab, onOpen, onClose, design }: Props & { ctx: NonNullable<Props["ctx"]> }) {
+function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, headerExtra, subtitle, imageOf, taskStyle, taskIdOf, noOverviewPins, third, requestedTab, onOpen, onClose, design }: Props & { ctx: NonNullable<Props["ctx"]> }) {
   const { row } = ctx;
   const dialog = useResizableDialog(true, "tdo.v2.recordDialogSize.v1");
   const [tabKey, setTabKey] = useState<string>("");
@@ -122,7 +125,12 @@ function RecordDialog({ ctx, tabs, sequence, context, kindOf, noReview, headerEx
     .map((t) => (taskStyle && t.id === TASK_TAB.activity && activityRaw ? { ...t, label: "Activity", content: () => <div className="space-y-5"><WorkLog {...full} part="log" />{activityRaw.content()}</div> } : t))
     .map((t) =>
       t.id === TASK_TAB.subtasks
-        ? { ...t, content: () => <ThirdOverview ctx={full} pins={pins} folded={folded} noPins={Boolean(noOverviewPins)} subtasks={<RecordSubtasks style={taskStyle!(row)} title={row.title} taskId={taskIdOf?.(row)} />} pinnedTabs={thirdTabs} /> }
+        ? {
+            ...t,
+            label: third ? third.label : t.label,
+            badge: third ? undefined : t.badge,
+            content: () => <ThirdOverview ctx={full} pins={pins} folded={folded} noPins={Boolean(noOverviewPins)} subtasks={third ? third.content : <RecordSubtasks style={taskStyle!(row)} title={row.title} taskId={taskIdOf?.(row)} />} pinnedTabs={thirdTabs} />,
+          }
         : t,
     );
   const layout = design?.popupTabs ?? [];

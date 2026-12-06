@@ -1,24 +1,34 @@
 /**
- * Routines: work that never goes away — daily, weekly or monthly.
+ * Routines: work that never goes away — daily, weekly or monthly — plus a
+ * one-off that has to be done by a chosen date.
+ *
  * A routine is one saved skill, not a new task every time: ticking it off
- * records this period's run, and the next period it is due again.
+ * records this period's run, and the next period it is due again. Weekly and
+ * monthly routines can be pinned to a day ("every Monday", "on the 1st").
  */
-export type Routine = "none" | "daily" | "weekly" | "monthly";
+import type { Skill } from "../types";
 
-export const ROUTINES: { key: Routine; label: string; every: string }[] = [
-  { key: "none", label: "Not a routine", every: "Runs when someone asks for it" },
-  { key: "daily", label: "Every day", every: "Due again tomorrow morning" },
-  { key: "weekly", label: "Every week", every: "Due again on Monday" },
-  { key: "monthly", label: "Every month", every: "Due again on the 1st" },
+export type Routine = "none" | "daily" | "weekly" | "monthly" | "once";
+
+export const ROUTINES: { key: Routine; label: string }[] = [
+  { key: "none", label: "Not a routine" },
+  { key: "daily", label: "Every day" },
+  { key: "weekly", label: "Every week" },
+  { key: "monthly", label: "Every month" },
+  { key: "once", label: "Once, on a date" },
 ];
 
 export const ROUTINE_LABEL: Record<Routine, string> = {
-  none: "Not a routine", daily: "Daily", weekly: "Weekly", monthly: "Monthly",
+  none: "Not a routine", daily: "Daily", weekly: "Weekly", monthly: "Monthly", once: "One-off",
 };
 
 export const ROUTINE_COLOR: Record<Routine, string> = {
-  none: "#c4c4c4", daily: "#00c875", weekly: "#579bfc", monthly: "#a25ddc",
+  none: "#c4c4c4", daily: "#00c875", weekly: "#579bfc", monthly: "#a25ddc", once: "#fdab3d",
 };
+
+export const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+export const routineOf = (s: Skill): Routine => (s.routine ?? "none") as Routine;
 
 const day = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -33,6 +43,7 @@ function monday(d: Date): Date {
 export function periodKey(routine: Routine, on: Date = new Date()): string {
   if (routine === "weekly") return `w${day(monday(on))}`;
   if (routine === "monthly") return `m${day(on).slice(0, 7)}`;
+  if (routine === "once") return "once";
   return `d${day(on)}`;
 }
 
@@ -50,6 +61,7 @@ export const doneThisPeriod = (runs: string[] | undefined, routine: Routine, on:
 
 /** How many periods in a row it has been done, counting back from now. */
 export function streak(runs: string[] | undefined, routine: Routine, on: Date = new Date()): number {
+  if (routine === "once" || routine === "none") return 0;
   const done = new Set(runs ?? []);
   let at = new Date(on);
   // Not having done today yet doesn't break a streak; start from the last finished period.
@@ -79,5 +91,36 @@ export function recentPeriods(routine: Routine, count: number, on: Date = new Da
   return out;
 }
 
-export const dueText = (routine: Routine, runs: string[] | undefined) =>
-  routine === "none" ? "" : doneThisPeriod(runs, routine) ? "Done ✓" : routine === "daily" ? "Due today" : routine === "weekly" ? "Due this week" : "Due this month";
+/** The day this routine is next wanted, as the team would say it. */
+export function whenText(s: Skill): string {
+  const r = routineOf(s);
+  if (r === "daily") return "Every day";
+  if (r === "weekly") return s.weekday ? `Every ${WEEKDAYS[s.weekday - 1]}` : "Every week";
+  if (r === "monthly") return s.monthday ? `On the ${s.monthday}${ordinal(s.monthday)} of the month` : "Every month";
+  if (r === "once") return s.on ? `By ${s.on}` : "Pick a date";
+  return "";
+}
+
+const ordinal = (n: number) => (n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th");
+
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+
+/** Where this routine stands right now: done, due, waiting for its day, or late. */
+export function dueText(s: Skill): string {
+  const r = routineOf(s);
+  if (r === "none") return "";
+  if (doneThisPeriod(s.runs, r)) return "Done ✓";
+  if (r === "once") return !s.on ? "No date yet" : s.on < today() ? "Late" : s.on === today() ? "Due today" : `Due ${s.on}`;
+  if (r === "daily") return "Due today";
+  if (r === "weekly") {
+    if (!s.weekday) return "Due this week";
+    const now = ((new Date().getDay() + 6) % 7) + 1;
+    return now === s.weekday ? "Due today" : now > s.weekday ? "Late this week" : `Due ${WEEKDAYS[s.weekday - 1]}`;
+  }
+  if (!s.monthday) return "Due this month";
+  const nowDay = new Date().getDate();
+  return nowDay === s.monthday ? "Due today" : nowDay > s.monthday ? "Late this month" : `Due the ${s.monthday}${ordinal(s.monthday)}`;
+}
+
+/** True when its day has passed and nobody ticked it off. */
+export const isLate = (s: Skill) => dueText(s).startsWith("Late");

@@ -53,7 +53,7 @@ export const dashboards: MasterConfig = {
   searchPlaceholder: "Search dashboards…",
   noun: ["dashboard", "dashboards"],
   // The dashboard team's own area: the list is the audit, and everything to do is in Tasks.
-  sections: ["audit", "tasks", "connections"],
+  sections: ["audit", "plan", "tasks", "skills", "connections"],
   sectionLabels: { audit: "All dashboards" },
   pageSize: 100,
   checks: [],

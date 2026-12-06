@@ -162,8 +162,9 @@ export const emailMarketing: MasterConfig = {
   key: "email-marketing",
   bot: "email-bot",
   title: "Email Marketing",
-  // The Overview is the audit (every campaign and flow, with its findings), so no separate Audits tab; one Tasks area.
-  sections: ["audit", "tasks", "connections"],
+  // The Overview is the audit (every campaign and flow, with its findings), so no separate Audits tab;
+  // one Tasks area, and Skills for the ways of working saved off those tasks (the routines live there).
+  sections: ["audit", "plan", "tasks", "skills", "connections"],
   description: "Every Klaviyo campaign and flow, with the emails inside each flow, checked against our targets.",
   nameLabel: "Campaign / flow",
   searchPlaceholder: "Search name or subject…",

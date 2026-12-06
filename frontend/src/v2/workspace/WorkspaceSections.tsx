@@ -14,7 +14,9 @@ import { formatDate, formatDateTime } from "../ui/format";
 import { HealthBadge } from "../ui/StatusBadge";
 import { useTopBlocks } from "../ui/topBlocks";
 import { asRow, ItemBoard, ItemPopup, useItemView, ViewSwitch } from "./ItemViews";
-import { doneThisPeriod, dueText, periodKey, recentPeriods, ROUTINE_COLOR, ROUTINE_LABEL, ROUTINES, streak, type Routine } from "../skills/routine";
+import { doneThisPeriod, dueText, isLate, periodKey, recentPeriods, ROUTINE_COLOR, ROUTINE_LABEL, ROUTINES, streak, WEEKDAYS, whenText, type Routine } from "../skills/routine";
+import { SkillSteps } from "../skills/SkillSteps";
+import { SkillOverview, SkillWork, tickRuns } from "../skills/SkillEditor";
 
 const card = "rounded-xl border border-dark-border bg-dark-bg2";
 const h3 = "text-[13px] font-bold uppercase tracking-wide text-dark-text3";
@@ -616,7 +618,7 @@ const SKILL_STATUS: Record<string, [string, string]> = {
   need: ["Still to learn", "bg-red-500/10 text-red-700 dark:text-red-300"],
 };
 
-export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "Skills" }: { ws: Workspace; page?: string; context?: string } & Editable) {
+export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "Skills", allStores = [], people = [] }: { ws: Workspace; page?: string; context?: string; allStores?: string[]; people?: string[] } & Editable) {
   const [view, setView] = useItemView(`v2:${page}:skills:view`, "list");
   const [openTitle, setOpenTitle] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -682,8 +684,8 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
       {s.ask && <Line label="Say" text={`“${s.ask}”`} />}
       {s.steps && s.steps.length > 0 && (
         <div>
-          <div className={h3}>How it works · {s.steps.length} steps</div>
-          <ol className="ml-5 mt-1 list-decimal space-y-0.5 text-dark-text2">{s.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+          <div className={h3}>Steps · who does what</div>
+          <div className="mt-1"><SkillSteps steps={s.steps} canEdit={canEdit} onChange={(next) => patch(s.title, { steps: next })} /></div>
         </div>
       )}
       {s.rules && s.rules.length > 0 && (
@@ -701,7 +703,7 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
       <input value={(s.stores ?? []).join(", ")} onChange={(e) => patch(s.title, { stores: e.target.value.split(",").map((x) => x.trim()).filter(Boolean) })} className={input} placeholder="Stores, e.g. TDO, KOS" />
       <textarea value={s.summary ?? s.why ?? ""} onChange={(e) => patch(s.title, { summary: e.target.value })} rows={2} className="input-field w-full text-[15px]" placeholder="What it does" />
       <input value={s.ask ?? ""} onChange={(e) => patch(s.title, { ask: e.target.value })} className={input} placeholder="What to say to run it" />
-      <textarea value={(s.steps ?? []).join("\n")} onChange={(e) => patch(s.title, { steps: e.target.value.split("\n").filter(Boolean) })} rows={4} className="input-field w-full text-[15px]" placeholder="Steps, one per line" />
+      <SkillSteps steps={s.steps} canEdit={canEdit} onChange={(next) => patch(s.title, { steps: next })} />
       <textarea value={(s.rules ?? []).join("\n")} onChange={(e) => patch(s.title, { rules: e.target.value.split("\n").filter(Boolean) })} rows={2} className="input-field w-full text-[15px]" placeholder="Rules, one per line" />
     </div>
   );
@@ -730,15 +732,46 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
           <table className="w-full text-[15px]">
             <thead className="bg-dark-bg">
               <tr>
-                {["Skill", "Stores", "Status", "Last run"].map((h) => <th key={h} className={th}>{h}</th>)}
+                {["Skill", "How often", "Stores", "Status", "Last run"].map((h) => <th key={h} className={th}>{h}</th>)}
               </tr>
             </thead>
             <tbody>
               {skills.map((s) => (
                 <tr key={s.title} onClick={() => open(s.title)} className="cursor-pointer border-t border-dark-border/70 hover:bg-dark-bg3/60">
                   <td className="px-4 py-2.5">
-                    <div className="font-medium text-dark-text">{s.title}</div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-medium text-dark-text">{s.title}</span>
+                      {s.taskId && <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 text-[13px] font-semibold text-indigo-700 dark:text-indigo-300">from task #{s.taskId}</span>}
+                      {s.routine && s.routine !== "none" && (
+                        <span className="rounded-full px-2 py-0.5 text-[13px] font-semibold text-white" style={{ background: ROUTINE_COLOR[s.routine as Routine] }}>{ROUTINE_LABEL[s.routine as Routine]}</span>
+                      )}
+                    </div>
                     {(s.summary || s.why) && <div className="max-w-[380px] truncate text-[15px] text-dark-text3">{s.summary || s.why}</div>}
+                  </td>
+                  <td className="px-4 py-2.5" onClick={(e) => e.stopPropagation()}>
+                    <span className="flex flex-wrap items-center gap-1.5">
+                      <select value={s.routine ?? "none"} disabled={!canEdit} onChange={(e) => patch(s.title, { routine: e.target.value as Routine })}
+                        className="h-7 rounded-md border border-dark-border bg-transparent px-1.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60 disabled:opacity-60" aria-label="How often">
+                        {ROUTINES.map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}
+                      </select>
+                      {s.routine === "weekly" && (
+                        <select value={s.weekday ?? 1} disabled={!canEdit} onChange={(e) => patch(s.title, { weekday: Number(e.target.value) })}
+                          className="h-7 rounded-md border border-dark-border bg-transparent px-1.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60" aria-label="Day of the week">
+                          {WEEKDAYS.map((d, i) => <option key={d} value={i + 1}>{d}</option>)}
+                        </select>
+                      )}
+                      {s.routine === "monthly" && (
+                        <select value={s.monthday ?? 1} disabled={!canEdit} onChange={(e) => patch(s.title, { monthday: Number(e.target.value) })}
+                          className="h-7 rounded-md border border-dark-border bg-transparent px-1.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60" aria-label="Day of the month">
+                          {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => <option key={d} value={d}>Day {d}</option>)}
+                        </select>
+                      )}
+                      {s.routine === "once" && (
+                        <input type="date" value={s.on ?? ""} disabled={!canEdit} onChange={(e) => patch(s.title, { on: e.target.value })}
+                          className="h-7 rounded-md border border-dark-border bg-transparent px-1.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60" aria-label="Date" />
+                      )}
+                      {s.routine && s.routine !== "none" && <span className="text-[13px] text-dark-text3">{dueText(s)}</span>}
+                    </span>
                   </td>
                   <td className="px-4 py-2.5">{stores(s)}</td>
                   <td className="px-4 py-2.5">{statusPill(s)}</td>
@@ -796,26 +829,29 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
           const s = skills.find((x) => x.title === r.id);
           return s ? <span className="flex flex-wrap items-center gap-1.5">{statusPill(s)}{stores(s)}</span> : null;
         }}
+        third={(r) => {
+          const s = skills.find((x) => x.title === r.id);
+          return s ? { label: "Skill", content: <SkillWork skill={s} people={people} canEdit={canEdit} onPatch={(p) => patch(s.title, p)} /> } : undefined;
+        }}
         render={(r) => {
           const s = skills.find((x) => x.title === r.id);
           if (!s) return null;
-          const isEdit = editing === s.title;
           return (
             <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <span className="text-[15px] text-dark-text3">{lastRun(s)}</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <input value={s.title} disabled={!canEdit}
+                  onChange={(e) => { patch(s.title, { title: e.target.value }); setOpenTitle(e.target.value); }}
+                  className="input-field h-9 flex-1 text-[17px] font-semibold" placeholder="Skill name" />
+                <span className="text-[13px] text-dark-text3">{lastRun(s)}</span>
                 {canEdit && (
-                  <span className="ml-auto flex gap-2">
-                    <button type="button" onClick={() => setEditing(isEdit ? null : s.title)} className="btn-secondary inline-flex h-8 items-center gap-1">
-                      {isEdit ? <><X size={13} /> Done</> : <><Pencil size={13} /> Edit</>}
-                    </button>
-                    <button type="button" onClick={() => remove(s.title)} className="btn-secondary inline-flex h-8 items-center gap-1 text-red-600">
-                      <Trash2 size={13} /> Remove
-                    </button>
-                  </span>
+                  <button type="button" onClick={() => remove(s.title)} className="btn-secondary inline-flex h-9 items-center gap-1 text-red-600">
+                    <Trash2 size={13} /> Remove
+                  </button>
                 )}
               </div>
-              {isEdit ? form(s) : parts(s)}
+              <SkillOverview skill={s} stores={allStores} canEdit={canEdit}
+                onPatch={(p) => patch(s.title, p)}
+                onTick={() => patch(s.title, tickRuns(s))} />
             </div>
           );
         }}
@@ -832,7 +868,7 @@ function Routines({ skills, canEdit, onTick, onOpen }: {
   onTick: (title: string, runs: string[], lastRun: string | undefined) => void;
   onOpen: (title: string) => void;
 }) {
-  const bands: Routine[] = ["daily", "weekly", "monthly"];
+  const bands: Routine[] = ["daily", "weekly", "monthly", "once"];
   const live = skills.filter((s) => s.routine && s.routine !== "none");
   if (live.length === 0) return null;
   return (
@@ -844,7 +880,6 @@ function Routines({ skills, canEdit, onTick, onOpen }: {
           <div key={band} className={`${card} overflow-hidden`}>
             <div className="flex items-center gap-2 border-b border-dark-border px-4 py-2">
               <span className="rounded-full px-2 py-0.5 text-[13px] font-bold uppercase tracking-wide text-white" style={{ background: ROUTINE_COLOR[band] }}>{ROUTINE_LABEL[band]}</span>
-              <span className="text-[13px] text-dark-text3">{ROUTINES.find((r) => r.key === band)?.every}</span>
               <span className="ml-auto text-[13px] text-dark-text3">{list.length}</span>
             </div>
             {list.map((s) => {
@@ -853,15 +888,17 @@ function Routines({ skills, canEdit, onTick, onOpen }: {
               return (
                 <div key={s.title} className="flex flex-wrap items-center gap-3 border-t border-dark-border/70 px-4 py-2.5 first:border-t-0">
                   <button type="button" onClick={() => onOpen(s.title)} className="text-left font-medium text-dark-text hover:underline">{s.title}</button>
+                  <span className="text-[13px] text-dark-text3">{whenText(s)}</span>
+                  {s.taskId && <span className="rounded-full bg-indigo-500/10 px-2 py-0.5 text-[13px] font-semibold text-indigo-700 dark:text-indigo-300">task #{s.taskId}</span>}
                   <span className="flex gap-1">
-                    {recentPeriods(band, band === "daily" ? 7 : 6).map((pd, i, l) => {
+                    {(band === "once" ? [] : recentPeriods(band, band === "daily" ? 7 : 6)).map((pd, i, l) => {
                       const hit = (s.runs ?? []).includes(pd.key);
                       return <span key={pd.key} className={`inline-flex h-6 min-w-[26px] items-center justify-center rounded-md px-1.5 text-[13px] font-semibold ${hit ? "bg-emerald-500 text-white" : "bg-dark-bg3 text-dark-text3"} ${i === l.length - 1 ? "ring-2 ring-dark-accent" : ""}`}>{pd.label}</span>;
                     })}
                   </span>
                   {run > 1 && <span className="text-[13px] text-dark-text3">🔥 {run} in a row</span>}
                   <span className="ml-auto flex items-center gap-3">
-                    <span className={`text-[13px] font-semibold ${done ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>{dueText(band, s.runs)}</span>
+                    <span className={`text-[13px] font-semibold ${done ? "text-emerald-600 dark:text-emerald-400" : isLate(s) ? "text-red-600 dark:text-red-400" : "text-amber-600 dark:text-amber-400"}`}>{dueText(s)}</span>
                     {canEdit && (
                       <button type="button"
                         onClick={() => {
