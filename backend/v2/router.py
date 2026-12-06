@@ -150,7 +150,9 @@ async def sync_status(page: str, user: dict = Depends(get_current_user)):
 
 
 def _parse_filters(raw: str | None) -> dict[str, dict[str, Any]]:
-    """Column filters from the table headers: {"column": {"min": 1, "max": 9} or {"text": "bridal"}}."""
+    """Column filters from the table headers: a number range {"min": 1, "max": 9}, a
+    date range {"from": "2026-01-01", "to": "2026-01-31"}, a tick-list {"any": ["Flow"]}
+    or a search {"text": "bridal"}."""
     if not raw:
         return {}
     try:
@@ -168,12 +170,25 @@ def _parse_filters(raw: str | None) -> dict[str, dict[str, Any]]:
             for k in ("min", "max"):
                 if isinstance(f.get(k), (int, float)) and not isinstance(f.get(k), bool):
                     clean[k] = f[k]
+            # A date column filters on a from / to day, a set-answer column on a tick-list.
+            for k in ("from", "to"):
+                if isinstance(f.get(k), str) and f[k].strip():
+                    clean[k] = f[k].strip()[:10]
+            if isinstance(f.get("any"), list):
+                picked = [str(x)[:200] for x in f["any"][:200] if isinstance(x, (str, int, float))]
+                if picked:
+                    clean["any"] = picked
             if clean:
                 out[str(key)] = clean
     return out
 
 
 def _passes(value: Any, f: dict[str, Any]) -> bool:
+    if "any" in f:
+        return str(value if value is not None else "") in f["any"]
+    if "from" in f or "to" in f:
+        on = str(value if value is not None else "")[:10]
+        return bool(on) and (on >= f.get("from", "")) and (not f.get("to") or on <= f["to"])
     if "text" in f:
         return f["text"] in str(value if value is not None else "").lower()
     if not isinstance(value, (int, float)) or isinstance(value, bool):

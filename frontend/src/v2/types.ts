@@ -178,7 +178,16 @@ export interface Workspace {
   stop?: { t: string; why: string }[];
   plan?: { id: string; t: string; what?: string; why?: string; how?: string[]; human?: string; area?: string; status?: string; priority?: number; pct?: number }[];
   audits?: { id: string; name: string; checks?: string; where?: string; find?: string; needs?: string; freq?: string; status?: string; lastRun?: string; priority?: number; lastResult?: string[] }[];
-  skills?: { title: string; summary?: string; why?: string; ask?: string; steps?: string[]; rules?: string[]; stores?: string[]; skillStatus?: string; priority?: number; lastRun?: string }[];
+  skills?: {
+    title: string; summary?: string; why?: string; ask?: string; steps?: string[]; rules?: string[];
+    stores?: string[]; skillStatus?: string; priority?: number; lastRun?: string;
+    /** Saved on one task's Skills tab; left out for a skill the whole page owns. */
+    taskId?: number;
+    /** Work that never goes away: it is due again every day, week or month. */
+    routine?: "none" | "daily" | "weekly" | "monthly";
+    /** The periods it has been done ("d2026-12-06", "w2026-12-01", "m2026-12"). */
+    runs?: string[];
+  }[];
 }
 
 /** How a page looks, set by the team in Customize and saved for everyone. */
@@ -225,6 +234,8 @@ export interface PageLook {
   focusVendors?: string[];
   /** New names / colours for the audit statuses. */
   statuses?: Record<string, { label?: string; color?: string }>;
+  /** The team's own flag column beside Priority: its name and its choices. */
+  customFlag?: { label: string; options: { label: string; color: string }[] };
   /** Columns the team added (values saved per row). */
   addedColumns?: AddedColumn[];
   /** Who sees each page tab (Overview, Plan, Tasks…): names; missing or empty = everyone. Admins always see all. */

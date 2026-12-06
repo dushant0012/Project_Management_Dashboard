@@ -6,10 +6,11 @@
  * Management tasks (style "Audit: <page>:…"), so everything here is the same
  * task employees and bots see in Task Management.
  */
-import { ArrowUpDown, BarChart3, Columns3, Filter, Flag, LayoutList, Palette, Plus, Search, Table2 } from "lucide-react";
+import { ArrowUpDown, BarChart3, Columns3, Filter, Flag, LayoutList, Palette, Plus, Search, Sparkles, Table2, Tag } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Popup } from "../popup/Popup";
 import { MainTaskPill } from "./MainTask";
+import { TaskSkills } from "../skills/TaskSkills";
 import { withSharedTabs } from "../popup/sharedTabs";
 import { asRow } from "../workspace/ItemViews";
 import type { TreeRow } from "../types";
@@ -17,13 +18,14 @@ import type { TaskPatch } from "../../components/task_management/model";
 import "../../components/task_management/template.css";
 import { assigneeChoices, newClientId, peopleOf, type BoardResponse, type BoardTask, type StepSummary } from "../../components/task_management/model";
 import { PriorityEditor, defaultPriorities } from "../../components/task_management/PriorityEditor";
-import { useGetLookQuery, useGetMasterLookQuery, useSaveLookMutation } from "../api/v2Api";
+import { useGetLookQuery, useGetMasterLookQuery, useGetWorkspaceQuery, useSaveLookMutation } from "../api/v2Api";
 import { StatusLookDialog, WorkDoneView } from "./taskExtras";
 import { statusGroups } from "../../components/task_template/page/statusColumns";
 import { BoardView, GroupingView, type TaskViewProps } from "../../components/task_template/views";
 import { errorMessage, useApplyOpsMutation, useCreateTaskMutation, usePatchTaskMutation, useSetBoardPrioritiesMutation } from "../../store/taskManagementApi";
 import { ChoiceSelect, Segmented, type SegmentOption } from "../ui/Controls";
 import { TaskSheet, taskIsDone } from "./TaskSheet";
+import { FlagEditor, FlagPill, flagOf, setFlagOps, taskFlag } from "./CustomFlag";
 
 type View = "board" | "list" | "sheet" | "work";
 type Sort = "newest" | "due" | "priority";
@@ -77,13 +79,16 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const [sort, setSort] = useStored<Sort>(`${storageKey}:sort`, "newest");
   // A quick look at what is still open (the default), what is done, or everything.
   const [showWhich, setShowWhich] = useStored<"open" | "done" | "all">(`${storageKey}:show`, "open");
-  const [editing, setEditing] = useState<"status" | "priority" | null>(null);
+  const [editing, setEditing] = useState<"status" | "priority" | "flag" | null>(null);
+  // The team's own flag column beside Priority: its name and choices come from the page look.
+  const [flagPick, setFlagPick] = useState("");
   const tasks = useMemo(() => {
     const ql = q.trim().toLowerCase();
     const list = allTasks.filter(
       (t) =>
         (!who || (who === "__bot" ? Boolean(t.bot_id) : peopleOf(t.assigned_user).includes(who))) &&
         (!prio || (t.priority ?? "").toLowerCase() === prio.toLowerCase()) &&
+        (!flagPick || taskFlag(t) === flagPick) &&
         (showWhich === "all" || (showWhich === "done" ? taskIsDone(t) : !taskIsDone(t))) &&
         (!ql || `${t.image_label ?? ""} ${t.note ?? ""}`.toLowerCase().includes(ql)),
     );
@@ -91,7 +96,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
     return [...list].sort((a, b) =>
       sort === "due" ? (a.due_date || "9999").localeCompare(b.due_date || "9999") : sort === "priority" ? rank(a) - rank(b) || b.id - a.id : b.id - a.id,
     );
-  }, [allTasks, who, prio, q, sort, showWhich]);
+  }, [allTasks, who, prio, flagPick, q, sort, showWhich]);
   const [storedView, setView] = useStored<View>(`${storageKey}:view`, "board");
   // List and Sheet showed the same thing, so only List is offered; an old saved "sheet" opens as List.
   const view: View = storedView === "sheet" ? "list" : storedView;
@@ -186,6 +191,10 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
   const sel = "h-8 rounded-lg border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text2";
 
   // Same pop-up as the AI master template: its tab names and order.
+  const flag = flagOf(look);
+  const setFlag = useCallback((task: BoardTask, value: string) => ops(task, setFlagOps(task, value)), [ops]);
+  const { data: workspace } = useGetWorkspaceQuery(page);
+  const skillCount = openTask ? (workspace?.skills ?? []).filter((x) => x.taskId === openTask.id).length : 0;
   const { data: masterLook } = useGetMasterLookQuery(undefined);
   return (
     <div className="space-y-3">
@@ -229,18 +238,23 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
             <option value="">Any priority</option>
             {["Urgent", "High", "Medium", "Low"].map((p) => <option key={p}>{p}</option>)}
           </select>
+          <select value={flagPick} onChange={(e) => setFlagPick(e.target.value)} className={sel} aria-label={flag.label}>
+            <option value="">Any {flag.label.toLowerCase()}</option>
+            {flag.options.map((o) => <option key={o.label}>{o.label}</option>)}
+          </select>
           <span className="ml-2 inline-flex items-center gap-1 text-[15px] text-dark-text3"><ArrowUpDown size={13} /> Sort</span>
           <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={sel} aria-label="Sort">
             <option value="newest">Newest first</option>
             <option value="due">Due date</option>
             <option value="priority">Priority</option>
           </select>
-          {(who || prio || q) && <button type="button" onClick={() => { setWho(""); setPrio(""); setQ(""); }} className="text-[15px] font-semibold text-dark-accent">Clear</button>}
+          {(who || prio || flagPick || q) && <button type="button" onClick={() => { setWho(""); setPrio(""); setFlagPick(""); setQ(""); }} className="text-[15px] font-semibold text-dark-accent">Clear</button>}
           <span className="text-[15px] text-dark-text3">{tasks.length} of {allTasks.length}</span>
           {me.can_edit && (
             <span className="ml-auto flex gap-1.5">
               <button type="button" onClick={() => setEditing("status")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Palette size={13} /> Edit statuses</button>
               {firstListObj && <button type="button" onClick={() => setEditing("priority")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Flag size={13} /> Edit priorities</button>}
+              <button type="button" onClick={() => setEditing("flag")} className="btn-secondary inline-flex h-8 items-center gap-1 text-[15px]"><Tag size={13} /> Edit {flag.label.toLowerCase()}</button>
             </span>
           )}
         </div>
@@ -251,6 +265,13 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
           value={statusLook ?? {}}
           onClose={() => setEditing(null)}
           onSave={(next) => saveLook({ page, data: { ...(look ?? {}), taskStatuses: next } }).unwrap().then(() => show("Statuses saved for this page"), fail)}
+        />
+      )}
+      {editing === "flag" && (
+        <FlagEditor
+          value={flag}
+          onClose={() => setEditing(null)}
+          onSave={(next) => void saveLook({ page, data: { ...(look ?? {}), customFlag: next } }).unwrap().then(() => show(`${next.label} saved for this page`), fail)}
         />
       )}
       {editing === "priority" && firstListObj && (
@@ -278,7 +299,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         ) : (
           <div className={`${view === "board" ? "tm-scroll " : ""}max-h-[calc(100vh-330px)] min-h-[360px] overflow-auto`}>
             {view === "board" && <BoardView {...props} />}
-            {view === "list" && <TaskSheet tasks={tasks} people={peopleChoices} canEdit={me.can_edit} onOpen={(id) => setOpen({ id, path: [] })} onPatch={(task, p) => patch(task, p)} />}
+            {view === "list" && <TaskSheet tasks={tasks} people={peopleChoices} canEdit={me.can_edit} flag={flag} page={page} look={look} onOpen={(id) => setOpen({ id, path: [] })} onPatch={(task, p) => patch(task, p)} onFlag={setFlag} />}
           </div>
         )}
       </div>
@@ -287,6 +308,10 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
         tabs={[
           { key: "overview", label: "Overview", render: () => (openTask ? <TaskOverview task={openTask} board={board} page={page} pageTitle={pageTitle} onPatch={(p) => patch(openTask, p)} /> : null) },
           ...withSharedTabs([]),
+          // How this task is done, saved: set one to Daily / Weekly / Monthly and it becomes a routine.
+          { key: "skills", label: "Skills", icon: <Sparkles size={14} />,
+            badge: () => (skillCount ? <span className="rounded-full bg-black/5 px-1.5 py-0.5 text-[13px] dark:bg-white/10">{skillCount}</span> : undefined),
+            render: () => (openTask ? <TaskSkills page={page} taskId={openTask.id} taskTitle={openTask.image_label || `Task #${openTask.id}`} steps={openTask.steps?.map((x) => x.text) ?? []} canEdit={me.can_edit} /> : null) },
         ]}
         sequence={tasks.map(taskRow)}
         context="Tasks"
@@ -297,6 +322,7 @@ export function PageTaskViews({ board, connectionKey, tasks: allTasks, newTaskSt
             <span className="flex flex-wrap items-center gap-1.5 text-[13px]">
               <span className="rounded-full bg-dark-bg3 px-2 py-0.5 font-semibold text-dark-text2">{openTask.manual_status || "Not started"}</span>
               {openTask.priority && <span className="rounded-full bg-amber-500/10 px-2 py-0.5 font-semibold text-amber-700 dark:text-amber-300">{openTask.priority}</span>}
+              <FlagPill flag={flag} value={taskFlag(openTask)} />
               {openTask.assigned_user && <span className="text-dark-text3">{openTask.assigned_user}</span>}
             </span>
           ) : null

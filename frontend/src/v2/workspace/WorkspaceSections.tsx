@@ -14,6 +14,7 @@ import { formatDate, formatDateTime } from "../ui/format";
 import { HealthBadge } from "../ui/StatusBadge";
 import { useTopBlocks } from "../ui/topBlocks";
 import { asRow, ItemBoard, ItemPopup, useItemView, ViewSwitch } from "./ItemViews";
+import { doneThisPeriod, dueText, periodKey, recentPeriods, ROUTINE_COLOR, ROUTINE_LABEL, ROUTINES, streak, type Routine } from "../skills/routine";
 
 const card = "rounded-xl border border-dark-border bg-dark-bg2";
 const h3 = "text-[13px] font-bold uppercase tracking-wide text-dark-text3";
@@ -720,6 +721,8 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
         </span>
       </div>
 
+      <Routines skills={skills} canEdit={canEdit} onTick={(title, runs, lastRun) => patch(title, { runs, lastRun })} onOpen={open} />
+
       {skills.length === 0 && <div className={`${card} px-4 py-10 text-center text-[15px] text-dark-text3`}>No skills yet.</div>}
 
       {skills.length > 0 && view === "list" && (
@@ -817,6 +820,66 @@ export function SkillsSection({ ws, canEdit, onSave, page = "page", context = "S
           );
         }}
       />
+    </div>
+  );
+}
+
+/* ── Routines: skills set to run daily, weekly or monthly ─────── */
+
+/** Work that never goes away: one row per routine, ticked off each period. */
+function Routines({ skills, canEdit, onTick, onOpen }: {
+  skills: Skill[]; canEdit: boolean;
+  onTick: (title: string, runs: string[], lastRun: string | undefined) => void;
+  onOpen: (title: string) => void;
+}) {
+  const bands: Routine[] = ["daily", "weekly", "monthly"];
+  const live = skills.filter((s) => s.routine && s.routine !== "none");
+  if (live.length === 0) return null;
+  return (
+    <div className="space-y-2">
+      {bands.map((band) => {
+        const list = live.filter((s) => s.routine === band);
+        if (!list.length) return null;
+        return (
+          <div key={band} className={`${card} overflow-hidden`}>
+            <div className="flex items-center gap-2 border-b border-dark-border px-4 py-2">
+              <span className="rounded-full px-2 py-0.5 text-[13px] font-bold uppercase tracking-wide text-white" style={{ background: ROUTINE_COLOR[band] }}>{ROUTINE_LABEL[band]}</span>
+              <span className="text-[13px] text-dark-text3">{ROUTINES.find((r) => r.key === band)?.every}</span>
+              <span className="ml-auto text-[13px] text-dark-text3">{list.length}</span>
+            </div>
+            {list.map((s) => {
+              const done = doneThisPeriod(s.runs, band);
+              const run = streak(s.runs, band);
+              return (
+                <div key={s.title} className="flex flex-wrap items-center gap-3 border-t border-dark-border/70 px-4 py-2.5 first:border-t-0">
+                  <button type="button" onClick={() => onOpen(s.title)} className="text-left font-medium text-dark-text hover:underline">{s.title}</button>
+                  <span className="flex gap-1">
+                    {recentPeriods(band, band === "daily" ? 7 : 6).map((pd, i, l) => {
+                      const hit = (s.runs ?? []).includes(pd.key);
+                      return <span key={pd.key} className={`inline-flex h-6 min-w-[26px] items-center justify-center rounded-md px-1.5 text-[13px] font-semibold ${hit ? "bg-emerald-500 text-white" : "bg-dark-bg3 text-dark-text3"} ${i === l.length - 1 ? "ring-2 ring-dark-accent" : ""}`}>{pd.label}</span>;
+                    })}
+                  </span>
+                  {run > 1 && <span className="text-[13px] text-dark-text3">🔥 {run} in a row</span>}
+                  <span className="ml-auto flex items-center gap-3">
+                    <span className={`text-[13px] font-semibold ${done ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>{dueText(band, s.runs)}</span>
+                    {canEdit && (
+                      <button type="button"
+                        onClick={() => {
+                          const key = periodKey(band);
+                          const runs = s.runs ?? [];
+                          onTick(s.title, runs.includes(key) ? runs.filter((r) => r !== key) : [...runs, key], runs.includes(key) ? s.lastRun : new Date().toISOString());
+                        }}
+                        className={`inline-flex h-8 items-center gap-1 rounded-lg px-3 text-[13px] font-semibold ${done ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-dark-accent text-white"}`}>
+                        {done ? "Done" : "Mark done"}
+                      </button>
+                    )}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
     </div>
   );
 }

@@ -14,7 +14,18 @@ import type { ColumnLook, FieldDef, FieldValue, PageLook } from "../types";
 import { Delta } from "./Delta";
 import { formatValue } from "./format";
 
-export type ColumnFilter = { min?: number; max?: number; text?: string };
+export type ColumnFilter = {
+  min?: number; max?: number; text?: string;
+  /** Dates: a from / to range, written as YYYY-MM-DD. */
+  from?: string; to?: string;
+  /** Pick-list: only these values (blank is "" in the list). */
+  any?: string[];
+};
+
+/** Which filter a column gets: a date range, a number range, a tick-list or a search box. */
+export type FilterKind = "text" | "number" | "date" | "choice";
+export const filterKindOf = (f?: FieldDef): FilterKind =>
+  f && NUMERIC.has(f.type) ? "number" : f?.type === "date" ? "date" : f?.type === "status" ? "choice" : "text";
 export type OverviewSlot = "first" | "second" | "third";
 /** The three overviews: the page's Main overview, the pop-up's Overview, and the pop-up's Subtasks. */
 export const OVERVIEW_SLOTS: { slot: OverviewSlot; label: string; title: string }[] = [
@@ -33,13 +44,19 @@ export const isNumberField = (f?: FieldDef) => Boolean(f && NUMERIC.has(f.type))
 /** Does a value pass a column filter? Blank values never pass an active filter. */
 export function passesFilter(value: FieldValue, filter: ColumnFilter | undefined): boolean {
   if (!filter) return true;
+  if (filter.any) return filter.any.includes(String(value ?? ""));
+  if (filter.from || filter.to) {
+    const on = String(value ?? "").slice(0, 10);
+    if (!on) return false;
+    return (!filter.from || on >= filter.from) && (!filter.to || on <= filter.to);
+  }
   if (filter.text) return String(value ?? "").toLowerCase().includes(filter.text.toLowerCase());
   if (filter.min === undefined && filter.max === undefined) return true;
   if (typeof value !== "number") return false;
   return (filter.min === undefined || value >= filter.min) && (filter.max === undefined || value <= filter.max);
 }
 
-export const filterActive = (f?: ColumnFilter) => Boolean(f && (f.text || f.min !== undefined || f.max !== undefined));
+export const filterActive = (f?: ColumnFilter) => Boolean(f && (f.text || f.min !== undefined || f.max !== undefined || f.from || f.to || f.any?.length));
 
 /** How a value looks once the team picked a colour for the whole column. */
 export function ValueColor({ look, children }: { look?: ColumnLook; children: ReactNode }) {
@@ -132,10 +149,20 @@ export function ColumnLookDialog({ title, defaultLabel, look, onSave, onClose }:
 }
 
 /** Range filter for a number column, or a "contains" filter for text. */
-export function FilterPopover({ title, numeric, value, onApply, onClose, anchor }: { title: string; numeric: boolean; value?: ColumnFilter; onApply: (f: ColumnFilter | undefined) => void; onClose: () => void; anchor: DOMRect | null }) {
+export function FilterPopover({ title, kind, choices = [], value, onApply, onClose, anchor }: {
+  title: string;
+  /** Date columns get a date range, number columns a number range, status-like columns a tick-list. */
+  kind: FilterKind;
+  /** The values actually in the column, for a tick-list. */
+  choices?: string[];
+  value?: ColumnFilter; onApply: (f: ColumnFilter | undefined) => void; onClose: () => void; anchor: DOMRect | null;
+}) {
   const [min, setMin] = useState(value?.min?.toString() ?? "");
   const [max, setMax] = useState(value?.max?.toString() ?? "");
+  const [from, setFrom] = useState(value?.from ?? "");
+  const [to, setTo] = useState(value?.to ?? "");
   const [text, setText] = useState(value?.text ?? "");
+  const [picked, setPicked] = useState<string[]>(value?.any ?? []);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
@@ -144,31 +171,79 @@ export function FilterPopover({ title, numeric, value, onApply, onClose, anchor 
     window.addEventListener("mousedown", onDown);
     return () => window.removeEventListener("mousedown", onDown);
   }, [onClose]);
-  const apply = () => {
-    const f: ColumnFilter = numeric ? { min: min.trim() === "" ? undefined : Number(min), max: max.trim() === "" ? undefined : Number(max) } : { text: text.trim() || undefined };
+  const build = (): ColumnFilter =>
+    kind === "number" ? { min: min.trim() === "" ? undefined : Number(min), max: max.trim() === "" ? undefined : Number(max) }
+    : kind === "date" ? { from: from || undefined, to: to || undefined }
+    : kind === "choice" ? { any: picked.length ? picked : undefined }
+    : { text: text.trim() || undefined };
+  const apply = (f: ColumnFilter = build()) => {
     onApply(filterActive(f) ? f : undefined);
     onClose();
   };
-  const top = anchor ? Math.min(anchor.bottom + 6, window.innerHeight - 220) : 120;
-  const left = anchor ? Math.min(anchor.left, window.innerWidth - 270) : 120;
+  // Dates people ask for by name, so nobody has to work out the numbers.
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+  const plus = (days: number) => new Date(Date.now() + days * 86_400_000 - new Date().getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+  const quick: { label: string; f: ColumnFilter }[] = [
+    { label: "Today", f: { from: today, to: today } },
+    { label: "Next 7 days", f: { from: today, to: plus(7) } },
+    { label: "Overdue", f: { to: plus(-1) } },
+    { label: "Last 30 days", f: { from: plus(-30), to: today } },
+  ];
+  const head = kind === "number" ? "range" : kind === "date" ? "dates" : kind === "choice" ? "– pick" : "filter";
+  const top = anchor ? Math.min(anchor.bottom + 6, window.innerHeight - 300) : 120;
+  const left = anchor ? Math.min(anchor.left, window.innerWidth - 290) : 120;
+  const note = kind === "number" ? "Includes both limits. Leave either blank for no limit."
+    : kind === "date" ? "Includes both days. Leave either blank for no limit."
+    : kind === "choice" ? "Nothing ticked shows everything."
+    : "Shows rows whose value contains this text.";
   return createPortal(
-    <div ref={ref} role="dialog" aria-label={`${title} filter`} className="fixed z-[10070] w-[260px] rounded-xl border border-dark-border bg-dark-bg2 p-4 text-left normal-case shadow-2xl" style={{ top, left }} onClick={(e) => e.stopPropagation()}>
+    <div ref={ref} role="dialog" aria-label={`${title} filter`} className="fixed z-[10070] w-[280px] rounded-xl border border-dark-border bg-dark-bg2 p-4 text-left normal-case shadow-2xl" style={{ top, left }} onClick={(e) => e.stopPropagation()}>
       <div className="mb-2 flex items-center justify-between">
-        <h4 className="text-[15px] font-semibold tracking-normal text-dark-text">{title} {numeric ? "range" : "filter"}</h4>
+        <h4 className="text-[15px] font-semibold tracking-normal text-dark-text">{title} {head}</h4>
         <button type="button" onClick={onClose} aria-label="Close" className="rounded p-1 text-dark-text3 hover:text-dark-text"><X size={14} /></button>
       </div>
-      {numeric ? (
+
+      {kind === "number" && (
         <div className="grid grid-cols-2 gap-2">
           <label className="text-[15px] font-normal tracking-normal text-dark-text2">From<input autoFocus type="number" value={min} onChange={(e) => setMin(e.target.value)} placeholder="No minimum" className="input-field mt-1 h-9 w-full text-[15px]" /></label>
           <label className="text-[15px] font-normal tracking-normal text-dark-text2">To<input type="number" value={max} onChange={(e) => setMax(e.target.value)} placeholder="No maximum" className="input-field mt-1 h-9 w-full text-[15px]" /></label>
         </div>
-      ) : (
+      )}
+
+      {kind === "date" && (
+        <>
+          <div className="mb-2 flex flex-wrap gap-1">
+            {quick.map((q) => (
+              <button key={q.label} type="button" onClick={() => apply(q.f)} className="rounded-full border border-dark-border px-2 py-0.5 text-[13px] font-semibold tracking-normal text-dark-text2 hover:border-dark-accent hover:text-dark-accent">{q.label}</button>
+            ))}
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <label className="text-[15px] font-normal tracking-normal text-dark-text2">From<input autoFocus type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="input-field mt-1 h-9 w-full text-[15px]" /></label>
+            <label className="text-[15px] font-normal tracking-normal text-dark-text2">To<input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="input-field mt-1 h-9 w-full text-[15px]" /></label>
+          </div>
+        </>
+      )}
+
+      {kind === "choice" && (
+        <div className="max-h-56 space-y-1 overflow-y-auto">
+          {choices.length === 0 && <p className="text-[15px] font-normal tracking-normal text-dark-text3">Nothing to pick yet.</p>}
+          {choices.map((c) => (
+            <label key={c} className="flex items-center gap-2 text-[15px] font-normal tracking-normal text-dark-text2">
+              <input type="checkbox" checked={picked.includes(c)} onChange={(e) => setPicked(e.target.checked ? [...picked, c] : picked.filter((x) => x !== c))} />
+              {c === "" ? <span className="text-dark-text3">(blank)</span> : c}
+            </label>
+          ))}
+        </div>
+      )}
+
+      {kind === "text" && (
         <input autoFocus value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && apply()} placeholder="Contains…" className="input-field h-9 w-full text-[15px]" />
       )}
-      <p className="mt-2 text-[13px] font-normal tracking-normal text-dark-text3">{numeric ? "Includes both limits. Leave either blank for no limit." : "Shows rows whose value contains this text."}</p>
+
+      <p className="mt-2 text-[13px] font-normal tracking-normal text-dark-text3">{note}</p>
       <div className="mt-3 flex justify-end gap-2">
         <button type="button" onClick={() => { onApply(undefined); onClose(); }} className="btn-secondary h-8">Clear</button>
-        <button type="button" onClick={apply} className="btn-primary h-8">Apply</button>
+        <button type="button" onClick={() => apply()} className="btn-primary h-8">Apply</button>
       </div>
     </div>,
     document.body,
@@ -176,7 +251,12 @@ export function FilterPopover({ title, numeric, value, onApply, onClose, anchor 
 }
 
 /** Small header buttons: colours/rename and filter. */
-export function HeaderTools({ field, label, look, filter, onLook, onFilter }: { field?: FieldDef; label: string; look?: ColumnLook; filter?: ColumnFilter; onLook?: (patch: ColumnLook) => Promise<unknown>; onFilter?: (f: ColumnFilter | undefined) => void }) {
+export function HeaderTools({ field, label, look, filter, kind, choices, onLook, onFilter }: {
+  field?: FieldDef; label: string; look?: ColumnLook; filter?: ColumnFilter;
+  /** Overrides what the field type would give (e.g. a text column of set answers). */
+  kind?: FilterKind; choices?: string[];
+  onLook?: (patch: ColumnLook) => Promise<unknown>; onFilter?: (f: ColumnFilter | undefined) => void;
+}) {
   const [dialog, setDialog] = useState(false);
   const [anchor, setAnchor] = useState<DOMRect | null>(null);
   const btn = "rounded p-0.5 text-dark-text3/70 hover:bg-dark-bg3 hover:text-dark-text";
@@ -193,7 +273,7 @@ export function HeaderTools({ field, label, look, filter, onLook, onFilter }: { 
         </button>
       )}
       {dialog && onLook && <ColumnLookDialog title={label} defaultLabel={field?.label ?? label} look={look} onSave={onLook} onClose={() => setDialog(false)} />}
-      {anchor && onFilter && <FilterPopover title={label} numeric={isNumberField(field)} value={filter} onApply={onFilter} onClose={() => setAnchor(null)} anchor={anchor} />}
+      {anchor && onFilter && <FilterPopover title={label} kind={kind ?? filterKindOf(field)} choices={choices} value={filter} onApply={onFilter} onClose={() => setAnchor(null)} anchor={anchor} />}
     </span>
   );
 }
