@@ -71,6 +71,7 @@ const checks: AuditCheck[] = [
 
 export const seo: AuditConfig = {
   key: "seo",
+  auditBoard: true,
   bot: "seo-bot",
   title: "SEO",
   description: "What's stopping TDO's pages from showing and getting clicked in Google, the SEO bot's plan for each fix, and what it needs from us.",

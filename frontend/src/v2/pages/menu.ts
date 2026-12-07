@@ -34,4 +34,4 @@ export const V2_MENU: V2MenuItem[] = [
 ];
 
 /** The AI templates, in their sidebar order under New dashboard (the AI audit template goes between these two). */
-export const AI_TEMPLATE_PATHS = ["/master-template-v2", "/task-template-v2"];
+export const AI_TEMPLATE_PATHS = ["/master-template-v2", "/audit-template-v2", "/task-template-v2"];

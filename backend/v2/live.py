@@ -630,6 +630,7 @@ _manual: set[str] = set()  # pages whose Sync-now load is still running
 
 # Which cached live feeds each page reads.
 PAGE_FEEDS: dict[str, tuple[str, ...]] = {
+    "ads": (),
     "sales": ("faire:",),
     "products": ("products:", "stock:", "units:"),
     "wholesale": ("orders:", "faire:"),

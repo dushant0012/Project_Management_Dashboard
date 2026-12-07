@@ -15,6 +15,7 @@ const n = (r: TreeRow, k: string, prev = false) => {
 
 export const customerService: AuditConfig = {
   key: "customer-service",
+  auditBoard: true,
   bot: "cs-bot",
   title: "Customer Service",
   description: "Who's waiting for a reply, what customers write about, why they return, and what fixes the cause.",
