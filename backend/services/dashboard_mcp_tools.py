@@ -567,6 +567,7 @@ def list_tools() -> list[dict[str, Any]]:
     from services.products_bulk_data import DEFAULT_PRODUCTS, MAX_PRODUCTS, SORT_FIELDS
     from services import live_api_mcp_tools
     from services import seo_mcp_tools
+    from services import reach_out_mcp_tools
 
     return [
         *live_api_mcp_tools.list_tools(),
@@ -688,6 +689,7 @@ def list_tools() -> list[dict[str, Any]]:
             }
         },
         seo_mcp_tools.tool_schema(),
+        reach_out_mcp_tools.tool_schema(),
         *[_viktor_native_tool_schema(name, meta) for name, meta in VIKTOR_NATIVE_TOOLS.items() if name != TOOL_NAME_SEO_DATA],
         {
             "name": TOOL_NAME_UPDATE_PRODUCT_COST,
@@ -879,6 +881,9 @@ def call_tool(name: str, arguments: dict[str, Any] | None = None) -> dict[str, A
         return _update_product_feed_audit(args)
     if name == TOOL_NAME_VENDOR_COVERAGE_DATA:
         return _vendor_coverage_data(args)
+    if name == "customer_reach_outs_data":
+        from services.reach_out_mcp_tools import read as read_reach_outs
+        return _text_result(read_reach_outs(args))
     if name == TOOL_NAME_SEO_DATA:
         from services.seo_mcp_tools import read
         payload = read(args)
