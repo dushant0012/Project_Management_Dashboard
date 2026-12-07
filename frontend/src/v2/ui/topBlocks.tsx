@@ -30,7 +30,6 @@ export const TEMPLATE_PAGES: { key: string; label: string; template: "master" | 
   { key: "seo", label: "SEO", template: "audit" },
   { key: "email-marketing", label: "Email Marketing", template: "master" },
   { key: "ads", label: "Ads", template: "audit" },
-  { key: "dev", label: "Dev", template: "audit" },
 ];
 
 export const TEMPLATE_NAME = { master: "AI master template", audit: "AI audit template" } as const;
