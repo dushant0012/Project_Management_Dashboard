@@ -14,6 +14,8 @@ import { createPortal } from "react-dom";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import type { FieldDef, FieldValue, PageLook, TreeRow } from "../types";
 import { colorPill, headerStyleFor } from "./look";
+import { HeaderTools, passesFilter, ValueColor, type ColumnFilter } from "./columnTools";
+import type { ColumnLook } from "../types";
 import { Delta } from "./Delta";
 import { compareValues, formatValue, isNumeric } from "./format";
 import { Pill } from "./StatusBadge";
@@ -31,6 +33,8 @@ interface Props {
   /** Columns shown before the field columns (e.g. the audit status). */
   extraColumns?: ExtraColumn[];
   nameLabel?: string;
+  /** Where a row's name links to (e.g. the page it is about). */
+  rowHref?: (row: TreeRow) => string | undefined;
   columnVisibility: VisibilityState;
   totals?: Record<string, FieldValue>;
   initialSort?: SortingState;
@@ -53,6 +57,13 @@ interface Props {
   /** Called with the rows in the order they are shown (for the pop-up's previous/next). */
   onOrderChange?: (rows: TreeRow[]) => void;
   empty?: ReactNode;
+  /** Rename / colour a column from its header (saved for everyone on the page). */
+  onColumnLook?: (key: string, patch: ColumnLook) => Promise<unknown>;
+  /** Show the filter button on each column header. Default on. */
+  filterable?: boolean;
+  /** Filters kept by the page (sent to the server so they cover every row). Without these the table filters the rows it has. */
+  filters?: Record<string, ColumnFilter>;
+  onFiltersChange?: (filters: Record<string, ColumnFilter>) => void;
 }
 
 const blank = (v: FieldValue) => (v === null || v === "" ? undefined : v);
@@ -68,21 +79,43 @@ const STATUS_DEFAULTS: Record<string, string> = {
   unlisted: "#64748b",
 };
 
-function Cell({ field, value, colors }: { field: FieldDef; value: FieldValue; colors?: Record<string, string> }) {
+function Cell({ field, value, colors, look }: { field: FieldDef; value: FieldValue; colors?: Record<string, string>; look?: ColumnLook }) {
   if (field.type === "status") {
     const color = colors?.[String(value ?? "").trim().toLowerCase()] ?? STATUS_DEFAULTS[String(value ?? "").trim().toLowerCase()];
-    if (color && value) return <span className="inline-flex whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-semibold" style={colorPill(color)}>{String(value)}</span>;
+    if (color && value) return <span className="inline-flex whitespace-nowrap rounded-md px-1.5 py-0.5 text-[13px] font-semibold" style={colorPill(color)}>{String(value)}</span>;
     return <Pill>{String(value ?? "")}</Pill>;
   }
   if (field.type === "image") {
     return value ? <img src={String(value)} alt="" loading="lazy" className="h-12 w-9 rounded object-cover object-top ring-1 ring-dark-border" /> : <span className="text-dark-text3">–</span>;
   }
-  return <>{formatValue(field.type, value)}</>;
+  if (value === null || value === undefined || value === "") return <>{formatValue(field.type, value)}</>;
+  return <ValueColor look={look}>{formatValue(field.type, value)}</ValueColor>;
 }
 
 /** The one table every v2 template uses. */
-export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name", columnVisibility, totals, initialSort = [], activeRowId, onRowClick, expandAll, onOrderChange, showChange, look, sorting: serverSorting, onSortingChange, editable, renderers, empty, pinnedColumns }: Props) {
+export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name", rowHref, columnVisibility, totals, initialSort = [], activeRowId, onRowClick, expandAll, onOrderChange, showChange, look, sorting: serverSorting, onSortingChange, editable, renderers, empty, pinnedColumns, onColumnLook, filterable = true, filters: pageFilters, onFiltersChange }: Props) {
   const [sorting, setSorting] = useState<SortingState>(initialSort);
+  const [ownFilters, setOwnFilters] = useState<Record<string, ColumnFilter>>({});
+  const filters = pageFilters ?? ownFilters;
+  const setFilters = (next: Record<string, ColumnFilter>) => (onFiltersChange ? onFiltersChange(next) : setOwnFilters(next));
+  const setFilter = (id: string, f: ColumnFilter | undefined) => {
+    const next = { ...filters };
+    if (f) next[id] = f;
+    else delete next[id];
+    setFilters(next);
+  };
+  // Column filters work on the rows already loaded (a parent stays when one of its children matches).
+  const shownRows = useMemo(() => {
+    const ids = Object.keys(filters);
+    if (!ids.length) return rows;
+    const match = (r: TreeRow): boolean => ids.every((id) => passesFilter(id === "name" ? r.title : r.fields[id], filters[id]));
+    const keep = (r: TreeRow): TreeRow | null => {
+      if (match(r)) return r;
+      const kids = r.children.map(keep).filter((x): x is TreeRow => x !== null);
+      return kids.length ? { ...r, children: kids } : null;
+    };
+    return rows.map(keep).filter((x): x is TreeRow => x !== null);
+  }, [rows, filters]);
   const [zoom, setZoom] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<ExpandedState>({});
 
@@ -130,14 +163,18 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
             )}
             <div className="min-w-0">
               <div className="flex items-center gap-1">
-                <span className="truncate font-medium text-dark-text">{r.title}</span>
+                {rowHref?.(r) ? (
+                  <a href={rowHref(r)} onClick={(e) => e.stopPropagation()} className="truncate font-medium text-dark-text hover:text-dark-accent hover:underline" title={`Open ${r.title}`}>{r.title} ↗</a>
+                ) : (
+                  <span className="truncate font-medium text-dark-text">{r.title}</span>
+                )}
                 {r.detail?.admin_url && (
                   <a href={r.detail.admin_url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="shrink-0 rounded p-0.5 text-dark-text3 hover:bg-dark-bg3 hover:text-indigo-500" title="Open in Shopify admin">
                     <ExternalLink size={12} />
                   </a>
                 )}
               </div>
-              {r.subtitle && <div className="truncate text-[11px] text-dark-text3">{r.subtitle}</div>}
+              {r.subtitle && <div className="truncate text-[13px] text-dark-text3">{r.subtitle}</div>}
             </div>
           </div>
         );
@@ -168,15 +205,15 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
             <EditableNumber field={f} row={row.original} value={row.original.fields[f.key]} edit={editable[f.key]} />
           ) : showChange && isNumeric(f.type) && row.original.prev ? (
             <div className="flex flex-col items-end leading-tight">
-              <Cell field={f} value={row.original.fields[f.key]} colors={look?.columns?.[f.key]?.values} />
+              <Cell field={f} value={row.original.fields[f.key]} colors={look?.columns?.[f.key]?.values} look={look?.columns?.[f.key]} />
               <Delta fieldKey={f.key} type={f.type} now={row.original.fields[f.key]} prev={row.original.prev[f.key]} compact />
             </div>
           ) : (
-            <Cell field={f} value={row.original.fields[f.key]} colors={look?.columns?.[f.key]?.values} />
+            <Cell field={f} value={row.original.fields[f.key]} colors={look?.columns?.[f.key]?.values} look={look?.columns?.[f.key]} />
           ),
       }));
     return [name, ...extras, ...fieldCols];
-  }, [fields, extraColumns, nameLabel, showChange, look, editable, renderers]);
+  }, [fields, extraColumns, nameLabel, rowHref, showChange, look, editable, renderers]);
 
   // The name column stays first; the rest follow the team's order, new columns at the end.
   const columnOrder = useMemo(() => {
@@ -197,7 +234,7 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
   const cellY = look?.rowHeight === "compact" ? "py-1" : look?.rowHeight === "roomy" ? "py-3.5" : "py-2";
 
   const table = useReactTable({
-    data: rows,
+    data: shownRows,
     columns,
     state: { sorting: serverSorting ?? sorting, expanded, columnVisibility, columnOrder },
     onSortingChange: (updater) => {
@@ -232,7 +269,7 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
         document.body,
       )}
     <div className="overflow-auto rounded-xl border border-dark-border bg-dark-bg2" style={{ maxHeight: "calc(100vh - 290px)", minHeight: 240 }}>
-      <table className="w-full border-separate border-spacing-0 text-[13px]">
+      <table className="w-full border-separate border-spacing-0 text-[15px]">
         <thead>
           {table.getHeaderGroups().map((hg) => (
             <tr key={hg.id}>
@@ -247,11 +284,11 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
                       data-v2-pinned={visiblePins.includes(h.column.id) || undefined}
                     title={field?.description || undefined}
                     style={{ ...headerStyleFor(colLook?.color, look?.headerStyle), ...pinStyle(h.column.id), zIndex: visiblePins.includes(h.column.id) ? 20 : 10 }}
-                    className={`sticky top-0 z-10 whitespace-nowrap border-b border-dark-border bg-dark-bg2 px-3 py-2.5 text-[11px] font-semibold tracking-wide text-dark-text3 ${look?.headerCase === "normal" ? "" : "uppercase"} ${
+                    className={`sticky top-0 z-10 whitespace-nowrap border-b border-dark-border bg-dark-bg2 px-3 py-2.5 text-[13px] font-semibold tracking-wide text-dark-text3 ${look?.headerCase === "normal" ? "" : "uppercase"} ${
                       right ? "text-right" : "text-left"
                     } ${h.column.id === "name" ? "min-w-[260px]" : ""}`}
                   >
-                    <span className="v2-header-pill" style={colLook?.color ? { "--ml-header": colLook.color } as CSSProperties : undefined}>{h.column.getCanSort() ? (
+                    <span className="v2-header-pill inline-flex items-center gap-1" style={colLook?.color ? { "--ml-header": colLook.color } as CSSProperties : undefined}>{h.column.getCanSort() ? (
                       <button type="button" onClick={h.column.getToggleSortingHandler()} className={`inline-flex items-center gap-1 hover:text-dark-text ${sorted ? "text-dark-text" : ""}`}>
                         {flexRender(h.column.columnDef.header, h.getContext())}
                         {sorted === "asc" && <ArrowUp size={12} />}
@@ -259,6 +296,16 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
                       </button>
                     ) : (
                       flexRender(h.column.columnDef.header, h.getContext())
+                    )}
+                    {(field || h.column.id === "name") && (onColumnLook || filterable) && (
+                      <HeaderTools
+                        field={field ?? { key: "name", label: nameLabel, type: "text", summary: "none", description: "" }}
+                        label={String(look?.columns?.[h.column.id]?.label || (field ? field.label : nameLabel))}
+                        look={colLook}
+                        filter={filters[h.column.id]}
+                        onLook={onColumnLook ? (patch) => onColumnLook(h.column.id, patch) : undefined}
+                        onFilter={filterable ? (f) => setFilter(h.column.id, f) : undefined}
+                      />
                     )}</span>
                   </th>
                 );
@@ -269,8 +316,10 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
         <tbody>
           {visibleRows.length === 0 && (
             <tr>
-              <td colSpan={table.getVisibleLeafColumns().length} className="px-3 py-16 text-center text-sm text-dark-text3">
-                {empty ?? "Nothing to show"}
+              <td colSpan={table.getVisibleLeafColumns().length} className="px-3 py-16 text-center text-[15px] text-dark-text3">
+                {Object.keys(filters).length ? (
+                  <>No rows match the column filters. <button type="button" onClick={() => setFilters({})} className="font-medium text-dark-accent underline">Clear filters</button></>
+                ) : (empty ?? "Nothing to show")}
               </td>
             </tr>
           )}
@@ -312,7 +361,7 @@ export function DataTable({ rows, fields, extraColumns = [], nameLabel = "Name",
                   <td
                     key={col.id}
                     style={pinStyle(col.id)}
-                    className={`sticky bottom-0 border-t border-dark-border bg-dark-bg3 px-3 py-2.5 text-[13px] font-semibold text-dark-text ${
+                    className={`sticky bottom-0 border-t border-dark-border bg-dark-bg3 px-3 py-2.5 text-[15px] font-semibold text-dark-text ${
                       field && isNumeric(field.type) ? "text-right tabular-nums" : ""
                     } ${visiblePins.includes(col.id) ? "z-20" : "z-10"}`}
                   >
@@ -353,7 +402,7 @@ function EditableNumber({ field, row, value, edit }: { field: FieldDef; row: Tre
           if (e.key === "Enter") commit();
           if (e.key === "Escape") setEditing(false);
         }}
-        className="h-7 w-20 rounded border border-indigo-400 bg-dark-bg px-1.5 text-right text-[13px] tabular-nums text-dark-text outline-none"
+        className="h-7 w-20 rounded border border-indigo-400 bg-dark-bg px-1.5 text-right text-[15px] tabular-nums text-dark-text outline-none"
       />
     );
   }

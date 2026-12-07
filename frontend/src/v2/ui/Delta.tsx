@@ -22,7 +22,7 @@ export function Delta({ fieldKey, type, now, prev, periodLabel, compact = false 
   const Icon = flat ? Minus : change.diff > 0 ? ArrowUpRight : ArrowDownRight;
   const text = change.pct === null ? "new" : type === "percent" ? `${change.diff > 0 ? "+" : ""}${change.diff.toFixed(1)} pts` : `${change.pct > 0 ? "+" : ""}${change.pct.toFixed(0)}%`;
   return (
-    <span className={`inline-flex items-center gap-0.5 whitespace-nowrap text-[11px] font-semibold tabular-nums ${tone}`} title={`Previous period: ${formatValue(type, prev)}${periodLabel ? ` (${periodLabel})` : ""}`}>
+    <span className={`inline-flex items-center gap-0.5 whitespace-nowrap text-[13px] font-semibold tabular-nums ${tone}`} title={`Previous period: ${formatValue(type, prev)}${periodLabel ? ` (${periodLabel})` : ""}`}>
       <Icon size={12} />
       {text}
       {!compact && periodLabel && <span className="font-normal text-dark-text3"> vs previous</span>}

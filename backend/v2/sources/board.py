@@ -29,22 +29,22 @@ _NO_DATA = {"company", "tasks", "access"}
 # Pages on their own API: count their lines in this table instead.
 _TABLES = {"pick-desk": "pick_lines"}
 
-_EDITABLE = {"asked", "owner", "note", "blocked"}
+_EDITABLE = {"asked", "owner", "note", "blocked", "done", "issue"}
 
 STATES = {
     "live": "Real data",
-    "sample": "Sample numbers",
-    "empty": "Empty here",
+    "sample": "Sample numbers only",
+    "empty": "No data here",
     "tool": "No data of its own",
     "not_built": "Not built",
     "blocked": "Blocked",
-    "reading": "Reading",
-    "error": "Can't read",
+    "reading": "Reading…",
+    "error": "No data: can't read it",
 }
 
 
 def _d(id_: str, title: str, group: str, page: str = "", asked: str = "", owner: str = "", blocked: str = "") -> dict[str, Any]:
-    return {"id": id_, "title": title, "group": group, "page": page, "asked": asked, "owner": owner, "note": "", "blocked": blocked}
+    return {"id": id_, "title": title, "group": group, "page": page, "asked": asked, "owner": owner, "note": "", "blocked": blocked, "done": "", "issue": ""}
 
 
 def _seed() -> dict[str, Any]:
@@ -149,13 +149,56 @@ def _read(page: str, user: dict | None) -> tuple[str, int | None, str]:
     return "live", n, str(meta.get("notice") or "")  # e.g. Ads showing its last good read
 
 
+# Which template each page is built on, so the list says it in one word.
+TEMPLATES = {
+    "sales": "AI master template", "products": "AI master template", "wholesale": "AI master template",
+    "content": "AI master template", "bookkeeping": "AI master template", "orders": "AI master template",
+    "customer-service": "AI audit template", "seo": "AI audit template", "email-marketing": "AI master template",
+    "ads": "AI audit template", "dev": "AI audit template",
+    "tasks": "Task template",
+    "company": "Own screen", "board": "Own screen", "buying": "Own screen",
+    "factory-orders": "Own screen", "pick-desk": "Own screen", "access": "Own screen",
+}
+
 FIELDS = [
+    Field("done", "Done", "status", description="Ticked when this dashboard is finished. Done ones drop to the bottom; nothing is deleted."),
     Field("state", "Data", "status", description="What the page holds right now, read from the page itself."),
+    Field("issue", "What's wrong", description="Anything the data can't tell us: write it here and the dashboard shows as needing work."),
+    Field("template", "Template", "status", description="Which template the page is built on."),
     Field("records", "Records", "number", description="How many records the page has."),
-    Field("asked", "What Farzan asked for"),
     Field("owner", "Who has it"),
+    Field("asked", "What was asked for"),
     Field("note", "Notes"),
 ]
+
+# What's wrong with a dashboard, by the state its own page reports.
+_WRONG = {
+    "not_built": ("problem", "Not built yet", "There is no page for it yet.", ["Decide which template it uses", "Build the page from that template", "Connect its data"]),
+    "blocked": ("problem", "Blocked", "", ["Clear what is blocking it"]),
+    "error": ("problem", "Can't read its data", "", ["Open the page and read the error", "Fix the source", "Check the page again"]),
+    "empty": ("problem", "No records here", "", ["Check the connection", "Run its sync", "Confirm records show"]),
+    "sample": ("attention", "Still on sample numbers", "", ["Connect the real source", "Turn off Sample numbers", "Check the numbers against the source"]),
+}
+
+
+def _dash_findings(d: dict[str, Any], state: str, why: str) -> list[dict[str, Any]]:
+    if d.get("done"):
+        return []
+    out = []
+    # What the data can't tell us: someone wrote down what is wrong with this dashboard.
+    if d.get("issue"):
+        out.append({"key": "dash-issue", "label": "Needs work", "severity": "attention", "source": "Dashboards",
+                    "message": d["issue"], "task_title": f"{d['title']}: {d['issue'][:60]}",
+                    "fix": ["Look at what was written here", "Fix it on the page", "Clear this note"], "human": ""})
+    hit = _WRONG.get(state)
+    if not hit:
+        return out
+    sev, label, default_why, fix = hit
+    return out + [{
+        "key": f"dash-{state}", "label": label, "severity": sev, "source": "Dashboards",
+        "message": why or d.get("blocked") or default_why or f"{d['title']} is not on real data yet.",
+        "task_title": f"{label}: {d['title']}", "fix": fix, "human": "",
+    }]
 
 
 def load(user: dict | None = None, **_: Any) -> dict[str, Any]:
@@ -172,12 +215,28 @@ def load(user: dict | None = None, **_: Any) -> dict[str, Any]:
     for d in items:
         state, records, why = _state(d, user)
         counts[state] += 1
+        page = d.get("page", "")
+        findings = _dash_findings(d, state, why)
         rows.append(row(d["id"], {
             "state": state, "state_label": STATES[state], "why": why, "records": records,
+            "template": TEMPLATES.get(page, "Not built") if page else "Not built",
             "asked": d.get("asked", ""), "owner": d.get("owner", ""), "note": d.get("note", ""),
-            "blocked": d.get("blocked", ""), "page": d.get("page", ""), "added": 1 if d.get("added") else 0,
-        }, group=d.get("group") or OTHER, title=d["title"]))
-    return {"fields": [f.to_dict() for f in FIELDS], "rows": rows, "meta": {"no_range": True, "counts": counts, "total": len(rows), "partial": counts["reading"] > 0}}
+            "blocked": d.get("blocked", ""), "page": page, "added": 1 if d.get("added") else 0,
+            "done": "Done" if d.get("done") else "", "issue": d.get("issue", ""),
+        }, group=d.get("group") or OTHER, title=d["title"], subtitle=f"/v2/{page}" if page else "No page yet", findings=findings))
+    # Done ones stay on the list, at the bottom.
+    rows.sort(key=lambda r: 1 if r["fields"].get("done") else 0)
+    needs_work = sum(1 for r in rows if r.get("findings") and not r["fields"].get("done"))
+    health = {"problem": 0, "attention": 0, "good": 0, "idle": 0}
+    for r in rows:
+        worst = max((f["severity"] for f in r.get("findings") or []), key=lambda x: {"attention": 1, "problem": 2}.get(x, 0), default="")
+        health["problem" if worst == "problem" else "attention" if worst == "attention" else "good"] += 1
+    return {"fields": [f.to_dict() for f in FIELDS], "rows": rows, "meta": {
+        "no_range": True, "counts": counts, "health_counts": health, "total": len(rows), "partial": counts["reading"] > 0,
+        "groups": [{"key": FARZAN, "label": FARZAN}, {"key": ALSO, "label": ALSO}, {"key": OTHER, "label": OTHER}],
+        "totals": {"dashboards": len(rows), "live": counts["live"], "needs_work": needs_work,
+                   "not_built": counts["not_built"], "records": sum(r["fields"]["records"] or 0 for r in rows)},
+    }}
 
 
 def update(row_id: str, changes: dict[str, Any], user: dict | None = None) -> dict[str, Any]:

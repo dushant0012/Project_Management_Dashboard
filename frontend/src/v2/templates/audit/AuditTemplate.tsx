@@ -1,7 +1,7 @@
-import { ChevronDown, ChevronsDownUp, ChevronsUpDown, CircleAlert, FlaskConical, LayoutDashboard, ListChecks, Palette, RefreshCw, ShieldCheck, Sparkles, Store, Target } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { ChevronDown, ChevronsDownUp, ChevronsUpDown, CircleAlert, LayoutDashboard, ListChecks, Palette, Plug, RefreshCw, ShieldCheck, Sparkles, Store, Target } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useGetLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation } from "../../api/v2Api";
+import { useGetLookQuery, useGetMasterLookQuery, useGetPageQuery, useGetWorkspaceQuery, useSaveLookMutation, useSaveWorkspaceMutation } from "../../api/v2Api";
 import { CustomizePanel } from "../../ui/CustomizePanel";
 import { canSeeTab, PeopleList, useAddedColumns } from "../../ui/addedColumns";
 import { withSharedTabs } from "../../popup/sharedTabs";
@@ -12,27 +12,35 @@ import { accentVars } from "../../ui/look";
 import { PageTaskViews } from "../../tasks/PageTaskViews";
 import { SectionTabs, type Section } from "../../ui/SectionTabs";
 import { AuditsSection, PlanSection, SkillsSection } from "../../workspace/WorkspaceSections";
+import { ConnectionsSection } from "../../workspace/ConnectionsSection";
+import { StarterTasks } from "../../tasks/StarterTasks";
 import { Popup, type PopupTab } from "../../popup/Popup";
 import { FixBadge } from "../../tasks/FixBadge";
 import { fixStage, taskStyleFor, usePageTasks } from "../../tasks/recordTasks";
 import type { DateRange, TreeRow, Workspace } from "../../types";
 import { ColumnsMenu, useStoredVisibility } from "../../ui/ColumnsMenu";
-import { RangePicker, rangeForDays, SearchInput, Segmented, type SegmentOption } from "../../ui/Controls";
+import { ChoiceSelect, RangePicker, rangeForDays, SearchInput, Segmented, type SegmentOption } from "../../ui/Controls";
 import { DataTable, type ExtraColumn } from "../../ui/DataTable";
 import { PageHeader } from "../../ui/PageHeader";
 import { LIVE_PAGES, SyncButton } from "../../ui/SyncButton";
 import { VerdictPill } from "../../ui/Review";
 import { Scorecard, type ScoreItem } from "../../ui/Scorecard";
 import { StatCards } from "../../ui/StatCards";
-import { HEALTH_LABEL, HealthBadge, Pill, type Health } from "../../ui/StatusBadge";
+import { TEMPLATE_NAME, useTopBlocks } from "../../ui/topBlocks";
+import { pageValue, PinnedCards, useColumnLookSaver, useOverviewLayout, useOverviewPins } from "../../ui/columnTools";
+import { keyNumbers, LayoutSwitch, RecordAudit, RecordBoard, type RecordLayout } from "../master/RecordViews";
+import { RecordSubtasks } from "../../tasks/SubtaskWork";
+import { TASK_TAB } from "../../popup/Popup";
+import { HEALTH_LABEL, HealthBadge, type Health } from "../../ui/StatusBadge";
 import { auditRows, buildTree, filterTree, HEALTH_RANK, rowMatchesText, sumTotals } from "./audit";
 import { AuditOverview, draftFor } from "./AuditOverview";
 import { BulkCreateTasks, type BulkItem } from "../../tasks/BulkCreateTasks";
 import { Delta } from "../../ui/Delta";
 import type { AuditConfig, AuditedRow } from "./types";
+import { OfficialBadge } from "../../ui/OfficialBadge";
 
 type HealthFilter = "all" | Health;
-type View = "audit" | "plan" | "tasks" | "audits" | "skills";
+type View = "audit" | "plan" | "tasks" | "audits" | "skills" | "connections";
 
 /**
  * Sample-numbers switch, remembered on this browser for every v2 page.
@@ -99,6 +107,7 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const healthFilter = (params.get("status") ?? "all") as HealthFilter;
   const view = (params.get("view") ?? "audit") as View;
   const openId = params.get("row");
+  const layout = (params.get("layout") === "board" ? "board" : "sheet") as RecordLayout;
 
   const update = useCallback(
     (changes: Record<string, string | null>) => {
@@ -124,7 +133,12 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const [showChange, setShowChange] = useStoredFlag(`v2:${config.key}:showChange`, false);
   // Hidden columns: the page's defaults, then what the team hid in Customize, then each person's own choice.
   const { data: lookData } = useGetLookQuery(config.key);
+  // Same pop-up as the AI master template: its tab names, order and hidden tabs.
+  const { data: masterLook } = useGetMasterLookQuery(undefined);
   const look = lookData ?? {};
+  const showBlock = useTopBlocks(config.key);
+  const pins = useOverviewPins(config.key);
+  const saveColumn = useColumnLookSaver(config.key);
   const [saveLook] = useSaveLookMutation();
   const [customizing, setCustomizing] = useState(false);
   const [myVisibility, setVisibility] = useStoredVisibility(`v2:${config.key}:columns:mine`, {});
@@ -206,19 +220,23 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const [bulkNotice, setBulkNotice] = useState<string | null>(null);
   const planTasks = tasks.tasks.filter(isPlanTask);
   const fixTasks = tasks.tasks.filter((t) => !isPlanTask(t) && (store === "all" || rowForTask(t)?.fields.store === store));
+  // With no Plan section, plan tasks live in Tasks too: one place for every task.
+  const oneTaskList = Boolean(config.sections && !config.sections.includes("plan"));
+  const taskList = oneTaskList ? tasks.tasks : fixTasks;
   const openCount = (list: typeof fixTasks) => list.filter((t) => fixStage(t) !== "fixed").length;
   const sections: Section<View>[] = [
     { key: "audit", label: look.sections?.audit || "Overview", icon: <LayoutDashboard size={15} /> },
     { key: "plan", label: look.sections?.plan || "Plan", icon: <Target size={15} />, count: openCount(planTasks) },
-    { key: "tasks", label: look.sections?.tasks || "Tasks", icon: <ListChecks size={15} />, count: openCount(fixTasks) },
+    { key: "tasks", label: look.sections?.tasks || "Tasks", icon: <ListChecks size={15} />, count: openCount(taskList) },
     { key: "audits", label: look.sections?.audits || "Audits", icon: <ShieldCheck size={15} />, count: (ws?.audits?.length ?? 0) + config.checks.length },
     { key: "skills", label: look.sections?.skills || "Skills", icon: <Sparkles size={15} />, count: ws?.skills?.length ?? 0 },
+    { key: "connections", label: look.sections?.connections || "Connections", icon: <Plug size={15} /> },
   ];
 
   const added = useAddedColumns(config.key, look, canEdit);
   const people = useMemo(() => (tasks.board ? assigneeChoices(tasks.board) : []), [tasks.board]);
   const lockedTabs = useV2Access().hiddenTabs(config.key);
-  const shownSections = sections.filter((x) => canSeeTab(look, x.key, tasks.board?.me, lockedTabs));
+  const shownSections = sections.filter((x) => (!config.sections || config.sections.includes(x.key)) && canSeeTab(look, x.key, tasks.board?.me, lockedTabs));
   // A tab this person may not see never shows, even from an old link.
   const first = shownSections[0]?.key;
   useEffect(() => {
@@ -264,12 +282,28 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
   const overviewTab: PopupTab = {
     key: "overview",
     label: "Overview",
-    render: (ctx) => <AuditOverview ctx={ctx} config={config} audit={auditOf(ctx.row)} idleLabel={healthLabel("idle")} tasks={tasks} canEdit={canEdit} />,
+    render: (ctx) => <AuditOverview ctx={ctx} config={config} audit={auditOf(ctx.row)} idleLabel={healthLabel("idle")} tasks={tasks} canEdit={canEdit} pins={{ keys: pins.second, look, onLook: canEdit ? saveColumn : undefined, onUnpin: pins.canEdit ? (k) => void pins.toggle("second", k) : undefined }} />,
   };
 
   const openWithTab = (row: TreeRow, tab?: string) => {
     if (tab) setRequestedTab({ key: tab, nonce: Date.now() });
     update({ row: row.id });
+  };
+
+  // The 1st overview: numbers and whole pop-up tabs switched on from a pop-up (same as the AI master template).
+  const [firstLayout, setFirstLayout] = useOverviewLayout(`v2:${config.key}:overview1:layout`);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  useEffect(() => {
+    if (openId) setFocusId(openId);
+  }, [openId]);
+  const focusRow = (focusId ? rowsById.get(focusId.toLowerCase()) : undefined) ?? shown[0];
+  const pageTabs = withSharedTabs(config.popup.tabs);
+  const firstTab = (id: string, r: TreeRow): { label: string; body: ReactNode } => {
+    if (id === TASK_TAB.subtasks) return { label: "Subtasks", body: <RecordSubtasks style={taskStyleFor(config.key, r.id)} title={r.title} /> };
+    const tab = pageTabs.find((t) => t.key === id);
+    if (!tab) return { label: id, body: <p className="text-[15px] text-dark-text3">Open the pop-up to see this tab.</p> };
+    const ctx = { page: config.key, row: r, fields, range, extras: { rows: data?.rows, previous: data?.meta.previous }, openRow: (x: TreeRow) => update({ row: x.id }), openTab: () => undefined };
+    return { label: tab.label, body: tab.render(ctx) };
   };
 
   const storeSelect = stores.length > 0 && (
@@ -279,12 +313,12 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
               value={store}
               onChange={(e) => update({ store: e.target.value })}
               aria-label="Store"
-              className="h-9 appearance-none rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-sm font-medium text-dark-text outline-none hover:border-dark-border2 focus:border-dark-accent/60"
+              className="h-9 appearance-none rounded-lg border border-dark-border bg-dark-bg2 pl-9 pr-8 text-[15px] font-medium text-dark-text outline-none hover:border-dark-border2 focus:border-dark-accent/60"
             >
-              <option value="all">All stores ({tree.length})</option>
+              <option value="all">Stores</option>
               {stores.map((s) => (
                 <option key={s} value={s}>
-                  {s} ({tree.filter((r) => r.fields.store === s).length})
+                  {s}
                 </option>
               ))}
             </select>
@@ -301,19 +335,19 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
         actions={
           <>
             {data?.meta.supports_sample && (
-              <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text" title="Fill missing numbers with made-up ones to try the page. Nothing is saved.">
+              <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text" title="Fill missing numbers with made-up ones to try the page. Nothing is saved.">
                 <input type="checkbox" checked={sample} onChange={(e) => setSample(e.target.checked)} className="accent-amber-500" />
                 Sample numbers
               </label>
             )}
             {canEdit && (
-              <button type="button" onClick={() => setCustomizing(true)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2" title="Names, colours and columns, for everyone">
+              <button type="button" onClick={() => setCustomizing(true)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text hover:border-dark-border2" title="Names, colours and columns, for everyone">
                 <Palette size={15} className="text-dark-text3" />
                 Customize
               </button>
             )}
             {LIVE_PAGES.includes(config.key) && <SyncButton page={config.key} start={range.start} end={range.end} onProgress={() => refetch()} />}
-            <button type="button" onClick={() => refetch()} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2">
+            <button type="button" onClick={() => refetch()} className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text hover:border-dark-border2">
               <RefreshCw size={15} className={`text-dark-text3 ${isFetching ? "animate-spin" : ""}`} />
               Refresh
             </button>
@@ -321,17 +355,9 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
         }
       />
 
-      {data?.meta.sample && (
-        <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] text-dark-text">
-          <FlaskConical size={15} className="shrink-0 text-amber-600" />
-          <span>
-            <b>Sample numbers.</b> {typeof data.meta.sample_note === "string" ? data.meta.sample_note : "Missing figures (orders, conversion, unique opens, unsubscribes) are made up so you can try the page."} Turn off “Sample numbers” for real data.
-          </span>
-        </div>
-      )}
 
       {typeof data?.meta.notice === "string" && data.meta.notice && (
-        <div className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[13px] text-dark-text">
+        <div className="flex items-start gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-[15px] text-dark-text">
           <CircleAlert size={15} className="mt-0.5 shrink-0 text-amber-600" />
           <span className="min-w-0 break-words">{data.meta.notice}</span>
         </div>
@@ -342,26 +368,53 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
 
       {view === "audit" && (
         <>
-          {Array.isArray(data?.meta.scorecard) && <Scorecard items={data.meta.scorecard as ScoreItem[]} />}
-          <StatCards stats={config.stats.map((s) => ({ ...s, value: typeof totals[s.key] === "number" ? (totals[s.key] as number) : null }))} />
+          {showBlock("banner") && Array.isArray(data?.meta.scorecard) && <Scorecard items={data.meta.scorecard as ScoreItem[]} />}
+          {showBlock("stats") && <StatCards stats={config.stats.map((s) => ({ ...s, value: typeof totals[s.key] === "number" ? (totals[s.key] as number) : null }))} />}
+          {pins.first.length > 0 && <LayoutSwitch value={firstLayout} onChange={setFirstLayout} />}
+          {pins.first.length > 0 && (
+            <PinnedCards
+              layout={firstLayout}
+              keys={pins.first}
+              fields={fields}
+              valueOf={(f) => pageValue(f, totals, shown).value}
+              hint={(f) => pageValue(f, totals, shown).how}
+              look={look}
+              onLook={canEdit ? saveColumn : undefined}
+              onUnpin={pins.canEdit ? (k) => void pins.toggle("first", k) : undefined}
+            />
+          )}
+          {focusRow && pins.firstTabs.map((id) => {
+            const t = firstTab(id, focusRow);
+            return (
+              <section key={id} className="rounded-xl border border-dark-border bg-dark-bg2 p-4">
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="text-[15px] font-semibold text-dark-text">{t.label}</span>
+                  <span className="text-[15px] text-dark-text3">for</span>
+                  <select value={focusRow.id} onChange={(e) => setFocusId(e.target.value)} aria-label={`Row for ${t.label}`} className="h-8 max-w-[260px] rounded-lg border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text">
+                    {shown.map((r) => <option key={r.id} value={r.id}>{r.title}</option>)}
+                  </select>
+                  {pins.canEdit && <button type="button" onClick={() => void pins.toggleTab("first", id)} className="ml-auto text-[15px] text-dark-text3 hover:text-red-500">Remove</button>}
+                </div>
+                {t.body}
+              </section>
+            );
+          })}
           <div className="flex flex-wrap items-center gap-2">
+            <LayoutSwitch value={layout} onChange={(v) => update({ layout: v === "sheet" ? null : v })} />
             {storeSelect}
-            {groupOptions.length > 1 && <Segmented options={groupOptions} value={group} onChange={(g) => update({ group: g })} />}
-            <Segmented options={healthOptions} value={healthFilter} onChange={(h) => update({ status: h })} />
+            {groupOptions.length > 1 && <ChoiceSelect label="Type" width="w-[128px]" options={groupOptions} value={group} onChange={(g) => update({ group: g })} />}
+            <ChoiceSelect label="Status" options={healthOptions} value={healthFilter} onChange={(h) => update({ status: h })} />
             <div className="ml-auto flex flex-wrap items-center gap-2">
               {tasks.board && tasks.canCreate && bulkItems.length > 0 && (
                 <BulkCreateTasks page={config.key} botId={config.bot} board={tasks.board} connectionKey={tasks.connectionKey} items={bulkItems} existing={tasks.tasks} onDone={(n) => setBulkNotice(`${n} fix${n === 1 ? "" : "es"} approved and handed out. See the Tasks tab.`)} />
               )}
-              <SearchInput value={search} onChange={setSearch} placeholder={config.searchPlaceholder} />
-              <button
-                type="button"
-                onClick={() => setExpandAll((e) => !e)}
-                className="inline-flex h-9 items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text hover:border-dark-border2"
-              >
-                {expandAll ? <ChevronsDownUp size={15} className="text-dark-text3" /> : <ChevronsUpDown size={15} className="text-dark-text3" />}
-                {expandAll ? "Collapse" : "Expand"} all
-              </button>
-              {!data?.meta.no_range && <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-sm text-dark-text" title="Show how each number changed against the previous period">
+              <div className="w-32"><SearchInput value={search} onChange={setSearch} placeholder="Search…" /></div>
+              {layout === "sheet" && (
+                <button type="button" onClick={() => setExpandAll((e) => !e)} title={expandAll ? "Collapse all" : "Expand all"} aria-label={expandAll ? "Collapse all" : "Expand all"} className="grid h-9 w-9 place-items-center rounded-lg border border-dark-border bg-dark-bg2 text-dark-text3 hover:text-dark-text">
+                  {expandAll ? <ChevronsDownUp size={15} /> : <ChevronsUpDown size={15} />}
+                </button>
+              )}
+              {!data?.meta.no_range && <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-dark-border bg-dark-bg2 px-3 text-[15px] text-dark-text" title="Show how each number changed against the previous period">
                 <input type="checkbox" checked={showChange} onChange={(e) => setShowChange(e.target.checked)} className="accent-indigo-500" />
                 Change
               </label>}
@@ -370,15 +423,19 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
             </div>
           </div>
           {bulkNotice && (
-            <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[13px] text-dark-text">
+            <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[15px] text-dark-text">
               <span>{bulkNotice}</span>
               <button type="button" onClick={() => setBulkNotice(null)} aria-label="Dismiss">×</button>
             </div>
           )}
           {isError ? (
-            <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-6 text-center text-sm text-dark-text">
+            <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-6 text-center text-[15px] text-dark-text">
               Couldn't load this page. <button type="button" onClick={() => refetch()} className="font-medium text-dark-accent underline">Try again</button>
             </div>
+          ) : layout === "board" ? (
+            <RecordBoard rows={shown} auditOf={auditOf} healthLabel={healthLabel} numbers={keyNumbers(fields, visibility)} look={look} activeId={openRow?.id} onOpen={(r) => openWithTab(r, "overview")} empty={!data ? "Loading…" : "No rows match these filters."} />
+          ) : layout === "audit" ? (
+            <RecordAudit rows={shown} groups={(data?.meta.groups ?? []).map((g) => ({ key: g.key, label: look.groups?.[g.key] || g.label }))} auditOf={auditOf} badge={badge} numbers={keyNumbers(fields, visibility, 4)} look={look} onOpen={(r) => openWithTab(r, "overview")} empty={!data ? "Loading…" : "No rows match these filters."} />
           ) : (
             <DataTable
           rows={shown}
@@ -394,30 +451,33 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
           expandAll={expandAll}
           onOrderChange={setOrder}
           onRowClick={(r) => openWithTab(r, "overview")}
+          onColumnLook={canEdit ? saveColumn : undefined}
           empty={!data ? "Loading…" : search || healthFilter !== "all" ? "No rows match these filters." : "Nothing in this date range."}
         />
       )}
         </>
       )}
 
+      {view === "tasks" && tasks.board && <StarterTasks page={config.key} board={tasks.board} connectionKey={tasks.connectionKey} />}
       {view === "tasks" &&
         (tasks.board ? (
           <PageTaskViews
             board={tasks.board}
             connectionKey={tasks.connectionKey}
-            tasks={fixTasks}
+            tasks={taskList}
             newTaskStyle={`Audit: ${config.key}:page`}
             storageKey={`v2:${config.key}:tasks`}
             toolbar={storeSelect}
             emptyText="No tasks yet. Open a campaign or flow with a problem and press “Create task” on a finding."
           />
         ) : (
-          <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-sm text-dark-text3">{tasks.unavailable ? "Task Management couldn't be reached." : "Loading tasks…"}</div>
+          <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-[15px] text-dark-text3">{tasks.unavailable ? "Task Management couldn't be reached." : "Loading tasks…"}</div>
         ))}
 
       {view === "plan" && <PlanSection ws={ws ?? {}} board={tasks.board} connectionKey={tasks.connectionKey} planTasks={planTasks} page={config.key} canEdit={canEdit} onSave={onSaveWorkspace} />}
-      {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} />}
-      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} />}
+      {view === "audits" && <AuditsSection ws={ws ?? {}} checks={config.checks} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
+      {view === "skills" && <SkillsSection ws={ws ?? {}} canEdit={canEdit} onSave={onSaveWorkspace} page={config.key} context={look.title || config.title} />}
+      {view === "connections" && <ConnectionsSection page={config.key} />}
 
       {customizing && (
         <CustomizePanel
@@ -462,18 +522,12 @@ export function AuditTemplate({ config, canEdit }: { config: AuditConfig; canEdi
             : null
         }
         tabs={[overviewTab, ...withSharedTabs(config.popup.tabs)]}
+        design={masterLook?.design}
         sequence={view === "audit" ? order : []}
         context={look.title || config.title}
         kindOf={config.popup.kindOf}
         subtitle={(r) => (
-          <span className="flex flex-wrap items-center gap-1.5">
-            {badge(auditOf(r).health)}
-            {(config.popup.badgeFields ?? []).map((k) => {
-              const v = r.fields[k];
-              return typeof v === "string" && v ? <Pill key={k}>{v}</Pill> : null;
-            })}
-            {tasks.fixFor(r.id) && <FixBadge fix={tasks.fixFor(r.id)} />}
-          </span>
+          tasks.fixFor(r.id) ? <FixBadge fix={tasks.fixFor(r.id)} /> : null
         )}
         taskStyle={(r) => taskStyleFor(config.key, r.id)}
         requestedTab={requestedTab}

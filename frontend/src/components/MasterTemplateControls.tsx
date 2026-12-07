@@ -742,6 +742,11 @@ export function MasterCustomize({ live, updatedAt, pins, onClose, adapter }: { l
                                 <Segmented label={`Where ${info.label} shows`} value={tab.place}
                                   options={[{ value: "tab", label: "Own tab" }, { value: "overview", label: "In Overview" }]} onChange={place => editTab(tab.id, { place: place as MasterPopupTab["place"] })} />
                               </span>
+                              <span className="td-tab-opt"><small>Name</small>
+                                <input type="text" aria-label={`New name for ${info.label}`} value={tab.label ?? ""} placeholder={info.label} maxLength={60}
+                                  onChange={event => editTab(tab.id, { label: event.target.value.trim() ? event.target.value : undefined })}
+                                  className="h-7 w-[150px] rounded border border-dark-border bg-dark-bg px-2 text-[12px] text-dark-text outline-none" />
+                              </span>
                             </div>
                           </li>;
                         })}

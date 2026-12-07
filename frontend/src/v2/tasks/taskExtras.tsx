@@ -28,8 +28,8 @@ export function StatusLookDialog({ columns, value, onSave, onClose }: {
       <div className="w-[min(520px,96vw)] rounded-2xl border border-dark-border bg-dark-bg2 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog" aria-label="Edit statuses">
         <header className="flex items-center border-b border-dark-border px-5 py-3">
           <div className="flex-1">
-            <h2 className="text-base font-semibold text-dark-text">Edit statuses</h2>
-            <p className="text-[12px] text-dark-text3">Name, colour and emoji for this page only.</p>
+            <h2 className="text-[17px] font-semibold text-dark-text">Edit statuses</h2>
+            <p className="text-[15px] text-dark-text3">Name, colour and emoji for this page only.</p>
           </div>
           <button type="button" onClick={onClose} className="rounded p-1.5 text-dark-text3 hover:bg-dark-bg3" aria-label="Close"><X size={16} /></button>
         </header>
@@ -42,14 +42,14 @@ export function StatusLookDialog({ columns, value, onSave, onClose }: {
                   <select value={d.emoji ?? ""} onChange={(e) => set(c.key, { emoji: e.target.value })} className="input-field h-8 w-14 px-1 text-center" aria-label="Emoji">
                     {EMOJIS.map((x) => <option key={x} value={x}>{x || "–"}</option>)}
                   </select>
-                  <input value={d.label ?? ""} onChange={(e) => set(c.key, { label: e.target.value })} placeholder={c.label} className="input-field h-8 min-w-0 flex-1 text-[13px]" />
+                  <input value={d.label ?? ""} onChange={(e) => set(c.key, { label: e.target.value })} placeholder={c.label} className="input-field h-8 min-w-0 flex-1 text-[15px]" />
                   <span className="h-6 w-6 shrink-0 rounded-full" style={{ background: d.color || c.color }} />
                 </div>
                 <div className="flex flex-wrap gap-1 pl-16">
                   {SWATCHES.map((s) => (
                     <button key={s.value} type="button" onClick={() => set(c.key, { color: s.value })} className={`h-5 w-5 rounded-full ${d.color === s.value ? "ring-2 ring-dark-text ring-offset-1" : ""}`} style={{ background: s.value }} title={s.label} aria-label={s.label} />
                   ))}
-                  <button type="button" onClick={() => set(c.key, { color: "" })} className="h-5 rounded-full border border-dashed border-dark-border px-1.5 text-[10px] text-dark-text3">default</button>
+                  <button type="button" onClick={() => set(c.key, { color: "" })} className="h-5 rounded-full border border-dashed border-dark-border px-1.5 text-[13px] text-dark-text3">default</button>
                 </div>
               </li>
             );
@@ -71,26 +71,26 @@ const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-
 export function WorkDoneView({ page }: { page: string }) {
   const [days, setDays] = useState(7);
   const { data, isLoading } = useGetWorkDoneQuery({ page, days }, { refetchOnMountOrArgChange: 60 });
-  if (isLoading || !data) return <p className="p-6 text-sm text-dark-text3">Loading…</p>;
+  if (isLoading || !data) return <p className="p-6 text-[15px] text-dark-text3">Loading…</p>;
   const total = data.people.reduce((a, p) => a + p.total, 0);
   return (
     <div className="space-y-4 p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-sm font-semibold text-dark-text">How much got done</h3>
-        <span className="text-[12px] text-dark-text3">From the Report tab of each task. People and bots report what they did and how many.</span>
-        <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="ml-auto h-8 rounded-lg border border-dark-border bg-dark-bg px-2 text-[12px] text-dark-text2">
+        <h3 className="text-[15px] font-semibold text-dark-text">How much got done</h3>
+        <span className="text-[15px] text-dark-text3">From the Report tab of each task. People and bots report what they did and how many.</span>
+        <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="ml-auto h-8 rounded-lg border border-dark-border bg-dark-bg px-2 text-[15px] text-dark-text2">
           <option value={7}>Last 7 days</option>
           <option value={14}>Last 14 days</option>
           <option value={30}>Last 30 days</option>
         </select>
       </div>
       {data.people.length === 0 ? (
-        <p className="rounded-xl bg-dark-bg px-4 py-8 text-center text-[13px] text-dark-text3">Nothing reported yet. Open a task → Report, and say what was done and how many (for example, 3 blogs).</p>
+        <p className="rounded-xl bg-dark-bg px-4 py-8 text-center text-[15px] text-dark-text3">Nothing reported yet. Open a task → Report, and say what was done and how many (for example, 3 blogs).</p>
       ) : (
         <>
           <div className="overflow-x-auto rounded-xl border border-dark-border">
-            <table className="w-full text-[13px] tabular-nums">
-              <thead className="bg-dark-bg text-[11px] text-dark-text3">
+            <table className="w-full text-[15px] tabular-nums">
+              <thead className="bg-dark-bg text-[13px] text-dark-text3">
                 <tr>
                   <th className="px-3 py-2 text-left font-semibold">Who</th>
                   {data.days.map((d) => <th key={d} className="px-2 py-2 text-center font-normal">{day(d)}</th>)}
@@ -117,18 +117,18 @@ export function WorkDoneView({ page }: { page: string }) {
             </table>
           </div>
           <div>
-            <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-dark-text3">Latest reports</div>
+            <div className="mb-1 text-[13px] font-bold uppercase tracking-wide text-dark-text3">Latest reports</div>
             <ul className="divide-y divide-dark-border rounded-xl border border-dark-border">
               {data.reports.slice(0, 30).map((r) => (
-                <li key={r.id} className="flex flex-wrap items-start gap-x-3 gap-y-1 px-3 py-2 text-[13px]">
+                <li key={r.id} className="flex flex-wrap items-start gap-x-3 gap-y-1 px-3 py-2 text-[15px]">
                   <span className="w-20 shrink-0 text-dark-text3">{day(r.report_date)}</span>
                   <span className="w-28 shrink-0 font-medium text-dark-text">{r.actor_name}</span>
                   <span className="min-w-0 flex-1 text-dark-text2">
                     {r.work_done}
                     {r.quantity ? <b className="ml-1 text-dark-text">× {r.quantity}</b> : null}
-                    <span className="block text-[11px] text-dark-text3">{r.task}{r.blockers ? ` · Held up: ${r.blockers}` : ""}</span>
+                    <span className="block text-[13px] text-dark-text3">{r.task}{r.blockers ? ` · Held up: ${r.blockers}` : ""}</span>
                   </span>
-                  {r.proof_url && <a href={r.proof_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[12px] text-dark-accent">Proof <ExternalLink size={11} /></a>}
+                  {r.proof_url && <a href={r.proof_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[15px] text-dark-accent">Proof <ExternalLink size={11} /></a>}
                 </li>
               ))}
             </ul>

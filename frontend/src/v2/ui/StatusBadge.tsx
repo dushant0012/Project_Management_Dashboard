@@ -18,7 +18,7 @@ const styles: Record<Health, string> = {
 
 export function HealthBadge({ health, label, color }: { health: Health; label?: string; color?: string }) {
   return (
-    <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${color ? "" : styles[health]}`} style={color ? colorPill(color) : undefined}>
+    <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[13px] font-semibold ring-1 ring-inset ${color ? "" : styles[health]}`} style={color ? colorPill(color) : undefined}>
       {label ?? HEALTH_LABEL[health]}
     </span>
   );
@@ -27,5 +27,5 @@ export function HealthBadge({ health, label, color }: { health: Health; label?: 
 /** Neutral pill for plain status text (e.g. "Active", "Campaign"). */
 export function Pill({ children }: { children: string }) {
   if (!children) return <span className="text-dark-text3">–</span>;
-  return <span className="inline-flex whitespace-nowrap rounded-md bg-dark-bg3 px-1.5 py-0.5 text-[11px] font-medium text-dark-text2">{children}</span>;
+  return <span className="inline-flex whitespace-nowrap rounded-md bg-dark-bg3 px-1.5 py-0.5 text-[13px] font-medium text-dark-text2">{children}</span>;
 }

@@ -36,7 +36,7 @@ function useDetail(row: TreeRow) {
 function Box({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-xl border border-dark-border bg-dark-bg2 shadow-sm">
-      <div className="flex items-center gap-2 border-b border-dark-border px-4 py-2.5 text-xs font-bold text-dark-text"><span className="text-dark-text3">{icon}</span>{title}</div>
+      <div className="flex items-center gap-2 border-b border-dark-border px-4 py-2.5 text-[13px] font-bold text-dark-text"><span className="text-dark-text3">{icon}</span>{title}</div>
       <div className="p-4">{children}</div>
     </div>
   );
@@ -45,7 +45,7 @@ function Box({ title, icon, children }: { title: string; icon: React.ReactNode; 
 function Line({ k, v }: { k: string; v: React.ReactNode }) {
   if (!v) return null;
   return (
-    <div className="grid grid-cols-[120px_minmax(0,1fr)] gap-3 py-1.5 text-[13px]">
+    <div className="grid grid-cols-[120px_minmax(0,1fr)] gap-3 py-1.5 text-[15px]">
       <span className="text-dark-text3">{k}</span>
       <span className="min-w-0 break-words text-dark-text">{v}</span>
     </div>
@@ -84,7 +84,7 @@ function InfoTab({ row }: PopupContext) {
 function AnalyticsTab({ row }: PopupContext) {
   const { data, isLoading } = useDetail(row);
   const d = data as unknown as Detail | undefined;
-  if (isLoading || !d) return <p className="text-sm text-dark-text3">Loading…</p>;
+  if (isLoading || !d) return <p className="text-[15px] text-dark-text3">Loading…</p>;
   const max = Math.max(1, ...d.months.map((m) => m.revenue));
   const year = d.months.reduce((a, m) => a + m.revenue, 0);
   const orders = d.months.reduce((a, m) => a + m.orders, 0);
@@ -94,8 +94,8 @@ function AnalyticsTab({ row }: PopupContext) {
       <div className="grid grid-cols-3 gap-2">
         {[["Last 12 months", money(year)], ["Orders", orders.toLocaleString()], ["Months they bought", `${active} of 12`]].map(([k, v]) => (
           <div key={k} className="rounded-xl border border-dark-border bg-dark-bg2 px-3 py-2">
-            <div className="text-[11px] uppercase tracking-wide text-dark-text3">{k}</div>
-            <div className="text-lg font-bold tabular-nums text-dark-text">{v}</div>
+            <div className="text-[13px] uppercase tracking-wide text-dark-text3">{k}</div>
+            <div className="text-[20px] font-bold tabular-nums text-dark-text">{v}</div>
           </div>
         ))}
       </div>
@@ -104,14 +104,14 @@ function AnalyticsTab({ row }: PopupContext) {
           {d.months.map((m) => (
             <div key={m.month} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1" title={`${m.month}: ${money(m.revenue)} · ${m.orders} order${m.orders === 1 ? "" : "s"}`}>
               <div className={`w-full rounded-t ${m.revenue ? "bg-indigo-500" : "bg-dark-bg3"}`} style={{ height: `${Math.max(2, (m.revenue / max) * 100)}%` }} />
-              <span className="text-[10px] text-dark-text3">{new Date(m.month + "-15").toLocaleDateString("en-US", { month: "narrow" })}</span>
+              <span className="text-[13px] text-dark-text3">{new Date(m.month + "-15").toLocaleDateString("en-US", { month: "narrow" })}</span>
             </div>
           ))}
         </div>
       </Box>
       {d.top.length > 0 && (
         <Box title="Biggest orders" icon={<ClipboardList size={14} />}>
-          <table className="w-full text-[13px]">
+          <table className="w-full text-[15px]">
             <tbody>
               {d.top.map((t) => (
                 <tr key={t.name} className="border-t border-dark-border first:border-0">
@@ -169,23 +169,23 @@ function WorkTab({ row, extras }: PopupContext) {
             <option value="">What happened?</option>
             {outcomes.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
           </select>
-          <label className="flex h-9 items-center gap-2 text-[13px] text-dark-text2">
+          <label className="flex h-9 items-center gap-2 text-[15px] text-dark-text2">
             <input type="checkbox" checked={worked} onChange={(e) => setWorked(e.target.checked)} className="h-4 w-4 accent-indigo-600" /> It worked
           </label>
         </div>
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="What was said or sent (e.g. sent 6 new styles, wants navy in 12)" className="input-field mt-2 min-h-[56px] w-full py-2" maxLength={500} />
-        {error && <p className="mt-1 text-[12px] text-red-600 dark:text-red-300">{error}</p>}
+        {error && <p className="mt-1 text-[15px] text-red-600 dark:text-red-300">{error}</p>}
         <div className="mt-2 flex justify-end">
           <button type="button" disabled={saving} onClick={() => void add()} className="btn-primary h-8">{saving ? "Saving…" : "Add to work log"}</button>
         </div>
       </Box>
       <Box title={`Work log${d ? ` · ${d.work.length}` : ""}`} icon={<ClipboardList size={14} />}>
-        {isLoading || !d ? <p className="text-sm text-dark-text3">Loading…</p> : d.work.length === 0 ? (
-          <p className="text-[13px] text-dark-text3">Nobody has logged a reach-out to this buyer yet.</p>
+        {isLoading || !d ? <p className="text-[15px] text-dark-text3">Loading…</p> : d.work.length === 0 ? (
+          <p className="text-[15px] text-dark-text3">Nobody has logged a reach-out to this buyer yet.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-[13px]">
-              <thead className="text-left text-[11px] uppercase tracking-wide text-dark-text3">
+            <table className="w-full text-[15px]">
+              <thead className="text-left text-[13px] uppercase tracking-wide text-dark-text3">
                 <tr><th className="py-1.5 pr-2 font-semibold">When</th><th className="pr-2 font-semibold">Who</th><th className="pr-2 font-semibold">How</th><th className="pr-2 font-semibold">What happened</th><th className="font-semibold">Notes</th></tr>
               </thead>
               <tbody>
@@ -194,7 +194,7 @@ function WorkTab({ row, extras }: PopupContext) {
                     <td className="whitespace-nowrap py-1.5 pr-2 text-dark-text2">{w.date}</td>
                     <td className="pr-2 py-1.5 text-dark-text">{w.who}</td>
                     <td className="pr-2 py-1.5 text-dark-text2">{w.channel}</td>
-                    <td className="pr-2 py-1.5"><span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${w.worked ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-dark-bg3 text-dark-text2"}`}>{w.outcome || (w.worked ? "Worked" : "No luck")}</span></td>
+                    <td className="pr-2 py-1.5"><span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${w.worked ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-dark-bg3 text-dark-text2"}`}>{w.outcome || (w.worked ? "Worked" : "No luck")}</span></td>
                     <td className="py-1.5 text-dark-text2">{w.notes}</td>
                   </tr>
                 ))}
@@ -233,12 +233,12 @@ export const wholesale: MasterConfig = {
     { label: "Avg order", key: "aov", type: "currency" },
     { label: "Reach-outs this week", key: "worked_week", type: "number", hint: "Logged in Work by the team" },
   ],
-  storeLabel: (s) => `${s} buyers`,
+  storeLabel: (s) => s,
   renderers: {
     store: (r) => (
       <span className="inline-flex items-center gap-1.5">
         <span className={`h-2 w-2 rounded-full ${SEG_TONE[buyerOf(r)?.segment ?? ""] ?? "bg-slate-400"}`} />
-        <span className="rounded-md bg-dark-bg3 px-1.5 py-0.5 text-[11px] font-bold text-dark-text2">{String(r.fields.store ?? "")}</span>
+        <span className="rounded-md bg-dark-bg3 px-1.5 py-0.5 text-[13px] font-bold text-dark-text2">{String(r.fields.store ?? "")}</span>
       </span>
     ),
   },
@@ -250,7 +250,7 @@ export const wholesale: MasterConfig = {
     { key: "value", label: "Value", columns: ["store", "spend_365", "lifetime", "orders", "aov"] },
   ],
   popup: {
-    kindOf: (r) => `Wholesale buyer · ${buyerOf(r)?.store_label ?? ""}`,
+    kindOf: () => "Wholesale buyer",
     highlight: ["spend_365", "orders", "aov", "days_since"],
     badgeFields: ["store"],
     tabs: [infoTab, analyticsTab, workTab],

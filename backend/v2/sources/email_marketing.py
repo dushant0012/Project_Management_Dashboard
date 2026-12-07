@@ -103,7 +103,7 @@ def _fill_sample(mkey: str, base: dict[str, Any]) -> None:
     base["orders"] = round(base["revenue"] / (70 + 80 * _sample(mkey, "aov"))) if base["revenue"] else 0
 
 
-def load(start: str | None = None, end: str | None = None, sample: bool = False, **_: Any) -> dict[str, Any]:
+def _load_all(start: str | None = None, end: str | None = None, sample: bool = False) -> dict[str, Any]:
     start, end = _default_range(start, end)
     with get_db() as conn:
         # `orders` arrives with the next Klaviyo sync; until then count none.
@@ -241,6 +241,60 @@ def load(start: str | None = None, end: str | None = None, sample: bool = False,
     }
 
 
+def load(q: str = "", store_key: str = "", status: str = "", group: str = "", sort: str = "revenue",
+         desc: bool = True, offset: int = 0, limit: int | None = None, start: str | None = None,
+         end: str | None = None, sample: bool = False, **_: Any) -> dict[str, Any]:
+    """Every campaign and flow, searched, filtered, sorted and paged here for the
+    AI master template. The status (Problem, Good…) comes from the page's checks in
+    the browser, so a status filter returns every match and the browser narrows it."""
+    data = _load_all(start, end, sample)
+    rows = data["rows"]
+    kids: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        if r.get("parent_id"):
+            kids[r["parent_id"]].append(r)
+    top = [r for r in rows if not r.get("parent_id")]
+
+    def text(r: dict[str, Any]) -> str:
+        return f"{r.get('title') or ''} {r['fields'].get('subject') or ''}".lower()
+
+    def stores(r: dict[str, Any]) -> set[str]:
+        own = {r["fields"].get("store")} if r["fields"].get("store") else set()
+        return own | {k["fields"].get("store") for k in kids.get(r["id"], []) if k["fields"].get("store")}
+
+    needle = (q or "").strip().lower()
+    if needle:
+        top = [r for r in top if needle in text(r) or any(needle in text(k) for k in kids.get(r["id"], []))]
+    if group and group != "all":
+        top = [r for r in top if r.get("group") == group]
+    if store_key and store_key != "all":
+        top = [r for r in top if store_key in stores(r) or not stores(r)]
+
+    def key(r: dict[str, Any]) -> tuple[int, Any]:
+        v = r["fields"].get(sort) if sort != "name" else (r.get("title") or "").lower()
+        return (v is None, v if v is not None else 0)
+
+    try:
+        top.sort(key=key, reverse=bool(desc))
+        if sort != "name":
+            top.sort(key=lambda r: r["fields"].get(sort) is None)  # blanks last either way
+    except TypeError:
+        pass
+
+    totals = _with_rates({k: sum((r["fields"].get(k) or 0) for r in top) for k in COUNTS})
+    for k in data["meta"].get("unavailable") or []:
+        totals[k] = None
+    total = len(top)
+    paged = top if status or not limit else top[int(offset or 0): int(offset or 0) + int(limit)]
+    out = [x for r in paged for x in (r, *kids.get(r["id"], []))]
+    meta = {**data["meta"], "server": True, "client_status": True, "total": total, "offset": int(offset or 0),
+            "totals": {**totals, "records": total},
+            "store_keys": {s: s for s in data["meta"].get("stores") or []}}
+    if limit:
+        meta["limit"] = int(limit)
+    return {**data, "rows": out, "meta": meta}
+
+
 def series(row_id: str, start: str | None = None, end: str | None = None, **_: Any) -> dict[str, Any]:
     """Daily totals for one campaign, flow or flow email."""
     start, end = _default_range(start, end)
@@ -275,4 +329,62 @@ def series(row_id: str, start: str | None = None, end: str | None = None, **_: A
     }
 
 
-SOURCE = Source(key="email-marketing", section="email", load=load, series=series, workspace=email_board.workspace)
+def connections(meta: dict[str, Any], rows: int = 0, **_: Any) -> list[dict[str, Any]]:
+    """Klaviyo (live, one account per store), the daily Klaviyo sync, orders and the Email Communication board."""
+    import os
+    from datetime import datetime, timezone
+
+    from config import settings
+    from v2.connections import fresh_status
+
+    keys = {"TDO": bool(settings.KLAVIYO_API_KEY), **{st: bool(os.getenv(f"KLAVIYO_API_KEY_{st}")) for st in ("UK", "KOS", "WDO", "IA")}}
+    info = meta.get("live") if isinstance(meta.get("live"), dict) else {}
+    failed = info.get("failed") or {}
+    stores = []
+    for st, has in keys.items():
+        if not has:
+            stores.append({"store": st, "status": "not_connected", "message": f"Add KLAVIYO_API_KEY{'' if st == 'TDO' else '_' + st} on the server"})
+        elif st in failed:
+            stores.append({"store": st, "status": "error", "message": str(failed[st])})
+        else:
+            stores.append({"store": st, "status": "ok" if info.get("live") else "stale", "message": "" if info.get("live") else "Not read yet"})
+    if not any(keys.values()):
+        live_status, live_msg = "not_connected", "No Klaviyo key is set on the server."
+    elif info.get("error"):
+        live_status, live_msg = "error", str(info["error"])
+    elif failed and not info.get("connected"):
+        live_status, live_msg = "error", "Every store with a key failed."
+    elif info.get("live"):
+        live_status = "ok"
+        waiting = [s["store"] for s in stores if s["status"] == "not_connected"]
+        live_msg = f"{len(info.get('connected') or [])} store(s) live" + (f" · {', '.join(waiting)} waiting for a key" if waiting else "")
+    else:
+        live_status, live_msg = "stale", "Still reading Klaviyo. Check again in a minute."
+
+    last = meta.get("last_synced_at")
+    unavailable = meta.get("unavailable") or []
+    board_file = email_board._FILE
+    try:
+        board_at = datetime.fromtimestamp(board_file.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+        board_items = len(email_board._items())
+    except OSError:
+        board_at, board_items = None, 0
+
+    return [
+        {"key": "klaviyo-live", "name": "Klaviyo API", "kind": "Live API", "used_for": "Opens, clicks, revenue and unsubscribes for every campaign and flow",
+         "status": live_status, "message": live_msg, "last_success_at": info.get("at"), "records": info.get("fetched"),
+         "needs": [{"label": f"Klaviyo key for {st}", "ok": has} for st, has in keys.items()], "stores": stores},
+        {"key": "klaviyo-sync", "name": "Klaviyo daily sync", "kind": "Database (data.db)", "used_for": "Day-by-day history: line charts and last period",
+         "status": fresh_status(last, has_data=bool(last)), "message": f"Newest day in the data: {meta.get('latest_data_date') or 'none'}",
+         "last_success_at": last, "records": rows, "needs": [{"label": "klaviyo_message_performance table has rows", "ok": bool(last)}], "stores": []},
+        {"key": "orders", "name": "Orders from emails", "kind": "Klaviyo metric", "used_for": "Orders and conversion rate columns",
+         "status": "not_connected" if "orders" in unavailable else "ok",
+         "message": "Arrives with the next Klaviyo sync; shown as – until then." if "orders" in unavailable else "",
+         "last_success_at": last if "orders" not in unavailable else None, "records": None, "needs": [], "stores": []},
+        {"key": "email-board", "name": "Email Communication board", "kind": "Saved board (file)", "used_for": "Findings, plans and our take on each row",
+         "status": "ok" if board_items else "not_connected", "message": f"{board_items} items" if board_items else "The board file is missing.",
+         "last_success_at": board_at, "records": board_items, "needs": [], "stores": []},
+    ]
+
+
+SOURCE = Source(key="email-marketing", section="email", load=load, series=series, workspace=email_board.workspace, connections=connections)

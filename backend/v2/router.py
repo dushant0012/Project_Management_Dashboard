@@ -20,6 +20,8 @@ edit that section.
 
 from __future__ import annotations
 
+import json
+
 from datetime import date, timedelta
 from typing import Any
 
@@ -35,12 +37,16 @@ from v2.sources import SOURCES
 router = APIRouter(prefix="/api/v2", tags=["v2"])
 
 
+ACCESS_AS = {"template": "products"}
+
+
 async def _source_for(page: str, user: dict, *, need_edit: bool = False) -> Source:
     source = SOURCES.get(page)
     if source is None:
         raise HTTPException(status_code=404, detail=f"Unknown page '{page}'")
     # New dashboards are shown page by page: admins see all, everyone else only what they were given (Access page).
-    if not access.may(user, page, need_edit):
+    # The AI master template's sample page goes with Products, like the template itself.
+    if not access.may(user, ACCESS_AS.get(page, page), need_edit):
         access.log(user, "refused", page, "tried to change it" if need_edit else "tried to open it")
         raise HTTPException(status_code=403, detail="You don't have access to this page")
     return source
@@ -142,6 +148,81 @@ async def sync_status(page: str, user: dict = Depends(get_current_user)):
     return {"syncing": live.syncing(page)}
 
 
+
+def _parse_filters(raw: str | None) -> dict[str, dict[str, Any]]:
+    """Column filters from the table headers: a number range {"min": 1, "max": 9}, a
+    date range {"from": "2026-01-01", "to": "2026-01-31"}, a tick-list {"any": ["Flow"]}
+    or a search {"text": "bridal"}."""
+    if not raw:
+        return {}
+    try:
+        data = json.loads(raw)
+    except (TypeError, ValueError):
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    if isinstance(data, dict):
+        for key, f in list(data.items())[:20]:
+            if not isinstance(f, dict):
+                continue
+            clean: dict[str, Any] = {}
+            if isinstance(f.get("text"), str) and f["text"].strip():
+                clean["text"] = f["text"].strip().lower()[:200]
+            for k in ("min", "max"):
+                if isinstance(f.get(k), (int, float)) and not isinstance(f.get(k), bool):
+                    clean[k] = f[k]
+            # A date column filters on a from / to day, a set-answer column on a tick-list.
+            for k in ("from", "to"):
+                if isinstance(f.get(k), str) and f[k].strip():
+                    clean[k] = f[k].strip()[:10]
+            if isinstance(f.get("any"), list):
+                picked = [str(x)[:200] for x in f["any"][:200] if isinstance(x, (str, int, float))]
+                if picked:
+                    clean["any"] = picked
+            if clean:
+                out[str(key)] = clean
+    return out
+
+
+def _passes(value: Any, f: dict[str, Any]) -> bool:
+    if "any" in f:
+        return str(value if value is not None else "") in f["any"]
+    if "from" in f or "to" in f:
+        on = str(value if value is not None else "")[:10]
+        return bool(on) and (on >= f.get("from", "")) and (not f.get("to") or on <= f["to"])
+    if "text" in f:
+        return f["text"] in str(value if value is not None else "").lower()
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    return ("min" not in f or value >= f["min"]) and ("max" not in f or value <= f["max"])
+
+
+def _apply_filters(data: dict[str, Any], filters: dict[str, dict[str, Any]], offset: int, limit: int | None) -> dict[str, Any]:
+    """Keep the top rows whose columns pass every filter (with their nested rows), then page them."""
+    rows = data.get("rows", [])
+    children: dict[Any, list[dict[str, Any]]] = {}
+    for r in rows:
+        if r.get("parent_id") is not None:
+            children.setdefault(r["parent_id"], []).append(r)
+
+    def value(r: dict[str, Any], key: str) -> Any:
+        return r.get("title") if key == "name" else (r.get("fields") or {}).get(key)
+
+    top = [r for r in rows if r.get("parent_id") is None and all(_passes(value(r, k), f) for k, f in filters.items())]
+    page = top[offset: offset + limit] if limit else top
+
+    out: list[dict[str, Any]] = []
+    def add(r: dict[str, Any]) -> None:
+        out.append(r)
+        for c in children.get(r["id"], []):
+            add(c)
+    for r in page:
+        add(r)
+    meta = {**data.get("meta", {}), "total": len(top), "offset": offset, "filtered": True}
+    if limit:
+        meta["limit"] = limit
+    return {**data, "rows": out, "meta": meta}
+
+
 @router.get("/pages/{page}")
 async def get_page(
     page: str,
@@ -153,8 +234,17 @@ async def get_page(
     user: dict = Depends(get_current_user),
 ):
     source = await _source_for(page, user)
+    params = _server_params(request)
+    filters = _parse_filters(request.query_params.get("filters"))
     # sample=true fills missing numbers with made-up ones for design work; nothing is saved.
-    data = _cached_load(source, page, start=start, end=end, sample=sample, user=user, **_server_params(request))
+    if filters:
+        # Column filters cover every row, not just the page shown: load them all, filter, then page.
+        want_offset, want_limit = int(params.get("offset") or 0), params.get("limit")
+        everything = _cached_load(source, page, start=start, end=end, sample=sample, user=user, **{**params, "offset": 0, "limit": 100000})
+        server_paged = bool(everything.get("meta", {}).get("server"))
+        data = _apply_filters(everything, filters, want_offset if server_paged else 0, (want_limit or 100) if server_paged else None)
+    else:
+        data = _cached_load(source, page, start=start, end=end, sample=sample, user=user, **params)
 
     # Previous period, so every number can say how it changed.
     meta = data.get("meta", {})
@@ -173,6 +263,82 @@ async def get_page(
     for r in data["rows"]:
         r["meta"] = row_meta.get(r["id"], {"owner": "", "pinned": False, "dismissed": {}})
     return data
+
+
+@router.get("/pages/{page}/day-report")
+async def get_day_report(page: str, on: str = "", user: dict = Depends(get_current_user)):
+    """End of day for this page, written from the subtask and plan data."""
+    from fastapi.concurrency import run_in_threadpool
+
+    from v2 import task_plan
+
+    await _source_for(page, user)
+
+    def run() -> dict[str, Any]:
+        from routes import task_management_routes as tm
+
+        tasks = []
+        prefix = f"audit: {page}:"
+        with get_db() as conn:
+            rows = conn.execute(
+                "SELECT id, image_label, subtasks FROM designer_pipeline_items WHERE lower(style) LIKE ?", (prefix + "%",)
+            ).fetchall()
+        for r in rows:
+            tasks.append({"id": r["id"], "title": r["image_label"], "steps": tm.ops_lib.parse_steps(json.loads(r["subtasks"] or "[]"))})
+        return task_plan.day_report(page, tasks, on)
+
+    return await run_in_threadpool(run)
+
+
+@router.get("/pages/{page}/starter-tasks")
+async def get_starter_tasks(page: str, user: dict = Depends(get_current_user)):
+    """The dashboard team's tasks meant for this page, and which aren't on the task board yet."""
+    from v2 import starter_tasks
+
+    await _source_for(page, user)
+    return starter_tasks.status(page)
+
+
+@router.post("/pages/{page}/starter-tasks")
+async def post_starter_tasks(page: str, body: dict = Body(...), user: dict = Depends(get_current_user)):
+    """Bring this page's missing starter tasks into Task Management (once)."""
+    from fastapi.concurrency import run_in_threadpool
+
+    from v2 import starter_tasks
+
+    await _source_for(page, user)
+    key = str(body.get("connectionKey") or "")
+    if not key:
+        raise HTTPException(status_code=400, detail="connectionKey is required")
+    out = await run_in_threadpool(starter_tasks.bring_in, page, key, str(body.get("board_list") or "TODO"), user)
+    access.log(user, "starter-tasks", page, f"brought in {len(out['made'])} tasks")
+    return out
+
+
+@router.get("/pages/{page}/connections")
+async def get_connections(page: str, user: dict = Depends(get_current_user)):
+    """Where the page's numbers come from, whether each feed works, and the dashboard team's checks for it."""
+    from datetime import datetime, timezone
+
+    from fastapi.concurrency import run_in_threadpool
+
+    from v2 import connections as conn
+
+    source = await _source_for(page, user)
+
+    def run() -> dict[str, Any]:
+        data = _cached_load(source, page, start=None, end=None, sample=False, user=user)
+        meta = data.get("meta") or {}
+        rows = int(meta.get("total") or len([r for r in data.get("rows", []) if r.get("parent_id") is None]))
+        try:
+            cards = source.connections(meta=meta, rows=rows, user=user) if source.connections else conn.generic(page, meta, rows)
+        except Exception as e:  # a broken check must not hide the page
+            cards = [{"key": "page-data", "name": "Page data", "kind": "Database", "used_for": "Every number on this page",
+                      "status": "error", "message": str(e)[:200], "last_success_at": None, "records": rows, "needs": [], "stores": []}]
+        return {"connections": cards, "checks": conn.security_checks(page, cards),
+                "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+
+    return await run_in_threadpool(run)
 
 
 @router.get("/pages/{page}/series")

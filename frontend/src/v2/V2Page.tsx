@@ -9,11 +9,11 @@ export default function V2Page() {
   const access = useV2Access();
   const page = V2_PAGES.find((p) => p.slug === slug);
   if (!page) return <Navigate to="/" replace />;
-  if (!access.ready) return <div className="p-6 text-sm text-dark-text3">Loading…</div>;
+  if (!access.ready) return <div className="p-6 text-[15px] text-dark-text3">Loading…</div>;
   if (!access.canOpen(page.slug)) return <Navigate to="/no-access" replace />;
   return (
     <div key={page.slug}>
-      <Suspense fallback={<div className="p-6 text-sm text-dark-text3">Loading…</div>}>{page.render(access.canEdit(page.slug))}</Suspense>
+      <Suspense fallback={<div className="p-6 text-[15px] text-dark-text3">Loading…</div>}>{page.render(access.canEdit(page.slug))}</Suspense>
     </div>
   );
 }

@@ -29,7 +29,7 @@ const bookOf = (r: TreeRow) => (r.detail as { book?: Book } | undefined)?.book;
 function DecisionCell({ row, canEdit }: { row: TreeRow; canEdit: boolean }) {
   const [save, { isLoading }] = useUpdateRowMutation();
   const d = String(row.fields.decision ?? "Undecided");
-  const pill = `inline-flex h-7 items-center rounded-full px-2.5 text-[12px] font-semibold ring-1 ring-inset ${TONE[d] ?? TONE.Undecided}`;
+  const pill = `inline-flex h-7 items-center rounded-full px-2.5 text-[15px] font-semibold ring-1 ring-inset ${TONE[d] ?? TONE.Undecided}`;
   if (!canEdit) return <span className={pill}>{d}</span>;
   return (
     <select value={d} disabled={isLoading} onClick={(e) => e.stopPropagation()} onChange={(e) => void save({ page: PAGE, row: row.id, changes: { decision: e.target.value } })}
@@ -46,10 +46,10 @@ function Saved({ row, field, label, placeholder, area, type = "text" }: { row: T
   const [v, setV] = useState(cur);
   useEffect(() => setV(cur), [cur]);
   const commit = () => v !== cur && void save({ page: PAGE, row: row.id, changes: { [field]: v } });
-  const cls = "mt-1 w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 py-1.5 text-sm text-dark-text outline-none focus:border-dark-accent/60";
+  const cls = "mt-1 w-full rounded-lg border border-dark-border bg-dark-bg px-2.5 py-1.5 text-[15px] text-dark-text outline-none focus:border-dark-accent/60";
   return (
     <label className="block">
-      <span className="text-[11px] font-bold uppercase tracking-wider text-dark-text3">{label}</span>
+      <span className="text-[13px] font-bold uppercase tracking-wider text-dark-text3">{label}</span>
       {area ? <textarea value={v} onChange={(e) => setV(e.target.value)} onBlur={commit} placeholder={placeholder} rows={2} className={cls} /> : <input type={type} value={v} onChange={(e) => setV(e.target.value)} onBlur={commit} placeholder={placeholder} className={`${cls} h-9`} />}
     </label>
   );
@@ -71,8 +71,8 @@ function BookPanel({ row, canEdit, children }: { row: TreeRow; canEdit: boolean;
       <div className="rounded-xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Receipt size={15} className="text-dark-text3" />
-          <span className="text-xs font-bold text-dark-text">{b.kind === "item" ? `Inside the ${b.vendor} charge` : "What this charge is"}</span>
-          {b.raw && <code className="rounded bg-dark-bg3 px-1.5 py-0.5 text-[11px] text-dark-text2">{b.raw}</code>}
+          <span className="text-[13px] font-bold text-dark-text">{b.kind === "item" ? `Inside the ${b.vendor} charge` : "What this charge is"}</span>
+          {b.raw && <code className="rounded bg-dark-bg3 px-1.5 py-0.5 text-[13px] text-dark-text2">{b.raw}</code>}
           <span className="ml-auto"><DecisionCell row={row} canEdit={canEdit} /></span>
         </div>
         {canEdit ? (
@@ -83,22 +83,22 @@ function BookPanel({ row, canEdit, children }: { row: TreeRow; canEdit: boolean;
             {b.kind === "vendor" && <Saved row={row} field="renews" label="Renews on (yearly plans)" type="date" />}
             <div className={b.kind === "vendor" ? "" : "sm:col-span-2"}><Saved row={row} field="notes" label="Notes" placeholder="Login is with…, cheaper plan is…" /></div>
           </div>
-        ) : <p className="text-sm text-dark-text2">{String(row.fields.what || "Nobody has said what this is yet.")}</p>}
+        ) : <p className="text-[15px] text-dark-text2">{String(row.fields.what || "Nobody has said what this is yet.")}</p>}
       </div>
 
       {b.kind === "vendor" && (children.length > 0 || canEdit) && (
         <div className="overflow-hidden rounded-xl border border-dark-border bg-dark-bg2 shadow-sm">
-          <div className="flex flex-wrap items-center gap-2 border-b border-dark-border px-4 py-2.5 text-xs font-bold text-dark-text">
+          <div className="flex flex-wrap items-center gap-2 border-b border-dark-border px-4 py-2.5 text-[13px] font-bold text-dark-text">
             What's inside this charge
-            {children.length > 0 && <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${Math.abs(gap) < 0.5 ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/10 text-amber-800 dark:text-amber-200"}`}>{Math.abs(gap) < 0.5 ? `All ${money(monthly)} explained` : `${money(inside)} explained · ${money(Math.abs(gap))} ${gap > 0 ? "not explained" : "over"}`}</span>}
+            {children.length > 0 && <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${Math.abs(gap) < 0.5 ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-amber-500/10 text-amber-800 dark:text-amber-200"}`}>{Math.abs(gap) < 0.5 ? `All ${money(monthly)} explained` : `${money(inside)} explained · ${money(Math.abs(gap))} ${gap > 0 ? "not explained" : "over"}`}</span>}
           </div>
           {children.length > 0 && (
-            <table className="w-full text-[13px]">
+            <table className="w-full text-[15px]">
               <tbody>
                 {children.map((c) => (
                   <tr key={c.id} className="border-t border-dark-border align-top first:border-0">
-                    <td className="px-4 py-2"><div className="font-medium text-dark-text">{c.title}</div><div className={`text-[12px] ${c.fields.what ? "text-dark-text3" : "font-semibold text-red-600 dark:text-red-300"}`}>{String(c.fields.what || "Nobody knows what this is")}</div></td>
-                    <td className="whitespace-nowrap px-2 py-2 text-right tabular-nums text-dark-text">{money(Number(c.fields.monthly ?? 0))}<div className="text-[11px] text-dark-text3">{c.fields.last_used ? `used ${String(c.fields.last_used)}` : ""}</div></td>
+                    <td className="px-4 py-2"><div className="font-medium text-dark-text">{c.title}</div><div className={`text-[15px] ${c.fields.what ? "text-dark-text3" : "font-semibold text-red-600 dark:text-red-300"}`}>{String(c.fields.what || "Nobody knows what this is")}</div></td>
+                    <td className="whitespace-nowrap px-2 py-2 text-right tabular-nums text-dark-text">{money(Number(c.fields.monthly ?? 0))}<div className="text-[13px] text-dark-text3">{c.fields.last_used ? `used ${String(c.fields.last_used)}` : ""}</div></td>
                     <td className="px-4 py-2 text-right"><DecisionCell row={c} canEdit={canEdit} /></td>
                   </tr>
                 ))}
@@ -107,8 +107,8 @@ function BookPanel({ row, canEdit, children }: { row: TreeRow; canEdit: boolean;
           )}
           {canEdit && (
             <form className="flex flex-wrap gap-2 border-t border-dark-border px-4 py-2.5" onSubmit={(e) => { e.preventDefault(); if (!name.trim()) return; void create({ page: PAGE, data: { parent: row.id, name, price: Number(price) || 0 } }).unwrap().then(() => { setName(""); setPrice(""); }); }}>
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Add what's inside (an app, a plan, an add-on)" className="input-field h-8 min-w-[180px] flex-1 text-[13px]" />
-              <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))} placeholder="$ / month" inputMode="decimal" className="input-field h-8 w-24 text-[13px]" />
+              <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Add what's inside (an app, a plan, an add-on)" className="input-field h-8 min-w-[180px] flex-1 text-[15px]" />
+              <input value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9.]/g, ""))} placeholder="$ / month" inputMode="decimal" className="input-field h-8 w-24 text-[15px]" />
               <button type="submit" disabled={isLoading} className="btn-secondary inline-flex h-8 items-center gap-1"><Plus size={13} /> Add</button>
             </form>
           )}
@@ -117,12 +117,12 @@ function BookPanel({ row, canEdit, children }: { row: TreeRow; canEdit: boolean;
 
       {b.kind === "vendor" && charges.length > 0 && (
         <div className="rounded-xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
-          <div className="mb-2 text-xs font-bold text-dark-text">Charges{b.usual ? ` · usually ${money(b.usual)}` : ""}{b.cycle === "yearly" ? " · billed yearly" : ""}</div>
+          <div className="mb-2 text-[13px] font-bold text-dark-text">Charges{b.usual ? ` · usually ${money(b.usual)}` : ""}{b.cycle === "yearly" ? " · billed yearly" : ""}</div>
           <div className="flex h-24 items-end gap-1.5">
             {[...charges].reverse().map((c, i) => (
               <div key={`${c.date}${i}`} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1" title={`${c.date}: ${money(c.amount)}`}>
                 <div className={`w-full rounded-t ${b.usual && c.amount > b.usual * 1.15 ? "bg-amber-500" : "bg-indigo-500"}`} style={{ height: `${Math.max(4, (c.amount / max) * 100)}%` }} />
-                <span className="text-[10px] text-dark-text3">{c.date.slice(5, 7)}/{c.date.slice(2, 4)}</span>
+                <span className="text-[13px] text-dark-text3">{c.date.slice(5, 7)}/{c.date.slice(2, 4)}</span>
               </div>
             ))}
           </div>
@@ -160,13 +160,13 @@ function Actions({ data, canEdit }: { data: PageData | undefined; canEdit: boole
       {(pending || adding || error) && (
         <div className="fixed inset-0 z-[10050] grid place-items-center bg-black/30 p-4" onMouseDown={() => { setPending(null); setAdding(false); setError(""); }}>
           <div className="w-[min(480px,96vw)] rounded-2xl border border-dark-border bg-dark-bg2 p-5 shadow-2xl" onMouseDown={(e) => e.stopPropagation()} role="dialog">
-            {error && <p className="text-sm text-red-600 dark:text-red-300">{error}</p>}
+            {error && <p className="text-[15px] text-red-600 dark:text-red-300">{error}</p>}
             {pending && (
               <>
-                <h2 className="text-base font-semibold text-dark-text">Import “{pending.card}”</h2>
-                <p className="mt-1 text-[13px] text-dark-text2">Found <b>{pending.preview.vendors}</b> repeating or large charges, about <b>{money(pending.preview.monthly)}</b> a month. One-off small purchases are left out.</p>
-                <p className="mt-2 text-[12px] text-dark-text3">{pending.preview.names.join(" · ")}{pending.preview.vendors > pending.preview.names.length ? " …" : ""}</p>
-                {isSample && <p className="mt-2 rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[12px] text-amber-800 dark:text-amber-200">This replaces the sample charges with your real ones.</p>}
+                <h2 className="text-[17px] font-semibold text-dark-text">Import “{pending.card}”</h2>
+                <p className="mt-1 text-[15px] text-dark-text2">Found <b>{pending.preview.vendors}</b> repeating or large charges, about <b>{money(pending.preview.monthly)}</b> a month. One-off small purchases are left out.</p>
+                <p className="mt-2 text-[15px] text-dark-text3">{pending.preview.names.join(" · ")}{pending.preview.vendors > pending.preview.names.length ? " …" : ""}</p>
+                {isSample && <p className="mt-2 rounded-lg bg-amber-500/10 px-2.5 py-1.5 text-[15px] text-amber-800 dark:text-amber-200">This replaces the sample charges with your real ones.</p>}
                 <div className="mt-4 flex justify-end gap-2">
                   <button type="button" className="btn-secondary h-9" onClick={() => setPending(null)}>Cancel</button>
                   <button type="button" className="btn-primary h-9" disabled={isLoading} onClick={() => void create({ page: PAGE, data: { csv_b64: pending.b64, card: pending.card, commit: true } }).unwrap().then(() => setPending(null))}>Import</button>
@@ -175,7 +175,7 @@ function Actions({ data, canEdit }: { data: PageData | undefined; canEdit: boole
             )}
             {adding && (
               <form onSubmit={(e) => { e.preventDefault(); if (!form.name.trim()) return; void create({ page: PAGE, data: { ...form, price: Number(form.price) || 0 } }).unwrap().then(() => { setAdding(false); setForm({ name: "", price: "", cycle: "monthly", what: "" }); }); }} className="space-y-2">
-                <h2 className="text-base font-semibold text-dark-text">Add a charge</h2>
+                <h2 className="text-[17px] font-semibold text-dark-text">Add a charge</h2>
                 <input autoFocus value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Who is paid (e.g. Adobe)" className="input-field h-9 w-full" />
                 <div className="flex gap-2">
                   <input value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value.replace(/[^0-9.]/g, "") })} placeholder="Amount" inputMode="decimal" className="input-field h-9 flex-1" />
@@ -203,9 +203,9 @@ function MoneyBar({ data }: { data: PageData | undefined }) {
   const COLORS = ["#4f46e5", "#0d9488", "#d97706", "#db2777", "#2563eb", "#65a30d", "#9333ea", "#ea580c", "#475569", "#dc2626"];
   return (
     <div className="rounded-2xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
-      <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-dark-text3">Where the money goes each month</div>
+      <div className="mb-2 text-[13px] font-bold uppercase tracking-wide text-dark-text3">Where the money goes each month</div>
       <div className="flex h-3 overflow-hidden rounded-full">{cats.map((c, i) => <span key={c.category} style={{ width: `${(c.monthly / total) * 100}%`, background: COLORS[i % COLORS.length] }} title={`${c.category}: ${money(c.monthly)}`} />)}</div>
-      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-dark-text2">
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-dark-text2">
         {cats.map((c, i) => <span key={c.category} className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: COLORS[i % COLORS.length] }} />{c.category} <b className="tabular-nums text-dark-text">{money(c.monthly)}</b> <span className="text-dark-text3">{Math.round((c.monthly / total) * 100)}%</span></span>)}
       </div>
     </div>

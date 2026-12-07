@@ -16,11 +16,11 @@ const TEMPLATE_TABS: [string, string][] = [["audit", "Overview"], ["plan", "Plan
 
 export const V2_MENU: V2MenuItem[] = [
   { slug: "company", title: "Company", tabs: [] },
-  { slug: "board", title: "Board", tabs: [] },
   { slug: "tasks", title: "Tasks", tabs: [["inbox", "Waiting for you"], ["bots", "Bots"], ["team", "Team"]] },
   { slug: "sales", title: "Sales", tabs: TEMPLATE_TABS },
   { slug: "products", title: "Products", tabs: TEMPLATE_TABS },
   { slug: "wholesale", title: "Wholesale", tabs: TEMPLATE_TABS },
+  { slug: "content", title: "Content", tabs: TEMPLATE_TABS },
   { slug: "factory-orders", title: "Factory Orders", tabs: [["offer", "Agent's offer"], ["develop", "Design & swatches"], ["order", "PO & deposit"], ["production", "Production"], ["shipping", "China → US"], ["listing", "Listing"], ["selling", "Selling & reorder"]] },
   { slug: "buying", title: "Buying", tabs: [] },
   { slug: "bookkeeping", title: "Bookkeeping", tabs: TEMPLATE_TABS },

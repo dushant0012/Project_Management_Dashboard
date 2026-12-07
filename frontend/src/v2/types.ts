@@ -25,6 +25,8 @@ export interface Row {
   review?: Review;
   /** The same numbers for the previous period of equal length. */
   prev?: Record<string, FieldValue>;
+  /** Week-by-week numbers for the line charts: this period, and the period before. */
+  trend?: { labels: string[]; series: Record<string, number[]>; prev?: Record<string, number[]> };
   /** Owner, pinned, and findings someone dismissed. */
   meta?: RowMeta;
   /** Extra detail for the pop-up (e.g. each store's status, price and links). */
@@ -133,6 +135,8 @@ export interface PageData {
     offset?: number;
     limit?: number;
     health_counts?: Record<string, number>;
+    /** The page's status (Problem, Good…) comes from its checks in the browser, so the status filter runs here. */
+    client_status?: boolean;
     totals?: Record<string, number | null>;
     store_keys?: Record<string, string>;
     vendors?: [string, number][];
@@ -164,6 +168,51 @@ export interface DateRange {
   end: string;
 }
 
+/** One box on the map. k: who is in charge (own), covered (ok), a problem (warn), an opportunity (idea), or no one in charge (gap). */
+export interface MapLeaf { k?: "own" | "ok" | "warn" | "idea" | "gap"; t: string; d?: string; plan?: string; pct?: number | string; link?: string }
+export interface MapBranch { id: string; name: string; order?: number; pct?: number | string; status?: "red" | "amber" | "green"; leaves?: MapLeaf[] }
+export interface PlanMap { center?: string; leads?: string; owner?: string; title?: string; updated?: string; branches?: MapBranch[] }
+
+/** One step of a skill, the same shape as a subtask: who does it and where it is. */
+export interface SkillStep {
+  id: string;
+  text: string;
+  /** Who does this step: the bot, a person, someone's yes, or a login we need. */
+  doer?: "bot" | "person" | "approval" | "access";
+  /** The person's name, when a person does it or has to approve it. */
+  who?: string;
+  status?: "Open" | "Working on it" | "Stuck" | "Done";
+  /** How long it should take, in minutes. */
+  minutes?: number;
+}
+
+/** A saved way of doing something. Set to daily / weekly / monthly it becomes a routine. */
+export interface Skill {
+  title: string;
+  summary?: string;
+  why?: string;
+  ask?: string;
+  /** Steps, like a task's subtasks. Older skills kept them as plain lines. */
+  steps?: (string | SkillStep)[];
+  rules?: string[];
+  stores?: string[];
+  skillStatus?: string;
+  priority?: number;
+  lastRun?: string;
+  /** Saved on one task's Skills tab; left out for a skill the whole page owns. */
+  taskId?: number;
+  /** Work that never goes away: due again every day, week or month ("once" is a single date). */
+  routine?: "none" | "daily" | "weekly" | "monthly" | "once";
+  /** Weekly: the day it runs, 1 Monday to 7 Sunday. */
+  weekday?: number;
+  /** Monthly: the day of the month it runs, 1 to 31. */
+  monthday?: number;
+  /** Once: the day it has to be done (YYYY-MM-DD). */
+  on?: string;
+  /** The periods it has been done ("d2026-12-06", "w2026-12-01", "m2026-12"). */
+  runs?: string[];
+}
+
 /** A page's team workspace (what used to live on its Communication board). */
 export interface Workspace {
   _updated_at?: string;
@@ -174,7 +223,10 @@ export interface Workspace {
   stop?: { t: string; why: string }[];
   plan?: { id: string; t: string; what?: string; why?: string; how?: string[]; human?: string; area?: string; status?: string; priority?: number; pct?: number }[];
   audits?: { id: string; name: string; checks?: string; where?: string; find?: string; needs?: string; freq?: string; status?: string; lastRun?: string; priority?: number; lastResult?: string[] }[];
-  skills?: { title: string; summary?: string; why?: string; ask?: string; steps?: string[]; rules?: string[]; stores?: string[]; skillStatus?: string; priority?: number; lastRun?: string }[];
+  skills?: Skill[];
+  /** The page's mind map (same as the Communication board's Map): the page in the middle,
+   *  one branch per area, and short leaves that point at plan items. */
+  map?: PlanMap;
 }
 
 /** How a page looks, set by the team in Customize and saved for everyone. */
@@ -187,10 +239,19 @@ export interface ColumnLook {
   hidden?: boolean;
   /** Pill colour per value, e.g. { "flow": "#0d9488" } (keys lower-case). */
   values?: Record<string, string>;
+  /** One colour for every value in the column (hex), shown as a pill or as the text colour. */
+  valueColor?: string;
+  valueStyle?: "pill" | "text";
 }
 
 export interface PageLook {
   design?: import("../lib/masterShared").MasterLook;
+  /** Numbers switched on from the pop-up's Analytics: "first" shows on the page's Main overview, "second" on the pop-up's Overview. */
+  /** Master template only: dashboards the team marked done. */
+  dashboardsDone?: string[];
+  overviewPins?: { first?: string[]; second?: string[]; third?: string[]; firstTabs?: string[]; secondTabs?: string[]; thirdTabs?: string[] };
+  /** AI master template only: which optional top blocks each page shows (off unless listed). */
+  topBlocks?: Record<string, ("lists" | "stats" | "banner" | "plan")[]>;
   pinnedColumns?: string[];
   _updated_at?: string;
   _updated_by?: string;
@@ -212,6 +273,10 @@ export interface PageLook {
   focusVendors?: string[];
   /** New names / colours for the audit statuses. */
   statuses?: Record<string, { label?: string; color?: string }>;
+  /** The team's own flag column beside Priority: its name and its choices. */
+  customFlag?: { label: string; options: { label: string; color: string }[] };
+  /** The page's categories: the board's columns, and the areas on the Plan map. */
+  categories?: { label: string; color: string }[];
   /** Columns the team added (values saved per row). */
   addedColumns?: AddedColumn[];
   /** Who sees each page tab (Overview, Plan, Tasks…): names; missing or empty = everyone. Admins always see all. */

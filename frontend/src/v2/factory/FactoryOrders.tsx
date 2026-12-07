@@ -121,7 +121,7 @@ const WHO_TONE: Record<string, string> = {
   Listing: "bg-sky-600",
 };
 const WHO = Object.keys(WHO_TONE);
-const Who = ({ name }: { name: string }) => <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold text-white ${WHO_TONE[name] ?? "bg-slate-500"}`}>{name}</span>;
+const Who = ({ name }: { name: string }) => <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold text-white ${WHO_TONE[name] ?? "bg-slate-500"}`}>{name}</span>;
 
 function Card({ title, icon, right, children, className = "" }: { title?: string; icon?: ReactNode; right?: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -129,7 +129,7 @@ function Card({ title, icon, right, children, className = "" }: { title?: string
       {title && (
         <div className="mb-3 flex items-center gap-2">
           {icon && <span className="text-dark-text3">{icon}</span>}
-          <h3 className="text-[12px] font-bold uppercase tracking-wide text-dark-text3">{title}</h3>
+          <h3 className="text-[15px] font-bold uppercase tracking-wide text-dark-text3">{title}</h3>
           <div className="ml-auto flex items-center gap-2">{right}</div>
         </div>
       )}
@@ -141,19 +141,19 @@ function Card({ title, icon, right, children, className = "" }: { title?: string
 function Fact({ k, v, tone }: { k: string; v: ReactNode; tone?: string }) {
   return (
     <div className="min-w-0">
-      <div className="text-[11px] uppercase tracking-wide text-dark-text3">{k}</div>
-      <div className={`text-[15px] font-semibold tabular-nums ${tone ?? "text-dark-text"}`}>{v || <span className="text-dark-text3">–</span>}</div>
+      <div className="text-[13px] uppercase tracking-wide text-dark-text3">{k}</div>
+      <div className={`text-[17px] font-semibold tabular-nums ${tone ?? "text-dark-text"}`}>{v || <span className="text-dark-text3">–</span>}</div>
     </div>
   );
 }
 
 function DateSet({ label, value, onSet }: { label: string; value: string; onSet: (d: string) => void }) {
   return value ? (
-    <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1 text-[12px] font-semibold text-emerald-700 dark:text-emerald-300">
+    <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/10 px-2.5 py-1 text-[15px] font-semibold text-emerald-700 dark:text-emerald-300">
       <Check size={12} /> {label} {fmt(value)}
     </span>
   ) : (
-    <button type="button" onClick={() => onSet(today())} className="btn-secondary inline-flex h-8 items-center gap-1.5 text-[12px]">
+    <button type="button" onClick={() => onSet(today())} className="btn-secondary inline-flex h-8 items-center gap-1.5 text-[15px]">
       <CircleDot size={12} /> Mark {label.toLowerCase()} today
     </button>
   );
@@ -194,8 +194,8 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
   };
   const updateOrder = (fn: (o: Order) => void) => update((st) => fn(st.orders.find((o) => o.id === order!.id)!));
 
-  if (isLoading) return <div className="p-6 text-sm text-dark-text3">Loading…</div>;
-  if (!s || !order || !states) return <div className="p-6 text-sm text-dark-text3">No factory styles yet.</div>;
+  if (isLoading) return <div className="p-6 text-[15px] text-dark-text3">Loading…</div>;
+  if (!s || !order || !states) return <div className="p-6 text-[15px] text-dark-text3">No factory styles yet.</div>;
 
   const photos = s.photos;
   const styleRow = (pageData?.rows.find((r) => r.id === sid) ?? { id: sid, parent_id: null, group: null, title: sid, subtitle: "", fields: {} }) as TreeRow;
@@ -208,7 +208,7 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
         description="One style from the agent's first photo to the reorder."
         actions={
           <div className="flex items-center gap-2">
-            {saving && <span className="text-[12px] text-dark-text3">Saving…</span>}
+            {saving && <span className="text-[15px] text-dark-text3">Saving…</span>}
             {canEdit && <button type="button" onClick={() => setCustomizing(true)} className="btn-secondary inline-flex h-9 items-center gap-1.5"><PenLine size={14} /> Customize</button>}
             {styleIds.length > 1 && (
               <select value={sid} onChange={(e) => { setStyleId(e.target.value); setOrderId(""); setLevelPick(null); }} className="input-field h-9">
@@ -220,22 +220,22 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
       />
       {customizing && <PageCustomize page={PAGE} title="Factory Orders" description="One style from the agent's first photo to the reorder." sections={LEVELS.map((l) => ({ key: l.key, label: `${l.n} · ${l.label}` }))} onClose={() => setCustomizing(false)} />}
       <PeopleList people={tasks.board ? assigneeChoices(tasks.board) : []} />
-      {ws?.sample_note && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-[13px] text-amber-800 dark:text-amber-200">{ws.sample_note}</p>}
+      {ws?.sample_note && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-[15px] text-amber-800 dark:text-amber-200">{ws.sample_note}</p>}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* Photos */}
         <Card className="self-start lg:sticky lg:top-4">
           <button type="button" onClick={() => setZoom(photos.indexOf(cur))} className="relative block w-full overflow-hidden rounded-xl bg-dark-bg3">
             <img src={pic(cur.p)} alt={cur.c} className="aspect-[3/4] w-full object-contain" />
-            <span className="absolute left-2 top-2 rounded-full bg-dark-bg2 px-2 py-0.5 text-[11px] font-semibold text-dark-text">{cur.kind === "factory" ? "Factory photo" : cur.kind === "ai" ? "AI redesign" : "Store photo"}</span>
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2 pt-6 text-left text-[13px] text-white">{cur.c}</span>
+            <span className="absolute left-2 top-2 rounded-full bg-dark-bg2 px-2 py-0.5 text-[13px] font-semibold text-dark-text">{cur.kind === "factory" ? "Factory photo" : cur.kind === "ai" ? "AI redesign" : "Store photo"}</span>
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2 pt-6 text-left text-[15px] text-white">{cur.c}</span>
           </button>
           {(["factory", "ai", "store"] as const).map((kind) => {
             const list = photos.filter((p) => p.kind === kind);
             if (!list.length) return null;
             return (
               <div key={kind} className="mt-3">
-                <div className="mb-1 text-[11px] font-bold uppercase tracking-wide text-dark-text3">{kind === "factory" ? "From China" : kind === "ai" ? "AI redesign" : "Store (AI photos)"}</div>
+                <div className="mb-1 text-[13px] font-bold uppercase tracking-wide text-dark-text3">{kind === "factory" ? "From China" : kind === "ai" ? "AI redesign" : "Store (AI photos)"}</div>
                 <div className="flex gap-2 overflow-x-auto pb-1">
                   {list.map((p) => (
                     <button key={p.p} type="button" onClick={() => setPhoto(p.p)} className={`shrink-0 overflow-hidden rounded-lg border-2 ${p.p === cur.p ? "border-dark-accent" : "border-transparent"}`}>
@@ -254,7 +254,7 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
             <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
               <div>
                 <div className="font-mono text-4xl font-semibold leading-none text-dark-text">{s.style}</div>
-                <div className="mt-1 text-[13px] text-dark-text2">{s.name}</div>
+                <div className="mt-1 text-[15px] text-dark-text2">{s.name}</div>
               </div>
               <Fact k="Factory" v={s.factory} />
               <Fact k="Agent" v={s.agent} />
@@ -268,7 +268,7 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
               {s.colors.map((c) => (
                 <button key={c.c} type="button" onClick={() => c.photo && setPhoto(c.photo)} className="flex items-center gap-2 rounded-xl border border-dark-border bg-dark-bg px-1.5 py-1 pr-3 text-left">
                   {c.photo ? <img src={pic(c.photo)} alt="" className="h-10 w-8 rounded-md object-cover" /> : <span className="h-10 w-8 rounded-md bg-dark-bg3" />}
-                  <span className="text-[12px] leading-tight">
+                  <span className="text-[15px] leading-tight">
                     <b className="text-dark-text">{c.c}</b>
                     <br />
                     <span className={c.state === "selling" ? "text-emerald-600 dark:text-emerald-300" : c.state === "idea" ? "text-dark-text3" : "text-sky-600 dark:text-sky-300"}>
@@ -286,7 +286,7 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
               <div className="flex flex-wrap gap-1">
                 {s.orders.map((o) => (
                   <button key={o.id} type="button" onClick={() => { setOrderId(o.id); setLevelPick(null); }}
-                    className={`rounded-lg px-2.5 py-1 text-[12px] font-semibold ${o.id === order.id ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2"}`}>
+                    className={`rounded-lg px-2.5 py-1 text-[15px] font-semibold ${o.id === order.id ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2"}`}>
                     {o.label} · {total(o)} pcs
                   </button>
                 ))}
@@ -302,13 +302,13 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
                     <button type="button" onClick={() => setLevelPick(l.key)}
                       className={`flex h-full w-full flex-col items-start gap-1 rounded-xl border p-2.5 text-left transition ${level === l.key ? "border-dark-accent bg-dark-accent/10" : "border-dark-border bg-dark-bg hover:border-dark-border2"}`}>
                       <span className="flex w-full items-center gap-1.5">
-                        <span className={`grid h-5 w-5 place-items-center rounded-full text-[10px] font-bold ${st === "done" ? "bg-emerald-500 text-white" : st === "now" ? "bg-dark-accent text-white" : st === "waiting" ? "bg-amber-500 text-white" : "bg-dark-bg3 text-dark-text3"}`}>
+                        <span className={`grid h-5 w-5 place-items-center rounded-full text-[13px] font-bold ${st === "done" ? "bg-emerald-500 text-white" : st === "now" ? "bg-dark-accent text-white" : st === "waiting" ? "bg-amber-500 text-white" : "bg-dark-bg3 text-dark-text3"}`}>
                           {st === "done" ? <Check size={11} /> : l.n}
                         </span>
                         <span className="text-dark-text3">{l.icon}</span>
                       </span>
-                      <span className="text-[12px] font-semibold leading-tight text-dark-text">{l.label}</span>
-                      <span className="text-[11px] text-dark-text3">{st === "done" ? "Done" : st === "now" ? "Now" : st === "waiting" ? "Waiting" : "Later"}{shared ? " · style" : ""}</span>
+                      <span className="text-[15px] font-semibold leading-tight text-dark-text">{l.label}</span>
+                      <span className="text-[13px] text-dark-text3">{st === "done" ? "Done" : st === "now" ? "Now" : st === "waiting" ? "Waiting" : "Later"}{shared ? " · style" : ""}</span>
                     </button>
                   </li>
                 );
@@ -338,7 +338,7 @@ export function FactoryOrders({ canEdit }: { canEdit: boolean }) {
 
       {zoom !== null && (
         <div className="fixed inset-0 z-50 flex flex-col bg-black/90 p-4" role="dialog" aria-label="Photo">
-          <div className="flex items-center gap-2 text-sm text-white">
+          <div className="flex items-center gap-2 text-[15px] text-white">
             <span className="flex-1">{photos[zoom].c} · {zoom + 1} of {photos.length}</span>
             <button type="button" className="rounded-lg bg-white px-3 py-1.5 font-semibold text-black" onClick={() => setZoom(null)}><X size={14} /></button>
           </div>
@@ -380,7 +380,7 @@ function NextUp({ s, order, states }: { s: StyleRec; order: Order; states: Recor
     text = `${sl.sold + sl.wholesale} of ${sl.received} sold in ${sl.days} days. ${sl.stock} left ≈ ${left} days. A reorder takes ~${s.lead_weeks + s.sea_weeks} weeks.`;
   }
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-xl bg-dark-bg px-3 py-2 text-[13px]">
+    <div className="flex flex-wrap items-center gap-2 rounded-xl bg-dark-bg px-3 py-2 text-[15px]">
       <span className="font-semibold text-dark-text">Next:</span>
       <Who name={who} />
       <span className="text-dark-text2">{text}</span>
@@ -404,19 +404,19 @@ function LevelPanel({ s, order, level, canEdit, update, updateOrder, tasks, onPh
 
   return (
     <Card title={`${meta.n} · ${meta.label}${meta.n > 2 ? ` · ${order.label}` : ""}`} icon={meta.icon}>
-      <p className="-mt-1 mb-3 text-[12px] text-dark-text3">{meta.hint}</p>
+      <p className="-mt-1 mb-3 text-[15px] text-dark-text3">{meta.hint}</p>
 
       {level === "offer" && (
         <div className="grid gap-3 sm:grid-cols-[120px_minmax(0,1fr)]">
           <button type="button" onClick={() => onPhoto(s.offer.photo)}><img src={pic(s.offer.photo)} alt="" className="h-40 w-full rounded-lg object-cover" /></button>
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-[12px] text-dark-text3"><Who name="China agent" /> {fmt(s.offer.date)}</div>
-            <p className="text-[14px] text-dark-text">{s.offer.note}</p>
-            {s.offer.zh && <p className="text-[13px] text-dark-text3">{s.offer.zh}</p>}
+            <div className="flex items-center gap-2 text-[15px] text-dark-text3"><Who name="China agent" /> {fmt(s.offer.date)}</div>
+            <p className="text-[15px] text-dark-text">{s.offer.note}</p>
+            {s.offer.zh && <p className="text-[15px] text-dark-text3">{s.offer.zh}</p>}
             <div className="flex flex-wrap gap-2 pt-1">
               {(["pass", "discuss", "go"] as const).map((d) => (
                 <button key={d} type="button" disabled={!canEdit} onClick={() => update((st) => { st.offer.decision = d; })}
-                  className={`h-8 rounded-lg px-3 text-[12px] font-semibold ${s.offer.decision === d ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2"}`}>
+                  className={`h-8 rounded-lg px-3 text-[15px] font-semibold ${s.offer.decision === d ? "bg-dark-accent text-white" : "bg-dark-bg3 text-dark-text2"}`}>
                   {d === "pass" ? "Pass" : d === "discuss" ? "Talk about it" : "Yes, develop it"}
                 </button>
               ))}
@@ -433,7 +433,7 @@ function LevelPanel({ s, order, level, canEdit, update, updateOrder, tasks, onPh
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-dark-bg3 text-dark-text3">
                 {d.kind === "ai" ? <Sparkles size={14} /> : d.kind === "swatch" ? <CircleDot size={14} /> : d.kind === "sample" ? <Package size={14} /> : <PenLine size={14} />}
               </span>
-              <span className={`min-w-0 flex-1 text-[13px] ${d.done ? "text-dark-text3 line-through" : "text-dark-text"}`}>{d.title}<span className="block text-[11px] text-dark-text3 no-underline">{fmt(d.date)}</span></span>
+              <span className={`min-w-0 flex-1 text-[15px] ${d.done ? "text-dark-text3 line-through" : "text-dark-text"}`}>{d.title}<span className="block text-[13px] text-dark-text3 no-underline">{fmt(d.date)}</span></span>
               {d.photo && <button type="button" onClick={() => onPhoto(d.photo!)}><img src={pic(d.photo)} alt="" className="h-10 w-8 rounded object-cover" /></button>}
               <Who name={d.who} />
             </li>
@@ -449,7 +449,7 @@ function LevelPanel({ s, order, level, canEdit, update, updateOrder, tasks, onPh
             <Fact k="Pieces" v={total(order)} />
             <Fact k="Deposit" v={`${order.deposit.pct}%`} />
           </div>
-          {order.hold && !order.deposit.paid && <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-[13px] text-amber-800 dark:text-amber-200">On hold: {order.hold}</p>}
+          {order.hold && !order.deposit.paid && <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-[15px] text-amber-800 dark:text-amber-200">On hold: {order.hold}</p>}
           <div className="flex flex-wrap gap-2">
             <DateSet label="Deposit paid" value={order.deposit.paid} onSet={(d) => updateOrder((o) => { o.deposit.paid = d; })} />
             <DateSet label="Balance paid" value={order.balance.paid} onSet={(d) => updateOrder((o) => { o.balance.paid = d; })} />
@@ -460,23 +460,23 @@ function LevelPanel({ s, order, level, canEdit, update, updateOrder, tasks, onPh
       {level === "production" && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-end gap-4">
-            <label className="text-[11px] uppercase tracking-wide text-dark-text3">Factory deadline
+            <label className="text-[13px] uppercase tracking-wide text-dark-text3">Factory deadline
               <input type="date" value={order.production.deadline} disabled={!canEdit} onChange={(e) => updateOrder((o) => { o.production.deadline = e.target.value; })} className="input-field mt-1 block h-9" />
             </label>
             <DateSet label="China photos" value={order.production.china_photos} onSet={(d) => updateOrder((o) => { o.production.china_photos = d; })} />
             <DateSet label="Finished" value={order.production.finished} onSet={(d) => updateOrder((o) => { o.production.finished = d; })} />
           </div>
           <div>
-            <div className="mb-1 flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-dark-text3">
-              Wholesale pre-sell <span className="rounded-full bg-dark-bg3 px-2 font-mono text-[11px] text-dark-text">{presold(order)} of {total(order)} pcs</span>
+            <div className="mb-1 flex items-center gap-2 text-[15px] font-bold uppercase tracking-wide text-dark-text3">
+              Wholesale pre-sell <span className="rounded-full bg-dark-bg3 px-2 font-mono text-[13px] text-dark-text">{presold(order)} of {total(order)} pcs</span>
             </div>
             {order.presell.length ? (
-              <ul className="divide-y divide-dark-border text-[13px]">
+              <ul className="divide-y divide-dark-border text-[15px]">
                 {order.presell.map((p) => (
-                  <li key={p.buyer} className="flex items-center gap-2 py-1.5"><span className="flex-1 text-dark-text">{p.buyer}</span><span className="tabular-nums text-dark-text2">{p.qty} pcs</span><span className="rounded-full bg-dark-bg3 px-2 text-[11px] text-dark-text2">{p.status}</span></li>
+                  <li key={p.buyer} className="flex items-center gap-2 py-1.5"><span className="flex-1 text-dark-text">{p.buyer}</span><span className="tabular-nums text-dark-text2">{p.qty} pcs</span><span className="rounded-full bg-dark-bg3 px-2 text-[13px] text-dark-text2">{p.status}</span></li>
                 ))}
               </ul>
-            ) : <p className="text-[13px] text-dark-text3">No wholesale pre-orders yet. Pre-sell starts once the China photos are in.</p>}
+            ) : <p className="text-[15px] text-dark-text3">No wholesale pre-orders yet. Pre-sell starts once the China photos are in.</p>}
           </div>
         </div>
       )}
@@ -498,12 +498,12 @@ function LevelPanel({ s, order, level, canEdit, update, updateOrder, tasks, onPh
 
       {level === "listing" && (
         <div className="space-y-3">
-          <p className="text-[13px] text-dark-text2">{order.listing.presale ? `Pre-sale listing went up ${fmt(order.listing.presale)}, before the dresses arrived.` : "No pre-sale listing yet. It can go up as soon as the China photos are in."}</p>
+          <p className="text-[15px] text-dark-text2">{order.listing.presale ? `Pre-sale listing went up ${fmt(order.listing.presale)}, before the dresses arrived.` : "No pre-sale listing yet. It can go up as soon as the China photos are in."}</p>
           <div className="flex flex-wrap gap-2">
             {order.listing.stores.map(([store, st], i) => (
               <button key={store} type="button" disabled={!canEdit}
                 onClick={() => updateOrder((o) => { o.listing.stores[i][1] = st === "Live" ? "Not listed" : st === "Pre-sale" ? "Live" : "Pre-sale"; if (!o.listing.presale && st !== "Live") o.listing.presale = today(); })}
-                className={`rounded-xl border px-3 py-1.5 text-left text-[12px] ${st === "Live" ? "border-emerald-500/40 bg-emerald-500/10" : st === "Pre-sale" ? "border-sky-500/40 bg-sky-500/10" : "border-dark-border bg-dark-bg"}`}>
+                className={`rounded-xl border px-3 py-1.5 text-left text-[15px] ${st === "Live" ? "border-emerald-500/40 bg-emerald-500/10" : st === "Pre-sale" ? "border-sky-500/40 bg-sky-500/10" : "border-dark-border bg-dark-bg"}`}>
                 <b className="text-dark-text">{store}</b><br /><span className="text-dark-text3">{st}</span>
               </button>
             ))}
@@ -515,18 +515,18 @@ function LevelPanel({ s, order, level, canEdit, update, updateOrder, tasks, onPh
 
       {/* To-dos for this level */}
       <div className="mt-4">
-        <div className="mb-1 text-[12px] font-bold uppercase tracking-wide text-dark-text3">To-do</div>
+        <div className="mb-1 text-[15px] font-bold uppercase tracking-wide text-dark-text3">To-do</div>
         {todos.length ? (
           <ul className="divide-y divide-dark-border">
             {todos.map((t) => (
               <li key={t.id} className="flex items-center gap-3 py-1.5">
                 <input type="checkbox" checked={t.done} disabled={!canEdit} onChange={(e) => update((st) => { st.todos.find((x) => x.id === t.id)!.done = e.target.checked; })} className="h-4 w-4 accent-teal-600" />
-                <span className={`flex-1 text-[13px] ${t.done ? "text-dark-text3 line-through" : "text-dark-text"}`}>{t.text}</span>
+                <span className={`flex-1 text-[15px] ${t.done ? "text-dark-text3 line-through" : "text-dark-text"}`}>{t.text}</span>
                 <Who name={t.who} />
               </li>
             ))}
           </ul>
-        ) : <p className="text-[13px] text-dark-text3">Nothing open here.</p>}
+        ) : <p className="text-[15px] text-dark-text3">Nothing open here.</p>}
         {canEdit && (
           <form className="mt-2 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); const text = newTodo.trim(); if (!text) return; update((st) => { st.todos.unshift({ id: `t${Date.now()}`, text, who: todoWho, level, done: false }); }); setNewTodo(""); }}>
             <input value={newTodo} onChange={(e) => setNewTodo(e.target.value)} placeholder="Add a to-do…" className="input-field h-8 min-w-[160px] flex-1" />
@@ -544,7 +544,7 @@ function LevelPanel({ s, order, level, canEdit, update, updateOrder, tasks, onPh
 /* ── selling + reorder numbers ────────────────────────────────────────── */
 function Selling({ s, order }: { s: StyleRec; order: Order }) {
   const sl = order.selling;
-  if (!sl.received) return <p className="text-[13px] text-dark-text3">Not in yet. Selling starts when it arrives.</p>;
+  if (!sl.received) return <p className="text-[15px] text-dark-text3">Not in yet. Selling starts when it arrives.</p>;
   const out = sl.sold + sl.wholesale;
   const through = Math.round((out / sl.received) * 100);
   const perWeek = sl.days ? (sl.sold / sl.days) * 7 : 0;
@@ -561,7 +561,7 @@ function Selling({ s, order }: { s: StyleRec; order: Order }) {
         <Fact k="Sold through" v={`${through}%`} tone={good ? "text-emerald-600 dark:text-emerald-300" : undefined} />
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-dark-bg3"><div className="h-full rounded-full bg-emerald-500" style={{ width: `${through}%` }} /></div>
-      <p className="text-[13px] text-dark-text2">
+      <p className="text-[15px] text-dark-text2">
         {good ? "Good seller. " : ""}About {perWeek.toFixed(1)} a week at retail, so {sl.stock} left lasts ~{left} days. A factory reorder takes ~{lead} days (production {s.lead_weeks} wk + sea {s.sea_weeks} wk)
         {left < lead ? <b className="text-dark-text">, so it will sell out before a reorder lands.</b> : "."}
       </p>
@@ -675,18 +675,18 @@ function Proposal({ tasks, rowId, draft, why }: { tasks: Tasks; rowId: string; d
   if (existing || made) {
     const t = existing;
     return (
-      <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-dark-border bg-dark-bg px-3 py-2 text-[13px]">
+      <div className="mt-4 flex flex-wrap items-center gap-2 rounded-xl border border-dark-border bg-dark-bg px-3 py-2 text-[15px]">
         <Bot size={14} className="text-indigo-500" />
         <span className="text-dark-text">{t ? t.image_label || draft.title : draft.title}</span>
-        {t && <span className="rounded-full bg-dark-bg3 px-2 text-[11px] font-semibold text-dark-text2">{FIX_LABEL[tasks.fixFor(rowId)!.stage]}</span>}
-        {t && whoseTurn(t) && <span className="text-[12px] text-dark-text3">· {whoseTurn(t)}</span>}
-        <a href="/v2/tasks" className="ml-auto text-[12px] font-semibold text-dark-accent">Open in Tasks</a>
+        {t && <span className="rounded-full bg-dark-bg3 px-2 text-[13px] font-semibold text-dark-text2">{FIX_LABEL[tasks.fixFor(rowId)!.stage]}</span>}
+        {t && whoseTurn(t) && <span className="text-[15px] text-dark-text3">· {whoseTurn(t)}</span>}
+        <a href="/v2/tasks" className="ml-auto text-[15px] font-semibold text-dark-accent">Open in Tasks</a>
       </div>
     );
   }
   return (
     <div className="mt-4">
-      <p className="flex items-center gap-1.5 text-[12px] text-dark-text3"><Lightbulb size={13} /> {why}</p>
+      <p className="flex items-center gap-1.5 text-[15px] text-dark-text3"><Lightbulb size={13} /> {why}</p>
       {editing ? (
         <CreateTaskForm board={tasks.board} connectionKey={tasks.connectionKey} style={style} draft={draft} onCreated={(id) => { setMade(id); setEditing(false); }} onCancel={() => setEditing(false)} />
       ) : (
@@ -699,11 +699,11 @@ function Proposal({ tasks, rowId, draft, why }: { tasks: Tasks; rowId: string; d
 /* ── the order's size grid ────────────────────────────────────────────── */
 function OrderGrid({ s, order, onPhoto }: { s: StyleRec; order: Order; onPhoto: (p: string) => void }) {
   return (
-    <Card title={`${order.label} · ${order.po}`} icon={<Package size={14} />} right={<span className="text-[12px] text-dark-text3">{fmt(order.date)} · {total(order)} pcs</span>}>
+    <Card title={`${order.label} · ${order.po}`} icon={<Package size={14} />} right={<span className="text-[15px] text-dark-text3">{fmt(order.date)} · {total(order)} pcs</span>}>
       <div className="overflow-x-auto">
-        <table className="min-w-full text-[13px] tabular-nums">
+        <table className="min-w-full text-[15px] tabular-nums">
           <thead>
-            <tr className="text-[11px] text-dark-text3">
+            <tr className="text-[13px] text-dark-text3">
               <th className="py-1.5 pr-3 text-left font-normal">Color</th>
               {order.sizes.map((z) => <th key={z} className="px-2 py-1.5 text-center font-mono font-normal">{z}</th>)}
               <th className="border-l border-dark-border px-2 py-1.5 text-center font-normal">Total</th>
@@ -746,18 +746,18 @@ function Notes({ s, level, canEdit, update }: { s: StyleRec; level: LevelKey; ca
   return (
     <Card title="Notes with the agent" icon={<MessageSquare size={14} />}
       right={
-        <div className="flex gap-1 text-[12px]">
+        <div className="flex gap-1 text-[15px]">
           <button type="button" onClick={() => setAll(true)} className={`rounded-lg px-2 py-0.5 ${all ? "bg-dark-bg3 font-semibold text-dark-text" : "text-dark-text3"}`}>All</button>
           <button type="button" onClick={() => setAll(false)} className={`rounded-lg px-2 py-0.5 ${!all ? "bg-dark-bg3 font-semibold text-dark-text" : "text-dark-text3"}`}>This step</button>
         </div>
       }>
       <div className="max-h-[360px] space-y-2 overflow-y-auto pr-1">
-        {list.length === 0 && <p className="text-[13px] text-dark-text3">No notes on this step yet.</p>}
+        {list.length === 0 && <p className="text-[15px] text-dark-text3">No notes on this step yet.</p>}
         {list.map((n, i) => (
           <div key={i} className="rounded-xl bg-dark-bg px-3 py-2">
-            <div className="flex items-center gap-2 text-[11px] text-dark-text3"><Who name={n.who} /> {fmt(n.date)} · {LEVELS.find((l) => l.key === n.level)?.label}</div>
-            <p className="mt-1 text-[13px] text-dark-text">{n.text}</p>
-            {n.zh && <p className="text-[12px] text-dark-text3">{n.zh}</p>}
+            <div className="flex items-center gap-2 text-[13px] text-dark-text3"><Who name={n.who} /> {fmt(n.date)} · {LEVELS.find((l) => l.key === n.level)?.label}</div>
+            <p className="mt-1 text-[15px] text-dark-text">{n.text}</p>
+            {n.zh && <p className="text-[15px] text-dark-text3">{n.zh}</p>}
           </div>
         ))}
       </div>

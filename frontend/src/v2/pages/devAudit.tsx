@@ -22,12 +22,12 @@ const checkTab: PopupTab = {
     <div className="space-y-4">
       {PARTS.filter(([k]) => row.fields[k]).map(([k, label]) => (
         <section key={k}>
-          <h4 className="text-[11px] font-semibold uppercase tracking-wide text-dark-text3">{label}</h4>
-          <p className="mt-1 whitespace-pre-line break-words text-[13px] leading-relaxed text-dark-text">{String(row.fields[k])}</p>
+          <h4 className="text-[13px] font-semibold uppercase tracking-wide text-dark-text3">{label}</h4>
+          <p className="mt-1 whitespace-pre-line break-words text-[15px] leading-relaxed text-dark-text">{String(row.fields[k])}</p>
         </section>
       ))}
       {row.fields.proof && (
-        <a href={String(row.fields.proof)} target="_blank" rel="noreferrer" className="inline-block break-all text-[13px] font-medium text-dark-accent hover:underline">
+        <a href={String(row.fields.proof)} target="_blank" rel="noreferrer" className="inline-block break-all text-[15px] font-medium text-dark-accent hover:underline">
           Open the proof
         </a>
       )}

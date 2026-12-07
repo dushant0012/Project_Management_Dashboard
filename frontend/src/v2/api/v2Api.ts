@@ -31,6 +31,17 @@ export const v2Api = createApi({
       query: ({ page, start, end, sample, params }) => ({ url: `pages/${page}`, params: { start, end, ...(sample ? { sample: true } : {}), ...params } }),
       providesTags: (_r, _e, { page }) => [{ type: "Page", id: page }],
     }),
+    getStarterTasks: build.query<{ total: number; needs_filling?: number; missing: { id: string; title: string; priority: string; area: string }[] }, string>({
+      query: (page) => `pages/${page}/starter-tasks`,
+      providesTags: (_r, _e, page) => [{ type: "Page", id: `starter:${page}` }],
+    }),
+    bringInStarterTasks: build.mutation<{ made: string[]; filled?: string[]; failed: { id: string; error: string }[] }, { page: string; connectionKey: string; board_list: string }>({
+      query: ({ page, ...body }) => ({ url: `pages/${page}/starter-tasks`, method: "POST", body }),
+      invalidatesTags: (_r, _e, { page }) => [{ type: "Page", id: `starter:${page}` }],
+    }),
+    getConnections: build.query<ConnectionsData, string>({
+      query: (page) => `pages/${page}/connections`,
+    }),
     getWorkspace: build.query<Workspace, string>({
       query: (page) => `pages/${page}/workspace`,
       providesTags: (_r, _e, page) => [{ type: "Workspace", id: page }],
@@ -141,7 +152,7 @@ export const v2Api = createApi({
   }),
 });
 
-export const { useSyncPageMutation, useLazyGetSyncStatusQuery, useGetMasterLookQuery, useSaveMasterLookMutation, useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
+export const { useGetStarterTasksQuery, useBringInStarterTasksMutation, useGetConnectionsQuery, useSyncPageMutation, useLazyGetSyncStatusQuery, useGetMasterLookQuery, useSaveMasterLookMutation, useGetPageQuery, useGetSeriesQuery, useGetWorkspaceQuery, useSaveWorkspaceMutation, useUpdateRowMetaMutation, useGetLookQuery, useSaveLookMutation, useUpdateRowMutation, useCreateRowsMutation, useGetRowDetailQuery, useGetWorkDoneQuery, useGetWorkQuery, useAddWorkMutation, useDeleteWorkMutation, useGetMeQuery, useGetAccessQuery, useSaveGrantsMutation, useSetActiveMutation, useInviteMutation, useSaveAccessSettingsMutation } = v2Api
 
 export interface WorkEntry {
   id: number;
@@ -173,3 +184,23 @@ export interface AccessData {
   checks: SafetyCheck[];
   activity: { id: number; at: string; user_name: string; action: string; page: string; detail: string }[];
 }
+
+export type ConnectionStatus = "ok" | "stale" | "error" | "not_connected" | "sample";
+export interface ConnectionCard {
+  key: string;
+  name: string;
+  kind: string;
+  used_for: string;
+  status: ConnectionStatus;
+  message: string;
+  last_success_at: string | null;
+  records: number | null;
+  needs: { label: string; ok: boolean }[];
+  stores: { store: string; status: ConnectionStatus; message: string }[];
+}
+export interface ConnectionsData {
+  connections: ConnectionCard[];
+  checks: { key: string; label: string; ok: boolean | null; detail: string }[];
+  checked_at: string;
+}
+

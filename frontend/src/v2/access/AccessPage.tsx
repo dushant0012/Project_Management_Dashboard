@@ -20,8 +20,8 @@ export function AccessPage() {
   const [saveSettings] = useSaveAccessSettingsMutation();
   const [setActive] = useSetActiveMutation();
   const [showLog, setShowLog] = useState(false);
-  if (isLoading) return <div className="p-6 text-sm text-dark-text3">Loading…</div>;
-  if (isError || !data) return <div className="p-6 text-sm text-dark-text3">Only admins can open this page.</div>;
+  if (isLoading) return <div className="p-6 text-[15px] text-dark-text3">Loading…</div>;
+  if (isError || !data) return <div className="p-6 text-[15px] text-dark-text3">Only admins can open this page.</div>;
   const todo = data.checks.filter((c) => c.tone !== "good").length;
 
   const act = (c: SafetyCheck, userId?: number) => {
@@ -34,9 +34,9 @@ export function AccessPage() {
       <PageHeader title="Access & Safety" description="Who can get in, which dashboards and tabs each person sees, and the regular safety checks." />
 
       <section>
-        <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-dark-text">
+        <h2 className="mb-2 flex items-center gap-2 text-[15px] font-bold text-dark-text">
           {todo ? <ShieldAlert size={16} className="text-amber-500" /> : <ShieldCheck size={16} className="text-emerald-500" />}
-          Safety checks <span className="text-[12px] font-normal text-dark-text3">{todo ? `${todo} to look at` : "all clear"} · checked every time this page opens</span>
+          Safety checks <span className="text-[15px] font-normal text-dark-text3">{todo ? `${todo} to look at` : "all clear"} · checked every time this page opens</span>
         </h2>
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {data.checks.map((c) => (
@@ -44,13 +44,13 @@ export function AccessPage() {
               <div className="flex items-start gap-2">
                 <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${c.tone === "bad" ? "bg-red-500" : c.tone === "warn" ? "bg-amber-500" : "bg-emerald-500"}`} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[14px] font-semibold text-dark-text">{c.title}</div>
-                  <p className="mt-0.5 text-[12.5px] text-dark-text2">{c.text}</p>
-                  {c.fix && <p className="mt-1 text-[12.5px] font-medium text-dark-text">{c.fix}</p>}
+                  <div className="text-[15px] font-semibold text-dark-text">{c.title}</div>
+                  <p className="mt-0.5 text-[15px] text-dark-text2">{c.text}</p>
+                  {c.fix && <p className="mt-1 text-[15px] font-medium text-dark-text">{c.fix}</p>}
                   {c.who.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {c.who.map((w) => (
-                        <span key={w.id} className="inline-flex items-center gap-1 rounded-full bg-dark-bg3 px-2 py-0.5 text-[11px] text-dark-text2">
+                        <span key={w.id} className="inline-flex items-center gap-1 rounded-full bg-dark-bg3 px-2 py-0.5 text-[13px] text-dark-text2">
                           {w.name}
                           {c.action === "deactivate" && <button type="button" onClick={() => act(c, w.id)} className="font-semibold text-red-600 hover:underline dark:text-red-300">turn off</button>}
                         </span>
@@ -58,7 +58,7 @@ export function AccessPage() {
                     </div>
                   )}
                   {c.action === "close-signup" && <button type="button" onClick={() => act(c)} className="btn-primary mt-2 inline-flex h-8 items-center gap-1.5"><Lock size={13} /> Close sign-ups</button>}
-                  {c.key === "signup" && c.tone === "good" && <button type="button" onClick={() => void saveSettings({ signup: "open" })} className="mt-2 text-[12px] text-dark-text3 underline">Open sign-ups again</button>}
+                  {c.key === "signup" && c.tone === "good" && <button type="button" onClick={() => void saveSettings({ signup: "open" })} className="mt-2 text-[15px] text-dark-text3 underline">Open sign-ups again</button>}
                 </div>
               </div>
             </div>
@@ -70,19 +70,19 @@ export function AccessPage() {
 
       <section className="overflow-hidden rounded-2xl border border-dark-border bg-dark-bg2 shadow-sm">
         <div className="flex flex-wrap items-center gap-2 border-b border-dark-border px-4 py-3">
-          <h2 className="text-sm font-bold text-dark-text">People</h2>
-          <span className="text-[12px] text-dark-text3">Click a dashboard to switch it: off → can see → can change. Employees see nothing here until you give it.</span>
+          <h2 className="text-[15px] font-bold text-dark-text">People</h2>
+          <span className="text-[15px] text-dark-text3">Click a dashboard to switch it: off → can see → can change. Employees see nothing here until you give it.</span>
         </div>
         <ul className="divide-y divide-dark-border">{data.users.map((u) => <Person key={u.id} u={u} />)}</ul>
       </section>
 
       <section className="overflow-hidden rounded-2xl border border-dark-border bg-dark-bg2 shadow-sm">
-        <button type="button" onClick={() => setShowLog((v) => !v)} className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-bold text-dark-text">
-          {showLog ? <ChevronDown size={15} /> : <ChevronRight size={15} />} Activity log <span className="text-[12px] font-normal text-dark-text3">sign-ins, refused requests and every change on the new dashboards · latest {data.activity.length}</span>
+        <button type="button" onClick={() => setShowLog((v) => !v)} className="flex w-full items-center gap-2 px-4 py-3 text-left text-[15px] font-bold text-dark-text">
+          {showLog ? <ChevronDown size={15} /> : <ChevronRight size={15} />} Activity log <span className="text-[15px] font-normal text-dark-text3">sign-ins, refused requests and every change on the new dashboards · latest {data.activity.length}</span>
         </button>
         {showLog && (
           <div className="max-h-[420px] overflow-auto border-t border-dark-border">
-            <table className="w-full text-[13px]">
+            <table className="w-full text-[15px]">
               <tbody>
                 {data.activity.map((a) => (
                   <tr key={a.id} className="border-t border-dark-border first:border-0">
@@ -125,15 +125,15 @@ function Person({ u }: { u: AccessUser }) {
     <li className={`px-4 py-3 ${u.active ? "" : "opacity-55"}`}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <div className="min-w-[180px] flex-1">
-          <div className="text-[14px] font-semibold text-dark-text">{u.name || u.email} {admin && <span className="ml-1 rounded-full bg-indigo-500/10 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">Admin</span>}{u.must_change_password && <span className="ml-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300">Invite not finished</span>}</div>
-          <div className="text-[12px] text-dark-text3">{u.email} · last seen {when(u.last_seen)}</div>
+          <div className="text-[15px] font-semibold text-dark-text">{u.name || u.email} {admin && <span className="ml-1 rounded-full bg-indigo-500/10 px-2 py-0.5 text-[13px] font-semibold text-indigo-700 dark:text-indigo-300">Admin</span>}{u.must_change_password && <span className="ml-1 rounded-full bg-amber-500/10 px-2 py-0.5 text-[13px] font-semibold text-amber-700 dark:text-amber-300">Invite not finished</span>}</div>
+          <div className="text-[15px] text-dark-text3">{u.email} · last seen {when(u.last_seen)}</div>
         </div>
-        <button type="button" onClick={() => void setActive({ userId: u.id, active: !u.active })} className={`h-7 rounded-full px-3 text-[12px] font-semibold ${u.active ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-dark-bg3 text-dark-text3"}`} title={u.active ? "Turn this account off" : "Turn it back on"}>
+        <button type="button" onClick={() => void setActive({ userId: u.id, active: !u.active })} className={`h-7 rounded-full px-3 text-[15px] font-semibold ${u.active ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-dark-bg3 text-dark-text3"}`} title={u.active ? "Turn this account off" : "Turn it back on"}>
           {u.active ? "On" : "Off"}
         </button>
       </div>
       {admin ? (
-        <p className="mt-1.5 text-[12px] text-dark-text3">Sees and changes everything.</p>
+        <p className="mt-1.5 text-[15px] text-dark-text3">Sees and changes everything.</p>
       ) : (
         <>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -141,7 +141,7 @@ function Person({ u }: { u: AccessUser }) {
               const g = u.grants[p.slug];
               return (
                 <button key={p.slug} type="button" onClick={() => cycle(p.slug)} title={g ? (g.level === "edit" ? "Can change it. Click to remove." : "Can see it. Click to let them change it.") : "Not shown. Click to show it."}
-                  className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-[12px] ${g ? (g.level === "edit" ? "border-indigo-500/50 bg-indigo-500/10 font-semibold text-indigo-700 dark:text-indigo-300" : "border-emerald-500/40 bg-emerald-500/10 font-semibold text-emerald-700 dark:text-emerald-300") : "border-dark-border text-dark-text3"}`}>
+                  className={`inline-flex h-7 items-center gap-1 rounded-lg border px-2 text-[15px] ${g ? (g.level === "edit" ? "border-indigo-500/50 bg-indigo-500/10 font-semibold text-indigo-700 dark:text-indigo-300" : "border-emerald-500/40 bg-emerald-500/10 font-semibold text-emerald-700 dark:text-emerald-300") : "border-dark-border text-dark-text3"}`}>
                   {g ? (g.level === "edit" ? <Pencil size={11} /> : <Eye size={11} />) : null}
                   {p.title}
                 </button>
@@ -149,17 +149,17 @@ function Person({ u }: { u: AccessUser }) {
             })}
           </div>
           {granted.length > 0 && (
-            <button type="button" onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-dark-accent">
+            <button type="button" onClick={() => setOpen((v) => !v)} className="mt-2 inline-flex items-center gap-1 text-[15px] font-semibold text-dark-accent">
               {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />} <Lock size={11} /> Lock tabs{locked ? ` · ${locked} locked` : ""}
             </button>
           )}
           {open && granted.map((p) => (
             <div key={p.slug} className="mt-1.5 flex flex-wrap items-center gap-1.5 pl-4">
-              <span className="w-32 shrink-0 text-[12px] text-dark-text2">{p.title}</span>
+              <span className="w-32 shrink-0 text-[15px] text-dark-text2">{p.title}</span>
               {p.tabs.map(([key, label]) => {
                 const hidden = u.grants[p.slug].hidden_tabs.includes(key);
                 return (
-                  <button key={key} type="button" onClick={() => toggleTab(p.slug, key)} className={`inline-flex h-6 items-center gap-1 rounded-full px-2 text-[11px] ${hidden ? "bg-red-500/10 font-semibold text-red-700 line-through dark:text-red-300" : "bg-dark-bg3 text-dark-text2"}`} title={hidden ? "Locked. Click to show it." : "Shown. Click to lock it."}>
+                  <button key={key} type="button" onClick={() => toggleTab(p.slug, key)} className={`inline-flex h-6 items-center gap-1 rounded-full px-2 text-[13px] ${hidden ? "bg-red-500/10 font-semibold text-red-700 line-through dark:text-red-300" : "bg-dark-bg3 text-dark-text2"}`} title={hidden ? "Locked. Click to show it." : "Shown. Click to lock it."}>
                     {hidden && <Lock size={10} />}{label}
                   </button>
                 );
@@ -196,24 +196,24 @@ function Invite() {
   const text = done ? `Sign in at ${window.location.origin}/login\nEmail: ${done.email}\nTemporary password: ${done.password}\nYou'll be asked to choose your own password.` : "";
   return (
     <section className="rounded-2xl border border-dark-border bg-dark-bg2 p-4 shadow-sm">
-      <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-dark-text"><UserPlus size={15} /> Invite an employee</h2>
+      <h2 className="mb-2 flex items-center gap-2 text-[15px] font-bold text-dark-text"><UserPlus size={15} /> Invite an employee</h2>
       <div className="flex flex-wrap gap-2">
         <input id="invite-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" className="input-field h-9 min-w-[160px] flex-1" />
         <input id="invite-email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" type="email" className="input-field h-9 min-w-[200px] flex-1" />
         <button type="button" disabled={isLoading || !name.trim() || !email.includes("@")} onClick={() => void send()} className="btn-primary h-9 disabled:opacity-40">{isLoading ? "Inviting…" : "Invite"}</button>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <span className="text-[12px] text-dark-text3">They will see:</span>
+        <span className="text-[15px] text-dark-text3">They will see:</span>
         {PAGES.map((p) => {
           const on = pages.includes(p.slug);
-          return <button key={p.slug} type="button" onClick={() => setPages(on ? pages.filter((x) => x !== p.slug) : [...pages, p.slug])} className={`h-7 rounded-lg border px-2 text-[12px] ${on ? "border-emerald-500/40 bg-emerald-500/10 font-semibold text-emerald-700 dark:text-emerald-300" : "border-dark-border text-dark-text3"}`}>{on && <Check size={11} className="mr-1 inline" />}{p.title}</button>;
+          return <button key={p.slug} type="button" onClick={() => setPages(on ? pages.filter((x) => x !== p.slug) : [...pages, p.slug])} className={`h-7 rounded-lg border px-2 text-[15px] ${on ? "border-emerald-500/40 bg-emerald-500/10 font-semibold text-emerald-700 dark:text-emerald-300" : "border-dark-border text-dark-text3"}`}>{on && <Check size={11} className="mr-1 inline" />}{p.title}</button>;
         })}
       </div>
-      {error && <p className="mt-2 text-[12px] text-red-600 dark:text-red-300">{error}</p>}
+      {error && <p className="mt-2 text-[15px] text-red-600 dark:text-red-300">{error}</p>}
       {done && (
         <div className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
-          <div className="text-[13px] font-semibold text-dark-text">Account made. Send them this; the password shows only once.</div>
-          <pre className="mt-2 select-all whitespace-pre-wrap rounded-lg bg-dark-bg px-3 py-2 font-mono text-[12px] text-dark-text">{text}</pre>
+          <div className="text-[15px] font-semibold text-dark-text">Account made. Send them this; the password shows only once.</div>
+          <pre className="mt-2 select-all whitespace-pre-wrap rounded-lg bg-dark-bg px-3 py-2 font-mono text-[15px] text-dark-text">{text}</pre>
           <div className="mt-2 flex gap-2">
             <button type="button" className="btn-secondary inline-flex h-8 items-center gap-1.5" onClick={() => void navigator.clipboard.writeText(text).then(() => setCopied(true), () => undefined)}><Copy size={13} /> {copied ? "Copied" : "Copy"}</button>
             <button type="button" className="btn-secondary h-8" onClick={() => setDone(null)}>Done</button>

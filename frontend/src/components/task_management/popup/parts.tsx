@@ -4,6 +4,7 @@ import ColorableTable from "../../table/ColorableTable";
  * checklist, tags, activity and files. Each takes plain data plus callbacks,
  * so the same tab works whichever record it belongs to.
  */
+import { BOARD_COLOR, OldBoard } from "../../../v2/ui/OldBoard";
 import { useEffect, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ConfirmDialog } from "../../customer-master/ConfirmDialog";
 import { Check, ExternalLink, FileSpreadsheet, FileText, Film, Folder, Image as ImageIcon, Link2, Pencil, Plus, Send, Trash2, LayoutGrid, Rows3, Sheet } from "lucide-react";
@@ -168,24 +169,11 @@ export function ChecklistTab({ items, canEdit, onToggle, onAdd, onRename, onMove
       <tbody>{items.map(item => <tr key={item.id} className={item.done ? "tm-checklist-done" : ""}>
         <td>{tick(item)}</td><td>{text(item)}</td><td>{item.done ? "Done" : "Open"}</td><td>{menu(item)}</td>
       </tr>)}{!items.length && <tr><td colSpan={4} className="tm-muted">No rules.</td></tr>}</tbody>
-    </table></ColorableTable></div> : <div className={view === "board" ? "tm-checklist-board" : "tm-checklist-groups"}>
-      {groups.map(group => <section key={group.label} className="tm-checklist-group" aria-label={`${group.label} rules`}
-        onDragOver={event => { if (canEdit && view === "board") event.preventDefault(); }}
-        onDrop={event => {
-          if (!canEdit || view !== "board") return;
-          event.preventDefault();
-          const item = items.find(candidate => candidate.id === event.dataTransfer.getData("application/x-task-checklist"));
-          if (item && item.done !== group.done) onToggle(item);
-        }}>
-        <div className="tm-sh"><b>{group.label}</b><span className="tm-n">{group.items.length}</span></div>
-        <ul className="tm-cklist">{group.items.map(item => <li key={item.id} className={item.done ? "done" : ""}
-          draggable={canEdit && view === "board" && renaming !== item.id}
-          onDragStart={event => event.dataTransfer.setData("application/x-task-checklist", item.id)}>
-          {tick(item)}{text(item)}{menu(item)}
-        </li>)}</ul>
-        {!group.items.length && <p className="tm-muted py-4 text-xs">No {group.label.toLowerCase()} items.</p>}
-      </section>)}
-    </div>}
+    </table></ColorableTable></div> : <OldBoard
+      columns={groups.map(group => ({ key: group.label, label: group.label, color: group.done ? BOARD_COLOR.green : BOARD_COLOR.grey, items: group.items }))}
+      keyOf={item => item.id} empty="None"
+      onDropCard={canEdit ? (columnKey, id) => { const group = groups.find(g => g.label === columnKey); const item = items.find(candidate => candidate.id === id); if (group && item && item.done !== group.done) onToggle(item); } : undefined}
+      card={item => <div className={`flex items-center gap-2 ${item.done ? "tm-checklist-done" : ""}`}>{tick(item)}<span className="min-w-0 flex-1">{text(item)}</span>{menu(item)}</div>} />}
     <AddInput placeholder={placeholder} disabled={!canEdit} onAdd={(value) => onAdd(value, newClientId("c"))}
       validate={(value) => (value.length > ITEM_MAX ? `Too long: ${value.length.toLocaleString()} characters. Keep it to ${ITEM_MAX} or fewer.` : null)} />
   </div>;

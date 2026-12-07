@@ -142,13 +142,13 @@ export function TaskTemplate({ config }: { config: TaskTemplateConfig }) {
       />
       <SectionTabs sections={shownSections} value={view} onChange={(v) => setParams((p) => { const n = new URLSearchParams(p); if (v === "inbox") n.delete("view"); else n.set("view", v); return n; }, { replace: true })} />
       {notice && (
-        <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[13px] text-dark-text">
+        <div role="status" className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-2 text-[15px] text-dark-text">
           <span>{notice}</span>
           <button type="button" onClick={() => setNotice(null)} aria-label="Dismiss">×</button>
         </div>
       )}
-      {isError && <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-6 text-center text-sm text-dark-text">Task Management couldn't be reached.</div>}
-      {!board && !isError && <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-sm text-dark-text3">Loading tasks…</div>}
+      {isError && <div className="rounded-xl border border-red-500/30 bg-red-500/5 px-4 py-6 text-center text-[15px] text-dark-text">Task Management couldn't be reached.</div>}
+      {!board && !isError && <div className="rounded-xl border border-dark-border bg-dark-bg2 px-4 py-10 text-center text-[15px] text-dark-text3">Loading tasks…</div>}
 
       {board && (
         <div className={view === "inbox" ? "space-y-6" : "hidden"}>
@@ -161,17 +161,17 @@ export function TaskTemplate({ config }: { config: TaskTemplateConfig }) {
           <div className="overflow-hidden rounded-2xl border border-dark-border bg-dark-bg2 shadow-sm">
             <div className="flex flex-wrap items-center gap-2 border-b border-dark-border px-4 py-2.5">
               <BadgeCheck size={15} className="text-emerald-500" />
-              <h2 className="text-sm font-bold text-dark-text">Did the fixes work?</h2>
-              <span className="text-[12px] text-dark-text3">Each finished fix is checked against the live numbers; if the problem is still there {PROOF_DAYS} days later, it comes back here.</span>
+              <h2 className="text-[15px] font-bold text-dark-text">Did the fixes work?</h2>
+              <span className="text-[15px] text-dark-text3">Each finished fix is checked against the live numbers; if the problem is still there {PROOF_DAYS} days later, it comes back here.</span>
             </div>
-            <ul className="divide-y divide-dark-border empty:px-4 empty:py-3 empty:text-[13px] empty:text-dark-text3 empty:after:content-['No_finished_fixes_to_check_yet.']">
+            <ul className="divide-y divide-dark-border empty:px-4 empty:py-3 empty:text-[15px] empty:text-dark-text3 empty:after:content-['No_finished_fixes_to_check_yet.']">
               {sources.map((s) => <SourceProof key={s.page} source={s} tasks={tasks} board={board} connectionKey={connectionKey} onOpen={openTask} onNotice={setNotice} />)}
             </ul>
           </div>
           <div className="space-y-4">
             <div className="flex items-baseline justify-between">
-              <h2 className="text-base font-bold text-dark-text">Proposals to approve</h2>
-              <span className="text-[12px] text-dark-text3">Approve and the page's bot gets the task, with the steps as its checklist.</span>
+              <h2 className="text-[17px] font-bold text-dark-text">Proposals to approve</h2>
+              <span className="text-[15px] text-dark-text3">Approve and the page's bot gets the task, with the steps as its checklist.</span>
             </div>
             {sources.map((s) => (
               <SourceProposals key={s.page} source={s} board={board} connectionKey={connectionKey} tasks={tasks} onCount={reportCount} onNotice={setNotice} />
@@ -226,19 +226,19 @@ function SourceProof({ source, tasks, board, connectionKey, onOpen, onNotice }: 
   };
   return (
     <li className="px-4 py-2.5">
-      <div className="flex flex-wrap items-center gap-2 text-[13px]">
+      <div className="flex flex-wrap items-center gap-2 text-[15px]">
         <b className="text-dark-text">{source.title}</b>
-        {proved > 0 && <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">{proved} proved</span>}
-        {watching > 0 && <span className="rounded-full bg-dark-bg3 px-2 py-0.5 text-[11px] font-semibold text-dark-text2">{watching} being watched</span>}
-        {failed > 0 && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:text-red-300">{failed} didn't work</span>}
+        {proved > 0 && <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[13px] font-semibold text-emerald-700 dark:text-emerald-300">{proved} proved</span>}
+        {watching > 0 && <span className="rounded-full bg-dark-bg3 px-2 py-0.5 text-[13px] font-semibold text-dark-text2">{watching} being watched</span>}
+        {failed > 0 && <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-[13px] font-semibold text-red-700 dark:text-red-300">{failed} didn't work</span>}
       </div>
       <ul className="mt-1 space-y-1">
         {proofs.filter((p) => p.state === "failed" || p.state === "watching").slice(0, 8).map((p) => (
-          <li key={p.task.id} className="flex flex-wrap items-center gap-2 text-[12.5px]">
+          <li key={p.task.id} className="flex flex-wrap items-center gap-2 text-[15px]">
             <span className={`h-2 w-2 shrink-0 rounded-full ${p.state === "failed" ? "bg-red-500" : "bg-slate-400"}`} />
             <button type="button" onClick={() => onOpen(p.task.id)} className="min-w-0 flex-1 truncate text-left text-dark-text hover:text-dark-accent">{p.task.image_label}</button>
             <span className="text-dark-text3">{p.state === "failed" ? `done ${p.days} days ago, problem still there` : `problem still showing · checked again ${p.recheck}`}</span>
-            {p.state === "failed" && board.me.can_review && <button type="button" onClick={() => void back(p.task)} className="btn-secondary inline-flex h-7 items-center gap-1 text-[12px]"><Undo2 size={12} /> Send back{p.task.bot_name ? ` to ${p.task.bot_name}` : ""}</button>}
+            {p.state === "failed" && board.me.can_review && <button type="button" onClick={() => void back(p.task)} className="btn-secondary inline-flex h-7 items-center gap-1 text-[15px]"><Undo2 size={12} /> Send back{p.task.bot_name ? ` to ${p.task.bot_name}` : ""}</button>}
           </li>
         ))}
       </ul>
@@ -273,10 +273,10 @@ function TaskBlock({ title, empty, tasks, sources, onOpen, actions, tone }: { ti
   return (
     <div className={`overflow-hidden rounded-2xl border bg-dark-bg2 shadow-sm ${tone === "red" ? "border-red-500/30" : "border-dark-border"}`}>
       <div className="flex items-center justify-between border-b border-dark-border px-4 py-2.5">
-        <span className="text-sm font-bold text-dark-text">{title}</span>
-        <span className="text-[12px] font-semibold text-dark-text3">{tasks.length}</span>
+        <span className="text-[15px] font-bold text-dark-text">{title}</span>
+        <span className="text-[15px] font-semibold text-dark-text3">{tasks.length}</span>
       </div>
-      {tasks.length === 0 && <div className="px-4 py-6 text-center text-[13px] text-dark-text3">{empty}</div>}
+      {tasks.length === 0 && <div className="px-4 py-6 text-center text-[15px] text-dark-text3">{empty}</div>}
       <ul className="divide-y divide-dark-border">
         {tasks.slice(0, 12).map((t) => (
           <li key={t.id} className="flex flex-wrap items-center gap-2 px-4 py-2.5">
@@ -303,10 +303,10 @@ function TaskLine({ task: t, sources, onOpen }: { task: BoardTask; sources: Prop
   const stage = fixStage(t);
   return (
     <span className="flex min-w-[14rem] flex-1 flex-col">
-      <button type="button" onClick={() => onOpen(t.id)} className="truncate text-left text-[13px] font-semibold text-dark-text hover:text-dark-accent">
+      <button type="button" onClick={() => onOpen(t.id)} className="truncate text-left text-[15px] font-semibold text-dark-text hover:text-dark-accent">
         {t.image_label}
       </button>
-      <span className="flex flex-wrap items-center gap-1.5 text-[11.5px] text-dark-text3">
+      <span className="flex flex-wrap items-center gap-1.5 text-[13px] text-dark-text3">
         <span className={`rounded-full px-1.5 py-px font-semibold ${STAGE_TONE[stage]}`}>{FIX_LABEL[stage]}</span>
         {page && (
           <Link to={`/v2/${page.page}${rowOf(t) ? `?row=${encodeURIComponent(rowOf(t))}` : ""}`} className="inline-flex items-center gap-0.5 hover:text-dark-accent">
@@ -411,26 +411,26 @@ function SourceProposals({ source, board, connectionKey, tasks, onCount, onNotic
   return (
     <div className="overflow-hidden rounded-2xl border border-dark-border bg-dark-bg2 shadow-sm">
       <div className="flex flex-wrap items-center gap-2 border-b border-dark-border px-4 py-2.5">
-        <button type="button" onClick={() => setCollapsed((c) => !c)} className="inline-flex items-center gap-1.5 text-sm font-bold text-dark-text">
+        <button type="button" onClick={() => setCollapsed((c) => !c)} className="inline-flex items-center gap-1.5 text-[15px] font-bold text-dark-text">
           {collapsed ? <ChevronRight size={15} /> : <ChevronDown size={15} />}
           {source.title}
         </button>
-        <span className="rounded-full bg-dark-bg3 px-2 py-0.5 text-[11px] font-semibold text-dark-text2">{isFetching && !data ? "…" : shown.length}</span>
+        <span className="rounded-full bg-dark-bg3 px-2 py-0.5 text-[13px] font-semibold text-dark-text2">{isFetching && !data ? "…" : shown.length}</span>
         {bot && (
-          <span className="inline-flex items-center gap-1 text-[12px] text-dark-text3">
+          <span className="inline-flex items-center gap-1 text-[15px] text-dark-text3">
             <Bot size={12} /> {bot.name}
           </span>
         )}
-        <Link to={`/v2/${source.page}`} className="inline-flex items-center gap-0.5 text-[12px] text-dark-text3 hover:text-dark-accent">
+        <Link to={`/v2/${source.page}`} className="inline-flex items-center gap-0.5 text-[15px] text-dark-text3 hover:text-dark-accent">
           Open page <ExternalLink size={11} />
         </Link>
         {autoKinds > 0 && (
-          <Link to="/v2/company" className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300" title="Kinds of fix the bot does without asking">
+          <Link to="/v2/company" className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[13px] font-semibold text-emerald-700 dark:text-emerald-300" title="Kinds of fix the bot does without asking">
             <Zap size={11} /> {autoKinds} on autopilot{autoDone ? ` · ${autoDone} started now` : ""}
           </Link>
         )}
         <span className="ml-auto flex items-center gap-2">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] text-dark-text2">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 text-[15px] text-dark-text2">
             <input type="checkbox" checked={smaller} onChange={(e) => setSmaller(e.target.checked)} className="accent-indigo-500" />
             Smaller issues too
           </label>
@@ -444,8 +444,8 @@ function SourceProposals({ source, board, connectionKey, tasks, onCount, onNotic
       </div>
       {!collapsed && (
         <>
-          {isError && <div className="px-4 py-5 text-[13px] text-dark-text3">This page couldn't be loaded.</div>}
-          {!isError && data && shown.length === 0 && <div className="px-4 py-5 text-[13px] text-dark-text3">Nothing waiting. {all.length > 0 && !smaller ? `${all.length} smaller issues hidden.` : ""}</div>}
+          {isError && <div className="px-4 py-5 text-[15px] text-dark-text3">This page couldn't be loaded.</div>}
+          {!isError && data && shown.length === 0 && <div className="px-4 py-5 text-[15px] text-dark-text3">Nothing waiting. {all.length > 0 && !smaller ? `${all.length} smaller issues hidden.` : ""}</div>}
           <ul className="divide-y divide-dark-border">
             {shown.slice(0, 25).map((p) => (
               <ProposalLine key={`${p.row.id}|${p.finding.check.key}`} proposal={p} source={source} board={board} connectionKey={connectionKey} botName={bot?.name} botId={bot?.id} onNotice={onNotice}
@@ -457,7 +457,7 @@ function SourceProposals({ source, board, connectionKey, tasks, onCount, onNotic
             ))}
           </ul>
           {shown.length > 25 && (
-            <div className="border-t border-dark-border px-4 py-2 text-[12px] text-dark-text3">
+            <div className="border-t border-dark-border px-4 py-2 text-[15px] text-dark-text3">
               {shown.length - 25} more on the{" "}
               <Link to={`/v2/${source.page}`} className="font-semibold text-dark-accent hover:underline">
                 {source.title} page
@@ -500,15 +500,15 @@ function ProposalLine({ proposal: { row, finding }, source, board, connectionKey
       <div className="flex flex-wrap items-start gap-3">
         <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${problem ? "bg-red-500" : "bg-amber-500"}`} />
         <div className="min-w-0 flex-1">
-          <div className="text-[13px] font-semibold text-dark-text">{draft.title}</div>
-          <div className="mt-0.5 text-[12px] text-dark-text3">
+          <div className="text-[15px] font-semibold text-dark-text">{draft.title}</div>
+          <div className="mt-0.5 text-[15px] text-dark-text3">
             <Link to={`/v2/${source.page}?row=${encodeURIComponent(row.id)}`} className="hover:text-dark-accent">
               {row.title}
             </Link>
             {finding.message && <> · {finding.message}</>}
           </div>
           {draft.steps.length > 0 && (
-            <button type="button" onClick={() => setOpenSteps((o) => !o)} className="mt-1 inline-flex items-center gap-1 text-[12px] font-medium text-indigo-600 hover:underline dark:text-indigo-300">
+            <button type="button" onClick={() => setOpenSteps((o) => !o)} className="mt-1 inline-flex items-center gap-1 text-[15px] font-medium text-indigo-600 hover:underline dark:text-indigo-300">
               {openSteps ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
               {botName ? `How ${botName} will do it` : "How to do it"} ({draft.steps.length} steps)
             </button>
@@ -516,15 +516,15 @@ function ProposalLine({ proposal: { row, finding }, source, board, connectionKey
           {openSteps && (
             <ol className="mt-1.5 space-y-1 pl-1">
               {draft.steps.map((s, i) => (
-                <li key={i} className="flex gap-2 text-[12.5px] text-dark-text2">
-                  <span className="mt-px grid h-[17px] w-[17px] shrink-0 place-items-center rounded-full bg-indigo-500/10 text-[10px] font-bold text-indigo-700 dark:text-indigo-300">{i + 1}</span>
+                <li key={i} className="flex gap-2 text-[15px] text-dark-text2">
+                  <span className="mt-px grid h-[17px] w-[17px] shrink-0 place-items-center rounded-full bg-indigo-500/10 text-[13px] font-bold text-indigo-700 dark:text-indigo-300">{i + 1}</span>
                   {s}
                 </li>
               ))}
             </ol>
           )}
           {draft.human && (
-            <div className="mt-1.5 inline-flex items-start gap-1.5 rounded-md bg-amber-500/10 px-2 py-1 text-[12px] text-amber-800 dark:text-amber-200">
+            <div className="mt-1.5 inline-flex items-start gap-1.5 rounded-md bg-amber-500/10 px-2 py-1 text-[15px] text-amber-800 dark:text-amber-200">
               <UserRound size={12} className="mt-0.5 shrink-0" /> {draft.human}
             </div>
           )}
@@ -540,11 +540,11 @@ function ProposalLine({ proposal: { row, finding }, source, board, connectionKey
             Edit first
           </Link>
           {onAlways && !draft.human && (
-            <button type="button" onClick={onAlways} className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[12px] font-semibold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300" title="The bot does every fix of this kind without asking">
+            <button type="button" onClick={onAlways} className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[15px] font-semibold text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-300" title="The bot does every fix of this kind without asking">
               <Zap size={12} /> Always do this kind
             </button>
           )}
-          <button type="button" onClick={() => void notNow()} className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[12px] text-dark-text3 hover:bg-dark-bg3 hover:text-dark-text" title="Hide it for 14 days">
+          <button type="button" onClick={() => void notNow()} className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[15px] text-dark-text3 hover:bg-dark-bg3 hover:text-dark-text" title="Hide it for 14 days">
             <RotateCcw size={12} /> Not now
           </button>
         </span>
@@ -566,7 +566,7 @@ function BotsView({ board, tasks, sources, onOpen }: { board: BoardResponse; tas
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <span className="text-[13px] text-dark-text3">Each bot's tasks: what it's doing now, what's stuck and what it finished. Click a task for its Activity and reports.</span>
+        <span className="text-[15px] text-dark-text3">Each bot's tasks: what it's doing now, what's stuck and what it finished. Click a task for its Activity and reports.</span>
         <Segmented options={[{ key: "open", label: "Open" }, { key: "all", label: "All" }]} value={filter} onChange={setFilter} />
       </div>
       <div className="grid gap-4 lg:grid-cols-2">
@@ -582,12 +582,12 @@ function BotsView({ board, tasks, sources, onOpen }: { board: BoardResponse; tas
                   <Bot size={18} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="text-sm font-bold text-dark-text">{b.name}</div>
-                  <div className="text-[12px] text-dark-text3">
+                  <div className="text-[15px] font-bold text-dark-text">{b.name}</div>
+                  <div className="text-[15px] text-dark-text3">
                     {runningNow ? `Working on: ${runningNow.image_label}` : b.last_seen ? `Last seen ${new Date(b.last_seen).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : "Not seen yet"}
                   </div>
                 </div>
-                <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${b.availability === "available" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : b.availability === "busy" ? "bg-amber-500/10 text-amber-700 dark:text-amber-300" : "bg-slate-500/10 text-slate-600 dark:text-slate-300"}`}>{b.availability}</span>
+                <span className={`rounded-full px-2 py-0.5 text-[13px] font-semibold ${b.availability === "available" ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : b.availability === "busy" ? "bg-amber-500/10 text-amber-700 dark:text-amber-300" : "bg-slate-500/10 text-slate-600 dark:text-slate-300"}`}>{b.availability}</span>
               </div>
               <div className="grid grid-cols-4 divide-x divide-dark-border border-b border-dark-border text-center">
                 {(
@@ -599,12 +599,12 @@ function BotsView({ board, tasks, sources, onOpen }: { board: BoardResponse; tas
                   ] as const
                 ).map(([l, n]) => (
                   <div key={l} className="px-2 py-2">
-                    <div className={`text-lg font-bold tabular-nums ${l === "Stuck" && n ? "text-red-600 dark:text-red-300" : "text-dark-text"}`}>{n}</div>
-                    <div className="text-[11px] text-dark-text3">{l}</div>
+                    <div className={`text-[20px] font-bold tabular-nums ${l === "Stuck" && n ? "text-red-600 dark:text-red-300" : "text-dark-text"}`}>{n}</div>
+                    <div className="text-[13px] text-dark-text3">{l}</div>
                   </div>
                 ))}
               </div>
-              {list.length === 0 && <div className="px-4 py-5 text-center text-[13px] text-dark-text3">{mine.length ? "All done." : "No tasks yet. Approve a proposal to give it one."}</div>}
+              {list.length === 0 && <div className="px-4 py-5 text-center text-[15px] text-dark-text3">{mine.length ? "All done." : "No tasks yet. Approve a proposal to give it one."}</div>}
               <ul className="divide-y divide-dark-border">
                 {list.slice(0, 8).map((t) => (
                   <li key={t.id} className="flex items-center gap-2 px-4 py-2">
@@ -618,20 +618,20 @@ function BotsView({ board, tasks, sources, onOpen }: { board: BoardResponse; tas
                   </li>
                 ))}
               </ul>
-              {list.length > 8 && <div className="border-t border-dark-border px-4 py-2 text-[12px] text-dark-text3">{list.length - 8} more in Team.</div>}
+              {list.length > 8 && <div className="border-t border-dark-border px-4 py-2 text-[15px] text-dark-text3">{list.length - 8} more in Team.</div>}
             </div>
           );
         })}
       </div>
       {people.size > 0 && (
         <div className="overflow-hidden rounded-2xl border border-dark-border bg-dark-bg2 shadow-sm">
-          <div className="border-b border-dark-border px-4 py-2.5 text-sm font-bold text-dark-text">People</div>
+          <div className="border-b border-dark-border px-4 py-2.5 text-[15px] font-bold text-dark-text">People</div>
           <div className="grid divide-y divide-dark-border sm:grid-cols-2 sm:divide-y-0">
             {[...people.entries()].map(([name, ts]) => (
               <div key={name} className="flex items-center gap-3 px-4 py-2.5">
                 <UserRound size={15} className="text-dark-text3" />
-                <span className="flex-1 text-[13px] font-semibold text-dark-text">{name}</span>
-                <span className="text-[12px] text-dark-text3">{ts.filter((t) => fixStage(t) !== "fixed").length} open · {ts.filter((t) => fixStage(t) === "stuck").length} stuck</span>
+                <span className="flex-1 text-[15px] font-semibold text-dark-text">{name}</span>
+                <span className="text-[15px] text-dark-text3">{ts.filter((t) => fixStage(t) !== "fixed").length} open · {ts.filter((t) => fixStage(t) === "stuck").length} stuck</span>
               </div>
             ))}
           </div>
