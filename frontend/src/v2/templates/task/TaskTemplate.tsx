@@ -46,8 +46,6 @@ export interface ProposalSource {
   kind: "audit" | "master";
   days?: number;
   params?: Record<string, string | number | boolean | undefined>;
-  /** Where "Open page" goes (default /v2/<page>). */
-  to?: string;
 }
 
 export interface TaskTemplateConfig {
@@ -423,7 +421,7 @@ function SourceProposals({ source, board, connectionKey, tasks, onCount, onNotic
             <Bot size={12} /> {bot.name}
           </span>
         )}
-        <Link to={source.to ?? `/v2/${source.page}`} className="inline-flex items-center gap-0.5 text-[15px] text-dark-text3 hover:text-dark-accent">
+        <Link to={`/v2/${source.page}`} className="inline-flex items-center gap-0.5 text-[15px] text-dark-text3 hover:text-dark-accent">
           Open page <ExternalLink size={11} />
         </Link>
         {autoKinds > 0 && (
@@ -461,7 +459,7 @@ function SourceProposals({ source, board, connectionKey, tasks, onCount, onNotic
           {shown.length > 25 && (
             <div className="border-t border-dark-border px-4 py-2 text-[15px] text-dark-text3">
               {shown.length - 25} more on the{" "}
-              <Link to={source.to ?? `/v2/${source.page}`} className="font-semibold text-dark-accent hover:underline">
+              <Link to={`/v2/${source.page}`} className="font-semibold text-dark-accent hover:underline">
                 {source.title} page
               </Link>
               .

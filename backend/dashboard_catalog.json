@@ -3001,7 +3001,7 @@
       "id": "task_template_v2",
       "path": "/task-template-v2",
       "label": "AI task template",
-      "description": "The New Dashboard Tasks page on demo data; its look is shared with the Tasks page",
+      "description": "The New Dashboard Tasks page; same component, data and look as the Tasks page",
       "group": "New dashboard",
       "icon": "ListChecks",
       "section": "products",
