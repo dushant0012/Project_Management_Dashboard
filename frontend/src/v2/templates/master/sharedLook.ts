@@ -7,6 +7,7 @@ export const MASTER_V2_PAGES = [
   { slug: "bookkeeping", label: "Bookkeeping" },
   { slug: "orders", label: "Orders" },
   { slug: "content", label: "Content" },
+  { slug: "email-marketing", label: "Email Marketing" },
 ] as const;
 
 /** Share presentation only. Page identities, vendor filters and access stay local. */

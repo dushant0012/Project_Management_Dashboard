@@ -16,7 +16,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test:v2": "node --test --experimental-test-isolation=none --experimental-strip-types tests/v2Audit.test.mjs"
+    "test:v2": "node --test --experimental-test-isolation=none --experimental-strip-types tests/v2Audit.test.mjs src/v2/templates/master/sharedLook.test.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.12.0",

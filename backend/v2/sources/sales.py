@@ -498,6 +498,8 @@ def load(q: str = "", store_key: str = "", status: str = "", group: str = "", so
             "groups": [{"key": g, "label": f"{label} ({counts_g[g]})"} for g, label in GROUPS if counts_g.get(g)],
             "lists": lists, "story": story, "range": snap.get("range"),
             "sample_note": "" if snap.get("live") else f"Real Shopify numbers, read once on {snap.get('read_at')}: for these dates only. They don't update on this computer yet.",
+            "is_sample": False,
+            "data_warning": not snap.get("live"),
             "data_through": snap.get("read_at"),
         },
     }

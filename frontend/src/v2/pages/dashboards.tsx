@@ -38,6 +38,7 @@ const TEMPLATE_TONE: Record<string, string> = {
 };
 const STATE_TONE: Record<string, string> = {
   live: "bg-emerald-500", sample: "bg-violet-500", empty: "bg-amber-500",
+  warning: "bg-amber-500",
   error: "bg-red-500", blocked: "bg-red-500", not_built: "bg-slate-400",
   tool: "bg-slate-400", reading: "bg-sky-400",
 };
@@ -57,6 +58,9 @@ export const dashboards: MasterConfig = {
   sectionLabels: { audit: "All dashboards" },
   pageSize: 100,
   checks: [],
+  isIdle: (r) => ["reading", "tool"].includes(String(r.fields.state)) || Boolean(r.fields.done),
+  idleLabel: "Not assessed",
+  banner: () => <p className="text-sm text-dark-text2">Health reflects tracked data issues, not a full feature test. Pending checks and pages without their own data are not assessed. Approve fixes creates tasks; it does not confirm a repair.</p>,
   stats: [
     { label: "Dashboards", key: "dashboards", type: "number" },
     { label: "On real data", key: "live", type: "number" },
