@@ -1337,7 +1337,7 @@ export default function Layout({ auth, children }: Props) {
 
   /* Everything this person may open, as section > panel > tab > sub-tab. */
   const newDashboardPanels = [
-    ...dashboards.filter(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView)).map(item => ({ slug: item.id, title: item.label, to: item.path })),
+    ...dashboards.filter(item => (item.path === "/master-template-v2" || item.path === "/audit-template-v2") && canOpenDashboard(item, auth.user?.role, auth.canView)).map(item => ({ slug: item.id, title: item.label, to: item.path })),
     ...v2Access.menu.map(p => ({ ...p, to: `/v2/${p.slug}` })),
   ];
   const navSearchItems = (): NavSearchItem[] => {
@@ -1613,6 +1613,7 @@ export default function Layout({ auth, children }: Props) {
               .filter((i): i is NavItem =>
                 !!i &&
                 i.to !== "/master-template-v2" &&
+                i.to !== "/audit-template-v2" &&
                 !pinnedSidebarItems.includes(i.to)
               );
 

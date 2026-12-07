@@ -10,7 +10,7 @@ export interface Section<K extends string> {
 /** Page sections (Overview, Plan, Tasks, Audits, Skills…), underlined like the Task Template's. */
 export function SectionTabs<K extends string>({ sections, value, onChange }: { sections: Section<K>[]; value: K; onChange: (k: K) => void }) {
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b border-dark-border" role="tablist" aria-label="Page sections">
+    <nav className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-dark-border" role="tablist" aria-label="Page sections">
       {sections.map((s) => {
         const on = s.key === value;
         return (

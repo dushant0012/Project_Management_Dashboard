@@ -5,7 +5,8 @@ import { useAuditDesign, useAuditDraft, useAuditSurfaceShown } from "../lib/audi
 import { loadGoogleFonts } from "../lib/googleFonts";
 import { auditLinkedPage, masterLinkedPage, masterLookAttributes, masterLookVariables, MASTER_LOOK_VARIABLES, useMasterDraft, useMasterLook, type MasterLook } from "../lib/masterShared";
 
-import { useGetMasterLookQuery } from "../v2/api/v2Api";
+import { useGetLookQuery, useGetMasterLookQuery } from "../v2/api/v2Api";
+import { AUDIT_V2_PAGES, useAuditV2Draft } from "../v2/templates/audit/auditDesign";
 import { useV2MasterDraft } from "../v2/templates/master/design";
 import { MASTER_V2_PAGES } from "../v2/templates/master/sharedLook";
 
@@ -25,10 +26,14 @@ export function MasterLookScope() {
   // A page linked to the Audit Template by its path, or any page showing the Audit Template's own components (HealthHub, AuditPage).
   const showingAuditSurface = useAuditSurfaceShown();
   const onAuditPage = Boolean(auditLinkedPage(pathname, search)) || showingAuditSurface;
-  const v2Page = pathname === "/master-template-v2" || MASTER_V2_PAGES.some(item => pathname === `/v2/${item.slug}`);
-  const { data: v2Look } = useGetMasterLookQuery(undefined, { skip: !v2Page, pollingInterval: v2Page ? 30000 : 0, refetchOnMountOrArgChange: true });
+  // The AI audit template and the pages linked to it (SEO, Customer Service, Ads) have their own design; the AI master template's pages have the Master's.
+  const auditV2 = AUDIT_V2_PAGES.includes(pathname);
+  const v2Page = pathname === "/master-template-v2" || auditV2 || MASTER_V2_PAGES.some(item => pathname === `/v2/${item.slug}`);
+  const { data: v2Look } = useGetMasterLookQuery(undefined, { skip: !v2Page || auditV2, pollingInterval: v2Page && !auditV2 ? 30000 : 0, refetchOnMountOrArgChange: true });
+  const { data: auditLook } = useGetLookQuery("audit-template", { skip: !auditV2, pollingInterval: auditV2 ? 30000 : 0, refetchOnMountOrArgChange: true });
   const v2Draft = useV2MasterDraft();
-  const look = v2Page ? v2Draft ?? v2Look?.design : onAuditPage ? undefined : masterLook;
+  const auditDraft = useAuditV2Draft();
+  const look = auditV2 ? auditDraft ?? auditLook?.design : v2Page ? v2Draft ?? v2Look?.design : onAuditPage ? undefined : masterLook;
   const page = v2Page ? { path: pathname } : onAuditPage ? auditLinkedPage(pathname, search) : masterLinkedPage(pathname, search);
   const active = Boolean(look && page && !look.excludedPages?.includes(page.path));
   useEffect(() => {

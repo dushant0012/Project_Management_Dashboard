@@ -46,7 +46,12 @@ async def _source_for(page: str, user: dict, *, need_edit: bool = False) -> Sour
         raise HTTPException(status_code=404, detail=f"Unknown page '{page}'")
     # New dashboards are shown page by page: admins see all, everyone else only what they were given (Access page).
     # The AI master template's sample page goes with Products, like the template itself.
-    if not access.may(user, ACCESS_AS.get(page, page), need_edit):
+    if page == "audit-template":
+        # The audit template's sample page opens for anyone who may open SEO, Customer Service or Ads.
+        if not any(access.may(user, s, need_edit) for s in ("seo", "customer-service", "ads")):
+            access.log(user, "refused", page, "tried to change it" if need_edit else "tried to open it")
+            raise HTTPException(status_code=403, detail="You don't have access to this page")
+    elif not access.may(user, ACCESS_AS.get(page, page), need_edit):
         access.log(user, "refused", page, "tried to change it" if need_edit else "tried to open it")
         raise HTTPException(status_code=403, detail="You don't have access to this page")
     return source
