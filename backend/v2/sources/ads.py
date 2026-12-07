@@ -11,6 +11,8 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
+import requests
+
 from v2 import store
 from v2.contract import Field, Source, row
 
@@ -61,12 +63,19 @@ def _range(start: str | None, end: str | None) -> tuple[str, str]:
 
 def _read(start: str, end: str) -> tuple[dict[str, Any] | None, str]:
     """Meta's answer and why it failed ("" when it worked)."""
-    try:
-        from services.ads.meta_ads_service import get_campaign_issues
+    from services.ads.meta_ads_service import get_campaign_issues
 
-        return get_campaign_issues(start, end), ""
-    except Exception as e:  # token, network, Meta limits: the page falls back to the last good read
-        return None, str(e)[:300]
+    for attempt in range(2):
+        try:
+            return get_campaign_issues(start, end), ""
+        except (requests.Timeout, requests.ConnectionError):
+            if attempt == 0:
+                continue  # Retry a transient failure once; never retry mutations.
+            return None, "Meta did not respond after two attempts. Try Refresh again shortly."
+        except Exception:
+            # HTTP exception strings can include access tokens. Never render them.
+            return None, "Meta could not return campaign data. Check the connection and account access."
+    return None, "Meta could not be reached."
 
 
 def _findings(issues: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -122,16 +131,27 @@ def _rows(data: dict[str, Any]) -> list[dict[str, Any]]:
 def load(start: str | None = None, end: str | None = None, **_: Any) -> dict[str, Any]:
     s, e = _range(start, end)
     data, error = _read(s, e)
+    cache_key = f"{KEEP}:{s}:{e}"
     note = ""
-    read_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    if data and data.get("campaigns") is not None:
-        store.save_workspace(KEEP, {"data": data, "read_at": read_at, "start": s, "end": e}, by="ads page")
+    read_at = ""
+    failed = not isinstance(data, dict) or not isinstance(data.get("campaigns"), list)
+    if not failed:
+        read_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        store.save_workspace(cache_key, {"data": data, "read_at": read_at, "start": s, "end": e}, by="ads page")
     else:
-        kept = store.get_workspace(KEEP, None)
-        data, read_at = kept.get("data"), kept.get("read_at", "")
-        if data:
-            span = f", for {kept.get('start')} to {kept.get('end')}" if (kept.get("start"), kept.get("end")) != (s, e) else ""
-            note = f"Meta could not be reached, so these are the numbers read on {read_at[:16].replace('T', ' ')} UTC{span}. Reason: {error}"
+        kept = store.get_workspace(cache_key, None) or store.get_workspace(KEEP, None)
+        data = None
+        # Old versions kept only one snapshot, regardless of the requested dates.
+        if (kept.get("start"), kept.get("end")) == (s, e):
+            candidate = kept.get("data")
+            if isinstance(candidate, dict) and isinstance(candidate.get("campaigns"), list):
+                data, read_at = candidate, kept.get("read_at", "")
+        reason = error or "Meta returned an incomplete response."
+        if data is not None:
+            saved_at = f" on {read_at[:16].replace('T', ' ')} UTC" if read_at else " previously"
+            note = f"Showing saved data for {s} to {e}, read{saved_at}. {reason}"
+        else:
+            note = f"No saved data is available for {s} to {e}. {reason}"
     rows = _rows(data or {})
     summary = (data or {}).get("summary") or {}
     return {
@@ -141,7 +161,8 @@ def load(start: str | None = None, end: str | None = None, **_: Any) -> dict[str
             "start": s, "end": e,
             "groups": [{"key": "active", "label": "Running"}, {"key": "paused", "label": "Paused"}],
             "last_synced_at": read_at or None,
-            "notice": note or ("" if data else f"Meta could not be reached and nothing was read before. Reason: {error}"),
+            "data_error": failed,
+            "notice": note,
             "wasted_spend": summary.get("wasted_spend"),
         },
     }
