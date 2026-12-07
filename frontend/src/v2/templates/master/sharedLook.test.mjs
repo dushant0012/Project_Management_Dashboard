@@ -22,8 +22,8 @@ test("matching column settings merge without losing local columns; reset restore
   assert.deepEqual(mergeMasterLook(local, {}).addedColumns, local.addedColumns);
   assert.equal(mergeMasterLook(local, {}).columns.name.color, "#111111");
 });
-test("only the five Master panels inherit this template", () => {
-  assert.deepEqual(MASTER_V2_PAGES.map(page => page.slug), ["sales", "products", "wholesale", "bookkeeping", "orders", "content"]);
+test("all seven Master panels are available in the shared editor", () => {
+  assert.deepEqual(MASTER_V2_PAGES.map(page => page.slug), ["sales", "products", "wholesale", "bookkeeping", "orders", "content", "email-marketing"]);
 });
 
 test("full design and pins are shared without changing page-specific metadata", () => {
