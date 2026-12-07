@@ -160,8 +160,8 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const [pushNotice, setPushNotice] = useState<{ text: string; tone: "ok" | "error" } | null>(null);
   const pageSize = config.pageSize ?? 100;
   const topBlock = useTopBlocks(config.key);
-  // Pages start clean; the AI master template itself previews every block so they can be chosen.
-  const showBlock = (b: TopBlock) => Boolean(masterEditor) || topBlock(b);
+  // Only the sample Template/Pop-up previews show all blocks; real panels use their saved switches.
+  const showBlock = (b: TopBlock) => (Boolean(masterEditor) && config.key === "template") || topBlock(b);
   const [noun, nouns] = config.noun ?? ["record", "records"];
 
   const update = useCallback(
