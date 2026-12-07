@@ -46,7 +46,12 @@ async def _source_for(page: str, user: dict, *, need_edit: bool = False) -> Sour
         raise HTTPException(status_code=404, detail=f"Unknown page '{page}'")
     # New dashboards are shown page by page: admins see all, everyone else only what they were given (Access page).
     # The AI master template's sample page goes with Products, like the template itself.
-    if not access.may(user, ACCESS_AS.get(page, page), need_edit):
+    if page == "audit-template":
+        # The audit template's sample page opens for anyone who may open SEO, Customer Service or Ads.
+        if not any(access.may(user, s, need_edit) for s in ("seo", "customer-service", "ads")):
+            access.log(user, "refused", page, "tried to change it" if need_edit else "tried to open it")
+            raise HTTPException(status_code=403, detail="You don't have access to this page")
+    elif not access.may(user, ACCESS_AS.get(page, page), need_edit):
         access.log(user, "refused", page, "tried to change it" if need_edit else "tried to open it")
         raise HTTPException(status_code=403, detail="You don't have access to this page")
     return source
@@ -132,20 +137,53 @@ async def sync_page(page: str, start: str | None = None, end: str | None = None,
         except Exception:
             pass
         finally:
+            if page not in HISTORY_FEED:
+                live._manual.discard(page)  # pages with stored history stay "syncing" until that run ends
+
+    def kick_history() -> None:
+        # Also refresh the page's stored history (locked: a run already going is not started twice).
+        from v2 import history
+
+        name = HISTORY_FEED.get(page)
+        try:
+            if name:
+                history.run_sync(name, history.SOURCES[name], trigger="manual", by=str(user.get("name") or user.get("email") or user.get("id") or ""))
+                if page == "sales" and (start or end):
+                    from v2.sources import sales
+
+                    sales.refresh(start, end)  # the chosen dates too, not only the default ones
+        except Exception:
+            pass
+        finally:
+            if page == "sales":
+                from v2.sources import sales
+
+                sales._cache.clear()
+            for k in [k for k in _page_cache if k[0] == page]:
+                _page_cache.pop(k, None)
             live._manual.discard(page)
 
     live._manual.add(page)
     threading.Thread(target=kick, daemon=True, name=f"sync-{page}").start()
+    if page in HISTORY_FEED:
+        threading.Thread(target=kick_history, daemon=True, name=f"sync-history-{page}").start()
     access.log(user, "sync", page, "asked for fresh data")
     return {"started": True}
 
 
+# Pages whose stored history is refreshed by Sync now (and by the 2-hour job): page → source name in v2/history.py.
+HISTORY_FEED = {"sales": "sales-history", "ads": "ads-history", "email-marketing": "klaviyo"}
+
+
 @router.get("/pages/{page}/sync")
 async def sync_status(page: str, user: dict = Depends(get_current_user)):
-    from v2 import live
+    from v2 import history, live
 
     await _source_for(page, user)
-    return {"syncing": live.syncing(page)}
+    name = HISTORY_FEED.get(page)
+    runs = history.last_runs(name, 3) if name else []
+    return {"syncing": live.syncing(page) or bool(runs and runs[0]["status"] == "running"),
+            "history": {"source": name, "last_ok": history.last_ok(name) if name else None, "runs": runs}}
 
 
 

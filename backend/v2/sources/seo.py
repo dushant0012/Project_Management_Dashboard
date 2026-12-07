@@ -52,10 +52,9 @@ LIVE_ONLY = ["clicks", "impressions", "ctr", "position", "title_len", "lcp"]
 
 @lru_cache(maxsize=1)
 def _board() -> dict[str, Any]:
-    try:
-        return json.loads((_DATA / "seo_board.json").read_text())
-    except (OSError, ValueError):
-        return {"items": [], "areas": []}
+    from v2 import history
+
+    return history.board_doc("seo:board", "seo_board.json", {"items": [], "areas": []})
 
 
 def workspace(**_: Any) -> dict[str, Any]:

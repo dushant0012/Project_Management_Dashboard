@@ -12,6 +12,7 @@ const round = (v: number) => Math.round(v * 100) / 100;
 
 export const ads: AuditConfig = {
   key: "ads",
+  auditBoard: true,
   title: "Ads",
   description: "Every Meta campaign and the ads inside it: what it spent, what it sold, and what needs fixing.",
   nameLabel: "Campaign / ad",

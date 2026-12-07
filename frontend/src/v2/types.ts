@@ -283,4 +283,6 @@ export interface PageLook {
   tabAccess?: Record<string, string[]>;
   /** The task board's status columns on this page: own name, colour, emoji. */
   taskStatuses?: Record<string, TaskStatusLook>;
+  /** Audit pages with the Board view (SEO, Customer Service, Ads): how the Board's columns and cards look. */
+  board?: import("./templates/audit/board").BoardLook;
 }

@@ -1375,575 +1375,575 @@ export default function Layout({ auth, children }: Props) {
     <div className="relative flex h-screen">
       {/* Sidebar */}
       <div className={`relative h-full shrink-0 transition-all duration-200 ${sidebarFolded ? "w-[60px]" : "w-[210px]"}`}>
-      <nav ref={sidebarNavRef} data-tdo-sidebar onMouseEnter={peekSidebar} onMouseLeave={unpeekSidebar} onClick={event => { if (sidebarFolded && !(event.target as HTMLElement).closest("a, button, input")) setSidebarCollapsed(false); }} className={`${sidebarFolded && !sidebarWide ? "w-[60px]" : "w-[210px]"} ${sidebarFolded ? "absolute inset-y-0 left-0 z-[60]" : "h-full"} ${sidebarWide ? "shadow-2xl" : ""} flex shrink-0 flex-col overflow-y-auto overflow-x-hidden border-r border-dark-border bg-dark-bg2 transition-all duration-200 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
-        {/* Logo and search stay at the top while the list scrolls (a long list on smaller screens used to push them out of view). */}
-        <div className="sticky top-0 z-10 shrink-0 bg-dark-bg2">
-        <div className={`p-3 flex items-center ${sidebarCollapsed ? "justify-center" : "gap-0.5"} pb-2`}>
-          <div className="mr-auto flex min-w-0 items-center gap-2">
-            <button type="button" onClick={() => setSidebarCollapsed(false)} aria-label="Open sidebar" className="cursor-pointer rounded-md transition-opacity duration-150 hover:opacity-85" title="TDO OS">
-              <TdoLogo />
-            </button>
-            {!sidebarCollapsed && (
-              <div>
-                <div className="truncate text-[13px] font-semibold text-dark-text">TDO OS</div>
-                <div className="truncate text-[10px] text-dark-text3">AI Operating System</div>
-              </div>
-            )}
-          </div>
-
-          {!sidebarCollapsed && (
-            <button type="button" onClick={() => setSidebarCollapsed(!sidebarFolded)} aria-label={sidebarFolded ? "Keep sidebar open" : "Collapse sidebar"} title={sidebarFolded ? "Keep sidebar open" : "Collapse sidebar"}
-              className="cursor-pointer rounded-md p-1.5 text-dark-text3 transition-colors duration-150 hover:bg-dark-bg3 hover:text-dark-text">
-              {sidebarFolded ? <ChevronsRight size={15} /> : <ChevronsLeft size={15} />}
-            </button>
-          )}
-        </div>
-
-        {/* Sidebar search bar — shown only when expanded */}
-        <div className={sidebarCollapsed ? "flex justify-center pb-2" : "px-2 pb-2"}>
-          <button type="button" onClick={() => { window.clearTimeout(sidebarPeekTimer.current); setSidebarWide(false); setSidebarPeek(false); setNavSearchOpen(true); }} aria-label="Search panels, tabs and sub-tabs" title="Search panels, tabs and sub-tabs"
-            className={sidebarCollapsed
-              ? "grid h-9 w-9 cursor-pointer place-items-center rounded-md text-dark-text2 transition-colors duration-150 hover:bg-dark-bg3 hover:text-dark-text"
-              : "flex w-full cursor-pointer items-center gap-2 rounded-md border border-dark-border bg-dark-bg3/40 px-2.5 py-1.5 text-xs text-dark-text3 transition-colors duration-150 hover:border-dark-border2 hover:text-dark-text2"}>
-            <Search size={sidebarCollapsed ? 16 : 12} aria-hidden />{!sidebarCollapsed && "Search..."}
-          </button>
-        </div>
-        </div>
-
-        {/* Nav sections */}
-        <div className={`flex-1 ${sidebarCollapsed ? "px-1.5" : "px-2"}`}>
-          {/* Rebuilt pages (docs/rebuild/PLAN.md) — shown until they replace the old ones. */}
-          {newDashboardPanels.length > 0 && (
-            <div className="rounded-lg">
-              {!sidebarCollapsed && (
-                <div className="mt-4 mb-1 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
-                  <LayoutDashboard size={11} />
-                  <span>New dashboard</span>
-                </div>
-              )}
-              {newDashboardPanels.map(p => {
-                const Icon = V2_ICONS[p.slug] ?? Sparkles;
-                const tone = railTone(p.to);
-                return (
-                <NavLink
-                  key={p.slug}
-                  to={p.to}
-                  title={p.title}
-                  className={({ isActive }) => sidebarCollapsed
-                    ? `group relative my-1 flex items-center justify-center rounded-md p-2.5 text-xs ${isActive ? NAV_RAIL_ACTIVE : NAV_ROW_IDLE}`
-                    : `group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs leading-5 transition-colors duration-150 ${isActive ? NAV_ROW_ACTIVE : NAV_ROW_IDLE}`}
-                >
-                  <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
-                    <Icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
-                  </span>
-                  {!sidebarCollapsed && <span className="truncate">{p.title}</span>}
-                </NavLink>
-                );
-              })}
-            </div>
-          )}
-          {!isAdmin && pinnedSidebarDisplayItems.length === 0 && <div className="mt-3" />}
-          {pinnedSidebarDisplayItems.length > 0 && (
-            <div className="rounded-lg">
-              {!sidebarCollapsed && (
-                <div className="w-full flex items-center justify-between px-2 mt-4 mb-1">
-                  <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
-                    <Pin size={11} className="fill-current" />
-                    <span>Pinned</span>
-                  </div>
-                </div>
-              )}
-              {pinnedSidebarDisplayItems.map(item => {
-                const itemIsActive = item.to.includes("?")
-                  ? `${loc.pathname}${loc.search}` === item.to
-                  : item.to === "/orders" ? onOrdersPage : item.to === "/inventory" ? onInventoryPage : item.to === LISTING_WORKSPACE_PATH ? onListingPage : item.to === WHOLESALE_PATH ? onWholesalePage : item.to === CUSTOMERS_SUPPORT_PATH ? onCustomersSupportPage : item.to === MARKETING_PATH ? onMarketingPage : item.to === TEAM_AUTOMATION_PATH ? onTeamAutomationPage : item.to === ADMIN_WORKSPACE_PATH ? onAdminWorkspacePage : loc.pathname === item.to;
-                const tone = railTone(item.to);
-                const rowClass = sidebarCollapsed
-                  ? `group flex items-center justify-center p-2.5 my-1 rounded-md text-xs relative ${RAIL_PILL_BASE} ${tone.pill}`
-                  : "group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs font-normal leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11";
-                const isExternal = item.to.startsWith("http://") || item.to.startsWith("https://");
-
-                return (
-                  <div key={item.to} className="group relative" title={item.label}>
-                    {isExternal ? (
-                      <a
-                        href={item.to}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`${rowClass} text-dark-text2 hover:bg-dark-bg3 hover:text-dark-text`}
-                      >
-                        <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
-                          <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
-                        </span>
-                        {!sidebarCollapsed && <span className="truncate pr-5 font-normal">{item.label}</span>}
-                      </a>
-                    ) : (
-                      <NavLink
-                        to={item.to}
-                        onMouseEnter={() => prefetchNav(item.to)}
-                        onFocus={() => prefetchNav(item.to)}
-                        className={() =>
-                          `${rowClass} ${itemIsActive
-                            ? sidebarCollapsed ? NAV_RAIL_ACTIVE : NAV_ROW_ACTIVE
-                            : NAV_ROW_IDLE
-                          }`
-                        }
-                      >
-                        <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
-                          <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
-                        </span>
-                        {!sidebarCollapsed && <span className={`truncate pr-5 ${itemIsActive ? "font-medium" : "font-normal"}`}>{item.label}</span>}
-                        {!sidebarCollapsed && item.sec === "work_orders" && <WorkOrderBadge />}
-                      </NavLink>
-                    )}
-
-                    {!sidebarCollapsed && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          togglePinnedSidebarItem(item.to);
-                        }}
-                        className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-md bg-dark-bg3 text-dark-text2 opacity-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
-                        title="Unpin from top"
-                        aria-label={`Unpin ${item.label}`}
-                      >
-                        <Pin size={11} className="fill-current" />
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-          {!isAdmin && !sidebarCollapsed && (
-            <div className="w-full flex items-center justify-between px-2 mt-4 mb-1">
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
-                <Pin size={11} />
-                <span>Unpinned</span>
-              </div>
-            </div>
-          )}
-          {(() => {
-          // Custom-page "Templates" sits right under Generic Template (owner, 25 Nov 2026).
-          const templatesSection = canSeeCustomPages && (() => {
-            const section = "Templates";
-            const sectionOpen = openSections[section] ?? true;
-            const knownSections = new Set(navItems.map(group => group.section.toLowerCase()));
-            const visibleCustomPages = navigationCustomPages
-              .filter(page => !customPageSection(page))
-              .filter(page => isMasterCustomPage(page) || !page.sidebar_section || !knownSections.has(page.sidebar_section.toLowerCase()))
-
-            return (
-              <div
-                className={`rounded-lg transition-colors ${dropTarget?.section === section && dragId?.startsWith("/custom-page/") ? "bg-indigo-500/5" : ""}`}
-                onDragOver={canEditCustomPages && dragId?.startsWith("/custom-page/") ? event => handleSectionDragOver(event, section) : undefined}
-                onDrop={canEditCustomPages && dragId?.startsWith("/custom-page/") ? handleDrop : undefined}
-              >
+        <nav ref={sidebarNavRef} data-tdo-sidebar onMouseEnter={peekSidebar} onMouseLeave={unpeekSidebar} onClick={event => { if (sidebarFolded && !(event.target as HTMLElement).closest("a, button, input")) setSidebarCollapsed(false); }} className={`${sidebarFolded && !sidebarWide ? "w-[60px]" : "w-[210px]"} ${sidebarFolded ? "absolute inset-y-0 left-0 z-[60]" : "h-full"} ${sidebarWide ? "shadow-2xl" : ""} flex shrink-0 flex-col overflow-y-auto overflow-x-hidden border-r border-dark-border bg-dark-bg2 transition-all duration-200 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
+          {/* Logo and search stay at the top while the list scrolls (a long list on smaller screens used to push them out of view). */}
+          <div className="sticky top-0 z-10 shrink-0 bg-dark-bg2">
+            <div className={`p-3 flex items-center ${sidebarCollapsed ? "justify-center" : "gap-0.5"} pb-2`}>
+              <div className="mr-auto flex min-w-0 items-center gap-2">
+                <button type="button" onClick={() => setSidebarCollapsed(false)} aria-label="Open sidebar" className="cursor-pointer rounded-md transition-opacity duration-150 hover:opacity-85" title="TDO OS">
+                  <TdoLogo />
+                </button>
                 {!sidebarCollapsed && (
-                  <div className="group mt-4 mb-1 flex w-full items-center justify-between gap-1 px-2">
-                    <button
-                      type="button"
-                      onClick={() => setOpenSections(previous => ({ ...previous, [section]: !sectionOpen }))}
-                      aria-expanded={sectionOpen}
-                      className="flex min-w-0 flex-1 items-center rounded-md text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11"
-                    >
-                      <span className="inline-flex min-w-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
-                        <ChevronRight size={12} className={`shrink-0 transition-transform duration-200 ${sectionOpen ? "rotate-90" : ""}`} />
-                        <span className="truncate font-medium">{section}</span>
-                      </span>
-                    </button>
-                    {canEditCustomPages && <button
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setIsPageBuilderOpen(true);
-                      }}
-                      className="rounded-md p-1 text-dark-text3 transition-colors hover:bg-dark-bg3 hover:text-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
-                      title="Create Page"
-                      aria-label="Create custom page"
-                    >
-                      <Plus size={12} />
-                    </button>}
+                  <div>
+                    <div className="truncate text-[13px] font-semibold text-dark-text">TDO OS</div>
+                    <div className="truncate text-[10px] text-dark-text3">AI Operating System</div>
                   </div>
                 )}
+              </div>
 
-                {(sectionOpen || sidebarCollapsed) && visibleCustomPages.map(page => {
-                  const path = `/custom-page/${page.id}`;
-                  const isActive = loc.pathname === path;
-                  const tone = railTone(path);
+              {!sidebarCollapsed && (
+                <button type="button" onClick={() => setSidebarCollapsed(!sidebarFolded)} aria-label={sidebarFolded ? "Keep sidebar open" : "Collapse sidebar"} title={sidebarFolded ? "Keep sidebar open" : "Collapse sidebar"}
+                  className="cursor-pointer rounded-md p-1.5 text-dark-text3 transition-colors duration-150 hover:bg-dark-bg3 hover:text-dark-text">
+                  {sidebarFolded ? <ChevronsRight size={15} /> : <ChevronsLeft size={15} />}
+                </button>
+              )}
+            </div>
+
+            {/* Sidebar search bar — shown only when expanded */}
+            <div className={sidebarCollapsed ? "flex justify-center pb-2" : "px-2 pb-2"}>
+              <button type="button" onClick={() => { window.clearTimeout(sidebarPeekTimer.current); setSidebarWide(false); setSidebarPeek(false); setNavSearchOpen(true); }} aria-label="Search panels, tabs and sub-tabs" title="Search panels, tabs and sub-tabs"
+                className={sidebarCollapsed
+                  ? "grid h-9 w-9 cursor-pointer place-items-center rounded-md text-dark-text2 transition-colors duration-150 hover:bg-dark-bg3 hover:text-dark-text"
+                  : "flex w-full cursor-pointer items-center gap-2 rounded-md border border-dark-border bg-dark-bg3/40 px-2.5 py-1.5 text-xs text-dark-text3 transition-colors duration-150 hover:border-dark-border2 hover:text-dark-text2"}>
+                <Search size={sidebarCollapsed ? 16 : 12} aria-hidden />{!sidebarCollapsed && "Search..."}
+              </button>
+            </div>
+          </div>
+
+          {/* Nav sections */}
+          <div className={`flex-1 ${sidebarCollapsed ? "px-1.5" : "px-2"}`}>
+            {/* Rebuilt pages (docs/rebuild/PLAN.md) — shown until they replace the old ones. */}
+            {newDashboardPanels.length > 0 && (
+              <div className="rounded-lg">
+                {!sidebarCollapsed && (
+                  <div className="mt-4 mb-1 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
+                    <LayoutDashboard size={11} />
+                    <span>New dashboard</span>
+                  </div>
+                )}
+                {newDashboardPanels.map(p => {
+                  const Icon = V2_ICONS[p.slug] ?? Sparkles;
+                  const tone = railTone(p.to);
+                  return (
+                    <NavLink
+                      key={p.slug}
+                      to={p.to}
+                      title={p.title}
+                      className={({ isActive }) => sidebarCollapsed
+                        ? `group relative my-1 flex items-center justify-center rounded-md p-2.5 text-xs ${isActive ? NAV_RAIL_ACTIVE : NAV_ROW_IDLE}`
+                        : `group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs leading-5 transition-colors duration-150 ${isActive ? NAV_ROW_ACTIVE : NAV_ROW_IDLE}`}
+                    >
+                      <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
+                        <Icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
+                      </span>
+                      {!sidebarCollapsed && <span className="truncate">{p.title}</span>}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            )}
+            {!isAdmin && pinnedSidebarDisplayItems.length === 0 && <div className="mt-3" />}
+            {pinnedSidebarDisplayItems.length > 0 && (
+              <div className="rounded-lg">
+                {!sidebarCollapsed && (
+                  <div className="w-full flex items-center justify-between px-2 mt-4 mb-1">
+                    <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
+                      <Pin size={11} className="fill-current" />
+                      <span>Pinned</span>
+                    </div>
+                  </div>
+                )}
+                {pinnedSidebarDisplayItems.map(item => {
+                  const itemIsActive = item.to.includes("?")
+                    ? `${loc.pathname}${loc.search}` === item.to
+                    : item.to === "/orders" ? onOrdersPage : item.to === "/inventory" ? onInventoryPage : item.to === LISTING_WORKSPACE_PATH ? onListingPage : item.to === WHOLESALE_PATH ? onWholesalePage : item.to === CUSTOMERS_SUPPORT_PATH ? onCustomersSupportPage : item.to === MARKETING_PATH ? onMarketingPage : item.to === TEAM_AUTOMATION_PATH ? onTeamAutomationPage : item.to === ADMIN_WORKSPACE_PATH ? onAdminWorkspacePage : loc.pathname === item.to;
+                  const tone = railTone(item.to);
                   const rowClass = sidebarCollapsed
-                    ? `group relative my-1 flex items-center justify-center rounded-md p-2.5 text-xs ${RAIL_PILL_BASE} ${tone.pill}`
+                    ? `group flex items-center justify-center p-2.5 my-1 rounded-md text-xs relative ${RAIL_PILL_BASE} ${tone.pill}`
                     : "group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs font-normal leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11";
+                  const isExternal = item.to.startsWith("http://") || item.to.startsWith("https://");
 
                   return (
-                    <div
-                      key={page.id}
-                      draggable={canEditCustomPages && !sidebarCollapsed}
-                      onDragStart={canEditCustomPages && !sidebarCollapsed ? event => handleItemDragStart(event, path) : undefined}
-                      onDragEnd={canEditCustomPages && !sidebarCollapsed ? endDrag : undefined}
-                      className="group relative"
-                      title={displayPageTitle(page.title)}
-                    >
-                      <NavLink
-                        to={path}
-                        onMouseEnter={() => prefetchNav(path)}
-                        onFocus={() => prefetchNav(path)}
-                        className={`${rowClass} ${isActive
-                          ? sidebarCollapsed ? NAV_RAIL_ACTIVE : NAV_ROW_ACTIVE
-                          : NAV_ROW_IDLE
-                          }`}
-                      >
-                        {canEditCustomPages && !sidebarCollapsed && <GripVertical size={11} className="absolute left-[-1px] top-1/2 -translate-y-1/2 cursor-grab text-dark-text3 opacity-0 group-hover:opacity-60" />}
-                        <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
-                          <TableProperties size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
-                        </span>
-                        {!sidebarCollapsed && <span className={`truncate pr-5 ${isActive ? "font-medium" : "font-normal"}`}>{displayPageTitle(page.title)}</span>}
-                      </NavLink>
-                      {!sidebarCollapsed && <button type="button" title={`Delete ${page.title}`} aria-label={`Delete ${page.title}`} onClick={event => { event.preventDefault(); event.stopPropagation(); setCustomPageDeleteError(""); setCustomPageToDelete(page); }} className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-1 text-dark-text3 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100 focus:opacity-100"><Trash2 size={12} /></button>}
+                    <div key={item.to} className="group relative" title={item.label}>
+                      {isExternal ? (
+                        <a
+                          href={item.to}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`${rowClass} text-dark-text2 hover:bg-dark-bg3 hover:text-dark-text`}
+                        >
+                          <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
+                            <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
+                          </span>
+                          {!sidebarCollapsed && <span className="truncate pr-5 font-normal">{item.label}</span>}
+                        </a>
+                      ) : (
+                        <NavLink
+                          to={item.to}
+                          onMouseEnter={() => prefetchNav(item.to)}
+                          onFocus={() => prefetchNav(item.to)}
+                          className={() =>
+                            `${rowClass} ${itemIsActive
+                              ? sidebarCollapsed ? NAV_RAIL_ACTIVE : NAV_ROW_ACTIVE
+                              : NAV_ROW_IDLE
+                            }`
+                          }
+                        >
+                          <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
+                            <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
+                          </span>
+                          {!sidebarCollapsed && <span className={`truncate pr-5 ${itemIsActive ? "font-medium" : "font-normal"}`}>{item.label}</span>}
+                          {!sidebarCollapsed && item.sec === "work_orders" && <WorkOrderBadge />}
+                        </NavLink>
+                      )}
+
+                      {!sidebarCollapsed && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            togglePinnedSidebarItem(item.to);
+                          }}
+                          className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-md bg-dark-bg3 text-dark-text2 opacity-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
+                          title="Unpin from top"
+                          aria-label={`Unpin ${item.label}`}
+                        >
+                          <Pin size={11} className="fill-current" />
+                        </button>
+                      )}
                     </div>
                   );
                 })}
               </div>
-            );
-          })();
-          const sections = navItems.map(group => {
-            const visibleItems = visibleIdsOf(group.section)
-              .map(id => navItemById.get(id))
-              .filter((i): i is NavItem =>
-                !!i &&
-                !AI_TEMPLATE_PATHS.includes(i.to) &&
-                !pinnedSidebarItems.includes(i.to)
-              );
+            )}
+            {!isAdmin && !sidebarCollapsed && (
+              <div className="w-full flex items-center justify-between px-2 mt-4 mb-1">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
+                  <Pin size={11} />
+                  <span>Unpinned</span>
+                </div>
+              </div>
+            )}
+            {(() => {
+              // Custom-page "Templates" sits right under Generic Template (owner, 25 Nov 2026).
+              const templatesSection = canSeeCustomPages && (() => {
+                const section = "Templates";
+                const sectionOpen = openSections[section] ?? true;
+                const knownSections = new Set(navItems.map(group => group.section.toLowerCase()));
+                const visibleCustomPages = navigationCustomPages
+                  .filter(page => !customPageSection(page))
+                  .filter(page => isMasterCustomPage(page) || !page.sidebar_section || !knownSections.has(page.sidebar_section.toLowerCase()))
 
-            const placeholders = isAdmin
-              ? adminPlaceholders.filter(p => p.section === group.section)
-              : [];
-
-            const hasCustomEcommerce = group.section === ECOMMERCE_SECTION_GROUP && canSeeEcommerce
-              && ecommerceDashboards.some(dash => !dash.built_in && !pinnedSidebarItems.includes(ecommerceDashboardPath(dash.key)));
-            if (visibleItems.length === 0 && placeholders.length === 0 && !hasCustomEcommerce && !dragId) return null;
-
-            const sectionOpen = isAdmin ? openSections[group.section] !== false : true;
-            const isDropSection = dropTarget?.section === group.section && !!dragId;
-
-            return (
-              <Fragment key={group.section}>
-              <div
-                onDragOver={isAdmin || (canEditCustomPages && dragId?.startsWith("/custom-page/")) ? (e) => handleSectionDragOver(e, group.section) : undefined}
-                onDrop={isAdmin || (canEditCustomPages && dragId?.startsWith("/custom-page/")) ? handleDrop : undefined}
-                className={`rounded-lg transition-colors ${isDropSection ? "bg-indigo-500/5" : ""}`}
-              >
-                {isAdmin && !sidebarCollapsed && (
-                  <div className="group mt-4 mb-1 flex w-full items-center justify-between gap-1 px-2">
-                    <button
-                      type="button"
-                      onClick={() => toggleSection(group.section)}
-                      onDragOver={(e) => handleHeaderDragOver(e, group.section)}
-                      aria-expanded={sectionOpen}
-                      className="flex min-w-0 flex-1 items-center rounded-md text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11"
-                    >
-                      <span className="inline-flex min-w-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
-                        <ChevronRight
-                          size={12}
-                          className={`shrink-0 transition-transform duration-200 ${sectionOpen ? "rotate-90" : ""}`}
-                        />
-                        <span className="truncate">{group.section}</span>
-                      </span>
-                    </button>
-                    {isAdmin && group.section === ECOMMERCE_SECTION_GROUP ? (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsEcommerceDialogOpen(true);
-                        }}
-                        className="rounded-md p-1 text-dark-text3 transition-colors hover:bg-dark-bg3 hover:text-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
-                        title="Add Ecommerce dashboard"
-                        aria-label="Add Ecommerce dashboard"
-                      >
-                        <Plus size={12} />
-                      </button>
-                    ) : isAdmin && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openCreateSheetModal(group.section);
-                        }}
-                        className="rounded-md p-1 text-dark-text3 opacity-0 transition-opacity hover:bg-dark-bg3 hover:text-dark-text group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
-                        title="Add dynamic sheet"
-                        aria-label={`Add dynamic sheet to ${group.section}`}
-                      >
-                        <Plus size={11} />
-                      </button>
-                    )}
-                  </div>
-                )}
-
-                {(() => {
-                  const isEcommerceGroup = group.section === ECOMMERCE_SECTION_GROUP;
-                  const ecommerceByPath = new Map(ecommerceDashboards.map(dash => [ecommerceDashboardPath(dash.key), dash]));
-                  const allGroupItems = [
-                    ...visibleItems.map((item, visIndex) => ({
-                      label: (isEcommerceGroup && ecommerceByPath.get(item.to)?.label) || item.label,
-                      to: item.to,
-                      icon: item.icon,
-                      sec: item.sec,
-                      isCustom: false as const,
-                      ecommerce: null as EcommerceDashboardSummary | null,
-                      customPage: null as (typeof customPagesList)[number] | null,
-                      originalItem: item,
-                      originalIndex: visIndex,
-                    })),
-                    ...(isEcommerceGroup && (sectionOpen || sidebarCollapsed)
-                      ? ecommerceDashboards
-                        .filter(dash => !dash.built_in && !pinnedSidebarItems.includes(ecommerceDashboardPath(dash.key)))
-                        .map(dash => ({
-                          label: dash.label,
-                          to: ecommerceDashboardPath(dash.key),
-                          icon: FileText,
-                          sec: ECOMMERCE_SECTION as NavItem["sec"],
-                          isCustom: false as const,
-                          ecommerce: dash as EcommerceDashboardSummary | null,
-                          customPage: null as (typeof customPagesList)[number] | null,
-                          originalItem: dash,
-                          originalIndex: -1,
-                        }))
-                      : []),
-                    ...((sectionOpen || sidebarCollapsed)
-                      ? customSheets
-                        .filter(sheet => sheet.section_group.toLowerCase() === group.section.toLowerCase())
-                        .filter(sheet => !pinnedSidebarItems.includes(`/custom-sheet/${sheet.sheet_key}`))
-                        .map(sheet => ({
-                          label: sheet.label,
-                          to: `/custom-sheet/${sheet.sheet_key}`,
-                          icon: FileText,
-                          sec: undefined,
-                          isCustom: true as const,
-                          ecommerce: null as EcommerceDashboardSummary | null,
-                          customPage: null as (typeof customPagesList)[number] | null,
-                          originalItem: sheet,
-                          originalIndex: -1,
-                        }))
-                      : []),
-                    ...((sectionOpen || sidebarCollapsed)
-                      ? navigationCustomPages
-                        .filter(page => !isMasterCustomPage(page) && !customPageSection(page))
-                        .filter(page => page.sidebar_section?.toLowerCase() === group.section.toLowerCase())
-                        .filter(page => !pinnedSidebarItems.includes(`/custom-page/${page.id}`))
-                        .map(page => ({
-                          label: displayPageTitle(page.title),
-                          to: `/custom-page/${page.id}`,
-                          icon: TableProperties,
-                          sec: "custom_pages" as NavItem["sec"],
-                          isCustom: false as const,
-                          ecommerce: null as EcommerceDashboardSummary | null,
-                          customPage: page,
-                          originalItem: page,
-                          originalIndex: -1,
-                        }))
-                      : [])
-                  ];
-
-                  allGroupItems.sort((a, b) => {
-                    if (a.to === "/audit-template") return -1;
-                    if (b.to === "/audit-template") return 1;
-                    if (a.to === "/task-management" && b.to === "/task-tracker") return 1;
-                    if (a.to === "/task-tracker" && b.to === "/task-management") return -1;
-                    return (a.label || "").localeCompare(b.label || "", undefined, { sensitivity: 'base' });
-                  });
-
-                  return (sectionOpen || sidebarCollapsed) && allGroupItems.map((item) => {
-                    const isCustom = item.isCustom || !!item.ecommerce || !!item.customPage;
-                    const itemIsActive = item.to.includes("?")
-                      ? `${loc.pathname}${loc.search}` === item.to
-                      : item.to === "/orders" ? onOrdersPage : item.to === "/inventory" ? onInventoryPage : item.to === LISTING_WORKSPACE_PATH ? onListingPage : item.to === WHOLESALE_PATH ? onWholesalePage : item.to === CUSTOMERS_SUPPORT_PATH ? onCustomersSupportPage : item.to === MARKETING_PATH ? onMarketingPage : item.to === TEAM_AUTOMATION_PATH ? onTeamAutomationPage : item.to === ADMIN_WORKSPACE_PATH ? onAdminWorkspacePage : loc.pathname === item.to;
-
-                    const isDragging = dragId === item.to;
-                    const isPinned = pinnedSidebarItems.includes(item.to);
-                    const showIndicatorBefore = !isCustom && isDropSection && dropTarget?.index === item.originalIndex;
-
-                    const canDragItem = !sidebarCollapsed && ((isAdmin && !isCustom) || (canEditCustomPages && !!item.customPage));
-                    const dragProps = canDragItem ? {
-                      draggable: true,
-                      onDragStart: (e: React.DragEvent) => handleItemDragStart(e, item.to),
-                      onDragEnd: endDrag,
-                      onDragOver: (e: React.DragEvent) => handleItemDragOver(e, group.section, item.originalIndex),
-                      onDrop: handleDrop,
-                    } : {};
-
-                    const tone = railTone(item.to);
-                    const rowClass = sidebarCollapsed
-                      ? `group flex items-center justify-center p-2.5 my-1 rounded-md text-xs relative ${RAIL_PILL_BASE} ${tone.pill} ${isDragging ? "opacity-40" : ""}`
-                      : `group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs font-normal leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11 ${isDragging ? "opacity-40" : ""} ${isPinned ? "bg-dark-bg3/30" : ""}`;
-
-                    const grip = canDragItem && (
-                      <GripVertical
-                        size={11}
-                        className="absolute left-[-1px] top-1/2 -translate-y-1/2 text-dark-text3 opacity-0 group-hover:opacity-60 cursor-grab shrink-0"
-                      />
-                    );
-
-                    const isExternal = item.to.startsWith("http://") || item.to.startsWith("https://");
-
-                    return (
-                      <div key={item.to} className="group relative" title={item.label}>
-                        {showIndicatorBefore && dropIndicator}
-                        {isExternal ? (
-                          <a href={item.to} target="_blank" rel="noopener noreferrer"
-                            {...dragProps}
-                            className={`${rowClass} text-dark-text2 hover:bg-dark-bg3 hover:text-dark-text`}
-                          >
-                            {grip}
-                            <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
-                              <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
-                            </span>
-                            {!sidebarCollapsed && <span className="truncate pr-5 font-normal">{item.label}</span>}
-                          </a>
-                        ) : (
-                          <NavLink to={item.to}
-                            {...dragProps}
-                            onMouseEnter={() => prefetchNav(item.to)}
-                            onFocus={() => prefetchNav(item.to)}
-                            className={() =>
-                              `${rowClass} ${itemIsActive
-                                ? sidebarCollapsed ? NAV_RAIL_ACTIVE : NAV_ROW_ACTIVE
-                                : NAV_ROW_IDLE
-                              }`
-                            }
-                          >
-                            {grip}
-                            <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
-                              <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
-                            </span>
-                            {!sidebarCollapsed && <span className={`truncate pr-5 ${itemIsActive ? "font-medium" : "font-normal"}`}>{item.label}</span>}
-                            {!sidebarCollapsed && item.sec === "work_orders" && <WorkOrderBadge />}
-                          </NavLink>
-                        )}
-
-                        {!sidebarCollapsed && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              togglePinnedSidebarItem(item.to);
-                            }}
-                            className={`absolute right-1.5 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent ${isPinned ? "bg-dark-bg3 text-dark-text2 opacity-100" : "text-dark-text3 opacity-0 hover:bg-dark-bg3 hover:text-dark-text group-hover:opacity-100 group-focus-within:opacity-100"}`}
-                            title={isPinned ? "Unpin from top" : "Pin to top"}
-                            aria-label={isPinned ? `Unpin ${item.label}` : `Pin ${item.label}`}
-                          >
-                            <Pin size={11} className={isPinned ? "fill-current" : ""} />
-                          </button>
-                        )}
-
-                        {item.ecommerce && isAdmin && !sidebarCollapsed && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setEcommerceToDelete(item.ecommerce);
-                            }}
-                            className="absolute right-7 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-md text-dark-text3 opacity-0 transition-colors hover:bg-rose-500/10 hover:text-rose-500 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
-                            title="Delete dashboard"
-                            aria-label={`Delete ${item.label}`}
-                          >
-                            <Trash2 size={11} />
-                          </button>
-                        )}
-
-                        {item.isCustom && isAdmin && !sidebarCollapsed && (
-                          <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                openEditSheetModal(item.originalItem);
-                              }}
-                              className="p-0.5 text-dark-text3 hover:text-indigo-400 rounded"
-                              title="Share & Edit Permissions"
-                            >
-                              <Share2 size={11} />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                setSheetToDelete(item.originalItem);
-                              }}
-                              className="p-0.5 text-dark-text3 hover:text-red-400 rounded"
-                              title="Delete dynamic subsection"
-                            >
-                              <Trash2 size={11} />
-                            </button>
-                          </div>
-                        )}
-                        {item.customPage && canEditCustomPages && !sidebarCollapsed && (
-                          <button type="button" title={`Delete ${item.label}`} aria-label={`Delete ${item.label}`} onClick={event => { event.preventDefault(); event.stopPropagation(); setCustomPageDeleteError(""); setCustomPageToDelete(item.customPage); }} className="absolute right-7 top-1/2 -translate-y-1/2 rounded-md p-1 text-dark-text3 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100 focus:opacity-100"><Trash2 size={12} /></button>
-                        )}
-                      </div>
-                    );
-                  });
-                })()}
-
-                {sectionOpen && !sidebarCollapsed && isDropSection && dropTarget?.index === visibleItems.length && dropIndicator}
-
-                {sectionOpen && !sidebarCollapsed && placeholders.map(p => (
-                  <div key={p.label}
-                    className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-dark-text3 text-xs cursor-not-allowed opacity-40"
+                return (
+                  <div
+                    className={`rounded-lg transition-colors ${dropTarget?.section === section && dragId?.startsWith("/custom-page/") ? "bg-indigo-500/5" : ""}`}
+                    onDragOver={canEditCustomPages && dragId?.startsWith("/custom-page/") ? event => handleSectionDragOver(event, section) : undefined}
+                    onDrop={canEditCustomPages && dragId?.startsWith("/custom-page/") ? handleDrop : undefined}
                   >
-                    <p.icon size={15} />
-                    <span>{p.label}</span>
+                    {!sidebarCollapsed && (
+                      <div className="group mt-4 mb-1 flex w-full items-center justify-between gap-1 px-2">
+                        <button
+                          type="button"
+                          onClick={() => setOpenSections(previous => ({ ...previous, [section]: !sectionOpen }))}
+                          aria-expanded={sectionOpen}
+                          className="flex min-w-0 flex-1 items-center rounded-md text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11"
+                        >
+                          <span className="inline-flex min-w-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
+                            <ChevronRight size={12} className={`shrink-0 transition-transform duration-200 ${sectionOpen ? "rotate-90" : ""}`} />
+                            <span className="truncate font-medium">{section}</span>
+                          </span>
+                        </button>
+                        {canEditCustomPages && <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setIsPageBuilderOpen(true);
+                          }}
+                          className="rounded-md p-1 text-dark-text3 transition-colors hover:bg-dark-bg3 hover:text-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
+                          title="Create Page"
+                          aria-label="Create custom page"
+                        >
+                          <Plus size={12} />
+                        </button>}
+                      </div>
+                    )}
+
+                    {(sectionOpen || sidebarCollapsed) && visibleCustomPages.map(page => {
+                      const path = `/custom-page/${page.id}`;
+                      const isActive = loc.pathname === path;
+                      const tone = railTone(path);
+                      const rowClass = sidebarCollapsed
+                        ? `group relative my-1 flex items-center justify-center rounded-md p-2.5 text-xs ${RAIL_PILL_BASE} ${tone.pill}`
+                        : "group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs font-normal leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11";
+
+                      return (
+                        <div
+                          key={page.id}
+                          draggable={canEditCustomPages && !sidebarCollapsed}
+                          onDragStart={canEditCustomPages && !sidebarCollapsed ? event => handleItemDragStart(event, path) : undefined}
+                          onDragEnd={canEditCustomPages && !sidebarCollapsed ? endDrag : undefined}
+                          className="group relative"
+                          title={displayPageTitle(page.title)}
+                        >
+                          <NavLink
+                            to={path}
+                            onMouseEnter={() => prefetchNav(path)}
+                            onFocus={() => prefetchNav(path)}
+                            className={`${rowClass} ${isActive
+                              ? sidebarCollapsed ? NAV_RAIL_ACTIVE : NAV_ROW_ACTIVE
+                              : NAV_ROW_IDLE
+                              }`}
+                          >
+                            {canEditCustomPages && !sidebarCollapsed && <GripVertical size={11} className="absolute left-[-1px] top-1/2 -translate-y-1/2 cursor-grab text-dark-text3 opacity-0 group-hover:opacity-60" />}
+                            <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
+                              <TableProperties size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
+                            </span>
+                            {!sidebarCollapsed && <span className={`truncate pr-5 ${isActive ? "font-medium" : "font-normal"}`}>{displayPageTitle(page.title)}</span>}
+                          </NavLink>
+                          {!sidebarCollapsed && <button type="button" title={`Delete ${page.title}`} aria-label={`Delete ${page.title}`} onClick={event => { event.preventDefault(); event.stopPropagation(); setCustomPageDeleteError(""); setCustomPageToDelete(page); }} className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-1 text-dark-text3 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100 focus:opacity-100"><Trash2 size={12} /></button>}
+                        </div>
+                      );
+                    })}
                   </div>
-                ))}
-              </div>
-              {group.section === "Generic Template" && templatesSection}
-              </Fragment>
-            );
-          });
-          return <>{sections}{!navItems.some(group => group.section === "Generic Template") && templatesSection}</>;
-          })()}
+                );
+              })();
+              const sections = navItems.map(group => {
+                const visibleItems = visibleIdsOf(group.section)
+                  .map(id => navItemById.get(id))
+                  .filter((i): i is NavItem =>
+                    !!i &&
+                    !AI_TEMPLATE_PATHS.includes(i.to) &&
+                    !pinnedSidebarItems.includes(i.to)
+                  );
+
+                const placeholders = isAdmin
+                  ? adminPlaceholders.filter(p => p.section === group.section)
+                  : [];
+
+                const hasCustomEcommerce = group.section === ECOMMERCE_SECTION_GROUP && canSeeEcommerce
+                  && ecommerceDashboards.some(dash => !dash.built_in && !pinnedSidebarItems.includes(ecommerceDashboardPath(dash.key)));
+                if (visibleItems.length === 0 && placeholders.length === 0 && !hasCustomEcommerce && !dragId) return null;
+
+                const sectionOpen = isAdmin ? openSections[group.section] !== false : true;
+                const isDropSection = dropTarget?.section === group.section && !!dragId;
+
+                return (
+                  <Fragment key={group.section}>
+                    <div
+                      onDragOver={isAdmin || (canEditCustomPages && dragId?.startsWith("/custom-page/")) ? (e) => handleSectionDragOver(e, group.section) : undefined}
+                      onDrop={isAdmin || (canEditCustomPages && dragId?.startsWith("/custom-page/")) ? handleDrop : undefined}
+                      className={`rounded-lg transition-colors ${isDropSection ? "bg-indigo-500/5" : ""}`}
+                    >
+                      {isAdmin && !sidebarCollapsed && (
+                        <div className="group mt-4 mb-1 flex w-full items-center justify-between gap-1 px-2">
+                          <button
+                            type="button"
+                            onClick={() => toggleSection(group.section)}
+                            onDragOver={(e) => handleHeaderDragOver(e, group.section)}
+                            aria-expanded={sectionOpen}
+                            className="flex min-w-0 flex-1 items-center rounded-md text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11"
+                          >
+                            <span className="inline-flex min-w-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-dark-text2">
+                              <ChevronRight
+                                size={12}
+                                className={`shrink-0 transition-transform duration-200 ${sectionOpen ? "rotate-90" : ""}`}
+                              />
+                              <span className="truncate">{group.section}</span>
+                            </span>
+                          </button>
+                          {isAdmin && group.section === ECOMMERCE_SECTION_GROUP ? (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setIsEcommerceDialogOpen(true);
+                              }}
+                              className="rounded-md p-1 text-dark-text3 transition-colors hover:bg-dark-bg3 hover:text-indigo-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
+                              title="Add Ecommerce dashboard"
+                              aria-label="Add Ecommerce dashboard"
+                            >
+                              <Plus size={12} />
+                            </button>
+                          ) : isAdmin && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openCreateSheetModal(group.section);
+                              }}
+                              className="rounded-md p-1 text-dark-text3 opacity-0 transition-opacity hover:bg-dark-bg3 hover:text-dark-text group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
+                              title="Add dynamic sheet"
+                              aria-label={`Add dynamic sheet to ${group.section}`}
+                            >
+                              <Plus size={11} />
+                            </button>
+                          )}
+                        </div>
+                      )}
+
+                      {(() => {
+                        const isEcommerceGroup = group.section === ECOMMERCE_SECTION_GROUP;
+                        const ecommerceByPath = new Map(ecommerceDashboards.map(dash => [ecommerceDashboardPath(dash.key), dash]));
+                        const allGroupItems = [
+                          ...visibleItems.map((item, visIndex) => ({
+                            label: (isEcommerceGroup && ecommerceByPath.get(item.to)?.label) || item.label,
+                            to: item.to,
+                            icon: item.icon,
+                            sec: item.sec,
+                            isCustom: false as const,
+                            ecommerce: null as EcommerceDashboardSummary | null,
+                            customPage: null as (typeof customPagesList)[number] | null,
+                            originalItem: item,
+                            originalIndex: visIndex,
+                          })),
+                          ...(isEcommerceGroup && (sectionOpen || sidebarCollapsed)
+                            ? ecommerceDashboards
+                              .filter(dash => !dash.built_in && !pinnedSidebarItems.includes(ecommerceDashboardPath(dash.key)))
+                              .map(dash => ({
+                                label: dash.label,
+                                to: ecommerceDashboardPath(dash.key),
+                                icon: FileText,
+                                sec: ECOMMERCE_SECTION as NavItem["sec"],
+                                isCustom: false as const,
+                                ecommerce: dash as EcommerceDashboardSummary | null,
+                                customPage: null as (typeof customPagesList)[number] | null,
+                                originalItem: dash,
+                                originalIndex: -1,
+                              }))
+                            : []),
+                          ...((sectionOpen || sidebarCollapsed)
+                            ? customSheets
+                              .filter(sheet => sheet.section_group.toLowerCase() === group.section.toLowerCase())
+                              .filter(sheet => !pinnedSidebarItems.includes(`/custom-sheet/${sheet.sheet_key}`))
+                              .map(sheet => ({
+                                label: sheet.label,
+                                to: `/custom-sheet/${sheet.sheet_key}`,
+                                icon: FileText,
+                                sec: undefined,
+                                isCustom: true as const,
+                                ecommerce: null as EcommerceDashboardSummary | null,
+                                customPage: null as (typeof customPagesList)[number] | null,
+                                originalItem: sheet,
+                                originalIndex: -1,
+                              }))
+                            : []),
+                          ...((sectionOpen || sidebarCollapsed)
+                            ? navigationCustomPages
+                              .filter(page => !isMasterCustomPage(page) && !customPageSection(page))
+                              .filter(page => page.sidebar_section?.toLowerCase() === group.section.toLowerCase())
+                              .filter(page => !pinnedSidebarItems.includes(`/custom-page/${page.id}`))
+                              .map(page => ({
+                                label: displayPageTitle(page.title),
+                                to: `/custom-page/${page.id}`,
+                                icon: TableProperties,
+                                sec: "custom_pages" as NavItem["sec"],
+                                isCustom: false as const,
+                                ecommerce: null as EcommerceDashboardSummary | null,
+                                customPage: page,
+                                originalItem: page,
+                                originalIndex: -1,
+                              }))
+                            : [])
+                        ];
+
+                        allGroupItems.sort((a, b) => {
+                          if (a.to === "/audit-template") return -1;
+                          if (b.to === "/audit-template") return 1;
+                          if (a.to === "/task-management" && b.to === "/task-tracker") return 1;
+                          if (a.to === "/task-tracker" && b.to === "/task-management") return -1;
+                          return (a.label || "").localeCompare(b.label || "", undefined, { sensitivity: 'base' });
+                        });
+
+                        return (sectionOpen || sidebarCollapsed) && allGroupItems.map((item) => {
+                          const isCustom = item.isCustom || !!item.ecommerce || !!item.customPage;
+                          const itemIsActive = item.to.includes("?")
+                            ? `${loc.pathname}${loc.search}` === item.to
+                            : item.to === "/orders" ? onOrdersPage : item.to === "/inventory" ? onInventoryPage : item.to === LISTING_WORKSPACE_PATH ? onListingPage : item.to === WHOLESALE_PATH ? onWholesalePage : item.to === CUSTOMERS_SUPPORT_PATH ? onCustomersSupportPage : item.to === MARKETING_PATH ? onMarketingPage : item.to === TEAM_AUTOMATION_PATH ? onTeamAutomationPage : item.to === ADMIN_WORKSPACE_PATH ? onAdminWorkspacePage : loc.pathname === item.to;
+
+                          const isDragging = dragId === item.to;
+                          const isPinned = pinnedSidebarItems.includes(item.to);
+                          const showIndicatorBefore = !isCustom && isDropSection && dropTarget?.index === item.originalIndex;
+
+                          const canDragItem = !sidebarCollapsed && ((isAdmin && !isCustom) || (canEditCustomPages && !!item.customPage));
+                          const dragProps = canDragItem ? {
+                            draggable: true,
+                            onDragStart: (e: React.DragEvent) => handleItemDragStart(e, item.to),
+                            onDragEnd: endDrag,
+                            onDragOver: (e: React.DragEvent) => handleItemDragOver(e, group.section, item.originalIndex),
+                            onDrop: handleDrop,
+                          } : {};
+
+                          const tone = railTone(item.to);
+                          const rowClass = sidebarCollapsed
+                            ? `group flex items-center justify-center p-2.5 my-1 rounded-md text-xs relative ${RAIL_PILL_BASE} ${tone.pill} ${isDragging ? "opacity-40" : ""}`
+                            : `group relative flex min-h-8 items-center gap-2 rounded-md border border-transparent px-2 py-1 text-xs font-normal leading-5 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent [@media(pointer:coarse)]:min-h-11 ${isDragging ? "opacity-40" : ""} ${isPinned ? "bg-dark-bg3/30" : ""}`;
+
+                          const grip = canDragItem && (
+                            <GripVertical
+                              size={11}
+                              className="absolute left-[-1px] top-1/2 -translate-y-1/2 text-dark-text3 opacity-0 group-hover:opacity-60 cursor-grab shrink-0"
+                            />
+                          );
+
+                          const isExternal = item.to.startsWith("http://") || item.to.startsWith("https://");
+
+                          return (
+                            <div key={item.to} className="group relative" title={item.label}>
+                              {showIndicatorBefore && dropIndicator}
+                              {isExternal ? (
+                                <a href={item.to} target="_blank" rel="noopener noreferrer"
+                                  {...dragProps}
+                                  className={`${rowClass} text-dark-text2 hover:bg-dark-bg3 hover:text-dark-text`}
+                                >
+                                  {grip}
+                                  <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
+                                    <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
+                                  </span>
+                                  {!sidebarCollapsed && <span className="truncate pr-5 font-normal">{item.label}</span>}
+                                </a>
+                              ) : (
+                                <NavLink to={item.to}
+                                  {...dragProps}
+                                  onMouseEnter={() => prefetchNav(item.to)}
+                                  onFocus={() => prefetchNav(item.to)}
+                                  className={() =>
+                                    `${rowClass} ${itemIsActive
+                                      ? sidebarCollapsed ? NAV_RAIL_ACTIVE : NAV_ROW_ACTIVE
+                                      : NAV_ROW_IDLE
+                                    }`
+                                  }
+                                >
+                                  {grip}
+                                  <span className={sidebarCollapsed ? "contents" : `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${tone.pill}`}>
+                                    <item.icon size={sidebarCollapsed ? 18 : 15} className={`shrink-0 ${tone.icon}`} />
+                                  </span>
+                                  {!sidebarCollapsed && <span className={`truncate pr-5 ${itemIsActive ? "font-medium" : "font-normal"}`}>{item.label}</span>}
+                                  {!sidebarCollapsed && item.sec === "work_orders" && <WorkOrderBadge />}
+                                </NavLink>
+                              )}
+
+                              {!sidebarCollapsed && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    togglePinnedSidebarItem(item.to);
+                                  }}
+                                  className={`absolute right-1.5 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent ${isPinned ? "bg-dark-bg3 text-dark-text2 opacity-100" : "text-dark-text3 opacity-0 hover:bg-dark-bg3 hover:text-dark-text group-hover:opacity-100 group-focus-within:opacity-100"}`}
+                                  title={isPinned ? "Unpin from top" : "Pin to top"}
+                                  aria-label={isPinned ? `Unpin ${item.label}` : `Pin ${item.label}`}
+                                >
+                                  <Pin size={11} className={isPinned ? "fill-current" : ""} />
+                                </button>
+                              )}
+
+                              {item.ecommerce && isAdmin && !sidebarCollapsed && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    setEcommerceToDelete(item.ecommerce);
+                                  }}
+                                  className="absolute right-7 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-md text-dark-text3 opacity-0 transition-colors hover:bg-rose-500/10 hover:text-rose-500 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent"
+                                  title="Delete dashboard"
+                                  aria-label={`Delete ${item.label}`}
+                                >
+                                  <Trash2 size={11} />
+                                </button>
+                              )}
+
+                              {item.isCustom && isAdmin && !sidebarCollapsed && (
+                                <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      openEditSheetModal(item.originalItem);
+                                    }}
+                                    className="p-0.5 text-dark-text3 hover:text-indigo-400 rounded"
+                                    title="Share & Edit Permissions"
+                                  >
+                                    <Share2 size={11} />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      e.stopPropagation();
+                                      setSheetToDelete(item.originalItem);
+                                    }}
+                                    className="p-0.5 text-dark-text3 hover:text-red-400 rounded"
+                                    title="Delete dynamic subsection"
+                                  >
+                                    <Trash2 size={11} />
+                                  </button>
+                                </div>
+                              )}
+                              {item.customPage && canEditCustomPages && !sidebarCollapsed && (
+                                <button type="button" title={`Delete ${item.label}`} aria-label={`Delete ${item.label}`} onClick={event => { event.preventDefault(); event.stopPropagation(); setCustomPageDeleteError(""); setCustomPageToDelete(item.customPage); }} className="absolute right-7 top-1/2 -translate-y-1/2 rounded-md p-1 text-dark-text3 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100 focus:opacity-100"><Trash2 size={12} /></button>
+                              )}
+                            </div>
+                          );
+                        });
+                      })()}
+
+                      {sectionOpen && !sidebarCollapsed && isDropSection && dropTarget?.index === visibleItems.length && dropIndicator}
+
+                      {sectionOpen && !sidebarCollapsed && placeholders.map(p => (
+                        <div key={p.label}
+                          className="flex items-center gap-2 px-2 py-1.5 rounded-lg text-dark-text3 text-xs cursor-not-allowed opacity-40"
+                        >
+                          <p.icon size={15} />
+                          <span>{p.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                    {group.section === "Generic Template" && templatesSection}
+                  </Fragment>
+                );
+              });
+              return <>{sections}{!navItems.some(group => group.section === "Generic Template") && templatesSection}</>;
+            })()}
 
 
-        </div>
-
-        {/* User footer */}
-        <div className="sticky bottom-0 z-10 mt-auto border-t border-dark-border bg-dark-bg2 p-2">
-          <div className={`flex items-center ${sidebarCollapsed ? "justify-center py-1" : "gap-2 rounded-md border border-dark-border bg-dark-bg3/40 p-1.5 shadow-sm"}`}>
-            <div className="relative shrink-0" title={auth.user?.name || "User"}>
-              <div className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-semibold text-white shadow-sm ring-2 ring-dark-bg2">
-                {auth.user?.name?.[0]?.toUpperCase() || "U"}
-              </div>
-              <span aria-hidden className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-dark-bg2" />
-            </div>
-            {!sidebarCollapsed && (
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-xs font-semibold leading-4 text-dark-text">{auth.user?.name}</div>
-                <div className="truncate text-[10px] capitalize leading-4 text-dark-text3">{auth.user?.role}</div>
-              </div>
-            )}
-            {!sidebarCollapsed && (
-              <>
-                <button type="button" onClick={toggleTheme} role="switch" aria-checked={theme === "dark"} aria-label="Dark mode"
-                  title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-                  className="group/theme relative grid h-7 w-7 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-md transition-[background-color,transform] duration-150 hover:bg-dark-bg3 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent">
-                  <Sun size={14} aria-hidden className={`absolute text-amber-500 transition-[transform,opacity] duration-500 ease-out group-hover/theme:rotate-45 motion-reduce:transition-none ${theme === "dark" ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-0 opacity-0"}`} />
-                  <Moon size={14} aria-hidden className={`absolute text-indigo-600 transition-[transform,opacity] duration-500 ease-out group-hover/theme:-rotate-12 motion-reduce:transition-none dark:text-indigo-300 ${theme === "dark" ? "-rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
-                </button>
-                <button type="button" onClick={() => setLogoutOpen(true)} aria-label="Log out" title="Log out"
-                  className="group/logout grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-md text-dark-text2 transition-[background-color,color,transform] duration-150 active:scale-95 hover:bg-rose-500/10 hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-rose-300">
-                  <LogOut size={14} aria-hidden className="transition-transform duration-200 ease-out group-hover/logout:translate-x-0.5 motion-reduce:transition-none" />
-                </button>
-              </>
-            )}
           </div>
-        </div>
-      </nav>
+
+          {/* User footer */}
+          <div className="sticky bottom-0 z-10 mt-auto border-t border-dark-border bg-dark-bg2 p-2">
+            <div className={`flex items-center ${sidebarCollapsed ? "justify-center py-1" : "gap-2 rounded-md border border-dark-border bg-dark-bg3/40 p-1.5 shadow-sm"}`}>
+              <div className="relative shrink-0" title={auth.user?.name || "User"}>
+                <div className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-semibold text-white shadow-sm ring-2 ring-dark-bg2">
+                  {auth.user?.name?.[0]?.toUpperCase() || "U"}
+                </div>
+                <span aria-hidden className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-dark-bg2" />
+              </div>
+              {!sidebarCollapsed && (
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-xs font-semibold leading-4 text-dark-text">{auth.user?.name}</div>
+                  <div className="truncate text-[10px] capitalize leading-4 text-dark-text3">{auth.user?.role}</div>
+                </div>
+              )}
+              {!sidebarCollapsed && (
+                <>
+                  <button type="button" onClick={toggleTheme} role="switch" aria-checked={theme === "dark"} aria-label="Dark mode"
+                    title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                    className="group/theme relative grid h-7 w-7 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-md transition-[background-color,transform] duration-150 hover:bg-dark-bg3 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-accent">
+                    <Sun size={14} aria-hidden className={`absolute text-amber-500 transition-[transform,opacity] duration-500 ease-out group-hover/theme:rotate-45 motion-reduce:transition-none ${theme === "dark" ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-0 opacity-0"}`} />
+                    <Moon size={14} aria-hidden className={`absolute text-indigo-600 transition-[transform,opacity] duration-500 ease-out group-hover/theme:-rotate-12 motion-reduce:transition-none dark:text-indigo-300 ${theme === "dark" ? "-rotate-90 scale-0 opacity-0" : "rotate-0 scale-100 opacity-100"}`} />
+                  </button>
+                  <button type="button" onClick={() => setLogoutOpen(true)} aria-label="Log out" title="Log out"
+                    className="group/logout grid h-7 w-7 shrink-0 cursor-pointer place-items-center rounded-md text-dark-text2 transition-[background-color,color,transform] duration-150 active:scale-95 hover:bg-rose-500/10 hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-rose-300">
+                    <LogOut size={14} aria-hidden className="transition-transform duration-200 ease-out group-hover/logout:translate-x-0.5 motion-reduce:transition-none" />
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </nav>
       </div>
 
       {/* Main */}
@@ -2080,14 +2080,14 @@ export default function Layout({ auth, children }: Props) {
           <WorkspaceCatalogContext.Provider value={subtabsFor}><CustomPageNavigationContext.Provider value={canSeeCustomPages ? templateNavigation : null}>
             {onOrdersPage ? <OrdersPage tabs={[...ordersTabs, ...templateSectionTabs.orders]} onCreateTemplate={canEditCustomPages ? () => setIsPageBuilderOpen(true) : undefined}>{children}</OrdersPage>
               : onInventoryPage ? <InventoryPage tabs={[...inventorySectionTabs, ...templateSectionTabs.inventory]}>{children}</InventoryPage>
-              : onListingPage ? <ListingWorkspace tabs={[...listingSectionTabs, ...templateSectionTabs.listing]}>{children}</ListingWorkspace>
-              : loc.pathname === "/audit-template" ? <OrdersPage title="Audit Template" icon={dashboardIcon("ShieldCheck")} tabs={[{ path: "/audit-template", label: "Audit Template", dashboard: { component: "AuditPage", icon: "ShieldCheck" } }]}>{children}</OrdersPage>
-              : onAdminWorkspacePage ? <AdminWorkspace tabs={adminSectionTabs}>{children}</AdminWorkspace>
-              : onTeamAutomationPage ? <TeamAutomationWorkspace tabs={[...teamAutomationSectionTabs, ...templateSectionTabs.teamAutomation]}>{children}</TeamAutomationWorkspace>
-              : onMarketingPage ? <MarketingWorkspace tabs={marketingSectionTabs}>{children}</MarketingWorkspace>
-              : onCustomersSupportPage ? <CustomersSupportWorkspace tabs={customersSupportSectionTabs}>{children}</CustomersSupportWorkspace>
-              : onWholesalePage ? <WholesaleWorkspace tabs={wholesaleSectionTabs}>{children}</WholesaleWorkspace>
-              : <StandaloneDashboard path={loc.pathname} title={displayPageTitle(standaloneTemplate?.title ?? standaloneDashboard?.label ?? "")} icon={standaloneDashboard?.icon} pageId={standaloneTemplate?.id} defaultExpanded={standaloneDashboard?.id === "onboarding_tracker"}>{children}</StandaloneDashboard>}
+                : onListingPage ? <ListingWorkspace tabs={[...listingSectionTabs, ...templateSectionTabs.listing]}>{children}</ListingWorkspace>
+                  : loc.pathname === "/audit-template" ? <OrdersPage title="Audit Template" icon={dashboardIcon("ShieldCheck")} tabs={[{ path: "/audit-template", label: "Audit Template", dashboard: { component: "AuditPage", icon: "ShieldCheck" } }]}>{children}</OrdersPage>
+                    : onAdminWorkspacePage ? <AdminWorkspace tabs={adminSectionTabs}>{children}</AdminWorkspace>
+                      : onTeamAutomationPage ? <TeamAutomationWorkspace tabs={[...teamAutomationSectionTabs, ...templateSectionTabs.teamAutomation]}>{children}</TeamAutomationWorkspace>
+                        : onMarketingPage ? <MarketingWorkspace tabs={marketingSectionTabs}>{children}</MarketingWorkspace>
+                          : onCustomersSupportPage ? <CustomersSupportWorkspace tabs={customersSupportSectionTabs}>{children}</CustomersSupportWorkspace>
+                            : onWholesalePage ? <WholesaleWorkspace tabs={wholesaleSectionTabs}>{children}</WholesaleWorkspace>
+                              : <StandaloneDashboard path={loc.pathname} title={displayPageTitle(standaloneTemplate?.title ?? standaloneDashboard?.label ?? "")} icon={standaloneDashboard?.icon} pageId={standaloneTemplate?.id} defaultExpanded={standaloneDashboard?.id === "onboarding_tracker"}>{children}</StandaloneDashboard>}
           </CustomPageNavigationContext.Provider></WorkspaceCatalogContext.Provider>
         </div>
       </main>

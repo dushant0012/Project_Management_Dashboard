@@ -1,0 +1,44 @@
+/*
+ * The Master design (set in Customize, applied to <body> as data-ml-* marks) on the Audit Board.
+ * The Master's own rules style tables; these give the Board's cards and columns the same choices:
+ * text size, font, card spacing, corners, lines, hover, colours. Only .v2-audit-board is touched.
+ */
+body[data-ml-family] .v2-audit-board, body[data-ml-family] .v2-audit-board * { font-family: var(--ml-font) !important; }
+body[data-ml-font="sm"] .v2-audit-board .tm-kcard { zoom: 0.9; }
+body[data-ml-font="lg"] .v2-audit-board .tm-kcard { zoom: 1.1; }
+body[data-ml-font="xl"] .v2-audit-board .tm-kcard { zoom: 1.22; }
+body[data-ml-row="compact"] .v2-audit-board .tm-kcard { padding: 8px 10px !important; gap: 6px !important; }
+body[data-ml-row="comfortable"] .v2-audit-board .tm-kcard { padding: 18px 16px !important; gap: 14px !important; }
+body[data-ml-corners="square"] .v2-audit-board :is(.tm-kcard, .tm-kcol) { border-radius: 3px !important; }
+body[data-ml-corners="pill"] .v2-audit-board .tm-kcard { border-radius: 18px !important; }
+body[data-ml-grid] .v2-audit-board .tm-kcard { border-color: rgb(var(--border-strong)); }
+body[data-ml-hover] .v2-audit-board .tm-kcard:hover { background: color-mix(in srgb, var(--ml-header, #6366f1) 9%, rgb(var(--bg2))); }
+body[data-ml-header-case="normal"] .v2-audit-board .tm-kh span { text-transform: none !important; }
+body[data-ml-header-size="sm"] .v2-audit-board .tm-kh span { font-size: 11px !important; }
+body[data-ml-header-size="lg"] .v2-audit-board .tm-kh span { font-size: 14px !important; }
+body[data-ml-header-weight="400"] .v2-audit-board .tm-kh span { font-weight: 400 !important; }
+body[data-ml-header-weight="600"] .v2-audit-board .tm-kh span { font-weight: 600 !important; }
+body[data-ml-header-weight="700"] .v2-audit-board .tm-kh span { font-weight: 700 !important; }
+body[data-ml-header-spacing="wide"] .v2-audit-board .tm-kh span { letter-spacing: 0.06em !important; }
+body[data-ml-row-text] .v2-audit-board .tm-kcard :is(.text-dark-text, .text-dark-text2) { color: var(--ml-row-text) !important; }
+body[data-ml-tabular] .v2-audit-board .tm-kcard { font-variant-numeric: tabular-nums; }
+body[data-ml-button] .v2-audit-board .text-dark-accent { color: var(--ml-button) !important; }
+
+/* Ready-made looks: header colour and style, stripes, as they read on the Board (column labels and tint, striped cards). */
+body[data-ml-header] .v2-audit-board .tm-kcol { background: color-mix(in srgb, var(--ml-header) 7%, rgb(var(--col-bg))) !important; }
+body[data-ml-header] .v2-audit-board .tm-kh .tm-glabel {
+  background-color: color-mix(in srgb, var(--ml-header) 14%, transparent) !important;
+  border-color: color-mix(in srgb, var(--ml-header) 40%, transparent) !important;
+  color: var(--ml-header) !important;
+}
+body[data-ml-header-style="solid"] .v2-audit-board .tm-kh .tm-glabel { background-color: var(--ml-header, #6366f1) !important; border-color: var(--ml-header, #6366f1) !important; color: #fff !important; }
+body[data-ml-header-style="plain"] .v2-audit-board .tm-kh .tm-glabel { background-color: transparent !important; border-color: transparent !important; color: var(--ml-header, rgb(var(--text-primary))) !important; padding-left: 0 !important; }
+body[data-ml-stripes] .v2-audit-board .tm-kbody .tm-kcard:nth-child(even) { background-color: color-mix(in srgb, rgb(var(--text-primary)) 3.5%, rgb(var(--bg2))); }
+body[data-ml-stripes="strong"] .v2-audit-board .tm-kbody .tm-kcard:nth-child(even) { background-color: color-mix(in srgb, rgb(var(--text-primary)) 8%, rgb(var(--bg2))); }
+body[data-ml-stripes="tint"] .v2-audit-board .tm-kbody .tm-kcard:nth-child(even) { background-color: color-mix(in srgb, var(--ml-header, #6366f1) 7%, rgb(var(--bg2))); }
+body[data-ml-button] .v2-audit-board .tm-kcard.is-picked { border-color: var(--ml-button) !important; }
+
+/* Use the rest of the screen below the board or sheet, and no more (see useFillHeight): no empty strip underneath. */
+.v2-fill .v2-audit-board .tm-scroll { max-height: var(--fill, calc(100vh - 330px)) !important; min-height: 0 !important; }
+.v2-fill .v2-audit-board .tm-kan > .tm-kcol:not(.tm-kcol-min) { max-height: calc(var(--fill, 100vh) - 24px) !important; }
+.v2-fill > .overflow-auto.rounded-xl { max-height: var(--fill, calc(100vh - 290px)) !important; }

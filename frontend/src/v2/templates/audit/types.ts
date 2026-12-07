@@ -59,6 +59,8 @@ export interface AuditConfig {
   /** Which sections the page shows (default: all). Plan left out = its tasks show in Tasks: one place for tasks. */
   sections?: ("audit" | "plan" | "tasks" | "audits" | "skills" | "connections")[];
   initialSort?: { id: string; desc: boolean };
+  /** The Audit Board view (columns by status / fix / group / owner, set in Customize → Board). Only SEO, Customer Service and Ads. */
+  auditBoard?: boolean;
   popup: {
     /** What one record is called in the pop-up header, from the row (e.g. "Flow"). */
     kindOf?: (row: TreeRow) => string;

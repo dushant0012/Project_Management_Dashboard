@@ -139,19 +139,21 @@ def load(start: str | None = None, end: str | None = None, **_: Any) -> dict[str
         read_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
         store.save_workspace(cache_key, {"data": data, "read_at": read_at, "start": s, "end": e}, by="ads page")
     else:
-        kept = store.get_workspace(cache_key, None) or store.get_workspace(KEEP, None)
-        data = None
-        # Old versions kept only one snapshot, regardless of the requested dates.
-        if (kept.get("start"), kept.get("end")) == (s, e):
-            candidate = kept.get("data")
-            if isinstance(candidate, dict) and isinstance(candidate.get("campaigns"), list):
-                data, read_at = candidate, kept.get("read_at", "")
-        reason = error or "Meta returned an incomplete response."
-        if data is not None:
-            saved_at = f" on {read_at[:16].replace('T', ' ')} UTC" if read_at else " previously"
-            note = f"Showing saved data for {s} to {e}, read{saved_at}. {reason}"
-        else:
-            note = f"No saved data is available for {s} to {e}. {reason}"
+        kept = store.get_workspace(KEEP, None)
+        data, read_at = kept.get("data"), kept.get("read_at", "")
+        # Meta is down: the stored days for exactly these dates beat an older read of other dates.
+        try:
+            from v2 import history
+
+            stored = history.ads_from_history(s, e)
+        except Exception:
+            stored = None
+        if stored and (not data or (kept.get("start"), kept.get("end")) != (s, e)):
+            data, read_at = stored, history.last_ok("ads-history") or ""
+            note = f"Meta could not be reached, so these are the totals stored from daily syncs (last sync {read_at[:16].replace('T', ' ')} UTC). Flags and per-ad detail need Meta. Reason: {error}"
+        elif data:
+            span = f", for {kept.get('start')} to {kept.get('end')}" if (kept.get("start"), kept.get("end")) != (s, e) else ""
+            note = f"Meta could not be reached, so these are the numbers read on {read_at[:16].replace('T', ' ')} UTC{span}. Reason: {error}"
     rows = _rows(data or {})
     summary = (data or {}).get("summary") or {}
     return {
