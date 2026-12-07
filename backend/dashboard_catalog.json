@@ -2998,6 +2998,26 @@
       "redirect": null
     },
     {
+      "id": "task_template_v2",
+      "path": "/task-template-v2",
+      "label": "AI task template",
+      "description": "The New Dashboard Tasks page on demo data; its look is shared with the Tasks page",
+      "group": "New dashboard",
+      "icon": "ListChecks",
+      "section": "products",
+      "access_sections": [
+        "products"
+      ],
+      "default_enabled": true,
+      "locked": false,
+      "admin_only": false,
+      "navigation": true,
+      "component": "TaskTemplateV2Page",
+      "export_name": "default",
+      "props": {},
+      "redirect": null
+    },
+    {
       "id": "task_template",
       "path": "/task-template",
       "label": "Task Template",

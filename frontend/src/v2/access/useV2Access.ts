@@ -13,7 +13,8 @@ export function useV2Access() {
     const admin = Boolean(data?.admin);
     const grant = (slug: string) => data?.pages?.[slug];
     const canOpen = (slug: string) => {
-      const item = V2_MENU.find((m) => m.slug === slug);
+      // The sample page goes with Products access, as on the server (router.ACCESS_AS).
+      const item = V2_MENU.find((m) => m.slug === (slug === "template" ? "products" : slug));
       if (!data || !item || data.blocked?.includes(slug)) return false;
       return admin || (!item.adminOnly && Boolean(grant(slug)));
     };

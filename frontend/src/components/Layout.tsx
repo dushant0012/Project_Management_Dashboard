@@ -33,6 +33,7 @@ const V2_ICONS: Record<string, typeof Sparkles> = {
   orders: Package, "customer-service": Headphones, seo: SearchIcon, "email-marketing": Mail, ads: Megaphone, dev: Code, access: ShieldCheck,
 };
 import { useV2Access } from "../v2/access/useV2Access";
+import { AI_TEMPLATE_PATHS } from "../v2/pages/menu";
 import { api } from "../lib/api";
 import type { NotificationOut } from "../types/workOrders";
 import { useTheme } from "../context/ThemeContext";
@@ -1337,7 +1338,7 @@ export default function Layout({ auth, children }: Props) {
 
   /* Everything this person may open, as section > panel > tab > sub-tab. */
   const newDashboardPanels = [
-    ...dashboards.filter(item => item.path === "/master-template-v2" && canOpenDashboard(item, auth.user?.role, auth.canView)).map(item => ({ slug: item.id, title: item.label, to: item.path })),
+    ...AI_TEMPLATE_PATHS.flatMap(path => dashboards.filter(item => item.path === path && canOpenDashboard(item, auth.user?.role, auth.canView))).map(item => ({ slug: item.id, title: item.label, to: item.path })),
     ...v2Access.menu.map(p => ({ ...p, to: `/v2/${p.slug}` })),
   ];
   const navSearchItems = (): NavSearchItem[] => {
@@ -1612,7 +1613,7 @@ export default function Layout({ auth, children }: Props) {
               .map(id => navItemById.get(id))
               .filter((i): i is NavItem =>
                 !!i &&
-                i.to !== "/master-template-v2" &&
+                !AI_TEMPLATE_PATHS.includes(i.to) &&
                 !pinnedSidebarItems.includes(i.to)
               );
 
