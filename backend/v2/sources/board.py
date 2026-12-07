@@ -33,6 +33,7 @@ _EDITABLE = {"asked", "owner", "note", "blocked", "done", "issue"}
 
 STATES = {
     "live": "Real data",
+    "warning": "Data needs attention",
     "sample": "Sample numbers only",
     "empty": "No data here",
     "tool": "No data of its own",
@@ -60,7 +61,7 @@ def _seed() -> dict[str, Any]:
             _d("cs", "Customer Service", FARZAN, "customer-service", "All numbers, Freshdesk for one, plus what is on Frank's sheet. Say which numbers came in."),
             _d("listings", "Listings", FARZAN, "", "All numbers from Frank's sheet and videos. Say which numbers came in."),
             _d("orders", "Orders / Shipping", FARZAN, "orders", "All numbers. Say which numbers came in."),
-            _d("content", "Content", FARZAN, "", "On the sheet with nothing written beside it."),
+            _d("content", "Content", FARZAN, "content", "On the sheet with nothing written beside it."),
             _d("owner-dashboard", "Owner dashboard and access", ALSO, "access", "One dashboard only Farzan sees, for bookkeeping. Close a whole dashboard or single tabs for employees.", "Abhishek"),
             _d("ai-template", "Master AI template", ALSO, "", "The AI makes its own master template.", blocked="Waiting for Farzan's handoff video."),
             _d("company", "Company", OTHER, "company"),
@@ -76,7 +77,7 @@ def _seed() -> dict[str, Any]:
 
 
 # Lines saved before their page existed still have no page; point them at it.
-_BUILT_SINCE = {"ads": "ads", "dev": "dev"}
+_BUILT_SINCE = {"ads": "ads", "dev": "dev", "content": "content"}
 
 
 def _data() -> dict[str, Any]:
@@ -135,18 +136,23 @@ def _read(page: str, user: dict | None) -> tuple[str, int | None, str]:
         if source is None:
             return "not_built", None, "There is no page for it yet."
         out = source.load(start=None, end=None, sample=False, user=user)
-    except Exception as e:  # one broken page must not take the board down
-        return "error", None, str(e)[:200]
+    except Exception:  # Exceptions from HTTP clients can contain credentials in URLs.
+        return "error", None, "The source could not be read. Check its connection and server logs."
     meta = out.get("meta") or {}
-    n = int(meta.get("total") or len(out.get("rows") or []))
+    n = int(meta["total"] if meta.get("total") is not None else len(out.get("rows") or []))
     sample_note = str(meta.get("sample_note") or "")
     # A page with a sample switch always carries the note; only "sample" says the switch is on.
     is_sample = bool(meta.get("sample")) if meta.get("supports_sample") else meta.get("is_sample", bool(sample_note))
     if is_sample:
         return "sample", n, sample_note or "Some of its numbers are made up."
+    live = meta.get("live") if isinstance(meta.get("live"), dict) else {}
+    if meta.get("data_error") or live.get("error") or live.get("failed"):
+        return ("warning" if n else "error"), n, "A data feed failed. Available records may be cached or incomplete; check Connections."
+    if meta.get("data_warning") or meta.get("notice"):
+        return ("warning" if n else "empty"), n, "The source reports a data warning. Open the page to review it."
     if not n:
-        return "empty", 0, str(meta.get("notice") or "The page has no records on this computer.")
-    return "live", n, str(meta.get("notice") or "")  # e.g. Ads showing its last good read
+        return "empty", 0, "The page has no records on this computer."
+    return "live", n, ""
 
 
 # Which template each page is built on, so the list says it in one word.
@@ -173,6 +179,7 @@ FIELDS = [
 
 # What's wrong with a dashboard, by the state its own page reports.
 _WRONG = {
+    "warning": ("attention", "Check data feeds", "", ["Open the page and review its data warning", "Check the failing or incomplete connection", "Refresh and verify the records"]),
     "not_built": ("problem", "Not built yet", "There is no page for it yet.", ["Decide which template it uses", "Build the page from that template", "Connect its data"]),
     "blocked": ("problem", "Blocked", "", ["Clear what is blocking it"]),
     "error": ("problem", "Can't read its data", "", ["Open the page and read the error", "Fix the source", "Check the page again"]),
@@ -230,7 +237,8 @@ def load(user: dict | None = None, **_: Any) -> dict[str, Any]:
     health = {"problem": 0, "attention": 0, "good": 0, "idle": 0}
     for r in rows:
         worst = max((f["severity"] for f in r.get("findings") or []), key=lambda x: {"attention": 1, "problem": 2}.get(x, 0), default="")
-        health["problem" if worst == "problem" else "attention" if worst == "attention" else "good"] += 1
+        neutral = r["fields"]["state"] in {"reading", "tool"} or r["fields"]["done"]
+        health[worst or ("idle" if neutral else "good")] += 1
     return {"fields": [f.to_dict() for f in FIELDS], "rows": rows, "meta": {
         "no_range": True, "counts": counts, "health_counts": health, "total": len(rows), "partial": counts["reading"] > 0,
         "groups": [{"key": FARZAN, "label": FARZAN}, {"key": ALSO, "label": ALSO}, {"key": OTHER, "label": OTHER}],

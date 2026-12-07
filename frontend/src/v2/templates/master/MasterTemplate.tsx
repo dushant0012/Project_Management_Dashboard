@@ -34,7 +34,7 @@ import "./masterDesign.css";
 import { MasterCustomize } from "../../../components/MasterTemplateControls";
 import { setV2MasterDraft, useV2MasterDraft } from "./design";
 import type { MasterLook } from "../../../lib/masterShared";
-import { mergeMasterLook } from "./sharedLook";
+import { mergeMasterLook, MASTER_V2_PAGES } from "./sharedLook";
 import { useGetMasterLookQuery, useSaveMasterLookMutation } from "../../api/v2Api";
 import { PageHeader } from "../../ui/PageHeader";
 import { LIVE_PAGES, SyncButton } from "../../ui/SyncButton";
@@ -756,7 +756,7 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
           onToggle: key => { const pins = latestShared.current.pinnedColumns ?? ["name"]; void savePins(pins.includes(key) ? pins.filter(id => id !== key) : [...pins, key].slice(0, 2)); },
           onClear: () => { void savePins([]); },
         }}
-        adapter={{ title: TEMPLATE_NAME.master, subject: "AI master template pages", linkedCount: 6,
+        adapter={{ title: TEMPLATE_NAME.master, subject: "AI master template pages", linkedCount: MASTER_V2_PAGES.length,
           onPublish: (next: MasterLook) => saveTemplate({ design: next }), onDraft: setV2MasterDraft,
           popupTabs: masterEditor.popupTabs,
         }}

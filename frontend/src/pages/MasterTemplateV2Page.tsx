@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { BarChart3, Package, Users, BookOpen, ShoppingBag, FileText, LayoutTemplate, PanelTop, LayoutGrid } from "lucide-react";
+import { BarChart3, Package, Users, BookOpen, ShoppingBag, FileText, LayoutTemplate, PanelTop, LayoutGrid, Mail } from "lucide-react";
 import { useV2Access } from "../v2/access/useV2Access";
 import { MasterTemplate, type MasterConfig } from "../v2/templates/master/MasterTemplate";
 import { MASTER_V2_PAGES } from "../v2/templates/master/sharedLook";
@@ -15,7 +15,9 @@ import { PopupTemplatePanel } from "../v2/ui/popupTemplate";
 import { templateSample } from "../v2/pages/template";
 import { dashboards } from "../v2/pages/dashboards";
 
-const PANEL_ICONS: Record<string, typeof BarChart3> = { dashboards: LayoutGrid, template: LayoutTemplate, popup: PanelTop, sales: BarChart3, products: Package, wholesale: Users, bookkeeping: BookOpen, orders: ShoppingBag, content: FileText };
+import { emailMarketing } from "../v2/pages/emailMarketing";
+
+const PANEL_ICONS: Record<string, typeof BarChart3> = { dashboards: LayoutGrid, template: LayoutTemplate, popup: PanelTop, sales: BarChart3, products: Package, wholesale: Users, bookkeeping: BookOpen, orders: ShoppingBag, content: FileText, "email-marketing": Mail };
 
 /** A working Master workspace. Each panel uses its real source and record tools. */
 export default function MasterTemplateV2Page({ auth }: { auth: { canEdit: (section: string) => boolean } }) {
@@ -29,7 +31,7 @@ export default function MasterTemplateV2Page({ auth }: { auth: { canEdit: (secti
   const requested = params.get("panel") ?? "template";
   const selected = available.find(page => page.slug === requested) ?? available[0];
   const canEdit = Boolean(selected && access.canEdit(["template", "popup", "dashboards"].includes(selected.slug) ? "products" : selected.slug));
-  const configs = useMemo<Record<string, MasterConfig>>(() => ({ dashboards, template: templateSample, popup: templateSample, products, sales, wholesale, content, orders: ordersConfig(canEdit), bookkeeping: bookkeepingConfig(canEdit) }), [canEdit]);
+  const configs = useMemo<Record<string, MasterConfig>>(() => ({ dashboards, template: templateSample, popup: templateSample, "email-marketing": emailMarketing, products, sales, wholesale, content, orders: ordersConfig(canEdit), bookkeeping: bookkeepingConfig(canEdit) }), [canEdit]);
   // The Pop-up panel opens straight into the pop-up template, on a sample record.
   const opened = useRef(false);
   useEffect(() => {
