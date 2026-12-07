@@ -446,6 +446,14 @@ async def lifespan(app: FastAPI):
         except Exception as fe:
             print(f"[TDO] Failed to schedule Faire inventory sync: {fe}")
 
+        # New dashboard history: Sales/Ads daily rows and the Klaviyo sync, every 2 hours (locked, logged in v2_sync_runs).
+        try:
+            from v2 import history as _v2_history
+            _v2_history.register_scheduler(app.state.scheduler, hours=2)
+            print("[TDO] Scheduled v2 history sync (Sales, Ads, Klaviyo) every 2 hours")
+        except Exception as he:
+            print(f"[TDO] Failed to schedule v2 history sync: {he}")
+
         # Shopify store token refresh - check and refresh tokens automatically
         try:
             from refresh_shopify_tokens import run_all_refreshes

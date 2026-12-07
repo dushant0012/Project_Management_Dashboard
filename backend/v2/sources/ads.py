@@ -129,7 +129,17 @@ def load(start: str | None = None, end: str | None = None, **_: Any) -> dict[str
     else:
         kept = store.get_workspace(KEEP, None)
         data, read_at = kept.get("data"), kept.get("read_at", "")
-        if data:
+        # Meta is down: the stored days for exactly these dates beat an older read of other dates.
+        try:
+            from v2 import history
+
+            stored = history.ads_from_history(s, e)
+        except Exception:
+            stored = None
+        if stored and (not data or (kept.get("start"), kept.get("end")) != (s, e)):
+            data, read_at = stored, history.last_ok("ads-history") or ""
+            note = f"Meta could not be reached, so these are the totals stored from daily syncs (last sync {read_at[:16].replace('T', ' ')} UTC). Flags and per-ad detail need Meta. Reason: {error}"
+        elif data:
             span = f", for {kept.get('start')} to {kept.get('end')}" if (kept.get("start"), kept.get("end")) != (s, e) else ""
             note = f"Meta could not be reached, so these are the numbers read on {read_at[:16].replace('T', ' ')} UTC{span}. Reason: {error}"
     rows = _rows(data or {})

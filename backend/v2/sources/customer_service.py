@@ -107,10 +107,9 @@ def _median(xs: list[float]) -> float | None:
 
 @lru_cache(maxsize=1)
 def _board() -> dict[str, Any]:
-    try:
-        return json.loads((_DATA / "cs_board.json").read_text())
-    except (OSError, ValueError):
-        return {"access": [], "questions": [], "kb_count": 0}
+    from v2 import history
+
+    return history.board_doc("customer-service:board", "cs_board.json", {"access": [], "questions": [], "kb_count": 0})
 
 
 def workspace(**_: Any) -> dict[str, Any]:

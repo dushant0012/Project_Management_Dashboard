@@ -178,36 +178,81 @@ def _live(rg: dict[str, tuple[str, str]]) -> dict[str, Any] | None:
     return out if out["stores"] else None
 
 
+SNAP_FRESH_SECONDS = 150 * 60  # a stored read this young is served as is: the 2-hour sync keeps it that fresh
+_NOT_CONNECTED = [{"store": "FashionGo", "why": "FashionGo sales aren't in the dashboard yet."}]
+
+
+def _age_seconds(iso: str | None) -> float:
+    from datetime import datetime, timezone
+
+    try:
+        t = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        return (datetime.now(timezone.utc) - (t if t.tzinfo else t.replace(tzinfo=timezone.utc))).total_seconds()
+    except (TypeError, ValueError):
+        return float("inf")
+
+
+def refresh(start: str | None = None, end: str | None = None) -> dict[str, Any] | None:
+    """Read Shopify now and keep the full read in the database. Used by the 2-hour sync and Sync now.
+    Returns the data, or None when fewer than 3 stores answered (then nothing is saved over the last good read)."""
+    from v2 import history
+
+    rg = _ranges(start, end)
+    data = _live(rg)
+    if data is not None and len(data["stores"]) >= 3:
+        history.save_sales_snapshot("|".join(rg["cur"]), data)
+        return data
+    return None
+
+
 def _snapshot(start: str | None = None, end: str | None = None) -> dict[str, Any]:
+    """The page's numbers. Order: the database (kept fresh by the 2-hour sync) → a live Shopify read, saved to the
+    database → the last saved read of these dates → totals rebuilt from stored days → the JSON file (backup only)."""
+    from v2 import history
+
     rg = _ranges(start, end)
     key = "|".join(rg["cur"])
     now = time.time()
     hit = _cache.get(key)
-    if hit and now - hit[0] < 3600:
+    if hit and now - hit[0] < 300:
         return hit[1]
-    data = _live(rg)
-    dbkey = "sales:" + key
-    if data is not None and len(data["stores"]) >= 3:
-        live._save(dbkey, (data, {"live": True}))  # keep the last good read of these dates, so a rate limit later doesn't empty the page
-    elif data is None or "TDO" not in data["stores"]:
-        kept = live._load(dbkey)
-        if kept and kept[0]:
-            data = dict(kept[0])
-            data["not_connected"] = (data.get("not_connected") or []) + [{"store": "Saved copy", "why": f"Shopify didn't answer just now; showing the read of {data.get('read_at')}."}]
-    saved: dict[str, Any] = {}
-    try:
-        saved = json.loads((_DATA / "sales_snapshot.json").read_text())
-    except (OSError, ValueError):
-        pass
+
+    data: dict[str, Any] | None = None
+    notice = ""
+    stored = history.load_sales_snapshot(key)
+    if stored and _age_seconds(stored[1]) < SNAP_FRESH_SECONDS:
+        data, origin = dict(stored[0]), "database"
+    else:
+        data = refresh(start, end)
+        origin = "live"
+        if data is None:
+            if stored:
+                data, origin = dict(stored[0]), "stale"
+                notice = f"Shopify didn't answer just now; showing the read saved on {stored[1][:16].replace('T', ' ')} UTC."
+            else:
+                data = history.sales_from_days(rg)
+                origin = "days"
+                if data:
+                    notice = "Shopify didn't answer just now; showing totals from the daily history. Sources, products and checkout lines need a live read."
     if data is None:
-        # Shopify didn't answer: the saved read only fits its own dates.
+        saved: dict[str, Any] = {}
+        try:  # last-resort backup only: a read of one fixed past date range
+            saved = json.loads((_DATA / "sales_snapshot.json").read_text())
+        except (OSError, ValueError):
+            pass
+        origin = "file"
         data = dict(saved) if saved and not start and not end else {"stores": {}, "not_connected": [{"store": "Shopify", "why": "Shopify didn't answer for these dates. Try again in a minute."}], "read_at": ""}
         data["live"] = False
     else:
-        data["not_connected"] += [x for x in saved.get("not_connected", []) if x["store"] in ("Faire", "FashionGo")]
+        data["live"] = origin in ("database", "live")
+        data["read_at"] = (stored[1][:10] if origin in ("database", "stale") and stored else __import__("datetime").date.today().isoformat() if origin == "live" else data.get("read_at"))
+        data["not_connected"] = [x for x in (data.get("not_connected") or []) if x["store"] not in ("FashionGo", "Faire")] + _NOT_CONNECTED
+        data["notice"] = notice
         if len(_cache) > 12:
             _cache.clear()
-        _cache[key] = (now, data)
+        if origin in ("database", "live"):
+            _cache[key] = (now, data)
+    data["origin"] = origin
     data["range"] = {"start": rg["cur"][0], "end": rg["cur"][1], "prev_start": rg["prev"][0], "prev_end": rg["prev"][1], "ly_start": rg["ly"][0], "ly_end": rg["ly"][1],
                      "days": (__import__("datetime").date.fromisoformat(rg["cur"][1]) - __import__("datetime").date.fromisoformat(rg["cur"][0])).days + 1}
     return data
@@ -497,7 +542,8 @@ def load(q: str = "", store_key: str = "", status: str = "", group: str = "", so
             "stores": STORES, "store_keys": {s: s for s in STORES},
             "groups": [{"key": g, "label": f"{label} ({counts_g[g]})"} for g, label in GROUPS if counts_g.get(g)],
             "lists": lists, "story": story, "range": snap.get("range"),
-            "sample_note": "" if snap.get("live") else f"Real Shopify numbers, read once on {snap.get('read_at')}: for these dates only. They don't update on this computer yet.",
+            "notice": snap.get("notice") or "",
+            "sample_note": "" if snap.get("origin") != "file" else f"Backup copy: real Shopify numbers read once on {snap.get('read_at')}, for those dates only. Nothing newer could be read or found in the database.",
             "data_through": snap.get("read_at"),
         },
     }
