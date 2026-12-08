@@ -52,14 +52,19 @@ const CONNECTION_SHEET = "Connection Sheet";
  * Sub-tabs of pages not open yet, so the panel and search can reach them. Keys match each
  * page's own. Once a page is open, the list it publishes replaces this one.
  */
+/** Tabs of the new AI templates, for the old links that now show them (SEO, Ads, Email / Klaviyo). */
+const TEMPLATE_TABS: CatalogEntry[] = [["audit", "Overview"], ["plan", "Plan"], ["tasks", "Tasks"], ["audits", "Audits"], ["skills", "Skills"], ["connections", "Connections"]];
+
 const SUBTAB_CATALOG: Record<string, CatalogEntry[]> = {
+  "/seo": TEMPLATE_TABS,
+  "/ads": TEMPLATE_TABS,
+  "/klaviyo": TEMPLATE_TABS.filter(([key]) => key !== "audits"),
   "/audit": [["all", "All audits"], ["acct", "Account & Website"], ["feed", "Products & Feed"], ["policy", "Policy & Returns"], ["ship", "Shipping & Coverage"], ["ads", "Ads & Promotions"], ["mon", "Monitoring"]],
   "/shipstation-exceptions": [["action", "Action queue"], ["mine", "My work"], ["waiting", "Waiting"], ["resolved", "Resolved"], ["review", "Data review"]],
   "/customer-master": [["dashboard", "Overview"], ["whiteboard", "First Overview", "wl_first_overview"], ["new_customer_leads", "New Customers Leads", "wl_leads"], ["connections", "Connections", "wl_connections"]],
   "/products": [["all", "All", "products_all"], ["issues", "Sync"], ["productSync", "Product Sync"], ["imageHealth", "Image Health"], ["customLabel", "Google Custom Labels"], ["connectionSheet", CONNECTION_SHEET, "products_connection_sheet"], ["connection", "Connection", "products_connection"]],
   "/collection": [["overview", "Overview", "collection_overview"], ["connection_sheet", CONNECTION_SHEET, "collection_connection_sheet"], ["connections", "Connection", "collection_connections"]],
   "/alt-tag": [["overview", "Overview", "alt_tag_overview"], ["connection_sheet", CONNECTION_SHEET, "alt_tag_connection_sheet"], ["connection", "Connection", "alt_tag_connection"]],
-  "/seo": [["overview", "Overview"], ["issues", "Issues"], ["pages", "Pages"], ["sitemaps", "Sitemaps"], ["product", "Product snippets"], ["merchant", "Merchant listings"], ["breadcrumbs", "Breadcrumbs"], ["images", "Image Metadata"], ["reviews", "Review snippets"], ["unparsable", "Unparsable structured data"], ["video-rich", "Videos"]],
   "/sop": [["overview", "Overview", "sop_overview"], ["new_overview", "New Overview", "sop_new_overview"], ["main", "Main", "sop_main"], ["connectionSheet", CONNECTION_SHEET, "sop_connection_sheet"], ["connection", "Connection", "sop_connection"]],
   "/risky-orders": [["overview", "Sheet Data", "risky_overview"], ["connection_sheet", CONNECTION_SHEET, "risky_connection_sheet"], ["connection", "Connection", "risky_connection"]],
   "/preorder-dashboard": [["board", "Pre-Order Command Center"], ["connections", "Connections"]],
@@ -73,8 +78,6 @@ const SUBTAB_CATALOG: Record<string, CatalogEntry[]> = {
   "/viktor-logs": [["workflows", "Workflows"], ["history", "Run History", "viktor_history"], ["promptHistory", "Prompt History", "viktor_prompt_history"]],
   "/productivity": [["productivity", "Productivity", "productivity_productivity"], ["screenshots", "Screenshots", "productivity_screenshots"], ["access", "Access", "productivity_access"]],
   "/tdo-sop": [["tracker", "Responsibility Tracker"], ["hourly", "Hourly"], ["connections", "Connections"]],
-  "/ads": [["campaigns", "Campaigns", "ads_meta"], ["adsets", "Ad sets", "ads_hierarchy"], ["ads", "Ads", "ads_hierarchy"], ["connection_sheet", CONNECTION_SHEET, "ads_connection_sheet"], ["connection", "Connection", "ads_connection"]],
-  "/klaviyo": [["dashboard", "Overview", "email_overview"], ["klaviyo", "Klaviyo"], ["connectionSheet", CONNECTION_SHEET, "email_connection_sheet"], ["connections", "Connections", "email_connections"]],
   "/content": [["overview", "Overview"], ["connectionSheet", CONNECTION_SHEET, "content_connection_sheet"], ["connection", "Connection", "content_connection"]],
   "/reviews": [["store", "Store", "reviews_store"], ["connection_sheet", CONNECTION_SHEET, "reviews_connection_sheet"], ["connection", "Connection", "reviews_connection"]],
 };
