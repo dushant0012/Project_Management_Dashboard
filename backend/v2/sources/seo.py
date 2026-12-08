@@ -14,6 +14,7 @@ those numbers are made up. See docs/rebuild/SEO_DATA.md for what to connect.
 from __future__ import annotations
 
 import json
+import re
 import zlib
 from functools import lru_cache
 from pathlib import Path
@@ -192,10 +193,94 @@ def _sample_pages() -> list[dict[str, Any]]:
     return out
 
 
+# ── Live Google issues (the same data as the old SEO page, /api/seo-console) ──
+
+# Board findings from the Nov 30 snapshot whose numbers the live Google data now gives (and replaces).
+_REPLACED_BY_LIVE = re.compile(r"broken pages \(404\)|crawled but skipped|known pages are in google|server errors \(5xx\)", re.I)
+
+
+def _pages(n: int) -> str:
+    return f"{n:,} page" + ("" if n == 1 else "s")
+
+
+def _issue_fix(report: str, issue: str) -> list[str]:
+    i = issue.lower()
+    if "404" in i:
+        return ["Open the 404 list in Search Console (Pages report).", "Redirect the ones with clicks or links to the closest live page.",
+                "Leave the rest as 404; Google drops them."]
+    if "5xx" in i or "server error" in i or "redirect error" in i:
+        return ["Open a few of the URLs and check they load.", "Fix the redirect loop or server error with the developer.",
+                "Validate the fix in Search Console."]
+    if "unknown to google" in i or "discovered" in i or "crawled" in i:
+        return ["Check the pages are in the sitemap and linked from collections.", "Improve thin or duplicate pages, or noindex them.",
+                "Request indexing for the most valuable ones."]
+    if report != "Page indexing":
+        return [f"Open {report} in Search Console and pick an example URL.", "Fix the missing or wrong field in the theme or product data.",
+                "Validate the fix in Search Console."]
+    return ["Open the pages in Search Console URL Inspection and read the reason.", "Fix the cause, then validate the fix."]
+
+
+def _google_issues() -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Index-coverage and rich-result problems per store, from the daily URL Inspection sweep (seo_console.db)."""
+    try:
+        from routes import seo_console as sc
+    except Exception as e:  # noqa: BLE001
+        return [], {"error": str(e)[:160]}
+    rows: list[dict[str, Any]] = []
+    info: dict[str, Any] = {"last_checked": None, "indexed": 0, "inspected": 0}
+    for store, site in live.GSC_SITES.items():
+        try:
+            pages, enh = sc._pages_summary(site), sc._enhancement_summary(site)
+        except Exception:  # noqa: BLE001
+            continue
+        if not pages["inspected"]:
+            continue
+        info["inspected"] += pages["inspected"]
+        info["indexed"] += pages["indexed"]
+        if pages["last_checked"] and (not info["last_checked"] or pages["last_checked"] > info["last_checked"]):
+            info["last_checked"] = pages["last_checked"]
+        found = [("Page indexing", r["reason"], bool(re.search(r"404|5xx|error|blocked|soft", r["reason"], re.I)), r["pages"])
+                 for r in pages["reasons"]]
+        found += [(kind, i["message"], i["severity"] == "ERROR", i["items"]) for kind, items in enh["issues"].items() for i in items]
+        info["not_found"] = info.get("not_found", 0) + sum(n for rep, iss, _, n in found if rep == "Page indexing" and "404" in iss)
+        for report, issue, error, n in found:
+            rows.append({"store": store, "report": report, "issue": issue, "error": error, "items": n,
+                         "checked": (pages["last_checked"] or "")[:10] or None})
+    return rows, info
+
+
+def _scorecard_live(ws: dict[str, Any], gi: dict[str, Any]) -> list[dict[str, Any]]:
+    """The board's scorecard with today's numbers from Search Console where we have them."""
+    numbers = [dict(n) for n in ws.get("numbers", [])]
+    try:
+        from routes import seo_console as sc
+
+        site = live.GSC_SITES["TDO"]
+        s, e = sc._window(site, "28d")
+        tot = sc._cached(f"v2-seo:totals:{site}:{s}:{e}", lambda: sc._google_call(lambda: sc._query(site, s, e, [], "web", 1)))
+        t = tot[0] if tot else None
+    except Exception:  # noqa: BLE001
+        t, s, e = None, "", ""
+    for n in numbers:
+        label = n["label"].lower()
+        if t and label.startswith("clicks per day"):
+            n.update(now=f"~{round(t['clicks'] / 28):,}", note=f"TDO, Search Console {s} – {e}")
+        elif t and label.startswith("click rate"):
+            n.update(now=f"{t['ctr'] * 100:.2f}%", note=f"TDO, Search Console {s} – {e}")
+        elif gi.get("inspected") and label.startswith("pages in google"):
+            n.update(now=f"{gi['indexed']:,} of {gi['inspected']:,} checked", note=f"URL Inspection, all stores, {str(gi['last_checked'])[:10]}")
+        elif gi.get("inspected") and label.startswith("broken pages"):
+            n.update(note=f"{gi.get('not_found', 0):,} pages return 404 (URL Inspection, {str(gi['last_checked'])[:10]}); only the ones with clicks or links matter")
+    return numbers
+
+
 def load(sample: bool = False, start: str | None = None, end: str | None = None, **_: Any) -> dict[str, Any]:
     b = _board()
+    gissues, ginfo = ([], {}) if sample else _google_issues()
     rows = []
     for it in b["items"]:
+        if gissues and it["kind"] == "issue" and _REPLACED_BY_LIVE.search(it["title"]):
+            continue
         group = {"issue": "issues", "access": "access", "idea": "ideas"}[it["kind"]]
         findings = _finding(it)
         p = it.get("plan") or {}
@@ -206,6 +291,20 @@ def load(sample: bool = False, start: str | None = None, end: str | None = None,
             "high": 1 if it["kind"] == "issue" and findings and it["priority"] == 1 and p.get("status") != "done" else 0,
             "waiting": 1 if it["kind"] in ("idea", "access") and findings else 0,
         }, group=group, title=it["title"], subtitle=it["area"], findings=findings, review=_review(it, findings)))
+
+    for g in gissues:
+        sev = "problem" if g["error"] else "attention"
+        f = [{"key": "gsc-issue", "label": g["issue"], "severity": sev,
+              "message": f"{_pages(g['items'])} on {g['store']} ({g['report']}), from Google's URL Inspection.", "source": "Search Console",
+              "fix": _issue_fix(g["report"], g["issue"]), "human": "Approve redirects or page changes before they go live.",
+              "task_title": f"{g['store']}: {g['issue']} ({_pages(g['items'])})"}]
+        rows.append(row(f"gsc:{g['store']}:{g['report']}:{g['issue']}", {
+            "name": f"{_pages(g['items'])}: {g['issue']}", "area": g["report"], "store": g["store"],
+            "priority": "High" if g["error"] else "Medium", "state": "Open", "evidence": _pages(g["items"]),
+            "found": g["checked"], "open": 1, "high": 1 if g["error"] else 0, "waiting": 0,
+        }, group="issues", title=f"{_pages(g['items'])}: {g['issue']}", subtitle=f"{g['store']} · {g['report']}",
+            findings=f, review={"verdict": "Fix first" if g["error"] else "Fix soon", "tone": "bad" if g["error"] else "warn",
+                                "good": [], "wrong": [_pages(g["items"])], "next": _issue_fix(g["report"], g["issue"])[0]}))
 
     if sample:
         for pg in _sample_pages():
@@ -228,7 +327,9 @@ def load(sample: bool = False, start: str | None = None, end: str | None = None,
                 findings=_page_findings(pg, idx.get(pg["url"], ""))))
 
     ws = workspace()
-    open_issues = [it for it in b["items"] if it["kind"] == "issue" and it["status"] != "good"]
+    open_issues = [it for it in b["items"] if it["kind"] == "issue" and it["status"] != "good"
+                   and not (gissues and _REPLACED_BY_LIVE.search(it["title"]))]
+    high_now = sum(1 for it in open_issues if it["priority"] == 1) + sum(1 for g in gissues if g["error"])
     return {
         "fields": [f.to_dict() for f in FIELDS],
         "rows": rows,
@@ -251,11 +352,14 @@ def load(sample: bool = False, start: str | None = None, end: str | None = None,
             "sample_note": "Top pages and their clicks, click rate, position, title length and speed are made up to show how the live page audit will look. Board findings are real.",
             "no_range": True,
             "scorecard": [
-                {"label": n["label"], "now": n["now"], "target": n["target"], "note": n.get("note", "")} for n in ws.get("numbers", [])
+                {"label": n["label"], "now": n["now"], "target": n["target"], "note": n.get("note", "")}
+                for n in (_scorecard_live(ws, ginfo) if not sample else ws.get("numbers", []))
             ] + [
-                {"label": "High-priority problems", "now": str(sum(1 for it in open_issues if it["priority"] == 1)), "target": "0", "note": "Open findings on the SEO board"},
+                {"label": "High-priority problems", "now": str(high_now), "target": "0", "note": "Open findings: SEO board and Google"},
             ],
-            "last_synced_at": "2026-11-30",
+            "google_issues": ginfo,
+            # Freshest of: Google's URL Inspection sweep, the board snapshot.
+            "last_synced_at": (str(ginfo.get("last_checked") or "")[:10] or "2026-11-30"),
         },
     }
 

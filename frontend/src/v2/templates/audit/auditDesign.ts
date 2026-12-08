@@ -17,3 +17,5 @@ export function useAuditV2Draft() {
 
 /** The pages that show the AI audit template's design (not the AI master template's). */
 export const AUDIT_V2_PAGES = ["/audit-template-v2", "/v2/seo", "/v2/customer-service", "/v2/ads"];
+/** Old sidebar links that now show the same pages (SEOPage, AdsPage), so they get the same design. */
+export const AUDIT_V2_ALIASES = ["/seo", "/ads"];

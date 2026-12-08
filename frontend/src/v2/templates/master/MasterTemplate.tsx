@@ -40,6 +40,7 @@ import { PageHeader } from "../../ui/PageHeader";
 import { LIVE_PAGES, SyncButton } from "../../ui/SyncButton";
 import { VerdictPill } from "../../ui/Review";
 import { SectionTabs, type Section } from "../../ui/SectionTabs";
+import { useWorkspaceSubtabs } from "../../../lib/workspaceSubtabs";
 import { StatCards } from "../../ui/StatCards";
 import { TEMPLATE_NAME, useTopBlocks, type TopBlock } from "../../ui/topBlocks";
 import { pageValue, PinnedCards, useColumnLookSaver, useOverviewLayout, useOverviewPins, type ColumnFilter } from "../../ui/columnTools";
@@ -353,6 +354,8 @@ export function MasterTemplate({ config, canEdit, masterEditor }: { config: Mast
   const people = useMemo(() => (tasks.board ? assigneeChoices(tasks.board) : []), [tasks.board]);
   const lockedTabs = useV2Access().hiddenTabs(config.key);
   const shownSections = sections.filter((x) => (!config.sections || config.sections.includes(x.key)) && canSeeTab(look, x.key, tasks.board?.me, lockedTabs));
+  // Inside an old workspace (Marketing › Email / Klaviyo) the side panel lists these tabs too; elsewhere this does nothing.
+  useWorkspaceSubtabs(shownSections.map(({ key, label, count }) => ({ key, label, count })), view, (v) => update({ view: v as View }, true));
   // A tab this person may not see never shows, even from an old link.
   const first = shownSections[0]?.key;
   useEffect(() => {

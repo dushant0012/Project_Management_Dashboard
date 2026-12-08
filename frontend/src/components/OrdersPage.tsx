@@ -25,7 +25,7 @@ const ORDER_SECTIONS: { path: string; label: string; dashboardPath?: string }[] 
 export const isOrdersPath = (path: string) => ORDER_SECTIONS.some(section => section.path === path);
 // Google health and the bot-health tabs draw one compact title bar of their own (as Product Sync and Task Management do),
 // so from lg up the workspace band would only leave empty space above it. Below lg it stays: it holds the menu button.
-const OWN_HEADER_PAGES = new Set(["/audit", "/oos-health", "/order-shipping-health", "/onboarding-tracker", "/audit-template", "/pick-desk", "/inventory/health", "/customers-support/health", "/listing-workspace/health"]);
+const OWN_HEADER_PAGES = new Set(["/audit", "/oos-health", "/order-shipping-health", "/onboarding-tracker", "/audit-template", "/pick-desk", "/inventory/health", "/customers-support/health", "/listing-workspace/health", "/seo", "/ads", "/klaviyo"]);
 
 // Callers supply dashboards already filtered by the existing access rules.
 export function orderTabs(dashboards: DashboardMenuItem[], canViewChargebackRisk = false) {
