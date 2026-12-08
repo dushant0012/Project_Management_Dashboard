@@ -10,6 +10,9 @@ export const MASTER_V2_PAGES = [
   { slug: "email-marketing", label: "Email Marketing" },
 ] as const;
 
+/** Old sidebar links that now show the same pages (KlaviyoPage), so they get the same design. */
+export const MASTER_V2_ALIASES = ["/klaviyo"];
+
 /** Share presentation only. Page identities, vendor filters and access stay local. */
 export function mergeMasterLook(local: PageLook, shared: PageLook): PageLook {
   const appearance: PageLook = {};

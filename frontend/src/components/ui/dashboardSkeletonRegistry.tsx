@@ -9,21 +9,23 @@ import {
 } from "../../pages/skeletons/WorkspaceSkeletons";
 import {
   CustomerMasterSkeleton, CustomerServiceInsightsSkeleton, CustomerServiceSkeleton,
-  DesignerSkeleton, DriveSkeleton, DropshipCheckerSkeleton, KlaviyoExceptionsSkeleton,
-  KlaviyoSkeleton, PreorderSkeleton, ProductDetailsSkeleton, ProductsSkeleton,
+  DesignerSkeleton, DriveSkeleton, DropshipCheckerSkeleton,
+  PreorderSkeleton, ProductDetailsSkeleton, ProductsSkeleton,
   ShipStationExceptionsSkeleton, ShipStationIssuesSkeleton, StyleHubSkeleton,
 } from "../../pages/skeletons/CommerceSkeletons";
 import {
-  AdsAuditSkeleton, AdsSkeleton, AltTagSkeleton, CollectionSkeleton, ContentSkeleton,
+  AdsAuditSkeleton, AltTagSkeleton, CollectionSkeleton, ContentSkeleton,
   CustomSheetSkeleton, InventoryUpdateSkeleton,
   ListingSkeleton, ManagementExceptionsSkeleton, MissingItemsSkeleton, PerformanceSkeleton,
   ProductErrorsSkeleton, ProductivitySkeleton, ReturnsSkeleton,
-  RiskyOrdersSkeleton, SeoSkeleton, SocialMediaSkeleton,
+  RiskyOrdersSkeleton, SocialMediaSkeleton,
   SopMonitoringSkeleton, SopSkeleton, SopTemplateSkeleton,
   TdoSopSkeleton, VendorTrackerSkeleton,
   ViktorLogsSkeleton, WarehouseSkeleton, WorkOrderDetailSkeleton, WorkOrdersSkeleton,
 } from "../../pages/skeletons/OperationsSkeletons";
 import HealthSkeleton from "../ops_health/HealthSkeleton";
+// SEO and Ads now show the new pages (AI audit template), so they wait on the new pages' skeleton.
+import { PageSkeleton as V2PageSkeleton } from "../../v2/ui/Skeleton";
 
 type SkeletonComponent = ComponentType<PageSkeletonProps>;
 
@@ -69,14 +71,14 @@ export const dashboardSkeletons: Record<string, SkeletonComponent> = {
   viktor_logs: ViktorLogsSkeleton,
   dropship_checker: DropshipCheckerSkeleton,
   stylehub: StyleHubSkeleton,
-  ads: AdsSkeleton,
+  ads: V2PageSkeleton,
   social_media: SocialMediaSkeleton,
   drive: DriveSkeleton,
   designer: DesignerSkeleton,
   content: ContentSkeleton,
-  klaviyo: KlaviyoSkeleton,
+  klaviyo: V2PageSkeleton,
   productivity: ProductivitySkeleton,
-  seo: SeoSkeleton,
+  seo: V2PageSkeleton,
   collection: CollectionSkeleton,
   alt_tag: AltTagSkeleton,
   product_errors: ProductErrorsSkeleton,
@@ -112,7 +114,6 @@ export const dashboardSkeletons: Record<string, SkeletonComponent> = {
   "customer_service:service": CustomerServiceInsightsSkeleton,
   "customer_service:missed_calls": MissedCallsSkeleton,
   "customer_service:chargeback_risk": ChargebackRiskSkeleton,
-  "klaviyo:exceptions": KlaviyoExceptionsSkeleton,
   "shipstation_exceptions:issues": ShipStationIssuesSkeleton,
   "work_orders:detail": WorkOrderDetailSkeleton,
   "work_orders:performance": PerformanceSkeleton,

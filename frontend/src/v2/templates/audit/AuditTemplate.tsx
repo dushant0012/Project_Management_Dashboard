@@ -11,6 +11,7 @@ import { assigneeChoices } from "../../../components/task_management/model";
 import { accentVars } from "../../ui/look";
 import { PageTaskViews } from "../../tasks/PageTaskViews";
 import { SectionTabs, type Section } from "../../ui/SectionTabs";
+import { useWorkspaceSubtabs } from "../../../lib/workspaceSubtabs";
 import { AuditsSection, PlanSection, SkillsSection } from "../../workspace/WorkspaceSections";
 import { ConnectionsSection } from "../../workspace/ConnectionsSection";
 import { StarterTasks } from "../../tasks/StarterTasks";
@@ -293,6 +294,8 @@ export function AuditTemplate({ config, canEdit, panels, nav, tabsExtra }: { con
   const people = useMemo(() => (tasks.board ? assigneeChoices(tasks.board) : []), [tasks.board]);
   const lockedTabs = useV2Access().hiddenTabs(config.key);
   const shownSections = sections.filter((x) => (!config.sections || config.sections.includes(x.key)) && canSeeTab(look, x.key, tasks.board?.me, lockedTabs));
+  // Inside an old workspace (Marketing › SEO / Ads) the side panel lists these tabs too; elsewhere this does nothing.
+  useWorkspaceSubtabs(shownSections.map(({ key, label, count }) => ({ key, label, count })), view, (v) => update({ view: v as View }));
   // A tab this person may not see never shows, even from an old link.
   const first = shownSections[0]?.key;
   useEffect(() => {
